@@ -40,6 +40,31 @@ motor en un curso, hay que llevarlo al otro a mano.
    de las jornadas llevan la dirección de github.io.
 5. Asuntos de los correos ("Inducción · Problema en la diapositiva…",
    "Satisfacción Inducción…") y nombre del archivo del QR.
+6. **Arreglos de presentación (auditoría del 3-dic-2026).** Ver la sección
+   siguiente. La reinducción **no** los tiene: allá siguen los mismos fallos.
+
+## Auditoría de presentación (3-dic-2026)
+
+Se recorrieron las 101 láminas en 11 tamaños de pantalla (de 1903×911 a un
+celular de 360×640), con cada pestaña, tarjeta y acordeón abiertos, buscando
+texto encimado, cortado, aplastado o diminuto. Lo que se corrigió vive en tres
+sitios:
+
+- **Un bloque de CSS al final del `<style>`**, entre
+  `AUDITORIA DE PRESENTACION` y `FIN AUDITORIA DE PRESENTACION`, con una
+  explicación por apartado (A a H): tarjetas volteables con alto según su
+  contenido, barras más delgadas en pantallas bajas, el aviso "Desliza" fuera
+  del contenido, Peligro/Riesgo y acordeones que se adaptan al ancho, la lista
+  de audición y la tabla de la lámina 95 en celular, y letra mínima de 11 px.
+- **El aviso "Desliza para ver más contenido"** se movió en el HTML a la barra
+  del logo (`.brandbar`). Ya no flota sobre la lámina.
+- **`ajustar()`** (encogido automático): si ni con el nivel más fuerte
+  (`ultra`) entra el 80 % de la lámina, vuelve al primer nivel (`apretado`):
+  hay que deslizar mucho de todos modos, y así la letra se lee mejor. Marcado
+  con `AUDITORIA:`.
+
+Las pantallas que más ganaron son las de portátil con Windows al 125-150 %
+(ventana de unos 1269×607 o 1349×625).
 
 ## Pendientes antes de abrirla a la gente
 
@@ -79,4 +104,6 @@ python3 -m http.server 8096
 
 Con servidor local las imágenes comunes se cargan desde la reinducción
 publicada, así que hace falta internet. Conviene medir en varios anchos:
-1440, 1280, 980, 768, 430 y 390.
+1440, 1280, 980, 768, 430 y 390. Y sobre todo en **pantallas bajas**:
+1269×607 y 1349×625, que es lo que deja un portátil con Windows al 125-150 %
+y donde más láminas tienen que encogerse.

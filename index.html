@@ -4138,6 +4138,171 @@
     .muy-apretado .flips .back .ej{font-size:10.6px;line-height:1.28;padding:5px 8px;margin-top:4px}
   }
 
+
+  /* ===== AUDITORIA DE PRESENTACION (diciembre 2026) =====
+     Se midio el curso entero en 11 tamanos de pantalla (de 1903x911 a un
+     celular de 360x640) y aqui se corrige lo que se veia roto. Sobre todo en
+     portatiles con la pantalla al 125-150 %, que dejan una ventana de unos
+     1269x607 o 1349x625. Va al final a proposito: estas reglas son la ultima
+     palabra sobre las de arriba. Las que llevan #deck lo usan para ganar sin
+     !important a los altos fijos repartidos por todo el archivo. */
+
+  /* A) TARJETAS VOLTEABLES: el alto lo pone el contenido.
+     Cada tarjeta tenia un alto fijo (250, 238, 226, 215, 208, 200, 190, 186
+     segun la pantalla y el nivel de encogido) y lo que no cabia se salia: con
+     justify-content:center el texto desbordaba hacia arriba y se montaba sobre
+     el titulo. Ahora las dos caras se apilan en la misma celda de una rejilla,
+     la tarjeta mide lo que mida su cara mas alta y el giro 3D sigue igual. Los
+     altos de antes quedan como minimo, para que en pantalla grande se vea como
+     siempre; al encoger la diapositiva el minimo baja y manda el contenido. */
+  #deck .flip{height:auto;display:grid;min-height:215px}
+  #deck .flip-in{height:auto;min-height:0;display:grid}
+  #deck .flip .face{position:relative;inset:auto;grid-area:1 / 1;min-width:0}
+  #deck .flip .back{overflow:visible}
+  #deck .backtxt,#deck .flips4 .back,#deck .flips8 .back{justify-content:safe center}
+  #deck .flips-foto .flip.conFoto{min-height:238px}
+  @media(max-height:900px){
+    #deck .flip{min-height:182px}
+    #deck .flips-foto .flip.conFoto{min-height:208px}
+  }
+  #deck .apretado .flip,#deck .apretado .flips-foto .flip.conFoto{min-height:150px}
+  #deck .muy-apretado .flip,#deck .muy-apretado .flips-foto .flip.conFoto,
+  #deck .ultra .flip,#deck .ultra .flips-foto .flip.conFoto{min-height:0}
+  @media(max-width:640px){
+    #deck .flip,#deck .flips-foto .flip.conFoto{min-height:196px}
+  }
+  /* La regla de tres columnas se penso para las cinco tarjetas de Conceptos
+     basicos (pasan de tres filas a dos). A las cuatro con foto las dejaba en
+     tres columnas angostas con la foto de 172 px dentro: el texto quedaba en
+     una franja de 60 px. Y a las de la fila de cuatro les quitaba una columna.
+     Cada grupo vuelve a su rejilla. */
+  #deck .flips-foto{grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media(max-width:760px){#deck .flips-foto{grid-template-columns:minmax(0,1fr)}}
+  @media(min-width:1001px){#deck .flips4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  /* Foto al lado del texto, pero que ceda: el reverso se mide a si mismo y,
+     si queda angosto, la foto se achica; si queda muy angosto, va encima del
+     texto a todo el ancho. */
+  #deck .flips-foto .back{container-type:inline-size}
+  @container (max-width:390px){
+    .flips-foto .backrow{gap:10px}
+    .flips-foto .fotoflip{width:40%;height:auto;max-height:150px}
+    .flips-foto .fotoflip img{max-width:100%;max-height:150px}
+  }
+  @container (max-width:300px){
+    .flips-foto .backrow{flex-direction:column;align-items:stretch;gap:10px}
+    .flips-foto .backtxt{flex:none}
+    .flips-foto .fotoflip{order:-1;width:100%;height:auto;max-height:none}
+    .flips-foto .fotoflip img{max-width:100%;max-height:150px}
+  }
+  /* Con el alto libre ya no hace falta exprimir la letra del reverso hasta 10,6 px. */
+  #deck .muy-apretado .flips .back p{font-size:11.7px;line-height:1.36}
+  #deck .muy-apretado .flips .back .ej{font-size:11.2px;line-height:1.32}
+
+  /* B) PANTALLAS BAJAS: barras mas delgadas.
+     En 1269x607 (pantalla de 1080p al 150 %) la barra de arriba, la del logo
+     y la de los botones se comian 178 px: el 29 % del alto. El contenido
+     quedaba en 429 px, 65 diapositivas tenian que encogerse al maximo y 50
+     seguian sin caber. Aqui las tres barras adelgazan y le devuelven al
+     contenido 36 px, sin quitar nada: mismos botones, mismo logo. */
+  @media(max-height:760px) and (min-width:641px){
+    :root{--hud:52px; --footer:56px; --bar2:34px}
+    .nbtn{padding:10px 20px}
+  }
+  @media(max-width:640px){
+    :root{--hud:52px; --footer:58px; --bar2:36px}
+  }
+  @media(max-height:760px),(max-width:640px){
+    .barlogo img{height:22px}
+    .barlogo .barlogo-txt{font-size:15px;letter-spacing:1.5px}
+  }
+  /* En 360 px a "HSE-001" le faltaban 2 px y se partia en "HSE-" / "001". */
+  @media(max-width:380px){header.hud{gap:7px}.brand b{white-space:nowrap}}
+
+  /* C) EL AVISO "DESLIZA PARA VER MAS CONTENIDO" YA NO TAPA TEXTO.
+     Flotaba sobre el borde de abajo de la diapositiva y caia encima de la
+     ultima linea visible (en celular, en casi todas). Ahora vive en la barra
+     del logo, que esta justo debajo del contenido: ocupa el lugar del logo
+     mientras haya algo mas abajo y, al llegar al final, vuelve el logo. */
+  .brandbar #scrollhint{position:absolute;left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);
+    z-index:2;max-width:calc(100% - 24px);padding:5px 15px;white-space:nowrap;
+    background:#0f3360;border:1px solid rgba(143,214,242,.55);box-shadow:0 0 0 3px rgba(27,180,228,.12)}
+  .brandbar #scrollhint span{overflow:hidden;text-overflow:ellipsis}
+  .barlogo{transition:opacity .3s}
+  .brandbar:has(#scrollhint.show) .barlogo{opacity:0}
+  @media(max-width:640px){.brandbar #scrollhint{font-size:12px;padding:4px 13px}}
+
+  /* D) PELIGRO / RIESGO (lamina 6, vista 3): la foto de 196 px se quedaba al
+     lado del texto aunque la columna midiera 280 px, y el texto bajaba a una
+     franja de 87 px. Ahora cada columna se mide: si es mediana la foto cede
+     ancho, y si es angosta pasa debajo del texto, como ya pasaba en celular. */
+  #deck .pr .col{container-type:inline-size}
+  @container (max-width:420px){
+    .prbody{gap:12px}
+    .prfoto{width:40%;height:auto;max-height:240px}
+    .prfoto img{max-width:100%;max-height:240px}
+  }
+  @container (max-width:340px){
+    .prbody{flex-direction:column;align-items:center}
+    .prtxt{width:100%}
+    .prfoto{width:100%;height:auto;max-height:none}
+    .prfoto img{max-width:100%;max-height:180px}
+  }
+
+  /* E) TARJETAS QUE SE DESPLIEGAN SOLAS (rejillas de 6 o mas, p. ej. lamina 8).
+     El cuerpo abierto tenia tope de 520 px y en tableta o celular el de
+     "Espacios confinados" pasaba de ahi: se cortaba a media frase. Estas no se
+     cierran a mano, asi que el tope alto no le cuesta nada a la animacion. */
+  #deck .acc-auto .acc.open .acc-body{max-height:1600px}
+  /* Si la fila la estira la tarjeta vecina, la imagen se quedaba arriba y el
+     titulo con su texto se iban al fondo. El conjunto queda centrado. */
+  #deck .acc-auto .acc.conFotos{align-content:center}
+  /* En tableta la imagen de 118 px dejaba el texto en 150 px. */
+  @media(max-width:900px){
+    #deck .acc-auto .acc.conFotos{grid-template-columns:72px minmax(0,1fr)}
+    #deck .acc-auto .acc.conFotos .acc-head .tri.foto,
+    #deck .acc-auto .acc.conFotos .acc-head .ico.foto{width:72px;height:72px}
+  }
+
+  /* F) UNA COLUMNA EN PANTALLA ANGOSTA. ".audi.inv" fijaba dos columnas con
+     mas fuerza que la regla de celular, y en la lamina 67 la lista quedaba en
+     123 px junto a un hueco vacio. */
+  @media(max-width:900px){#deck .audi,#deck .audi.inv{grid-template-columns:minmax(0,1fr)}}
+  /* Lo mismo con ".bloqfoto.fotoizq" (lamina 32): la regla de celular ya
+     reordenaba foto y texto, pero la rejilla seguia en dos columnas y la lista
+     de "Fases de ejecucion" quedaba en 104 px. */
+  @media(max-width:700px){
+    #deck .bloqfoto.fotoizq{grid-template-columns:minmax(0,1fr)}
+    /* apilado se centra el texto, pero una lista con vinetas se lee a la izquierda */
+    #deck .bloqfoto .lineat{text-align:left}
+  }
+
+  /* G) LA TABLA DE TRES COLUMNAS (lamina 95) EN CELULAR. Con 300 px para tres
+     columnas, la tercera quedaba cortada y habia que arrastrarla de lado. Ahi
+     cada columna pasa a ser un bloque: el titulo y debajo su texto. Solo
+     afecta a tablas de tres o mas columnas; la de dos (lamina 94) cabe bien. */
+  @media(max-width:520px){
+    #deck .tbl:has(tr > :nth-child(3)){display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden}
+    #deck .tbl:has(tr > :nth-child(3)) :is(tbody,thead,tr){display:contents}
+    #deck .tbl:has(tr > :nth-child(3)) :is(th,td){text-align:left;border-right:0}
+    #deck .tbl:has(tr > :nth-child(3)) th:nth-child(1){order:1}
+    #deck .tbl:has(tr > :nth-child(3)) td:nth-child(1){order:2}
+    #deck .tbl:has(tr > :nth-child(3)) th:nth-child(2){order:3}
+    #deck .tbl:has(tr > :nth-child(3)) td:nth-child(2){order:4}
+    #deck .tbl:has(tr > :nth-child(3)) th:nth-child(3){order:5}
+    #deck .tbl:has(tr > :nth-child(3)) td:nth-child(3){order:6}
+  }
+
+  /* H) LETRA MINIMA DE 11 PX. Al encoger, algunas etiquetas bajaban a 9,6-10,4
+     px: ilegibles en un portatil a distancia de brazo. */
+  #deck .permito figcaption{font-size:11px}
+  #deck .muy-apretado .kpi h4,#deck .muy-apretado .kpi p,
+  #deck .ultra .kpi h4,#deck .ultra .kpi p{font-size:11px}
+  #deck .muy-apretado .senal figcaption,#deck .ultra .senal figcaption{font-size:11px}
+  #deck .etiqchip span{font-size:11px}
+  #deck .ultra .pue p,#deck .muy-apretado .pue p{font-size:11px}
+  #deck .wglobo .wp{font-size:11px;letter-spacing:1px}
+  #deck .stdhueco .nom{font-size:11px}
+  /* ===== FIN AUDITORIA DE PRESENTACION ===== */
 </style>
 </head>
 <body>
@@ -6586,7 +6751,6 @@
       </div>
     </div>
   </section>
-<div id="scrollhint"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg><span>Desliza para ver más contenido</span></div>
 </div>
 <footer class="nav">
   <button class="nbtn" id="prev" disabled>← Atrás</button>
@@ -6645,6 +6809,9 @@
 <!-- BARRA INTERMEDIA: separa las interacciones · logo Holcim al centro -->
 <div class="brandbar">
   <span class="barlogo" id="barLogo" aria-label="Holcim"></span>
+  <!-- AUDITORIA: el aviso vive aqui, en la barra del logo, para no taparle
+       texto a la diapositiva (antes flotaba dentro de .deck). -->
+  <div id="scrollhint"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg><span>Desliza para ver más contenido</span></div>
 </div>
 
 <!-- MODAL: reportar problema -->
@@ -6714,7 +6881,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-03-a";
+var VERSION_CURSO = "ind-2026-12-03-b";
 var PIN_ADMIN = "2026";
 /* ====== EXAMEN FINAL ======
    PREGUNTAS_EXAMEN: cuántas preguntas tiene el examen EN TOTAL. Las
@@ -9453,6 +9620,15 @@ else montarSesion();
     s.classList.add('muy-apretado');
     if(s.scrollHeight <= s.clientHeight + 1) return;
     s.classList.add('ultra');
+    /* AUDITORIA: con 'ultra' casi siempre cabe o falta poco: medido en
+       1269x607, a lo sumo queda fuera un 17 % del alto, mientras que con el
+       primer escalon quedaba fuera entre dos y cinco veces mas. Pero si ni asi
+       entra el 80 % de la diapositiva, hay que deslizar mucho de todos modos y
+       la letra pequena no compra nada: se vuelve al primer escalon, que se lee
+       mejor. Es lo mismo que ya se decidio para el celular (ver arriba). El
+       examen ('encogesiempre') se queda como estaba. */
+    if(s.scrollHeight - s.clientHeight > s.clientHeight * 0.2 && !s.classList.contains('encogesiempre'))
+      s.classList.remove('muy-apretado','ultra');
   }
   function revisar(){
     var s=slides[idx];
