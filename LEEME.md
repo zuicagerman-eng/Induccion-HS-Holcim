@@ -14,7 +14,7 @@ repositorio y sigue funcionando por su lado: lo que se cambie aquí no la toca.
 |---|---|
 | `index.html` | **Propio.** Salió de la reinducción del 3-dic-2026 (su versión `2026-12-03-b`). |
 | Imágenes y PDF comunes | **Se leen del repositorio de la reinducción** (variable `BASE`). No se copian. |
-| Imágenes que solo usa la inducción | En la carpeta `imagenes-induccion/` de este repositorio. Toda ruta que empiece por `imagenes-induccion/` se lee de aquí (`BASE_PROPIA`). |
+| Imágenes y audio que solo usa la inducción | En las carpetas `imagenes-induccion/` y `audio-induccion/` de este repositorio. Toda ruta que empiece por una carpeta terminada en `-induccion/` se lee de aquí (`BASE_PROPIA`). |
 | Avance guardado en el navegador | **Propio:** claves `induccion_*`. La reinducción usa `hse001_*`. |
 
 **Regla:** en el repositorio de la reinducción no se borra ni se renombra nada
@@ -42,6 +42,11 @@ motor en un curso, hay que llevarlo al otro a mano.
    "Satisfacción Inducción…") y nombre del archivo del QR.
 6. **Arreglos de presentación (auditoría del 3-dic-2026).** Ver la sección
    siguiente. La reinducción **no** los tiene: allá siguen los mismos fallos.
+7. **Lámina «¿Quiénes somos?» y narraciones en audio.** Ver la sección
+   «¿Quiénes somos?». Para eso el motor aprendió tres cosas: `data-foto`
+   acepta una ruta con carpeta (`imagenes-induccion/logo-disensa`), el audio
+   de una lámina se pausa al salir de ella y, con el reproductor en foco, las
+   flechas mueven el audio en vez de cambiar de lámina.
 
 ## Auditoría de presentación (3-dic-2026)
 
@@ -55,7 +60,8 @@ sitios:
   explicación por apartado (A a H): tarjetas volteables con alto según su
   contenido, barras más delgadas en pantallas bajas, el aviso "Desliza" fuera
   del contenido, Peligro/Riesgo y acordeones que se adaptan al ancho, la lista
-  de audición y la tabla de la lámina 95 en celular, y letra mínima de 11 px.
+  de audición y la tabla de «Comité de Convivencia Laboral» en celular, y
+  letra mínima de 11 px.
 - **El aviso "Desliza para ver más contenido"** se movió en el HTML a la barra
   del logo (`.brandbar`). Ya no flota sobre la lámina.
 - **`ajustar()`** (encogido automático): si ni con el nivel más fuerte
@@ -65,6 +71,34 @@ sitios:
 
 Las pantallas que más ganaron son las de portátil con Windows al 125-150 %
 (ventana de unos 1269×607 o 1349×625).
+
+## ¿Quiénes somos? (lámina 2)
+
+Va justo después de la portada y solo existe en la inducción. El organigrama
+está hecho con HTML y CSS (clases `qs-*`, bloque `INDUCCION: "¿QUIENES SOMOS?"`
+del `<style>`), no es una imagen: el texto se lee nítido en cualquier pantalla y
+en celular el árbol se pone en vertical. Los cuatro iconos de las plantas son
+dibujos SVG dentro de la lámina, con el degradado verde-azul de Holcim.
+
+| Archivo | Qué es |
+|---|---|
+| `imagenes/logo-barra.png` | Logo de Holcim (el de la reinducción, compartido). |
+| `imagenes-induccion/logo-disensa.png` | Disensa (rama «Retail»). |
+| `imagenes-induccion/logo-fundacion-holcim.png` | Fundación Holcim Colombia. |
+| `imagenes-induccion/logo-transcem.png` | Transcem. |
+| `imagenes-induccion/logo-geocycle.png` | Geocycle. |
+| `audio-induccion/quienes-somos.mp3` | Narración de la lámina. |
+
+**Los cuatro logos de hoy son provisionales:** están recortados de una captura
+de pantalla del curso anterior y se ven algo borrosos en pantallas de alta
+densidad. Para cambiarlos basta subir los originales (PNG con fondo
+transparente, de 400 a 800 px de ancho) con el mismo nombre: no hay que tocar
+el código. Si falta un logo, en su lugar sale el nombre escrito.
+
+La **narración** sale en un reproductor debajo del organigrama solo cuando el MP3
+existe; mientras tanto la lámina se ve completa, sin reproductor. No arranca
+sola ni obliga a escucharla para avanzar. Cómo ponerle audio a otra lámina:
+`audio-induccion/LEEME.md`.
 
 ## Pendientes antes de abrirla a la gente
 
@@ -77,6 +111,9 @@ Las pantallas que más ganaron son las de portátil con Windows al 125-150 %
   datos) y el examen avisa "Este resultado NO quedó registrado". Cuando la app
   esté corregida, se pone la URL que está en el comentario junto a `REPORTE_URL`.
 - [ ] El contenido nuevo de la inducción y las preguntas del examen sobre él.
+- [ ] «¿Quiénes somos?»: subir `audio-induccion/quienes-somos.mp3` y cambiar
+  los cuatro logos provisionales por los originales (salen del paquete SCORM
+  del curso anterior).
 - [ ] La duración prevista: `MINUTOS_REINDUCCION` (hoy 60) y el texto "1 hora".
 - [ ] Si se quiere repartir un enlace de Google en vez del de github.io: un
   Apps Script que enmarque esta página, y su `/exec` en `ENLACE_PUBLICO`.

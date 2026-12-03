@@ -4139,6 +4139,163 @@
   }
 
 
+  /* ===== INDUCCION: "¿QUIENES SOMOS?" (la lamina que sigue a la portada) =====
+     Lamina propia de la induccion: la reinduccion no la tiene. El organigrama
+     esta armado con HTML y CSS, no es una imagen pegada: se lee nitido en
+     cualquier pantalla y en celular se reacomoda en vertical.
+     Cada fila dibuja su tramo de linea con ::before / ::after, asi las lineas
+     siguen unidas aunque un texto ocupe mas renglones. Los tamanos salen de
+     las variables --qs-*, que bajan en pantallas bajas y al encoger.
+       --qs-pad  margen lateral de cada fila (ahi corre el corchete celeste)
+       --qs-ico  icono de cada planta       --qs-hol  alto del logo de Holcim
+       --qs-fl   alto de los logos de abajo --qs-drop tramo vertical de linea
+       --qs-sep  aire entre las plantas y la linea de las filiales
+       --qs-fin  hasta donde llega esa linea (centro del ultimo logo) */
+  .qs-org{--qs-pad:28px; --qs-ico:74px; --qs-hol:46px; --qs-fl:50px; --qs-drop:20px; --qs-sep:26px; --qs-fin:.7;
+    --qs-nav:#34437a; --qs-cel:#22a2df;
+    position:relative; margin-top:16px; padding:22px 20px 24px; background:#fff; border-radius:20px;
+    box-shadow:0 16px 36px -24px rgba(11,37,69,.5); color:var(--ink)}
+  .qs-defs{position:absolute; width:0; height:0; overflow:hidden}
+  .qs-txt{font-weight:900; line-height:1.1; color:#1d2b5e; text-align:center}
+  .qs-logo{display:flex; align-items:center; justify-content:center}
+  .qs-logo img{display:block; width:100%; height:100%; object-fit:contain}
+
+  /* Fila del logo. Tres columnas: el logo en la del centro y, en la de la
+     izquierda, el corchete celeste que baja hasta las filiales. */
+  .qs-cab{position:relative; display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center;
+    padding:0 var(--qs-pad) var(--qs-drop)}
+  .qs-brk{align-self:stretch; margin:calc(var(--qs-hol) / 2 - 1.5px) 16px calc(-1 * var(--qs-drop)) calc(-1 * var(--qs-pad));
+    border-top:3px solid var(--qs-cel); border-left:3px solid var(--qs-cel); border-top-left-radius:12px}
+  .qs-holcim{grid-column:2; height:var(--qs-hol); display:flex; align-items:center}
+  .qs-holcim img{display:block; height:100%; width:auto}
+  .qs-holcim .qs-txt{font-size:calc(var(--qs-hol) * .6); letter-spacing:2px}
+  .qs-cab::after{content:""; position:absolute; left:calc(50% - 1.5px); bottom:0; height:var(--qs-drop);
+    border-left:3px solid var(--qs-nav)}
+
+  /* Las cinco ramas. La barra azul va del centro de la primera al de la ultima. */
+  .qs-ramas{position:relative; list-style:none; display:grid; grid-template-columns:repeat(5,minmax(0,1fr));
+    padding:0 var(--qs-pad) var(--qs-sep)}
+  .qs-ramas::before{content:""; position:absolute; top:0; border-top:3px solid var(--qs-nav);
+    left:calc(var(--qs-pad) + (100% - 2 * var(--qs-pad)) / 10 - 1.5px);
+    right:calc(var(--qs-pad) + (100% - 2 * var(--qs-pad)) / 10 - 1.5px)}
+  .qs-ramas::after{content:""; position:absolute; left:0; top:0; bottom:12px; border-left:3px solid var(--qs-cel)}
+  .qs-rama{position:relative; display:flex; flex-direction:column; align-items:center; text-align:center;
+    padding:calc(var(--qs-drop) + 10px) 8px 0}
+  .qs-rama::before{content:""; position:absolute; top:0; left:calc(50% - 1.5px); height:var(--qs-drop);
+    border-left:3px solid var(--qs-nav)}
+  .qs-ico{flex:none; width:var(--qs-ico); height:var(--qs-ico); margin-bottom:10px;
+    fill:none; stroke:url(#qsGrad); stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round}
+  .qs-rama h3{font-size:16.5px; line-height:1.2; font-weight:800; color:var(--ink)}
+  .qs-rama p{margin-top:5px; font-size:14px; line-height:1.3; font-weight:600; color:var(--blue)}
+  .qs-retail .qs-logo{flex:none; width:100%; max-width:170px; height:var(--qs-ico); margin-bottom:10px}
+  .qs-retail .qs-logo img{height:auto; max-height:64%}
+  .qs-retail .qs-txt{font-size:26px; color:#e3202c; letter-spacing:-.5px}
+
+  /* Filiales: el corchete celeste remata en una linea que pasa por debajo de
+     las plantas y baja a cada logo. */
+  .qs-fil{position:relative; padding:0 var(--qs-pad)}
+  .qs-fil::before{content:""; position:absolute; left:0; top:-12px; height:15px;
+    width:calc(var(--qs-pad) + (100% - 2 * var(--qs-pad)) * var(--qs-fin) + 1.5px);
+    border-left:3px solid var(--qs-cel); border-bottom:3px solid var(--qs-cel); border-bottom-left-radius:12px}
+  /* "translate" y no "transform": transform lo usa la animacion de aparecer */
+  .qs-filtag{position:absolute; z-index:1; left:calc(var(--qs-pad) + 18px); top:1.5px; translate:0 -50%;
+    padding:5px 18px; border-radius:7px; background:var(--blue); color:#fff;
+    font-size:16px; font-weight:800; letter-spacing:.3px; line-height:1.2; white-space:nowrap}
+  .qs-filis{list-style:none; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); padding-top:var(--qs-drop)}
+  .qs-filis li{position:relative; display:flex; justify-content:center; padding:8px 8px 0}
+  .qs-filis li:first-child{grid-column:2}
+  .qs-filis li::before{content:""; position:absolute; top:calc(-1 * var(--qs-drop)); left:calc(50% - 1.5px);
+    height:calc(var(--qs-drop) + 3px); border-left:3px solid var(--qs-cel)}
+  .qs-filis .qs-logo{width:100%; max-width:180px; height:var(--qs-fl)}
+  .qs-filis .qs-txt{font-size:15px}
+
+  /* Pantallas bajas y escalones de encogido (los pone ajustar()). */
+  @media(max-height:900px){
+    .qs-org{--qs-ico:62px; --qs-hol:40px; --qs-fl:44px; --qs-drop:16px; --qs-sep:22px; padding:18px 18px 20px; margin-top:12px}
+    .qs-rama{padding-top:calc(var(--qs-drop) + 8px)}
+    .qs-ico{margin-bottom:8px}
+  }
+  .slide.apretado .qs-org{--qs-ico:52px; --qs-hol:36px; --qs-fl:40px; --qs-drop:14px; --qs-sep:18px;
+    padding:14px 16px 16px; margin-top:8px}
+  .slide.apretado .qs-rama{padding-top:calc(var(--qs-drop) + 6px)}
+  .slide.apretado .qs-ico,.slide.apretado .qs-retail .qs-logo{margin-bottom:6px}
+  .slide.apretado .qs-rama h3{font-size:15px}
+  .slide.apretado .qs-rama p{font-size:13px; margin-top:3px}
+  .slide.muy-apretado .qs-org,.slide.ultra .qs-org{--qs-ico:44px; --qs-hol:30px; --qs-fl:34px; --qs-drop:12px; --qs-sep:14px;
+    padding:12px 14px 14px}
+  .slide.muy-apretado .qs-rama h3,.slide.ultra .qs-rama h3{font-size:14px}
+  .slide.muy-apretado .qs-rama p,.slide.ultra .qs-rama p{font-size:12px; margin-top:2px}
+  .slide.muy-apretado .qs-filtag,.slide.ultra .qs-filtag{font-size:14px; padding:3px 14px}
+
+  /* Tableta: las columnas quedan de unos 120 px. Las filiales dejan de ir
+     debajo de las plantas y se reparten en tres columnas mas anchas, para que
+     un logo alargado como el de Geocycle no quede diminuto. */
+  @media(max-width:900px){
+    .qs-org{--qs-pad:20px; --qs-fin:.8667; padding-left:12px; padding-right:12px}
+    /* La de Concreto, con ocho ciudades, se queda con columna y media: en
+       columnas iguales la lista bajaba a cinco renglones de 13 letras. La
+       barra azul sigue yendo del centro de la primera (1/11 del ancho) al de
+       la ultima. */
+    .qs-ramas{grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.5fr) repeat(2,minmax(0,1fr))}
+    .qs-ramas::before{left:calc(var(--qs-pad) + (100% - 2 * var(--qs-pad)) / 11 - 1.5px);
+      right:calc(var(--qs-pad) + (100% - 2 * var(--qs-pad)) / 11 - 1.5px)}
+    .qs-rama{padding-left:4px; padding-right:4px}
+    .qs-rama h3{font-size:14.5px}
+    .qs-rama p{font-size:12.5px}
+    .qs-filtag{left:calc(var(--qs-pad) + 8px); font-size:14.5px; padding:4px 13px}
+    .qs-filis{grid-template-columns:repeat(3,minmax(0,1fr)); margin-left:20%}
+    .qs-filis li:first-child{grid-column:auto}
+  }
+
+  /* Celular: el arbol pasa a vertical. El logo arriba a la izquierda, una
+     linea baja por debajo de su simbolo y de ella sale cada planta; las
+     filiales van aparte, con su etiqueta encima y los tres logos en fila. */
+  @media(max-width:640px){
+    .qs-org{--qs-pad:0px; --qs-ico:46px; --qs-hol:34px; --qs-fl:38px; --qs-drop:14px; --qs-eje:15px;
+      padding:18px 14px 18px; margin-top:12px}
+    .qs-cab{grid-template-columns:auto minmax(0,1fr)}
+    .qs-brk{display:none}
+    .qs-holcim{grid-column:1}
+    .qs-cab::after{left:var(--qs-eje)}
+    .qs-ramas{grid-template-columns:minmax(0,1fr); padding:0 0 4px}
+    .qs-ramas::before,.qs-ramas::after{display:none}
+    .qs-rama{display:grid; grid-template-columns:var(--qs-ico) minmax(0,1fr); column-gap:12px; align-items:center;
+      text-align:left; padding:8px 0 8px 40px}
+    .qs-rama::before{top:calc(50% - 1.5px); left:var(--qs-eje); width:20px; height:0; border-left:0;
+      border-top:3px solid var(--qs-nav)}
+    .qs-rama::after{content:""; position:absolute; left:var(--qs-eje); top:0; bottom:0; border-left:3px solid var(--qs-nav)}
+    .qs-rama:last-child::after{bottom:calc(50% - 1.5px)}
+    .qs-ico,.qs-retail .qs-logo{margin:0}
+    .qs-retail{grid-template-columns:112px minmax(0,1fr)}
+    .qs-retail .qs-logo{height:34px; max-width:none}
+    .qs-retail .qs-logo img{max-height:none; height:100%}
+    .qs-rama h3{font-size:15px}
+    .qs-rama p{font-size:13px; margin-top:2px}
+    .qs-fil{padding:12px 0 0}
+    .qs-fil::before{display:none}
+    .qs-filtag{position:relative; left:auto; top:auto; translate:none; display:table; margin:0 auto}
+    .qs-filis{position:relative; margin-left:0; padding-top:calc(var(--qs-drop) * 2)}
+    .qs-filis::before{content:""; position:absolute; top:var(--qs-drop); left:calc(100% / 6 - 1.5px);
+      right:calc(100% / 6 - 1.5px); border-top:3px solid var(--qs-cel)}
+    .qs-filis::after{content:""; position:absolute; top:0; left:calc(50% - 1.5px); height:calc(var(--qs-drop) + 3px);
+      border-left:3px solid var(--qs-cel)}
+    .qs-filis li{padding:6px 4px 0}
+  }
+
+  /* ===== INDUCCION: NARRACION DE UNA LAMINA =====
+     <div class="narracion"><audio controls preload="metadata"
+          data-narracion="audio-induccion/archivo.mp3"></audio></div>
+     Solo aparece cuando el archivo existe (ver NARRACION en el codigo). */
+  .narracion{display:flex; justify-content:center; margin-top:18px}
+  .narracion:not(.listo){display:none}
+  .narracion audio{display:block; width:min(360px,100%); height:48px; border:2px solid var(--green);
+    border-radius:999px; background:#fff}
+  .narracion audio::-webkit-media-controls-panel{background:#fff}
+  @media(max-height:900px){.narracion{margin-top:12px}}
+  .slide.apretado .narracion{margin-top:8px}
+  .slide.apretado .narracion audio{height:42px}
+  .slide.muy-apretado .narracion audio,.slide.ultra .narracion audio{height:38px}
+
   /* ===== AUDITORIA DE PRESENTACION (diciembre 2026) =====
      Se midio el curso entero en 11 tamanos de pantalla (de 1903x911 a un
      celular de 360x640) y aqui se corrige lo que se veia roto. Sobre todo en
@@ -4231,7 +4388,7 @@
   .brandbar:has(#scrollhint.show) .barlogo{opacity:0}
   @media(max-width:640px){.brandbar #scrollhint{font-size:12px;padding:4px 13px}}
 
-  /* D) PELIGRO / RIESGO (lamina 6, vista 3): la foto de 196 px se quedaba al
+  /* D) PELIGRO / RIESGO (vista 3 de la lamina del video de bienvenida): la foto de 196 px se quedaba al
      lado del texto aunque la columna midiera 280 px, y el texto bajaba a una
      franja de 87 px. Ahora cada columna se mide: si es mediana la foto cede
      ancho, y si es angosta pasa debajo del texto, como ya pasaba en celular. */
@@ -4248,7 +4405,7 @@
     .prfoto img{max-width:100%;max-height:180px}
   }
 
-  /* E) TARJETAS QUE SE DESPLIEGAN SOLAS (rejillas de 6 o mas, p. ej. lamina 8).
+  /* E) TARJETAS QUE SE DESPLIEGAN SOLAS (rejillas de 6 o mas, p. ej. "Condiciones de seguridad").
      El cuerpo abierto tenia tope de 520 px y en tableta o celular el de
      "Espacios confinados" pasaba de ahi: se cortaba a media frase. Estas no se
      cierran a mano, asi que el tope alto no le cuesta nada a la animacion. */
@@ -4264,10 +4421,10 @@
   }
 
   /* F) UNA COLUMNA EN PANTALLA ANGOSTA. ".audi.inv" fijaba dos columnas con
-     mas fuerza que la regla de celular, y en la lamina 67 la lista quedaba en
+     mas fuerza que la regla de celular, y en "Control de habitos y comportamientos" la lista quedaba en
      123 px junto a un hueco vacio. */
   @media(max-width:900px){#deck .audi,#deck .audi.inv{grid-template-columns:minmax(0,1fr)}}
-  /* Lo mismo con ".bloqfoto.fotoizq" (lamina 32): la regla de celular ya
+  /* Lo mismo con ".bloqfoto.fotoizq" ("Gestion de riesgos en el terreno"): la regla de celular ya
      reordenaba foto y texto, pero la rejilla seguia en dos columnas y la lista
      de "Fases de ejecucion" quedaba en 104 px. */
   @media(max-width:700px){
@@ -4276,10 +4433,10 @@
     #deck .bloqfoto .lineat{text-align:left}
   }
 
-  /* G) LA TABLA DE TRES COLUMNAS (lamina 95) EN CELULAR. Con 300 px para tres
+  /* G) LA TABLA DE TRES COLUMNAS (Comite de Convivencia Laboral) EN CELULAR. Con 300 px para tres
      columnas, la tercera quedaba cortada y habia que arrastrarla de lado. Ahi
      cada columna pasa a ser un bloque: el titulo y debajo su texto. Solo
-     afecta a tablas de tres o mas columnas; la de dos (lamina 94) cabe bien. */
+     afecta a tablas de tres o mas columnas; la de dos (COPASST / Vigia SST) cabe bien. */
   @media(max-width:520px){
     #deck .tbl:has(tr > :nth-child(3)){display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden}
     #deck .tbl:has(tr > :nth-child(3)) :is(tbody,thead,tr){display:contents}
@@ -4367,6 +4524,60 @@
       </div>
       <figure class="mediaBox heroMedia rv right" id="heroMedia" data-media="imagenes/m1-portada" style="--d:3"></figure>
      </div>
+    </div>
+  </section>
+  <!-- 2 QUIENES SOMOS
+       INDUCCION: lamina propia (la reinduccion no la tiene). Organigrama hecho
+       con HTML y CSS (clases qs-*) y narracion en audio-induccion/. Los logos
+       de Disensa y de las filiales se leen de imagenes-induccion/; mientras no
+       esten, se ve el nombre escrito. -->
+  <section class="slide light">
+    <div class="wrap">
+      <div class="eyebrow rv up">Generalidades</div>
+      <h2 class="rv up" style="--d:1">¿Quiénes somos?</h2>
+      <div class="qs-org rv up" style="--d:2">
+        <svg class="qs-defs" aria-hidden="true" focusable="false"><defs>
+          <linearGradient id="qsGrad" gradientUnits="userSpaceOnUse" x1="6" y1="58" x2="58" y2="8">
+            <stop offset="0" stop-color="#8cc63e"/><stop offset=".55" stop-color="#1bb4e4"/><stop offset="1" stop-color="#1f6fb8"/>
+          </linearGradient></defs></svg>
+        <div class="qs-cab">
+          <span class="qs-brk" aria-hidden="true"></span>
+          <span class="qs-holcim rv scale" style="--d:3" data-foto="imagenes/logo-barra" data-alt="Holcim Colombia"><span class="qs-txt">HOLCIM</span></span>
+        </div>
+        <ul class="qs-ramas">
+          <li class="qs-rama rv up" style="--d:5">
+            <svg class="qs-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M4 58h56"/><path d="M7 58V41l7-5v5l7-5v5l7-5v22"/><path d="M16 58v-7h5v7"/><path d="M31 58V15h10v43"/><path d="M29 15h14"/><path d="M36 15V7"/><path d="M31 27h10M31 39h10"/><path d="M45 58V31a5 5 0 0 1 10 0v27"/><path d="M45 40h10"/></svg>
+            <div class="qs-dato"><h3>Planta de Cemento</h3><p>(Nobsa, Boyacá)</p></div>
+          </li>
+          <li class="qs-rama rv up" style="--d:6">
+            <svg class="qs-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g transform="translate(31 57) scale(1.15) translate(-31 -53)" stroke-width="2.1"><path d="M5 22h28l-3 18H8z"/><path d="M8 22c2-5 6-7 10-5 3-4 9-4 13 1"/><path d="M12 28h16M11 34h17"/><path d="M36 46V28h11l8 10v8"/><path d="M40 32h6l5 6H40z"/><path d="M5 46h6M21 46h20M51 46h4"/><path d="M8 40v6"/><circle cx="16" cy="47" r="5"/><circle cx="46" cy="47" r="5"/></g></svg>
+            <div class="qs-dato"><h3>Planta de Agregados</h3><p>(Mosquera, Cundinamarca)</p></div>
+          </li>
+          <li class="qs-rama rv up" style="--d:7">
+            <svg class="qs-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g transform="translate(31 57) scale(1.15) translate(-31 -53)" stroke-width="2.1"><path d="M6 32c0-8 7-14 16-14l14 4v16l-14 4c-9 0-16-4-16-10z"/><path d="M15 19.5l7 22M24 18.2l7 21.6"/><path d="M36 26l3-4"/><path d="M40 46V28h10l7 9v9"/><path d="M43 31h6l4.5 6H43z"/><path d="M5 46h4M19 46h4M33 46h8M51 46h6"/><path d="M8 42v4"/><circle cx="14" cy="47" r="5"/><circle cx="28" cy="47" r="5"/><circle cx="46" cy="47" r="5"/></g></svg>
+            <div class="qs-dato"><h3>Plantas de Concreto</h3><p>(Nobsa, Tunja, Chía, Sibaté, Puente Aranda, Bello, Palmira, Cali)</p></div>
+          </li>
+          <li class="qs-rama rv up" style="--d:8">
+            <svg class="qs-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M26 13h12"/><path d="M28.5 13v13L16 51c-1.8 3.6.2 6 4 6h24c3.8 0 5.8-2.4 4-6L35.5 26V13"/><path d="M21 42h22"/><circle cx="29" cy="49" r="1.8"/><circle cx="36" cy="46" r="1.3"/><circle cx="39" cy="7" r="2.6"/><circle cx="46" cy="3.6" r="1.6"/></svg>
+            <div class="qs-dato"><h3>Planta de Químicos</h3><p>(Tocancipá, Cundinamarca)</p></div>
+          </li>
+          <li class="qs-rama qs-retail rv up" style="--d:9">
+            <span class="qs-logo" data-foto="imagenes-induccion/logo-disensa" data-alt="Disensa"><span class="qs-txt">disensa</span></span>
+            <div class="qs-dato"><h3>Retail</h3></div>
+          </li>
+        </ul>
+        <div class="qs-fil">
+          <span class="qs-filtag">Filiales</span>
+          <ul class="qs-filis">
+            <li class="rv up" style="--d:10"><span class="qs-logo" data-foto="imagenes-induccion/logo-fundacion-holcim" data-alt="Fundación Holcim Colombia"><span class="qs-txt">Fundación Holcim Colombia</span></span></li>
+            <li class="rv up" style="--d:11"><span class="qs-logo" data-foto="imagenes-induccion/logo-transcem" data-alt="Transcem, Transportadora de Cemento S.A.S."><span class="qs-txt">Transcem</span></span></li>
+            <li class="rv up" style="--d:12"><span class="qs-logo" data-foto="imagenes-induccion/logo-geocycle" data-alt="Geocycle"><span class="qs-txt">Geocycle</span></span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="narracion rv up" style="--d:13">
+        <audio controls preload="metadata" data-narracion="audio-induccion/quienes-somos.mp3" aria-label="Narración: ¿Quiénes somos?"></audio>
+      </div>
     </div>
   </section>
   <!-- 3 PLAN DE EMERGENCIAS -->
@@ -6881,7 +7092,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-03-b";
+var VERSION_CURSO = "ind-2026-12-03-c";
 var PIN_ADMIN = "2026";
 /* ====== EXAMEN FINAL ======
    PREGUNTAS_EXAMEN: cuántas preguntas tiene el examen EN TOTAL. Las
@@ -7025,10 +7236,11 @@ var REPORTE_EMAIL = "german.zuica@holcim.com"; // correo de respaldo (modo "abri
    Pages, puedes dejar BASE = "" y funcionará igual con rutas relativas. */
 var BASE = "https://zuicagerman-eng.github.io/Pagina-html-recapacitaciones-Holcim/";
 /* INDUCCION: lo comun (imagenes/, documentos/) se lee del repositorio de la
-   reinduccion y no se copia. Lo que solo usa la induccion va en la carpeta
-   imagenes-induccion/ de ESTE repositorio y se lee de aqui. */
+   reinduccion y no se copia. Lo que solo usa la induccion va en una carpeta
+   que termina en "-induccion" (imagenes-induccion/, audio-induccion/...) de
+   ESTE repositorio y se lee de aqui. */
 var BASE_PROPIA = "https://zuicagerman-eng.github.io/Induccion-HS-Holcim/";
-function asset(ruta){ return (/^imagenes-induccion\//.test(ruta) ? BASE_PROPIA : BASE) + ruta; }   // helper: asset("imagenes/logo-barra.png")
+function asset(ruta){ return (/^[a-z]+-induccion\//.test(ruta) ? BASE_PROPIA : BASE) + ruta; }   // helper: asset("imagenes/logo-barra.png")
 
 /* ====== DIRECCION QUE SE REPARTE ======
    El curso arma solo los enlaces que entrega: el del QR de una jornada y el de
@@ -7405,7 +7617,10 @@ document.querySelectorAll('[data-foto]').forEach(function(slot){
   slot.setAttribute('data-foto-listo','1');
   var nombre = slot.getAttribute('data-foto');
   var rutas = [];
-  EXT_FOTO.forEach(function(e){ rutas = rutas.concat(candidatos('imagenes/' + nombre + '.' + e)); });
+  /* INDUCCION: un nombre con carpeta ("imagenes-induccion/logo-disensa") se
+     usa tal cual; uno suelto, como siempre, se busca en imagenes/. */
+  var base = nombre.indexOf('/') >= 0 ? nombre : 'imagenes/' + nombre;
+  EXT_FOTO.forEach(function(e){ rutas = rutas.concat(candidatos(base + '.' + e)); });
   var i = 0;
   var img = new Image();
   /* Casi todas las imagenes del curso son decorativas y van con alt vacio,
@@ -7434,6 +7649,24 @@ document.querySelectorAll('[data-foto]').forEach(function(slot){
 });
 }
 activarFotos();
+/* ====== INDUCCION: NARRACION DE UNA LAMINA ======
+   <div class="narracion"><audio controls preload="metadata"
+        data-narracion="audio-induccion/archivo.mp3"></audio></div>
+   El audio se pide cuando la lamina esta cerca, igual que las fotos, y el
+   reproductor aparece solo si el archivo existe: mientras no se haya subido el
+   MP3 la lamina se ve completa, sin un reproductor roto. No arranca solo (lo
+   pone a sonar quien lo escucha) y se pausa al salir de la lamina (chrome()). */
+Array.prototype.forEach.call(document.querySelectorAll('audio[data-narracion]'), function(a){
+  var caja = a.closest('.narracion') || a.parentElement;
+  var rutas = candidatos(a.getAttribute('data-narracion')), i = 0;
+  a.addEventListener('loadedmetadata', function(){
+    if(caja.classList.contains('listo')) return;
+    caja.classList.add('listo');
+    if(window.revisarScroll) setTimeout(window.revisarScroll, 60);   // la lamina crecio: volver a medir
+  });
+  a.addEventListener('error', function(){ if(++i < rutas.length) a.src = rutas[i]; });
+  registrarMedio(a, function(){ a.src = rutas[0]; });
+});
 /* ====== Tiburón ====== */
 function shark(c){return '<svg viewBox="0 0 64 64" width="100%" height="100%"><g fill="'+c+'"><path d="M6 40c8-2 14-2 20 0 6-10 16-16 30-16-4 6-6 10-6 14 4 2 8 4 8 4-6 2-14 2-20 0-4 6-12 8-20 6l-2 6-4-8c-4 0-8-2-6-6z"/><circle cx="46" cy="30" r="1.8" fill="#0b2545"/></g><path d="M4 46c6 3 10 3 16 0 6 3 10 3 16 0 6 3 10 3 16 0" fill="none" stroke="#1bb4e4" stroke-width="2.5" stroke-linecap="round"/></svg>';}
 document.getElementById('a_shark1').innerHTML = shark('#5aa9d6');
@@ -7633,6 +7866,10 @@ function chrome(){
   if(window.actualizarAtajos) window.actualizarAtajos();
   // pausar video si salgo de su slide
   if(gate!=='video' && vplayer){ try{ vplayer.pause(); }catch(e){} }
+  /* INDUCCION: la narracion de una lamina se calla al salir de ella. */
+  Array.prototype.forEach.call(document.querySelectorAll('audio[data-narracion]'), function(a){
+    if(!a.paused && !slides[idx].contains(a)){ try{ a.pause(); }catch(e){} }
+  });
 }
 /* ====== REARMAR LAS INTERACCIONES AL VOLVER ATRAS ======
    Al regresar a una lamina ya explorada sus interacciones seguian marcadas
@@ -7867,6 +8104,10 @@ document.addEventListener('keydown', function(e){ var ap=document.getElementById
      lamina, el examen se movaria solo mientras alguien teclea. */
   var foco = e.target;
   if(foco && foco.closest && foco.closest('input,select,textarea,[contenteditable="true"]')) return;
+  /* INDUCCION: con el reproductor de una narracion en foco, las flechas
+     adelantan o atrasan el audio; si ademas cambiaran de lamina, lo cortarian.
+     AvPag/RePag, los del mando de presentacion, siguen pasando de lamina. */
+  if(foco && foco.closest && foco.closest('audio') && (e.key==='ArrowRight' || e.key==='ArrowLeft')) return;
   /* Los mandos de presentacion mandan casi siempre AvPag/RePag, no flechas. */
   if(e.key==='ArrowRight' || e.key==='PageDown') next();
   if(e.key==='ArrowLeft'  || e.key==='PageUp')   prev(); });
