@@ -100,6 +100,14 @@ existe; mientras tanto la lámina se ve completa, sin reproductor. No arranca
 sola ni obliga a escucharla para avanzar. Cómo ponerle audio a otra lámina:
 `audio-induccion/LEEME.md`.
 
+## Emergencias: ¿qué hacer? (lámina 3)
+
+Rehecha como en el curso anterior: una tarjeta azul con el plano de
+evacuación en un medio círculo claro y, al lado, los tres recursos
+(señalización, recursos técnicos y humanos). El plano es un dibujo SVG dentro
+de la lámina (clases `pe-*`, bloque `INDUCCION: PLAN DE EMERGENCIAS` del
+`<style>`). En la reinducción esta lámina sigue con sus tres tarjetas.
+
 ## Pendientes antes de abrirla a la gente
 
 - [ ] **La app de Capacitaciones tiene que distinguir la inducción.** Hoy asigna
