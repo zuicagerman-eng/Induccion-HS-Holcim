@@ -89,11 +89,11 @@ dibujos SVG dentro de la lámina, con el degradado verde-azul de Holcim.
 | `imagenes-induccion/logo-geocycle.png` | Geocycle. |
 | `audio-induccion/quienes-somos.mp3` | Narración de la lámina. |
 
-**Los cuatro logos de hoy son provisionales:** están recortados de una captura
-de pantalla del curso anterior y se ven algo borrosos en pantallas de alta
-densidad. Para cambiarlos basta subir los originales (PNG con fondo
-transparente, de 400 a 800 px de ancho) con el mismo nombre: no hay que tocar
-el código. Si falta un logo, en su lugar sale el nombre escrito.
+**Los cuatro logos están recortados del organigrama original**, que en el
+curso anterior (el SCORM) era una sola imagen. A su tamaño en pantalla se ven
+bien. Si algún día se consiguen los logos sueltos (PNG con fondo transparente,
+de 400 a 800 px de ancho), basta subirlos con el mismo nombre, sin tocar el
+código. Si falta un logo, en su lugar sale el nombre escrito.
 
 La **narración** sale en un reproductor debajo del organigrama solo cuando el MP3
 existe; mientras tanto la lámina se ve completa, sin reproductor. No arranca
@@ -111,9 +111,6 @@ sola ni obliga a escucharla para avanzar. Cómo ponerle audio a otra lámina:
   datos) y el examen avisa "Este resultado NO quedó registrado". Cuando la app
   esté corregida, se pone la URL que está en el comentario junto a `REPORTE_URL`.
 - [ ] El contenido nuevo de la inducción y las preguntas del examen sobre él.
-- [ ] «¿Quiénes somos?»: subir `audio-induccion/quienes-somos.mp3` y cambiar
-  los cuatro logos provisionales por los originales (salen del paquete SCORM
-  del curso anterior).
 - [ ] La duración prevista: `MINUTOS_REINDUCCION` (hoy 60) y el texto "1 hora".
 - [ ] Si se quiere repartir un enlace de Google en vez del de github.io: un
   Apps Script que enmarque esta página, y su `/exec` en `ENLACE_PUBLICO`.
