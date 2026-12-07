@@ -6,6 +6,7 @@ esta carpeta se lee de este repositorio, no del de la reinducción.
 | Archivo | Lámina |
 |---|---|
 | `quienes-somos.mp3` | 2 · ¿Quiénes somos? |
+| `caso.mp3` | 9 · ¿Cómo se produce un accidente? |
 
 ## Subir o cambiar un audio
 

@@ -4461,6 +4461,38 @@
     .sg-foto img{max-width:100%; max-height:220px}
   }
 
+  /* ===== INDUCCION: EL CASO (lamina 9, condicion + acto = incidente) =====
+     La tira de cuatro cuadros del curso anterior y, debajo, la formula en
+     letra de verdad: en la imagen original venia pintada y en celular quedaba
+     ilegible, asi que se recorto de la imagen. La narracion es la del caso.
+     --ca-alto es el alto maximo de la tira; baja en pantallas bajas. */
+  .ca-foto.mediaBox{--ca-alto:400px; margin:18px auto 0; width:fit-content; max-width:100%; padding:12px;
+    background:#fff; border-radius:18px; box-shadow:var(--shadow)}
+  @media(max-height:820px) and (max-width:900px){.ca-foto.mediaBox.ready{display:block!important}}
+  .ca-foto.mediaBox img{display:block; width:auto; max-width:100%; height:auto; max-height:var(--ca-alto);
+    margin:0 auto; border-radius:8px; background:none; object-fit:contain}
+  .ca-ecuacion{display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px 14px; margin-top:18px}
+  .ca-term{padding:9px 18px; border-radius:12px; background:#1d4370; color:#fff; font-size:18px; font-weight:800;
+    line-height:1.2; text-align:center}
+  .ca-res{background:var(--grad); color:#04121f}
+  .ca-op{font-size:30px; font-weight:900; line-height:1; color:var(--green)}
+  .slide.light .ca-op{color:#5c9a12}
+  @media(max-height:820px){
+    .ca-foto.mediaBox{--ca-alto:320px; margin-top:14px; padding:10px}
+    .ca-ecuacion{margin-top:14px}
+  }
+  .slide.apretado .ca-foto.mediaBox{--ca-alto:250px; margin-top:10px; padding:8px}
+  .slide.apretado .ca-ecuacion{margin-top:10px}
+  .slide.apretado .ca-term{font-size:16px; padding:7px 14px}
+  .slide.apretado .ca-op{font-size:26px}
+  .slide.muy-apretado .ca-foto.mediaBox,.slide.ultra .ca-foto.mediaBox{--ca-alto:210px}
+  @media(max-width:640px){
+    .ca-foto.mediaBox{--ca-alto:none; padding:8px; border-radius:14px}
+    .ca-ecuacion{gap:6px 8px}
+    .ca-term{font-size:15px; padding:7px 12px}
+    .ca-op{font-size:24px}
+  }
+
   /* ===== AUDITORIA DE PRESENTACION (diciembre 2026) =====
      Se midio el curso entero en 11 tamanos de pantalla (de 1903x911 a un
      celular de 360x640) y aqui se corrige lo que se veia roto. Sobre todo en
@@ -4892,6 +4924,21 @@
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+  <!-- 9 EL CASO: condición insegura + acto inseguro = incidente o accidente (solo en la inducción) -->
+  <section class="slide light mint">
+    <div class="wrap">
+      <div class="eyebrow rv up">Generalidades / Conceptos básicos</div>
+      <h2 class="rv up" style="--d:1">¿Cómo se produce un accidente?</h2>
+      <p class="lead rv up" style="--d:2">Escucha el caso y sigue la historia de izquierda a derecha.</p>
+      <figure class="mediaBox ca-foto rv up" style="--d:3" data-media="imagenes-induccion/caso-accidente.jpg"></figure>
+      <div class="ca-ecuacion rv up" style="--d:4">
+        <span class="ca-term">Condición insegura</span><span class="ca-op" aria-label="más">+</span><span class="ca-term">Acto inseguro</span><span class="ca-op" aria-label="igual a">=</span><span class="ca-term ca-res">Incidente o accidente</span>
+      </div>
+      <div class="narracion rv up" style="--d:5">
+        <audio controls preload="metadata" data-narracion="audio-induccion/caso.mp3" aria-label="Narración: el caso"></audio>
       </div>
     </div>
   </section>
@@ -7333,7 +7380,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-07-b";
+var VERSION_CURSO = "ind-2026-12-07-c";
 var PIN_ADMIN = "2026";
 /* ====== EXAMEN FINAL ======
    PREGUNTAS_EXAMEN: cuántas preguntas tiene el examen EN TOTAL. Las

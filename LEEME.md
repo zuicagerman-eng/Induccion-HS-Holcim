@@ -139,6 +139,19 @@ No se deben borrar ni renombrar allá.
 lámina del video (heredada de la reinducción) tiene estos mismos cuatro
 conceptos, más cortos, en tarjetas volteables.
 
+## ¿Cómo se produce un accidente? (lámina 9)
+
+La tira de cuatro cuadros del curso anterior (el carro de pan con la rueda
+dañada) con su narración. La fórmula «Condición insegura + Acto inseguro =
+Incidente o accidente» venía pintada dentro de la imagen y en celular no se
+leía: se recortó de la imagen y va escrita debajo (clases `ca-*`, bloque
+`INDUCCION: EL CASO` del `<style>`).
+
+| Archivo | Qué es |
+|---|---|
+| `imagenes-induccion/caso-accidente.jpg` | La tira, sin la fórmula. |
+| `audio-induccion/caso.mp3` | Narración (30 s), pasada a mono 80 kbps. |
+
 ## Pendientes antes de abrirla a la gente
 
 - [ ] **La app de Capacitaciones tiene que distinguir la inducción.** Hoy asigna
