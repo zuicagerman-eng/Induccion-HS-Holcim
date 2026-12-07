@@ -4493,6 +4493,108 @@
     .ca-op{font-size:24px}
   }
 
+  /* ===== INDUCCION: JERARQUIA DE CONTROLES (la general, al cierre del modulo 1) =====
+     Como en el curso anterior: la piramide invertida de cinco niveles, la
+     flecha de "mas eficaz" a "menos eficaz" y, al tocar un nivel (o su
+     numero), su definicion con el ejemplo de los tiburones a la derecha. Cada
+     nivel es barrera: hay que abrir los cinco para avanzar.
+     Las cinco fichas comparten la misma celda y solo se ve la abierta, asi la
+     lamina no cambia de alto al pasar de una a otra. Los dibujos de los
+     tiburones son SVG dentro de la lamina.
+       --c color del nivel   --w ancho del trapecio   --f tamano relativo de su letra
+       --jc-alto alto de cada nivel   --jc-letra letra del nivel mas ancho */
+  .jc{--jc-alto:58px; --jc-gap:10px; --jc-letra:19px; display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);
+    gap:30px; align-items:center; margin-top:16px}
+  .jc-pir{display:grid; grid-template-columns:58px minmax(0,1fr); gap:8px}
+  .jc-flecha{position:relative; display:flex; flex-direction:column; justify-content:space-between; align-items:center}
+  .jc-flecha::before{content:""; position:absolute; top:0; bottom:0; left:calc(50% - 9px); width:18px;
+    background:linear-gradient(#1aa6e0,#5fb040 30%,#f5a300 55%,#f2683c 75%,#c8102e);
+    clip-path:polygon(50% 0,100% 16px,61% 16px,61% calc(100% - 16px),100% calc(100% - 16px),50% 100%,
+      0 calc(100% - 16px),39% calc(100% - 16px),39% 16px,0 16px)}
+  .jc-mas,.jc-menos{position:relative; margin:24px 0; padding:3px 5px; border-radius:6px; color:#fff; font-size:11px;
+    font-weight:800; letter-spacing:.3px; line-height:1.15; text-align:center; text-transform:uppercase}
+  .jc-mas{background:#1a8fc4}
+  .jc-menos{background:#c8102e}
+  .jc-niveles{display:flex; flex-direction:column; gap:var(--jc-gap)}
+  .jc-nivel{position:relative; display:grid; grid-template-columns:minmax(0,1fr) var(--jc-numw, 42px); align-items:center;
+    height:var(--jc-alto); padding:0; border:0; background:none; color:#fff; font-family:inherit; cursor:pointer}
+  /* La linea que une el nivel con su numero; el trapecio la tapa por delante. */
+  .jc-nivel::before{content:""; position:absolute; top:calc(50% - 1px); right:20px;
+    left:calc((100% - var(--jc-numw, 42px)) * (.5 + var(--wn) * var(--borde, .44))); border-top:2px solid var(--c)}
+  .jc-trap{position:relative; z-index:1; justify-self:center; display:grid; place-items:center; width:calc(var(--wn) * 100%);
+    height:100%; padding:0 var(--pad, 11%); background:var(--c); clip-path:polygon(0 0,100% 0,88% 100%,12% 100%);
+    font-size:max(11px, calc(var(--jc-letra) * var(--f))); font-weight:800; line-height:1.08; letter-spacing:.2px;
+    text-align:center; text-transform:uppercase; transition:opacity .25s, filter .2s}
+  .jc-nivel:nth-child(4){--pad:7%}
+  .jc-nivel:last-child{--borde:.25}
+  .jc-nivel:last-child .jc-trap{clip-path:polygon(0 0,100% 0,50% 100%); place-items:start center; padding:7px 0 0}
+  .jc-num{position:relative; z-index:1; justify-self:end; display:grid; place-items:center; width:38px; height:38px;
+    border-radius:50%; border:3px solid var(--c); background:#fff; color:var(--ink); font-size:16px; font-weight:900;
+    box-shadow:0 6px 14px -8px rgba(4,14,32,.7); transition:transform .2s, background .2s, color .2s}
+  .jc-nivel:hover .jc-trap{filter:brightness(1.08)}
+  .jc-nivel:focus-visible{outline:none}
+  .jc-nivel:focus-visible .jc-num{outline:3px solid var(--cyan); outline-offset:3px}
+  .jc.abierta .jc-nivel:not(.on) .jc-trap{opacity:.55}
+  .jc-nivel.on .jc-num{background:var(--c); color:#fff; transform:scale(1.12)}
+  .jc-nivel.visto .jc-num::after{content:"✓"; position:absolute; top:-7px; right:-7px; display:grid; place-items:center;
+    width:17px; height:17px; border-radius:50%; background:var(--ok); color:#fff; font-size:10px; font-weight:900}
+  .jc-defs{display:grid}
+  .jc-defs>*{grid-area:1 / 1}
+  .jc-vacio{align-self:center; padding:26px 22px; border:2px dashed rgba(11,37,69,.28); border-radius:14px;
+    color:var(--muted); font-size:16px; font-weight:700; text-align:center}
+  .slide.dark .jc-vacio{border-color:rgba(255,255,255,.28); color:#c9d6e8}
+  .jc.abierta .jc-vacio{visibility:hidden}
+  .jc-def{align-self:center; visibility:hidden; overflow:hidden; border-radius:12px; border-bottom:4px solid #1d4370;
+    background:#fff; color:var(--ink); box-shadow:var(--shadow)}
+  .jc-def.on{visibility:visible; animation:sgEntra .35s ease-out}
+  @media(prefers-reduced-motion:reduce){.jc-def.on{animation:none}}
+  .jc-def h3{padding:10px 18px; background:var(--c); color:#fff; font-size:18px; font-weight:800; line-height:1.25}
+  .jc-cuerpo{display:flex; align-items:center; gap:16px; padding:16px 18px; font-size:15.5px; line-height:1.55}
+  .jc-cuerpo p+p{margin-top:6px}
+  .jc-txt{flex:1 1 0; min-width:0}
+  .jc-ico{flex:none; width:132px; padding:4px; border:2px solid #34437a; border-radius:6px; background:#fff}
+  .jc-ico svg{display:block; width:100%; height:auto; fill:none; stroke:var(--ink); stroke-width:2;
+    stroke-linecap:round; stroke-linejoin:round}
+  .jc-ico .ag{stroke:#1bb4e4; stroke-width:2.6}
+  @media(max-height:820px){
+    .jc{--jc-alto:50px; --jc-gap:8px; --jc-letra:17px}
+    .jc-def h3{font-size:16.5px; padding:8px 16px}
+    .jc-cuerpo{font-size:14.5px; padding:13px 16px}
+  }
+  .slide.apretado .jc{--jc-alto:44px; --jc-gap:7px; --jc-letra:16px; margin-top:10px}
+  .slide.apretado .jc-num{width:34px; height:34px; font-size:14.5px}
+  .slide.apretado .jc-cuerpo{font-size:14px; line-height:1.5}
+  .slide.apretado .jc-ico{width:112px}
+  .slide.apretado .jc-mas,.slide.apretado .jc-menos{margin:20px 0}
+  .slide.muy-apretado .jc,.slide.ultra .jc{--jc-alto:39px; --jc-gap:6px; --jc-letra:15px}
+  /* Mas angosto: la piramide se hace menos empinada para que "Controles
+     administrativos" quepa sin bajar de 11 px. */
+  @media(max-width:900px){
+    .jc{gap:18px; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+    .jc-nivel:nth-child(1){--wn:1} .jc-nivel:nth-child(2){--wn:.86} .jc-nivel:nth-child(3){--wn:.72}
+    .jc-nivel:nth-child(4){--wn:.6} .jc-nivel:nth-child(5){--wn:.3}
+    .jc-pir{grid-template-columns:50px minmax(0,1fr)}
+    /* La ficha queda angosta: el dibujo va debajo del texto, no al lado. */
+    .jc-cuerpo{flex-direction:column; align-items:center; font-size:14.5px}
+    .jc-txt{flex:none; width:100%}
+    .jc-ico{width:120px}
+  }
+  /* Celular: la piramide arriba y la ficha debajo. */
+  @media(max-width:640px){
+    .jc{--jc-alto:44px; --jc-gap:7px; --jc-letra:16px; grid-template-columns:minmax(0,1fr); gap:16px; margin-top:12px}
+    .jc-pir{grid-template-columns:48px minmax(0,1fr); gap:6px}
+    .jc-niveles{--jc-numw:38px}
+    .jc-trap{letter-spacing:0}
+    .jc-nivel:nth-child(4){--pad:2%}
+    .jc-mas,.jc-menos{padding:2px 3px; margin:20px 0}
+    .jc-num{width:32px; height:32px; font-size:14px}
+    .jc-cuerpo{flex-direction:row; gap:12px; padding:12px 14px; font-size:14.5px}
+    .jc-txt{flex:1 1 0; width:auto}
+    .jc-ico{width:92px}
+    .jc-def h3{font-size:16px; padding:8px 14px}
+    .jc-vacio{padding:16px 14px; font-size:14.5px}
+  }
+
   /* ===== AUDITORIA DE PRESENTACION (diciembre 2026) =====
      Se midio el curso entero en 11 tamanos de pantalla (de 1903x911 a un
      celular de 360x640) y aqui se corrige lo que se veia roto. Sobre todo en
@@ -5110,6 +5212,49 @@
             <div class="li"><span class="b"></span>Tienen medios de entrada y salida restringidos (dimensión y forma) o limitados (cantidad).</div>
             <div class="li"><span class="b"></span>Son suficientemente grandes y configurados para que un trabajador pueda entrar.</div>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- JERARQUÍA DE CONTROLES (la general · solo en la inducción) -->
+  <section class="slide light">
+    <div class="wrap">
+      <div class="eyebrow rv up">Generalidades / Conceptos básicos</div>
+      <h2 class="rv up" style="--d:1">Jerarquía de controles</h2>
+      <p class="lead rv up" style="--d:2">Toca cada nivel de la pirámide para conocer su definición. 👆</p>
+      <div class="jc" id="jcGeneral">
+        <div class="jc-pir rv up" style="--d:3">
+          <div class="jc-flecha" aria-hidden="true"><span class="jc-mas">Más<br>eficaz</span><span class="jc-menos">Menos<br>eficaz</span></div>
+          <div class="jc-niveles">
+            <button type="button" class="jc-nivel" data-i="0" style="--c:#1aa6e0;--wn:.94;--f:1" aria-label="1. Eliminación"><span class="jc-trap">Eliminación</span><span class="jc-num">1</span></button>
+            <button type="button" class="jc-nivel" data-i="1" style="--c:#5fb040;--wn:.8;--f:.95" aria-label="2. Sustitución"><span class="jc-trap">Sustitución</span><span class="jc-num">2</span></button>
+            <button type="button" class="jc-nivel" data-i="2" style="--c:#f5a300;--wn:.66;--f:.72" aria-label="3. Controles de ingeniería"><span class="jc-trap">Controles de ingeniería</span><span class="jc-num">3</span></button>
+            <button type="button" class="jc-nivel" data-i="3" style="--c:#f2683c;--wn:.52;--f:.58" aria-label="4. Controles administrativos"><span class="jc-trap">Controles administrativos</span><span class="jc-num">4</span></button>
+            <button type="button" class="jc-nivel" data-i="4" style="--c:#c8102e;--wn:.26;--f:.72" aria-label="5. EPP"><span class="jc-trap">EPP</span><span class="jc-num">5</span></button>
+          </div>
+        </div>
+        <div class="jc-defs rv up" style="--d:4" aria-live="polite">
+          <div class="jc-vacio">Toca un nivel o su número para ver qué es y cuánto reduce el riesgo.</div>
+          <article class="jc-def" style="--c:#1aa6e0">
+            <h3>1. Eliminación</h3>
+            <div class="jc-cuerpo"><div class="jc-txt"><p>Si elimina la fuente del peligro, <b>reduce el riesgo un 100%</b>.</p><p><b>Ejemplo:</b> eliminamos los tiburones del estanque, así eliminamos la fuente del peligro.</p></div><div class="jc-ico"><svg viewBox="0 0 120 64" role="img" aria-label="Una persona nada tranquila en el agua, sin tiburones."><path class="ag" d="M2 50c5-4 9-4 14 0s9 4 14 0 9-4 14 0 9 4 14 0 9-4 14 0 9 4 14 0 9-4 14 0 9 4 14 0"/><path class="ag" d="M2 58c5-4 9-4 14 0s9 4 14 0 9-4 14 0 9 4 14 0 9-4 14 0 9 4 14 0 9-4 14 0 9 4 14 0"/><circle cx="60" cy="36" r="6" fill="#f2c39b"/><path d="M55 47l-7-14M65 47l7-14"/></svg></div></div>
+          </article>
+          <article class="jc-def" style="--c:#5fb040">
+            <h3>2. Sustitución</h3>
+            <div class="jc-cuerpo"><div class="jc-txt"><p>Si sustituye la fuente del peligro por otra menos peligrosa, <b>reduce el riesgo un 75%</b>.</p><p><b>Ejemplo:</b> sustituimos los tiburones por delfines, son menos peligrosos.</p></div><div class="jc-ico"><svg viewBox="0 0 120 64" role="img" aria-label="Una persona nada al lado de un delfín."><path class="ag" d="M2 50c5-4 9-4 14 0s9 4 14 0 9-4 14 0 9 4 14 0 9-4 14 0 9 4 14 0 9-4 14 0 9 4 14 0"/><path class="ag" d="M2 58c5-4 9-4 14 0s9 4 14 0 9-4 14 0 9 4 14 0 9-4 14 0 9 4 14 0 9-4 14 0 9 4 14 0"/><circle cx="32" cy="36" r="6" fill="#f2c39b"/><path d="M27 47l-7-14M37 47l7-14"/><path d="M68 50c4-13 17-19 30-14 5 2 8 6 9 10" stroke="#e98bb5" stroke-width="5"/><path d="M84 37l3-9 6 8z" fill="#e98bb5" stroke="#e98bb5"/></svg></div></div>
+          </article>
+          <article class="jc-def" style="--c:#f5a300">
+            <h3>3. Controles de ingeniería</h3>
+            <div class="jc-cuerpo"><div class="jc-txt"><p>Si rediseña, encierra o aísla la fuente del peligro a través de controles de ingeniería, <b>puede reducir el riesgo un 50%</b>.</p><p><b>Ejemplo:</b> encerramos los tiburones, así aislamos la fuente del peligro.</p></div><div class="jc-ico"><svg viewBox="0 0 120 64" role="img" aria-label="Una persona nada lejos de un tiburón encerrado en una jaula."><path class="ag" d="M2 50c5-4 9-4 14 0s9 4 14 0 9-4 14 0 9 4 14 0 9-4 14 0 9 4 14 0 9-4 14 0 9 4 14 0"/><path class="ag" d="M2 58c5-4 9-4 14 0s9 4 14 0 9-4 14 0 9 4 14 0 9-4 14 0 9 4 14 0 9-4 14 0 9 4 14 0"/><circle cx="30" cy="36" r="6" fill="#f2c39b"/><path d="M25 47l-7-14M35 47l7-14"/><path d="M68 8h42v42H68z" fill="#fff" stroke="#c0392b"/><path d="M78 50c1-12 7-22 20-26-4 8-5 17-3 26z" fill="#6b7c93"/><path d="M78 8v42M88 8v42M99 8v42" stroke="#c0392b"/></svg></div></div>
+          </article>
+          <article class="jc-def" style="--c:#f2683c">
+            <h3>4. Controles administrativos</h3>
+            <div class="jc-cuerpo"><div class="jc-txt"><p>Si advierte del peligro, instala controles de acceso, genera procedimientos de trabajo seguro, capacita al trabajador, pone límites seguros de trabajo, entre otros, <b>puede reducir el riesgo un 25%</b>.</p></div><div class="jc-ico"><svg viewBox="0 0 120 64" role="img" aria-label="Un letrero de peligro separa a la persona que nada del tiburón."><path class="ag" d="M2 50c5-4 9-4 14 0s9 4 14 0 9-4 14 0 9 4 14 0 9-4 14 0 9 4 14 0 9-4 14 0 9 4 14 0"/><path class="ag" d="M2 58c5-4 9-4 14 0s9 4 14 0 9-4 14 0 9 4 14 0 9-4 14 0 9 4 14 0 9-4 14 0 9 4 14 0"/><circle cx="22" cy="36" r="6" fill="#f2c39b"/><path d="M17 47l-7-14M27 47l7-14"/><path d="M58 50V18" stroke="#7a5230" stroke-width="3"/><rect x="40" y="6" width="36" height="13" rx="2" fill="#fff"/><text x="58" y="15.6" text-anchor="middle" font-size="7.6" font-weight="800" fill="#c8102e" stroke="none" font-family="Arial,sans-serif">PELIGRO</text><path d="M86 50c1-12 7-22 20-26-4 8-5 17-3 26z" fill="#6b7c93"/></svg></div></div>
+          </article>
+          <article class="jc-def" style="--c:#c8102e">
+            <h3>5. EPP</h3>
+            <div class="jc-cuerpo"><div class="jc-txt"><p>El uso de EPP protege contra posibles daños a la salud o integridad física por la exposición al peligro y <b>debe usarse de manera complementaria a las anteriores medidas</b>. Puede reducir el riesgo un 5%.</p></div><div class="jc-ico"><svg viewBox="0 0 120 64" role="img" aria-label="Una persona nada con casco y gafas de protección."><path class="ag" d="M2 50c5-4 9-4 14 0s9 4 14 0 9-4 14 0 9 4 14 0 9-4 14 0 9 4 14 0 9-4 14 0 9 4 14 0"/><path class="ag" d="M2 58c5-4 9-4 14 0s9 4 14 0 9-4 14 0 9 4 14 0 9-4 14 0 9 4 14 0 9-4 14 0 9 4 14 0"/><circle cx="60" cy="32" r="9" fill="#f2c39b"/><path d="M49 30a11 11 0 0 1 22 0z" fill="#f5b700"/><rect x="52" y="31" width="16" height="5" rx="2.5" fill="#1bb4e4"/><path d="M53 47l-9-14M67 47l9-14"/></svg></div></div>
+          </article>
         </div>
       </div>
     </div>
@@ -7380,7 +7525,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-07-c";
+var VERSION_CURSO = "ind-2026-12-07-d";
 var PIN_ADMIN = "2026";
 /* ====== EXAMEN FINAL ======
    PREGUNTAS_EXAMEN: cuántas preguntas tiene el examen EN TOTAL. Las
@@ -8805,6 +8950,28 @@ function cierraAuto(s){
      pulsacion. Lo llama rearmar() al volver a la lamina hacia atras. */
   caja.classList.add('rearmable');
   caja.__rearmar = function(){ alto = -1; pintar(0); };
+})();
+/* ====== INDUCCION: JERARQUIA DE CONTROLES (la general, modulo 1) ======
+   Cinco niveles que se abren en cualquier orden. Cada uno es barrera: hay
+   que verlos todos para avanzar. La ficha del nivel abierto se ve a la
+   derecha y los demas niveles se atenuan. */
+(function(){
+  var caja=document.getElementById('jcGeneral'); if(!caja) return;
+  var niveles=Array.prototype.slice.call(caja.querySelectorAll('.jc-nivel'));
+  var fichas =Array.prototype.slice.call(caja.querySelectorAll('.jc-def'));
+  function ver(i){
+    niveles.forEach(function(n,k){ n.classList.toggle('on', k===i); n.setAttribute('aria-pressed', k===i ? 'true' : 'false'); });
+    fichas.forEach(function(f,k){ f.classList.toggle('on', k===i); });
+    caja.classList.toggle('abierta', i>=0);
+  }
+  niveles.forEach(function(n,i){
+    n.classList.add('req');
+    n.setAttribute('aria-pressed','false');
+    n.addEventListener('click', function(){ ver(i); n.classList.add('visto'); markDone(n); });
+  });
+  /* Lo llama rearmar() al volver a la lamina hacia atras. */
+  caja.classList.add('rearmable');
+  caja.__rearmar = function(){ niveles.forEach(function(n){ n.classList.remove('visto'); }); ver(-1); };
 })();
 /* ====== CARRUSEL DE EJEMPLOS (excavaciones) ======
    Los tres ejemplos se recorren con las flechas o con los puntos. Cada punto

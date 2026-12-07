@@ -152,6 +152,17 @@ leía: se recortó de la imagen y va escrita debajo (clases `ca-*`, bloque
 | `imagenes-induccion/caso-accidente.jpg` | La tira, sin la fórmula. |
 | `audio-induccion/caso.mp3` | Narración (30 s), pasada a mono 80 kbps. |
 
+## Jerarquía de controles (lámina 13, cierra el módulo 1)
+
+Va después de «Condiciones de seguridad». Como en el curso anterior: la
+pirámide invertida de cinco niveles con la flecha de «más eficaz» a «menos
+eficaz» y, al tocar un nivel o su número, su definición con el ejemplo de los
+tiburones. Hay que abrir los cinco para avanzar. Es HTML y CSS (clases `jc-*`,
+bloque `INDUCCION: JERARQUIA DE CONTROLES` del `<style>` y su bloque en el
+código); los dibujos de los tiburones son SVG dentro de la lámina. No tiene
+que ver con la «Jerarquía de controles para trabajo en alturas» del módulo 4,
+que es otro componente (`jer*`).
+
 ## Pendientes antes de abrirla a la gente
 
 - [ ] **La app de Capacitaciones tiene que distinguir la inducción.** Hoy asigna
