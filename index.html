@@ -4380,6 +4380,87 @@
     .cb-foto.mediaBox{flex:none; max-width:none}
   }
 
+  /* ===== INDUCCION: SEGURIDAD (lamina 8, los cuatro conceptos en una) =====
+     Acto inseguro, condicion insegura, incidente y accidente de trabajo, cada
+     uno en su pestana. Usa el motor de pestanas del curso (.tabs3): hay que
+     abrir las cuatro para avanzar y cada una queda con su chulo.
+     Como en el curso anterior: la definicion en una caja celeste o azul, el
+     ejemplo en un recuadro verde punteado y el dibujo al lado, con marco en
+     degradado, montado sobre el borde de la caja.
+     Las cuatro vistas ocupan la misma celda de la rejilla y solo se ve la
+     abierta: la lamina mide siempre lo de la mas larga (la del accidente),
+     asi las pestanas no saltan al cambiar y el encogido automatico es el
+     mismo para las cuatro. En celular cada vista mide lo suyo y se desliza.
+     En la caja celeste y en los ejemplos la letra va en azul oscuro: el
+     blanco del original casi no se lee sobre esos colores.
+       --sg-fs letra   --sg-fw / --sg-fh ancho y alto maximos del dibujo
+       --sg-solapa     cuanto se monta el dibujo sobre la caja */
+  .sg{--sg-fs:16.5px; --sg-fw:360px; --sg-fh:300px; --sg-solapa:24px}
+  .sg .tabmenu3{margin:12px 0 18px}
+  .sg .tabbtn{font-size:14px; padding:10px 18px}
+  .sg .tabcont{display:grid}
+  .sg .vista{display:block; grid-area:1 / 1; visibility:hidden}
+  .sg .vista.on{visibility:visible}
+  .sg .vista.on .sg-item{animation:sgEntra .35s ease-out}
+  @keyframes sgEntra{from{opacity:0; transform:translateY(10px)}}
+  @media(prefers-reduced-motion:reduce){.sg .vista.on .sg-item{animation:none}}
+  .sg-item{display:flex; align-items:center}
+  .sg-caja{flex:1 1 0; min-width:0; padding:24px calc(var(--sg-solapa) + 28px) 24px 28px; border-radius:14px;
+    font-size:var(--sg-fs); line-height:1.6; box-shadow:0 18px 40px -26px rgba(4,14,32,.8)}
+  .sg-caja p+p{margin-top:8px}
+  .sg-cian .sg-caja{background:var(--cyan); color:#05263f}
+  .sg-cian .sg-caja b{color:#021a2e}
+  .sg-navy .sg-caja{background:#1d4370; color:#e6eef9}
+  .sg-navy .sg-caja b{color:#fff}
+  .slide.dark .sg-navy .sg-caja{border:1px solid rgba(255,255,255,.16)}
+  .sg-norma{display:inline-block; margin-bottom:10px; padding:3px 12px; border-radius:999px; background:#fff;
+    color:var(--ink); font-size:12.5px; font-weight:800; letter-spacing:.3px; line-height:1.5}
+  .sg-ej{margin-top:14px; padding:10px 14px; border:1.5px dashed rgba(255,255,255,.9); border-radius:9px;
+    background:var(--green); color:var(--ink)}
+  .sg-caja .sg-ej b{display:block; color:var(--ink)}
+  .sg-foto{flex:none; position:relative; z-index:1; margin-left:calc(-1 * var(--sg-solapa))}
+  .sg-foto img{display:block; width:auto; height:auto; max-width:var(--sg-fw); max-height:var(--sg-fh);
+    border:3px solid transparent; border-radius:6px;
+    background:linear-gradient(90deg,#97d13b 0%,#1bb4e4 55%,#1d3f73 100%) border-box;
+    box-shadow:0 16px 32px -18px rgba(4,14,32,.75)}
+  @media(max-height:820px){
+    .sg{--sg-fs:15.5px; --sg-fw:330px; --sg-fh:270px}
+    .sg .tabmenu3{margin:8px 0 14px}
+    .sg-caja{padding-top:18px; padding-bottom:18px}
+  }
+  .slide.apretado .sg{--sg-fs:14.5px; --sg-fw:300px; --sg-fh:240px}
+  .slide.apretado .sg .tabmenu3{margin:6px 0 10px}
+  .slide.apretado .sg .tabbtn{font-size:13px; padding:8px 14px}
+  .slide.apretado .sg-caja{padding:14px calc(var(--sg-solapa) + 22px) 14px 22px; line-height:1.5}
+  .slide.apretado .sg-ej{margin-top:10px; padding:7px 12px}
+  .slide.apretado .sg-norma{margin-bottom:6px}
+  .slide.muy-apretado .sg,.slide.ultra .sg{--sg-fs:13.5px; --sg-fw:270px; --sg-fh:210px}
+  @media(max-width:900px){
+    .sg{--sg-fs:15px; --sg-fw:280px; --sg-fh:240px; --sg-solapa:20px}
+    .sg .tabbtn{font-size:13px; padding:9px 14px}
+    .sg-caja{padding-left:22px}
+  }
+  /* Donde las cuatro pestanas ya no caben en una fila, van de dos en dos:
+     si no, la cuarta quedaba sola en un segundo renglon. */
+  @media(max-width:820px){
+    .sg .tabmenu3{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+    .sg .tabbtn:last-child{grid-column:auto}
+  }
+  @media(max-width:640px){
+    .sg{--sg-solapa:18px}
+    .sg .tabmenu3{gap:7px; margin:8px 0 14px}
+    /* Alto de dos renglones para todas: el chulo de "visto" alarga el texto
+       y, sin esto, la fila crecia al abrir una pestana. */
+    .sg .tabbtn{font-size:12.5px; padding:8px 8px; min-height:52px}
+    .sg .tabcont{display:block}
+    .sg .vista{display:none; visibility:visible}
+    .sg .vista.on{display:block}
+    .sg-item{flex-direction:column; align-items:stretch}
+    .sg-caja{padding:18px 16px calc(var(--sg-solapa) + 16px)}
+    .sg-foto{margin:calc(-1 * var(--sg-solapa)) auto 0}
+    .sg-foto img{max-width:100%; max-height:220px}
+  }
+
   /* ===== AUDITORIA DE PRESENTACION (diciembre 2026) =====
      Se midio el curso entero en 11 tamanos de pantalla (de 1903x911 a un
      celular de 360x640) y aqui se corrige lo que se veia roto. Sobre todo en
@@ -4752,6 +4833,65 @@
       <div class="cb-card rv up" style="--d:2">
         <p class="cb-txt">¡Vamos a conocer los diferentes conceptos básicos importantes para que siempre los tengas presentes en tu día a día!</p>
         <figure class="mediaBox cb-foto" data-media="imagenes-induccion/conceptos-basicos.jpg"></figure>
+      </div>
+    </div>
+  </section>
+  <!-- 8 SEGURIDAD: los cuatro conceptos en una lámina (solo en la inducción).
+       Los dibujos son los de la reinducción (imagenes/acto(D7), condicion(D7)...). -->
+  <section class="slide dark">
+    <div class="wrap">
+      <div class="eyebrow rv up">Generalidades / Conceptos básicos</div>
+      <h2 class="rv up" style="--d:1">Seguridad</h2>
+      <p class="lead rv up" style="--d:2">Abre cada concepto para ver su definición y un ejemplo. 👆</p>
+      <div class="tabs3 sg">
+        <nav class="tabmenu3 rv up" style="--d:3" aria-label="Conceptos de seguridad">
+          <button type="button" class="tabbtn on" data-vista="0">1 · Acto inseguro</button>
+          <button type="button" class="tabbtn" data-vista="1">2 · Condición insegura</button>
+          <button type="button" class="tabbtn" data-vista="2">3 · Incidente de trabajo</button>
+          <button type="button" class="tabbtn" data-vista="3">4 · Accidente de trabajo</button>
+        </nav>
+        <div class="tabcont rv up" style="--d:4">
+          <div class="vista on" data-vista="0">
+            <div class="sg-item sg-cian">
+              <div class="sg-caja">
+                <p><b>Acción inapropiada de un trabajador</b> que se ejecuta de manera insegura y desobedeciendo la forma estandarizada y segura de ejecutarla.</p>
+                <div class="sg-ej"><b>Ejemplo:</b> Usar dispositivos móviles mientras se operan equipos o se camina en la operación.</div>
+              </div>
+              <div class="sg-foto" data-foto="acto(D7)" data-alt="Un operador usa el celular mientras conduce y otro trabajador camina mirando una tableta frente a un camión."></div>
+            </div>
+          </div>
+          <div class="vista" data-vista="1">
+            <div class="sg-item sg-navy">
+              <div class="sg-caja">
+                <p><b>Situación inapropiada que se presenta en el lugar de trabajo</b> y se caracteriza por la presencia de condiciones peligrosas no controladas.</p>
+                <div class="sg-ej"><b>Ejemplo:</b> Barreras físicas inapropiadas.</div>
+              </div>
+              <div class="sg-foto" data-foto="condicion(D7)" data-alt="Arriba, un borde delimitado solo con cinta (mal hecho); abajo, el mismo borde con una baranda firme (bien hecho)."></div>
+            </div>
+          </div>
+          <div class="vista" data-vista="2">
+            <div class="sg-item sg-cian">
+              <div class="sg-caja">
+                <span class="sg-norma">Resolución 1401:2007</span>
+                <p>Suceso acaecido en el curso del trabajo o en relación con este, que <b>tuvo el potencial de ser un accidente</b>, en el que hubo personas involucradas <b>sin que sufrieran lesiones o se presentaran daños a la propiedad y/o pérdida en los procesos</b>.</p>
+                <div class="sg-ej"><b>Ejemplo:</b> Trabajador casi se cae de plataforma elevadora.</div>
+              </div>
+              <div class="sg-foto" data-foto="incidente(D7)" data-alt="Una plataforma elevadora de tijera se inclina con el viento y el trabajador casi se cae."></div>
+            </div>
+          </div>
+          <div class="vista" data-vista="3">
+            <div class="sg-item sg-navy">
+              <div class="sg-caja">
+                <span class="sg-norma">Ley 1562:2012</span>
+                <p><b>Suceso repentino que sobrevenga por causa o con ocasión del trabajo, y que produzca en el trabajador una lesión orgánica, una perturbación funcional o psiquiátrica, una invalidez o la muerte.</b></p>
+                <p>Se produce durante la ejecución de órdenes del empleador, o contratante, durante la ejecución de una labor bajo su autoridad, aún fuera del lugar y horas de trabajo.</p>
+                <p>El que se produce durante el traslado de los trabajadores o contratistas desde su residencia a los lugares de trabajo o viceversa, cuando el transporte lo suministre el empleador.</p>
+                <div class="sg-ej"><b>Ejemplo:</b> Trabajador cae al vacío durante la ejecución de su labor.</div>
+              </div>
+              <div class="sg-foto" data-foto="accidente(D7)" data-alt="Un trabajador cae al vacío porque se rompió la eslinga de su arnés."></div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -7193,7 +7333,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-07-a";
+var VERSION_CURSO = "ind-2026-12-07-b";
 var PIN_ADMIN = "2026";
 /* ====== EXAMEN FINAL ======
    PREGUNTAS_EXAMEN: cuántas preguntas tiene el examen EN TOTAL. Las

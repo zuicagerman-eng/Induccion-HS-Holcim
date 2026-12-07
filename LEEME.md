@@ -121,6 +121,24 @@ subir otra con el mismo nombre (JPG de unos 800 px de ancho), sin tocar el
 código. Si falta, el texto ocupa toda la tarjeta. A diferencia de las demás
 fotos con marco del curso, esta también se ve en celular, debajo del texto.
 
+## Seguridad (lámina 8)
+
+Los cuatro conceptos del curso anterior en una sola lámina, cada uno en su
+pestaña: acto inseguro, condición insegura, incidente de trabajo (Resolución
+1401 de 2007) y accidente de trabajo (Ley 1562 de 2012), con los textos
+completos del curso anterior. Hay que abrir las cuatro pestañas para avanzar
+(usa el mismo motor de pestañas `.tabs3` del curso). Clases `sg-*`, bloque
+`INDUCCION: SEGURIDAD` del `<style>`.
+
+Los dibujos **no están copiados aquí**: son los de la reinducción
+(`imagenes/acto(D7).png`, `condicion(D7).png`, `incidente(D7).png` y
+`accidente(D7).png`), los mismos que usan las tarjetas de «Conceptos clave».
+No se deben borrar ni renombrar allá.
+
+**Se repite con la lámina siguiente:** la pestaña «2 · Conceptos clave» de la
+lámina del video (heredada de la reinducción) tiene estos mismos cuatro
+conceptos, más cortos, en tarjetas volteables.
+
 ## Pendientes antes de abrirla a la gente
 
 - [ ] **La app de Capacitaciones tiene que distinguir la inducción.** Hoy asigna
