@@ -4337,6 +4337,49 @@
     .pe-lista li{padding-left:30px}
   }
 
+  /* ===== INDUCCION: CONCEPTOS BASICOS (lamina 7, abre el tema) =====
+     Como en el curso anterior: la invitacion en letra grande y, al lado, la
+     foto con marco en degradado y un filete blanco por dentro. El marco esta
+     pintado en la misma foto (borde con degradado y relleno blanco), asi la
+     abraza aunque la foto se achique para caber en una pantalla baja. Si la
+     foto no existe, el texto ocupa toda la tarjeta. En celular la foto va
+     debajo del texto. --cb-fs es la letra y --cb-alto el alto maximo de la
+     foto con su marco. */
+  .cb-card{--cb-fs:clamp(20px,2.1vw,26px); --cb-alto:340px;
+    display:flex; align-items:center; gap:30px; margin-top:24px; padding:26px 26px 26px 34px;
+    background:#fff; border-radius:20px; box-shadow:var(--shadow)}
+  .slide.dark .cb-card{background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12); box-shadow:none}
+  .cb-txt{flex:1 1 0; min-width:0; text-align:center; font-size:var(--cb-fs); line-height:1.42;
+    font-weight:800; color:#1d3f73; text-wrap:balance}
+  .slide.dark .cb-txt{color:#fff}
+  /* La columna de la foto mide lo que la foto (hasta el 56 % de la tarjeta) y
+     el texto se queda con el resto: si la foto se achica por alto, no sobra
+     un hueco a su lado. */
+  .cb-foto.mediaBox{flex:0 1 auto; max-width:56%; min-width:0; padding:0; background:none; box-shadow:none; border-radius:0}
+  /* El marco comun de las fotos se esconde en celular; aqui la foto es media
+     lamina, asi que se deja ver. */
+  @media(max-height:820px) and (max-width:900px){.cb-foto.mediaBox.ready{display:block!important}}
+  .cb-card .cb-foto.mediaBox img{display:block; width:auto; max-width:100%; height:auto; max-height:var(--cb-alto);
+    margin:0 auto; padding:7px; border:4px solid transparent; border-radius:16px; object-fit:contain;
+    background:linear-gradient(#fff,#fff) padding-box,
+      linear-gradient(90deg,#97d13b 0%,#1bb4e4 55%,#1d3f73 100%) border-box;
+    box-shadow:0 18px 34px -22px rgba(11,37,69,.6)}
+  @media(max-height:820px){
+    .cb-card{--cb-alto:300px; margin-top:18px; padding:22px 22px 22px 30px}
+  }
+  .slide.apretado .cb-card{--cb-fs:clamp(19px,1.9vw,23px); --cb-alto:260px; gap:24px; margin-top:12px;
+    padding:16px 18px 16px 24px}
+  .slide.muy-apretado .cb-card,.slide.ultra .cb-card{--cb-fs:clamp(18px,1.7vw,21px); --cb-alto:220px}
+  @media(max-width:900px){
+    .cb-card{gap:22px; padding:20px 18px 20px 22px}
+  }
+  @media(max-width:640px){
+    .cb-card{--cb-fs:clamp(17px,4.75vw,18.5px); --cb-alto:none; flex-direction:column; align-items:stretch; gap:16px;
+      margin-top:14px; padding:20px 14px 14px}
+    .cb-txt{flex:none}
+    .cb-foto.mediaBox{flex:none; max-width:none}
+  }
+
   /* ===== AUDITORIA DE PRESENTACION (diciembre 2026) =====
      Se midio el curso entero en 11 tamanos de pantalla (de 1903x911 a un
      celular de 360x640) y aqui se corrige lo que se veia roto. Sobre todo en
@@ -4699,6 +4742,17 @@
         <div class="eppcard rv up" style="--d:5"><div class="ic" data-foto="altavisibilidad(D5)"><svg viewBox="0 0 24 24"><path d="M8 4l4 3 4-3 4 3v14H4V7zM12 7v13"/></svg></div><span>Alta visibilidad · manga larga</span></div>
       </div>
       <div class="warn rv up" style="--d:2"><svg viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 9v5M12 17h0"/></svg><span>No usar ropa holgada, para evitar atrapamientos con partes móviles de equipos.</span></div>
+    </div>
+  </section>
+  <!-- 7 CONCEPTOS BÁSICOS (abre el tema · solo en la inducción) -->
+  <section class="slide light mint">
+    <div class="wrap">
+      <div class="eyebrow rv up">Generalidades / Conceptos básicos</div>
+      <h2 class="rv up" style="--d:1">Conceptos básicos</h2>
+      <div class="cb-card rv up" style="--d:2">
+        <p class="cb-txt">¡Vamos a conocer los diferentes conceptos básicos importantes para que siempre los tengas presentes en tu día a día!</p>
+        <figure class="mediaBox cb-foto" data-media="imagenes-induccion/conceptos-basicos.jpg"></figure>
+      </div>
     </div>
   </section>
   <!-- 6 ANÁLISIS DE PELIGROS Y RIESGOS (5 vistas con menú lateral) -->
@@ -7139,7 +7193,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-03-f";
+var VERSION_CURSO = "ind-2026-12-07-a";
 var PIN_ADMIN = "2026";
 /* ====== EXAMEN FINAL ======
    PREGUNTAS_EXAMEN: cuántas preguntas tiene el examen EN TOTAL. Las

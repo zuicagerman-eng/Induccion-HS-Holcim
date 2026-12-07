@@ -108,6 +108,19 @@ evacuación en un medio círculo claro y, al lado, los tres recursos
 de la lámina (clases `pe-*`, bloque `INDUCCION: PLAN DE EMERGENCIAS` del
 `<style>`). En la reinducción esta lámina sigue con sus tres tarjetas.
 
+## Conceptos básicos (lámina 7)
+
+Abre el tema de conceptos básicos, justo después de «Inicia el área
+industrial», y solo existe en la inducción. Como en el curso anterior: la
+invitación en letra grande y, al lado, la foto con un marco en degradado y un
+filete blanco por dentro (clases `cb-*`, bloque `INDUCCION: CONCEPTOS BASICOS`
+del `<style>`).
+
+La foto es `imagenes-induccion/conceptos-basicos.jpg`. Para cambiarla basta
+subir otra con el mismo nombre (JPG de unos 800 px de ancho), sin tocar el
+código. Si falta, el texto ocupa toda la tarjeta. A diferencia de las demás
+fotos con marco del curso, esta también se ve en celular, debajo del texto.
+
 ## Pendientes antes de abrirla a la gente
 
 - [ ] **La app de Capacitaciones tiene que distinguir la inducción.** Hoy asigna
