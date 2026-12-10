@@ -251,6 +251,13 @@ Los iconos se hicieron para el color de su recuadro: el camión y el engranaje
 tienen partes blancas que solo se ven sobre celeste. Si se cambia el color de
 un recuadro, hay que cambiar también su icono.
 
+## Actividad de entrenamiento: Planeación estratégica H&S (módulo 2, lámina 25)
+
+Portada igual a la de la lámina 15 (clases `ae-*`, mismo trabajador), al
+final del módulo 2, antes de su cierre. **Por ahora la actividad misma no
+existe:** el botón «Realizar actividad» lleva al cierre del módulo 2. Cuando
+se agregue, va justo después de esta lámina.
+
 ## Pendientes antes de abrirla a la gente
 
 - [ ] **La app de Capacitaciones tiene que distinguir la inducción.** Hoy asigna
