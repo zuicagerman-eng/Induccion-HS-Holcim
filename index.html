@@ -4652,6 +4652,62 @@
     .ac-slot.lleno{font-size:13.5px}
   }
 
+  /* ===== INDUCCION: HOJA DE RUTA HACIA LA AMBICION "CERO" (modulo 2, despues de B.O.G) =====
+     Como en el curso anterior: cinco recuadros, tres arriba y dos abajo,
+     alternando azul oscuro y celeste, con el icono animado (GIF) arriba, el
+     filete en degradado y el texto. Los iconos se hicieron para el color de
+     su recuadro (partes blancas sobre celeste, escudo azul sobre azul): si se
+     cambia el color de un recuadro hay que cambiar tambien su icono.
+       --hr-ico lado del icono */
+  .hr{--hr-ico:118px; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:18px; margin-top:18px}
+  .hr-card{grid-column:span 2; display:flex; flex-direction:column; align-items:center; min-width:0; overflow:hidden;
+    border-radius:14px; text-align:center; box-shadow:0 18px 36px -24px rgba(4,14,32,.75)}
+  .hr-card:nth-child(n+4){grid-column:span 3}
+  .hr-navy{background:#1d4370; color:#e6eef9}
+  .hr-cian{background:var(--cyan); color:#05263f}
+  .slide.dark .hr-navy{border:1px solid rgba(255,255,255,.14)}
+  .hr-ico{display:grid; place-items:center; align-self:stretch; padding:18px 12px 14px}
+  .hr-ico img{display:block; width:var(--hr-ico); height:var(--hr-ico); object-fit:contain}
+  /* El escudo de "Compromiso" es casi del mismo azul que su recuadro: un halo
+     claro detras de los iconos de los recuadros oscuros lo despega. */
+  .hr-navy .hr-ico{background:radial-gradient(calc(var(--hr-ico) * .78) circle at 50% 52%, rgba(160,205,245,.3), rgba(160,205,245,0) 100%)}
+  .hr-linea{align-self:stretch; height:4px; flex:none; background:linear-gradient(90deg,#97d13b 0%,#1bb4e4 55%,#1d3f73 100%)}
+  .hr-cuerpo{padding:14px 22px 20px}
+  .hr-card h3{margin-bottom:6px; font-size:21px; font-weight:800; line-height:1.2}
+  .hr-navy h3{color:var(--green)}
+  .hr-cian h3{color:#03213a}
+  .hr-card p{font-size:15.5px; line-height:1.5}
+  @media(max-height:820px){
+    .hr{--hr-ico:92px; gap:14px; margin-top:12px}
+    .hr-ico{padding:12px 10px 10px}
+    .hr-cuerpo{padding:11px 18px 15px}
+    .hr-card h3{font-size:19px}
+    .hr-card p{font-size:14.5px}
+  }
+  .slide.apretado .hr{--hr-ico:72px; gap:12px; margin-top:8px}
+  .slide.apretado .hr-ico{padding:8px 10px 7px}
+  .slide.apretado .hr-cuerpo{padding:9px 16px 12px}
+  .slide.apretado .hr-card h3{font-size:17.5px; margin-bottom:4px}
+  .slide.apretado .hr-card p{font-size:13.5px; line-height:1.45}
+  .slide.muy-apretado .hr,.slide.ultra .hr{--hr-ico:58px}
+  @media(max-width:900px){
+    .hr{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .hr-card,.hr-card:nth-child(n+4){grid-column:auto}
+    .hr-card:last-child{grid-column:1 / -1}
+  }
+  /* Celular: cada recuadro en una fila, el icono a la izquierda y el filete
+     en vertical. */
+  @media(max-width:640px){
+    .hr{--hr-ico:68px; grid-template-columns:minmax(0,1fr); gap:12px}
+    .hr-card{flex-direction:row; text-align:left}
+    .hr-ico{flex:none; align-self:center; padding:10px 8px 10px 12px}
+    .hr-ico img{max-width:none}
+    .hr-linea{width:4px; height:auto; background:linear-gradient(180deg,#97d13b 0%,#1bb4e4 55%,#1d3f73 100%)}
+    .hr-cuerpo{padding:12px 14px}
+    .hr-card h3{font-size:17.5px; margin-bottom:3px}
+    .hr-card p{font-size:14.5px}
+  }
+
   /* ===== INDUCCION: EL CASO (lamina 9, condicion + acto = incidente) =====
      La tira de cuatro cuadros del curso anterior y, debajo, la formula en
      letra de verdad: en la imagen original venia pintada y en celular quedaba
@@ -5695,6 +5751,20 @@
         <div class="lcard a rv right" style="--d:1"><div class="lic" data-foto="vpc(D16)"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="9" r="2.4"/><path d="M3 19c0-3 2.5-5 5-5s5 2 5 5M14 19c0-2.2 1.4-3.8 3-3.8"/></svg></div><div><h3>Compromiso personal visible</h3><div class="en">Visible Personal Commitment · V.P.C</div><p>Interacción y abordaje a trabajadores que ejecutan labores en Holcim Colombia.</p></div></div>
         <div class="lcard a rv left" style="--d:2"><div class="lic" data-foto="cvpc(D16)"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 16 0v6H4z"/><path d="M12 12v6M8 18l4-6 4 6"/></svg></div><div><h3>C-VPC de Controles Críticos</h3><div class="en">Critical Visible Personal Commitment · C-V.P.C</div><p>Abordaje a trabajadores en labores relacionadas con los Controles Críticos.</p></div></div>
         <div class="lcard b rv right" style="--d:3"><div class="lic" data-foto="hazid(D16)"><svg viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 9v5M12 17h0"/></svg></div><div><h3>Identificación de peligros</h3><div class="en">Hazard Identification · HAZ-ID</div><p>Condición insegura presente en las operaciones de Holcim Colombia.</p></div></div>
+      </div>
+    </div>
+  </section>
+<!-- HOJA DE RUTA HACIA LA AMBICIÓN "CERO" (solo en la inducción). Iconos en imagenes-induccion/cero-* -->
+<section class="slide light" data-mod="2">
+    <div class="wrap">
+      <div class="eyebrow rv up">Planeación estratégica H&amp;S</div>
+      <h2 class="rv up" style="--d:1">Hoja de ruta hacia la ambición “Cero”</h2>
+      <div class="hr">
+        <div class="hr-card hr-navy rv up" style="--d:3"><div class="hr-ico" data-foto="imagenes-induccion/cero-compromiso" data-alt=""></div><div class="hr-linea"></div><div class="hr-cuerpo"><h3>Compromiso</h3><p>Empoderar e involucrar a los trabajadores para impulsar tiempo de calidad en campo.</p></div></div>
+        <div class="hr-card hr-cian rv up" style="--d:4"><div class="hr-ico" data-foto="imagenes-induccion/cero-mejora" data-alt=""></div><div class="hr-linea"></div><div class="hr-cuerpo"><h3>Mejora continua</h3><p>Lograr la excelencia en HSE mediante la implementación de acciones priorizadas.</p></div></div>
+        <div class="hr-card hr-navy rv up" style="--d:5"><div class="hr-ico" data-foto="imagenes-induccion/cero-bienestar" data-alt=""></div><div class="hr-linea"></div><div class="hr-cuerpo"><h3>Bienestar</h3><p>Acciones que cambian comportamientos y promueven el bienestar.</p></div></div>
+        <div class="hr-card hr-cian rv up" style="--d:6"><div class="hr-ico" data-foto="imagenes-induccion/cero-vial" data-alt=""></div><div class="hr-linea"></div><div class="hr-cuerpo"><h3>Seguridad vial</h3><p>Superioridad en seguridad vial.</p></div></div>
+        <div class="hr-card hr-navy rv up" style="--d:7"><div class="hr-ico" data-foto="imagenes-induccion/cero-controles" data-alt=""></div><div class="hr-linea"></div><div class="hr-cuerpo"><h3>Programa de Controles Críticos</h3><p>Eliminar fatalidades y lesiones graves.</p></div></div>
       </div>
     </div>
   </section>
@@ -7847,7 +7917,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-10-d";
+var VERSION_CURSO = "ind-2026-12-10-e";
 var PIN_ADMIN = "2026";
 /* ====== EXAMEN FINAL ======
    PREGUNTAS_EXAMEN: cuántas preguntas tiene el examen EN TOTAL. Las

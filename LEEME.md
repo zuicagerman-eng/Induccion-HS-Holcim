@@ -231,6 +231,26 @@ están recortadas de una captura de pantalla del curso anterior** y por eso se
 ven algo borrosas. Si se consiguen las originales, basta subirlas con el
 mismo nombre (PNG o JPG cuadrado, de 300 a 500 px).
 
+## Hoja de ruta hacia la ambición “Cero” (módulo 2, lámina 24)
+
+Va después de «Indicadores de liderazgo visible» (B.O.G) y antes del cierre
+del módulo 2. Como en el curso anterior: cinco recuadros, tres arriba y dos
+abajo, alternando azul oscuro y celeste, con su icono animado, el filete en
+degradado y el texto. Clases `hr-*`, bloque `INDUCCION: HOJA DE RUTA` del
+`<style>`. En celular cada recuadro va en una fila con el icono a la izquierda.
+
+| Archivo | Recuadro |
+|---|---|
+| `imagenes-induccion/cero-compromiso.gif` | Compromiso (azul oscuro) |
+| `imagenes-induccion/cero-mejora.gif` | Mejora continua (celeste) |
+| `imagenes-induccion/cero-bienestar.png` | Bienestar (azul oscuro) |
+| `imagenes-induccion/cero-vial.gif` | Seguridad vial (celeste) |
+| `imagenes-induccion/cero-controles.gif` | Programa de Controles Críticos (azul oscuro) |
+
+Los iconos se hicieron para el color de su recuadro: el camión y el engranaje
+tienen partes blancas que solo se ven sobre celeste. Si se cambia el color de
+un recuadro, hay que cambiar también su icono.
+
 ## Pendientes antes de abrirla a la gente
 
 - [ ] **La app de Capacitaciones tiene que distinguir la inducción.** Hoy asigna
