@@ -169,6 +169,24 @@ cualquier tamaño. Los trapecios llevan degradado, sombra y, el abierto, un
 filete blanco; en pantallas de 900 px o menos los lados son menos inclinados
 para que «Controles administrativos» quepa adentro.
 
+## Indicadores de liderazgo visible B.o.G (lámina 14)
+
+Va después de «Jerarquía de controles» y antes del cierre del módulo 1. Los
+cuatro indicadores del curso anterior, cada uno en su pestaña: tiempo en
+campo (T.I.F), compromiso personal visible (V.P.C), compromiso personal
+visible de controles críticos (C-V.P.C) e identificación de peligros
+(HAZ-ID). Hay que abrir las cuatro para avanzar. Usa las mismas cajas de
+«Seguridad» (clases `sg-*`) más el bloque `INDUCCION: LIDERAZGO VISIBLE B.o.G`
+del `<style>`; como en el original, las cajas azul oscuro llevan el dibujo a
+la izquierda (`sg-izq`).
+
+| Archivo | Qué es |
+|---|---|
+| `imagenes-induccion/bog-tif.png` | Supervisor en campo. |
+| `imagenes-induccion/bog-vpc.png` | Conversación sobre los EPP. |
+| `imagenes-induccion/bog-cvpc.png` | Cinturón de seguridad en la grúa. |
+| `imagenes-induccion/bog-hazid.png` | Andamio sin rodapiés. |
+
 ## Pendientes antes de abrirla a la gente
 
 - [ ] **La app de Capacitaciones tiene que distinguir la inducción.** Hoy asigna
