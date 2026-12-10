@@ -254,9 +254,30 @@ un recuadro, hay que cambiar también su icono.
 ## Actividad de entrenamiento: Planeación estratégica H&S (módulo 2, lámina 25)
 
 Portada igual a la de la lámina 15 (clases `ae-*`, mismo trabajador), al
-final del módulo 2, antes de su cierre. **Por ahora la actividad misma no
-existe:** el botón «Realizar actividad» lleva al cierre del módulo 2. Cuando
-se agregue, va justo después de esta lámina.
+final del módulo 2. El botón «Realizar actividad» lleva a la actividad
+(lámina 26).
+
+## Actividad «Planeación estratégica H&S» (módulo 2, lámina 26)
+
+Cuatro preguntas de dos respuestas con dibujo, una a la vez, dentro de un
+marco con el degradado de Holcim y el contador «1 | 4». Al elegir se marca si
+acertó y cuál era la correcta; «Siguiente pregunta» pasa a la otra y al final
+sale el puntaje con «Repetir actividad». La barrera se cumple al llegar al
+final, sin exigir 4 de 4. Clases `qz-*`, bloque `INDUCCION: CUESTIONARIO DE
+IMAGENES` del `<style>` y su bloque en el código: sirve para otras
+actividades iguales (la respuesta correcta lleva `data-ok`).
+
+| Pregunta | Respuesta correcta |
+|---|---|
+| 1 · ¿Autoridad para detener trabajos inseguros? | Verdadero |
+| 2 · Objetivo de controles en las rutas | Política de Seguridad Vial |
+| 3 · El Programa de Controles Críticos es para… | Eliminar fatalidades y lesiones graves |
+| 4 · Regla HSE de protecciones y carga suspendida | Línea de fuego |
+
+Dibujos: `imagenes-induccion/act-pe-1a.png` … `act-pe-4b.png` (a = respuesta
+de la izquierda, b = la de la derecha). A `act-pe-2b` y `act-pe-4b` se les
+recortó la esquina de abajo a la derecha: traían pintado el chulo de
+«correcta» y delataban la respuesta.
 
 ## Pendientes antes de abrirla a la gente
 
