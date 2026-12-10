@@ -159,9 +159,15 @@ pirámide invertida de cinco niveles con la flecha de «más eficaz» a «menos
 eficaz» y, al tocar un nivel o su número, su definición con el ejemplo de los
 tiburones. Hay que abrir los cinco para avanzar. Es HTML y CSS (clases `jc-*`,
 bloque `INDUCCION: JERARQUIA DE CONTROLES` del `<style>` y su bloque en el
-código); los dibujos de los tiburones son SVG dentro de la lámina. No tiene
-que ver con la «Jerarquía de controles para trabajo en alturas» del módulo 4,
-que es otro componente (`jer*`).
+código). No tiene que ver con la «Jerarquía de controles para trabajo en
+alturas» del módulo 4, que es otro componente (`jer*`).
+
+Los cinco dibujos (el nadador solo, con delfines, con el tiburón enjaulado,
+con el letrero «Peligro» y con gorro, gafas y snorkel) imitan los del curso
+anterior, pero son SVG dentro de la lámina, no imágenes: se ven nítidos a
+cualquier tamaño. Los trapecios llevan degradado, sombra y, el abierto, un
+filete blanco; en pantallas de 900 px o menos los lados son menos inclinados
+para que «Controles administrativos» quepa adentro.
 
 ## Pendientes antes de abrirla a la gente
 
