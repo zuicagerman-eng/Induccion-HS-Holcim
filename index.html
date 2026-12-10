@@ -4547,6 +4547,111 @@
     .ae-btn{margin-top:20px; padding:11px 16px 11px 20px; font-size:15.5px}
   }
 
+  /* ===== INDUCCION: ACTIVIDAD "CONCEPTOS EN ESCENA" (la de conceptos basicos) =====
+     Siete escenas (tres de izaje de cargas y cuatro de montacargas) y siete
+     etiquetas. Cada etiqueta se arrastra a su escena o, sin arrastrar, se toca
+     la etiqueta y despues la escena (asi se juega en celular y con teclado).
+     Una etiqueta puesta se devuelve tocando la escena. "Calificar" marca cada
+     escena en verde o rojo y da el puntaje; "Intentar de nuevo" devuelve solo
+     las equivocadas. La barrera se cumple al calificar la primera vez.
+       --ac-tam lado maximo de cada escena */
+  .ac{--ac-tam:150px; margin-top:12px}
+  .ac-banco{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; padding:4px 0 14px}
+  .ac-et{position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+    min-width:128px; min-height:54px; padding:7px 14px; border:2px solid transparent; border-radius:11px;
+    font:inherit; font-size:15px; font-weight:800; line-height:1.15; text-align:center; cursor:grab; touch-action:none;
+    user-select:none; -webkit-user-select:none; box-shadow:0 8px 18px -10px rgba(4,14,32,.8);
+    transition:transform .15s, box-shadow .15s, opacity .2s}
+  .ac-et small{font-size:11px; font-weight:700; letter-spacing:.3px; text-transform:uppercase; opacity:.85}
+  .ac-cian{background:var(--cyan); color:#05263f}
+  .ac-navy{background:#1d4370; color:#fff; border-color:rgba(255,255,255,.18)}
+  .ac-et:hover{transform:translateY(-2px)}
+  .ac-et:focus-visible{outline:3px solid var(--green); outline-offset:2px}
+  .ac-et.sel{transform:translateY(-3px) scale(1.04); box-shadow:0 0 0 3px var(--green), 0 12px 22px -10px rgba(4,14,32,.9)}
+  .ac-et.usada{opacity:.22; pointer-events:none; box-shadow:none}
+  .ac-et.arrastrando{opacity:.35}
+  .ac-fantasma{position:fixed; z-index:200; pointer-events:none; margin:0; transform:translate(-50%,-50%) rotate(-3deg);
+    box-shadow:0 18px 30px -10px rgba(0,0,0,.6); cursor:grabbing}
+  .ac-escenas{display:grid; grid-template-columns:minmax(0,3fr) minmax(0,4fr); gap:22px}
+  .ac-gtit{display:block; margin-bottom:8px; font-size:12.5px; font-weight:800; letter-spacing:1.6px; text-transform:uppercase; color:#9fdcf2}
+  .slide.light .ac-gtit{color:var(--blue)}
+  .ac-fila{display:grid; grid-template-columns:repeat(var(--n),minmax(0,1fr)); gap:12px}
+  .ac-esc{display:flex; flex-direction:column; align-items:center; gap:8px; min-width:0}
+  .ac-img{width:min(100%, var(--ac-tam)); aspect-ratio:1; overflow:hidden; border:3px solid var(--borde, var(--cyan)); border-radius:6px;
+    background:#fff; box-shadow:0 10px 22px -12px rgba(4,14,32,.8)}
+  .ac-img img{display:block; width:100%; height:100%; object-fit:cover}
+  .ac-grupo.mc .ac-img{--borde:#3d6ea8}
+  .ac-slot{position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+    width:min(100%, calc(var(--ac-tam) + 10px)); min-height:54px; padding:6px 8px; border:2px dashed rgba(255,255,255,.45);
+    border-radius:11px; background:rgba(255,255,255,.05); color:#c9d6e8; font:inherit; font-size:13px; font-weight:700;
+    line-height:1.15; cursor:pointer; transition:border-color .15s, background .15s, box-shadow .15s}
+  .slide.light .ac-slot{border-color:rgba(11,37,69,.35); background:rgba(11,37,69,.03); color:var(--muted)}
+  .ac-slot:focus-visible{outline:3px solid var(--green); outline-offset:2px}
+  .ac.eligiendo .ac-slot:not(.lleno){border-color:var(--green); background:rgba(151,209,59,.1)}
+  .ac-slot.sobre{border-style:solid; border-color:var(--green); background:rgba(151,209,59,.22); box-shadow:0 0 0 3px rgba(151,209,59,.3)}
+  .ac-slot.lleno{border-style:solid; font-size:14.5px; font-weight:800}
+  .ac-slot.lleno small{font-size:11px; font-weight:700; letter-spacing:.2px; text-transform:uppercase; opacity:.85}
+  .ac-slot.lleno.ac-cian{background:var(--cyan); border-color:var(--cyan); color:#05263f}
+  .ac-slot.lleno.ac-navy{background:#1d4370; border-color:rgba(255,255,255,.25); color:#fff}
+  .ac-slot.bien,.ac-slot.mal{box-shadow:0 0 0 3px var(--marca)}
+  .ac-slot.bien{--marca:var(--ok)}
+  .ac-slot.mal{--marca:var(--danger)}
+  .ac-slot.bien::after,.ac-slot.mal::after{position:absolute; top:-9px; right:-9px; display:grid; place-items:center; width:22px; height:22px;
+    border-radius:50%; background:var(--marca); color:#fff; font-size:12px; font-weight:900; box-shadow:0 2px 6px rgba(0,0,0,.35)}
+  .ac-slot.bien::after{content:"✓"}
+  .ac-slot.mal::after{content:"✕"}
+  .ac.calificada .ac-slot,.ac.calificada .ac-et{cursor:default}
+  .ac-pie{display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:12px 16px; margin-top:16px}
+  .ac-btn{padding:11px 30px; border:0; border-radius:999px; font:inherit; font-size:16px; font-weight:800; cursor:pointer;
+    background:var(--grad); color:#05263f; box-shadow:0 12px 24px -12px rgba(27,180,228,.9); transition:transform .15s, filter .15s}
+  .ac-btn:hover{transform:translateY(-2px); filter:brightness(1.05)}
+  .ac-btn:focus-visible{outline:3px solid #fff; outline-offset:3px}
+  .slide.light .ac-btn:focus-visible{outline-color:var(--ink)}
+  .ac-btn.ac-otra{background:#fff; color:var(--ink)}
+  .ac-res{flex-basis:100%; min-height:1.5em; text-align:center; font-size:16px; font-weight:700}
+  .ac-res b{font-size:1.15em}
+  .ac-res.todo{color:var(--green)}
+  .slide.light .ac-res.todo{color:#2f8a3a}
+  @media(prefers-reduced-motion:reduce){.ac-et,.ac-btn,.ac-slot{transition:none}}
+  @media(max-height:820px){
+    .ac{--ac-tam:126px; margin-top:6px}
+    .ac-banco{padding-bottom:10px}
+    .ac-et{min-height:48px; padding:5px 12px; font-size:14px}
+    .ac-slot{min-height:48px}
+    .ac-pie{margin-top:12px}
+  }
+  .slide.apretado .ac{--ac-tam:108px}
+  .slide.apretado .ac-banco{gap:8px; padding-bottom:8px}
+  .slide.apretado .ac-et{min-width:112px; min-height:44px; padding:4px 10px; font-size:13.5px}
+  .slide.apretado .ac-slot{min-height:44px; font-size:12.5px}
+  .slide.apretado .ac-slot.lleno{font-size:13.5px}
+  .slide.apretado .ac-gtit{margin-bottom:5px}
+  .slide.apretado .ac-pie{margin-top:8px}
+  .slide.apretado .ac-btn{padding:9px 26px; font-size:15px}
+  .slide.muy-apretado .ac,.slide.ultra .ac{--ac-tam:94px}
+  /* Tableta: un grupo debajo del otro. */
+  @media(max-width:1000px){
+    .ac{--ac-tam:150px}
+    .ac-escenas{grid-template-columns:minmax(0,1fr); gap:16px}
+    .ac-grupo.iz .ac-fila{grid-template-columns:repeat(4,minmax(0,1fr))}
+  }
+  /* Celular: escenas de dos en dos y las etiquetas fijas arriba mientras se
+     baja por las escenas, para tocar etiqueta y escena sin ir y venir. */
+  @media(max-width:640px){
+    .ac{--ac-tam:150px}
+    /* Una sola franja que se desliza de lado: de dos en dos ocupaban cuatro
+       renglones fijos y tapaban media pantalla. Las ya puestas salen de la
+       franja para que quede corta. */
+    .ac-banco{position:sticky; top:0; z-index:3; flex-wrap:nowrap; justify-content:flex-start; gap:8px; margin:0 -16px;
+      padding:8px 16px 10px; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:thin; background:var(--navy);
+      box-shadow:0 10px 14px -12px rgba(0,0,0,.7)}
+    .slide.light .ac-banco{background:var(--light)}
+    .ac-et{flex:none; min-width:116px; min-height:46px; padding:4px 10px; font-size:13.5px; touch-action:pan-x}
+    .ac-et.usada{display:none}
+    .ac-grupo .ac-fila,.ac-grupo.iz .ac-fila{grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 12px}
+    .ac-slot.lleno{font-size:13.5px}
+  }
+
   /* ===== INDUCCION: EL CASO (lamina 9, condicion + acto = incidente) =====
      La tira de cuatro cuadros del curso anterior y, debajo, la formula en
      letra de verdad: en la imagen original venia pintada y en celular quedaba
@@ -5435,6 +5540,44 @@
           <button type="button" class="ae-btn" onclick="next()">Realizar actividad <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3.2c.9 0 1.6.7 1.6 1.6v6.1l.5-.1c.8-.1 1.5.4 1.7 1.1l.1.4.3-.1c.8-.2 1.6.3 1.8 1.1l.1.3.3-.1c.9-.1 1.7.5 1.8 1.4l.4 3.1c.2 1.6-.3 3.2-1.4 4.4l-.6.6H10l-3.6-4.6c-.5-.7-.4-1.7.3-2.2.6-.5 1.5-.4 2 .2l.7.8V4.8c0-.9.6-1.6 1.5-1.6z"/></svg></button>
         </div>
         <div class="ae-fig" data-foto="imagenes-induccion/actividad-trabajador" data-alt=""></div>
+      </div>
+    </div>
+  </section>
+  <!-- ACTIVIDAD: CONCEPTOS EN ESCENA (la abre "Realizar actividad" de la lámina anterior).
+       Escenas en imagenes-induccion/act-cb-escena1..7.png -->
+  <section class="slide dark">
+    <div class="wrap">
+      <div class="eyebrow rv up">Actividad de entrenamiento / Conceptos básicos</div>
+      <h2 class="rv up" style="--d:1">¿Qué concepto muestra cada escena?</h2>
+      <p class="lead rv up" style="--d:2">Arrastra cada etiqueta a la escena que le corresponde (o tócala y luego toca la escena). Al terminar, presiona <b>«Calificar»</b> para conocer tu puntuación.</p>
+      <div class="ac rv up" id="actCB" style="--d:3">
+        <div class="ac-banco" role="group" aria-label="Etiquetas">
+          <button type="button" class="ac-et ac-cian" data-k="iz-peligro" aria-pressed="false"><b>Peligro</b><small>Izaje de cargas</small></button>
+          <button type="button" class="ac-et ac-cian" data-k="iz-riesgo" aria-pressed="false"><b>Riesgo</b><small>Izaje de cargas</small></button>
+          <button type="button" class="ac-et ac-cian" data-k="iz-accidente" aria-pressed="false"><b>Accidente</b><small>Izaje de cargas</small></button>
+          <button type="button" class="ac-et ac-navy" data-k="mc-accidente" aria-pressed="false"><b>Accidente</b><small>Montacargas</small></button>
+          <button type="button" class="ac-et ac-navy" data-k="mc-condicion" aria-pressed="false"><b>Condición insegura</b><small>Montacargas</small></button>
+          <button type="button" class="ac-et ac-navy" data-k="mc-acto" aria-pressed="false"><b>Acto inseguro</b><small>Montacargas</small></button>
+          <button type="button" class="ac-et ac-navy" data-k="mc-incidente" aria-pressed="false"><b>Incidente</b><small>Montacargas</small></button>
+        </div>
+        <div class="ac-escenas">
+          <div class="ac-grupo iz"><span class="ac-gtit">Izaje de cargas</span><div class="ac-fila" style="--n:3">
+            <div class="ac-esc" data-k="iz-accidente"><div class="ac-img" data-foto="imagenes-induccion/act-cb-escena1" data-alt="Una carga izada golpea a un trabajador."></div><button type="button" class="ac-slot" aria-label="Escena 1: sin etiqueta">Suelta aquí</button></div>
+            <div class="ac-esc" data-k="iz-riesgo"><div class="ac-img" data-foto="imagenes-induccion/act-cb-escena2" data-alt="Una carga suspendida se mueve sobre el área de trabajo mientras hay trabajadores cerca."></div><button type="button" class="ac-slot" aria-label="Escena 2: sin etiqueta">Suelta aquí</button></div>
+            <div class="ac-esc" data-k="iz-peligro"><div class="ac-img" data-foto="imagenes-induccion/act-cb-escena3" data-alt="Una caja izada con eslingas; un círculo rojo marca el punto de amarre."></div><button type="button" class="ac-slot" aria-label="Escena 3: sin etiqueta">Suelta aquí</button></div>
+          </div></div>
+          <div class="ac-grupo mc"><span class="ac-gtit">Montacargas</span><div class="ac-fila" style="--n:4">
+            <div class="ac-esc" data-k="mc-acto"><div class="ac-img" data-foto="imagenes-induccion/act-cb-escena4" data-alt="Dos trabajadores conversan junto a un montacargas que lleva la carga en alto."></div><button type="button" class="ac-slot" aria-label="Escena 4: sin etiqueta">Suelta aquí</button></div>
+            <div class="ac-esc" data-k="mc-condicion"><div class="ac-img" data-foto="imagenes-induccion/act-cb-escena5" data-alt="La carga del montacargas está mal acomodada y un aviso de peligro la señala."></div><button type="button" class="ac-slot" aria-label="Escena 5: sin etiqueta">Suelta aquí</button></div>
+            <div class="ac-esc" data-k="mc-incidente"><div class="ac-img" data-foto="imagenes-induccion/act-cb-escena6" data-alt="La carga cae del montacargas cerca de un trabajador, sin golpearlo."></div><button type="button" class="ac-slot" aria-label="Escena 6: sin etiqueta">Suelta aquí</button></div>
+            <div class="ac-esc" data-k="mc-accidente"><div class="ac-img" data-foto="imagenes-induccion/act-cb-escena7" data-alt="La carga cae del montacargas sobre un trabajador."></div><button type="button" class="ac-slot" aria-label="Escena 7: sin etiqueta">Suelta aquí</button></div>
+          </div></div>
+        </div>
+        <div class="ac-pie">
+          <button type="button" class="ac-btn ac-calificar">Calificar</button>
+          <button type="button" class="ac-btn ac-otra" hidden>Intentar de nuevo</button>
+          <p class="ac-res" aria-live="polite"></p>
+        </div>
       </div>
     </div>
   </section>
@@ -7704,7 +7847,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-10-c";
+var VERSION_CURSO = "ind-2026-12-10-d";
 var PIN_ADMIN = "2026";
 /* ====== EXAMEN FINAL ======
    PREGUNTAS_EXAMEN: cuántas preguntas tiene el examen EN TOTAL. Las
@@ -9151,6 +9294,144 @@ function cierraAuto(s){
   /* Lo llama rearmar() al volver a la lamina hacia atras. */
   caja.classList.add('rearmable');
   caja.__rearmar = function(){ niveles.forEach(function(n){ n.classList.remove('visto'); }); ver(-1); };
+})();
+/* ====== INDUCCION: ACTIVIDAD "CONCEPTOS EN ESCENA" ======
+   Arrastrar con el dedo o el raton (eventos de puntero: el arrastre nativo
+   del navegador no funciona en pantallas tactiles) o tocar la etiqueta y
+   luego la escena. Ver el bloque del mismo nombre en el <style>. */
+(function(){
+  var caja = document.getElementById('actCB'); if(!caja) return;
+  var ets = Array.prototype.slice.call(caja.querySelectorAll('.ac-et'));
+  var escs = Array.prototype.slice.call(caja.querySelectorAll('.ac-esc'));
+  var slots = escs.map(function(e){ return e.querySelector('.ac-slot'); });
+  var btnCal = caja.querySelector('.ac-calificar'), btnOtra = caja.querySelector('.ac-otra'), res = caja.querySelector('.ac-res');
+  var puesto = {};            // indice de escena -> etiqueta (elemento)
+  var sel = null, calificada = false, fijas = {};
+  btnCal.classList.add('req');
+
+  function etDe(k){ for(var i=0;i<ets.length;i++) if(ets[i].getAttribute('data-k')===k) return ets[i]; }
+  function seleccionar(et){
+    if(sel) { sel.classList.remove('sel'); sel.setAttribute('aria-pressed','false'); }
+    sel = (et && et !== sel) ? et : null;
+    if(sel){ sel.classList.add('sel'); sel.setAttribute('aria-pressed','true'); }
+    caja.classList.toggle('eligiendo', !!sel);
+  }
+  function pintarSlot(i){
+    var sl = slots[i], et = puesto[i];
+    sl.classList.remove('lleno','ac-cian','ac-navy','bien','mal');
+    if(et){
+      sl.classList.add('lleno', et.classList.contains('ac-cian') ? 'ac-cian' : 'ac-navy');
+      sl.innerHTML = et.innerHTML;
+      sl.setAttribute('aria-label', 'Escena '+(i+1)+': '+et.textContent.replace(/\s+/g,' ').trim()+'. Toca para devolver la etiqueta.');
+    } else {
+      sl.textContent = 'Suelta aquí';
+      sl.setAttribute('aria-label', 'Escena '+(i+1)+': sin etiqueta');
+    }
+  }
+  function quitar(i){ var et = puesto[i]; if(!et) return; et.classList.remove('usada'); delete puesto[i]; pintarSlot(i); }
+  function poner(et, i){
+    if(calificada || fijas[i]) return;
+    for(var j in puesto){ if(puesto[j] === et) quitar(+j); }   // si ya estaba en otra escena
+    quitar(i);                                               // la que habia vuelve al banco
+    puesto[i] = et; et.classList.add('usada'); pintarSlot(i);
+    seleccionar(null);
+    res.textContent = ''; res.classList.remove('todo');
+  }
+
+  /* Tocar sin arrastrar: elegir la etiqueta. Arrastrar: soltarla en una escena. */
+  var arr = null, recienArrastre = false;
+  ets.forEach(function(et){
+    et.addEventListener('click', function(){
+      if(recienArrastre){ recienArrastre = false; return; }
+      if(calificada || et.classList.contains('usada')) return;
+      seleccionar(et);
+    });
+    et.addEventListener('pointerdown', function(e){
+      if(calificada || et.classList.contains('usada') || (e.pointerType==='mouse' && e.button!==0)) return;
+      arr = { et:et, x:e.clientX, y:e.clientY, id:e.pointerId, fant:null };
+      try{ et.setPointerCapture(e.pointerId); }catch(_){}
+    });
+    et.addEventListener('pointermove', function(e){
+      if(!arr || arr.et!==et || e.pointerId!==arr.id) return;
+      if(!arr.fant){
+        if(Math.abs(e.clientX-arr.x)+Math.abs(e.clientY-arr.y) < 7) return;
+        arr.fant = et.cloneNode(true); arr.fant.classList.add('ac-fantasma'); arr.fant.classList.remove('sel');
+        arr.fant.style.width = et.offsetWidth+'px'; document.body.appendChild(arr.fant);
+        et.classList.add('arrastrando'); seleccionar(null);
+      }
+      arr.fant.style.left = e.clientX+'px'; arr.fant.style.top = e.clientY+'px';
+      var sobre = slotEn(e.clientX, e.clientY);
+      slots.forEach(function(s){ s.classList.toggle('sobre', s===sobre); });
+    });
+    function fin(e){
+      if(!arr || arr.et!==et) return;
+      if(arr.fant){
+        var sl = slotEn(e.clientX, e.clientY);
+        arr.fant.remove(); et.classList.remove('arrastrando');
+        slots.forEach(function(s){ s.classList.remove('sobre'); });
+        if(sl && e.type==='pointerup') poner(et, slots.indexOf(sl));
+        recienArrastre = true; setTimeout(function(){ recienArrastre = false; }, 60);
+      }
+      arr = null;
+    }
+    et.addEventListener('pointerup', fin);
+    et.addEventListener('pointercancel', fin);
+  });
+  function slotEn(x, y){
+    var el = document.elementFromPoint(x, y);
+    var esc = el && el.closest && el.closest('#actCB .ac-esc');
+    return esc ? esc.querySelector('.ac-slot') : null;
+  }
+
+  slots.forEach(function(sl, i){
+    sl.addEventListener('click', function(){
+      if(calificada) return;
+      if(sel) poner(sel, i);
+      else if(puesto[i] && !fijas[i]){ var et = puesto[i]; quitar(i); et.focus(); }
+    });
+  });
+
+  btnCal.addEventListener('click', function(){
+    if(calificada) return;
+    var faltan = escs.length - Object.keys(puesto).length;
+    if(faltan > 0){
+      res.classList.remove('todo');
+      res.textContent = faltan === 1 ? 'Te falta 1 escena por etiquetar.' : 'Te faltan '+faltan+' escenas por etiquetar.';
+      return;
+    }
+    var bien = 0;
+    escs.forEach(function(esc, i){
+      var ok = puesto[i].getAttribute('data-k') === esc.getAttribute('data-k');
+      if(ok){ bien++; fijas[i] = true; }
+      slots[i].classList.add(ok ? 'bien' : 'mal');
+      slots[i].setAttribute('aria-label', slots[i].getAttribute('aria-label').replace(/ Toca para devolver la etiqueta\.$/, '')+(ok?' (correcta)':' (incorrecta)'));
+    });
+    calificada = true; caja.classList.add('calificada'); seleccionar(null);
+    var total = escs.length;
+    if(bien === total){
+      res.classList.add('todo');
+      res.innerHTML = '<b>¡Excelente! '+bien+' de '+total+'.</b> Identificaste todas las escenas.';
+      btnCal.hidden = true;
+    } else {
+      res.classList.remove('todo');
+      res.innerHTML = 'Obtuviste <b>'+bien+' de '+total+'</b>. Las marcadas en rojo no corresponden: inténtalo de nuevo.';
+      btnCal.hidden = true; btnOtra.hidden = false;
+    }
+    markDone(btnCal);
+  });
+  btnOtra.addEventListener('click', function(){
+    escs.forEach(function(e, i){ if(!fijas[i]) quitar(i); else slots[i].classList.remove('bien'); });
+    calificada = false; caja.classList.remove('calificada');
+    btnOtra.hidden = true; btnCal.hidden = false; res.textContent = '';
+    var primera = ets.filter(function(et){ return !et.classList.contains('usada'); })[0]; if(primera) primera.focus();
+  });
+
+  caja.classList.add('rearmable');
+  caja.__rearmar = function(){
+    fijas = {}; calificada = false; caja.classList.remove('calificada');
+    escs.forEach(function(e, i){ quitar(i); });
+    seleccionar(null); btnOtra.hidden = true; btnCal.hidden = false; res.textContent = ''; res.classList.remove('todo');
+  };
 })();
 /* ====== CARRUSEL DE EJEMPLOS (excavaciones) ======
    Los tres ejemplos se recorren con las flechas o con los puntos. Cada punto

@@ -198,8 +198,38 @@ portadas de las demás actividades cambiando solo el tema.
 
 El título de la lámina lleva «Actividad de entrenamiento:» oculto delante
 (clase `sr-only`): el avance se guarda por título y, sin eso, chocaría con la
-lámina 7, que también se llama «Conceptos básicos». **Por ahora la actividad
-misma no existe:** el botón lleva al cierre del módulo 1.
+lámina 7, que también se llama «Conceptos básicos». El botón lleva a la
+actividad (lámina 16).
+
+## Actividad «¿Qué concepto muestra cada escena?» (lámina 16)
+
+Siete escenas (tres de izaje de cargas y cuatro de montacargas) y siete
+etiquetas. Cada etiqueta se arrastra a su escena con el dedo o el ratón o,
+sin arrastrar, se toca la etiqueta y luego la escena (así también funciona
+con teclado). Una etiqueta puesta se devuelve tocando la escena. «Calificar»
+marca cada escena en verde o rojo y da el puntaje; «Intentar de nuevo»
+devuelve solo las equivocadas. La barrera se cumple al calificar la primera
+vez, sin exigir 7 de 7. En celular las etiquetas van en una franja fija
+arriba que se desliza de lado. Clases `ac-*`, bloque `INDUCCION: ACTIVIDAD
+"CONCEPTOS EN ESCENA"` del `<style>` y su bloque en el código.
+
+Las respuestas están en el HTML: cada escena lleva en `data-k` la etiqueta
+que le corresponde.
+
+| Escena | Respuesta |
+|---|---|
+| 1 · La carga golpea al trabajador | Accidente (izaje) |
+| 2 · Carga suspendida con gente alrededor | Riesgo (izaje) |
+| 3 · El amarre de la eslinga, marcado en rojo | Peligro (izaje) |
+| 4 · Dos trabajadores conversando junto al montacargas | Acto inseguro |
+| 5 · Carga mal acomodada con aviso de peligro | Condición insegura |
+| 6 · La carga cae cerca del trabajador | Incidente |
+| 7 · La carga cae sobre el trabajador | Accidente (montacargas) |
+
+**Las escenas (`imagenes-induccion/act-cb-escena1.png` … `escena7.png`)
+están recortadas de una captura de pantalla del curso anterior** y por eso se
+ven algo borrosas. Si se consiguen las originales, basta subirlas con el
+mismo nombre (PNG o JPG cuadrado, de 300 a 500 px).
 
 ## Pendientes antes de abrirla a la gente
 
