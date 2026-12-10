@@ -187,6 +187,20 @@ la izquierda (`sg-izq`).
 | `imagenes-induccion/bog-cvpc.png` | Cinturón de seguridad en la grúa. |
 | `imagenes-induccion/bog-hazid.png` | Andamio sin rodapiés. |
 
+## Actividad de entrenamiento: Conceptos básicos (lámina 15)
+
+Portada de la actividad, como en el curso anterior: la pestaña «Actividad de
+entrenamiento», el tema en letra grande, la invitación, el botón «Realizar
+actividad» (hace lo mismo que «Siguiente») y el trabajador
+(`imagenes-induccion/actividad-trabajador.png`) a la derecha. Clases `ae-*`,
+bloque `INDUCCION: ACTIVIDAD DE ENTRENAMIENTO` del `<style>`: sirve para las
+portadas de las demás actividades cambiando solo el tema.
+
+El título de la lámina lleva «Actividad de entrenamiento:» oculto delante
+(clase `sr-only`): el avance se guarda por título y, sin eso, chocaría con la
+lámina 7, que también se llama «Conceptos básicos». **Por ahora la actividad
+misma no existe:** el botón lleva al cierre del módulo 1.
+
 ## Pendientes antes de abrirla a la gente
 
 - [ ] **La app de Capacitaciones tiene que distinguir la inducción.** Hoy asigna

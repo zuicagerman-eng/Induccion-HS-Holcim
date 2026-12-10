@@ -4485,6 +4485,68 @@
     .sg-izq .sg-caja{padding:18px 16px calc(var(--sg-solapa) + 16px)}
   }
 
+  /* ===== INDUCCION: ACTIVIDAD DE ENTRENAMIENTO (portada de cada actividad) =====
+     Como en el curso anterior: una tarjeta con la pestana "Actividad de
+     entrenamiento", el tema en letra grande con el degradado de Holcim, la
+     invitacion, el boton "Realizar actividad" (hace lo mismo que Siguiente) y
+     el trabajador a la derecha. El h2 lleva "Actividad de entrenamiento:"
+     oculto delante del tema: asi el titulo no se repite con el de la lamina
+     del tema (el avance se guarda por titulo) y el lector de pantalla lo dice.
+       --ae-alto alto de la tarjeta   --ae-fig alto del trabajador */
+  .ae{--ae-alto:440px; --ae-fig:390px; position:relative; overflow:hidden; display:grid;
+    grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:24px; min-height:var(--ae-alto);
+    padding:64px 64px 0; border:1px solid rgba(11,37,69,.08); border-radius:18px;
+    background:linear-gradient(135deg,#f7f9fc 0%,#e8eef5 100%); box-shadow:0 22px 46px -30px rgba(4,14,32,.6)}
+  .ae::before,.ae::after{content:""; position:absolute; border-radius:50%; pointer-events:none}
+  .ae::before{right:-70px; top:-90px; width:440px; height:440px; border:70px solid rgba(27,180,228,.09)}
+  .ae::after{right:150px; bottom:-170px; width:330px; height:330px; border:60px solid rgba(151,209,59,.12)}
+  .slide.dark .ae{border-color:rgba(255,255,255,.12); background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.02))}
+  .ae-tag{position:absolute; z-index:1; top:0; left:0; padding:10px 26px; border-radius:17px 0 16px 0;
+    background:#1d4370; color:#fff; font-size:16px; font-weight:800; letter-spacing:.2px}
+  .slide.dark .ae-tag{background:var(--cyan); color:#05263f}
+  .ae-txt{position:relative; z-index:1; align-self:center; padding-bottom:56px}
+  .ae-tit{display:inline-block; font-size:clamp(30px,3.8vw,46px); background:var(--grad);
+    -webkit-background-clip:text; background-clip:text; color:transparent}
+  .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap}
+  .ae-txt p{margin-top:14px; max-width:46ch; font-size:18px; line-height:1.6}
+  .ae-btn{display:inline-flex; align-items:center; gap:10px; margin-top:30px; padding:13px 24px 13px 28px; border:0;
+    border-radius:999px; background:var(--cyan); color:#fff; font:inherit; font-size:17px; font-weight:800; cursor:pointer;
+    box-shadow:0 12px 24px -12px rgba(27,180,228,.95); transition:transform .2s, box-shadow .2s, filter .2s}
+  .ae-btn:hover{transform:translateY(-2px); filter:brightness(1.05); box-shadow:0 16px 28px -12px rgba(27,180,228,1)}
+  .ae-btn:focus-visible{outline:3px solid var(--ink); outline-offset:3px}
+  .slide.dark .ae-btn:focus-visible{outline-color:#fff}
+  .ae-btn svg{width:26px; height:26px; fill:#fff; stroke:#0b6f99; stroke-width:1.2; stroke-linejoin:round;
+    animation:aeToque 1.6s ease-in-out infinite}
+  @keyframes aeToque{0%,100%{translate:0 0} 50%{translate:0 -3px}}
+  @media(prefers-reduced-motion:reduce){.ae-btn svg{animation:none} .ae-btn{transition:none}}
+  .ae-fig{position:relative; z-index:1; align-self:end; justify-self:end; margin-right:30px}
+  .ae-fig img{display:block; width:auto; height:var(--ae-fig); filter:drop-shadow(0 14px 16px rgba(4,14,32,.28))}
+  @media(max-height:820px){.ae{--ae-alto:390px; --ae-fig:340px; padding-top:58px}}
+  .slide.apretado .ae{--ae-alto:340px; --ae-fig:300px; padding:54px 48px 0}
+  .slide.apretado .ae-txt{padding-bottom:40px}
+  .slide.apretado .ae-btn{margin-top:22px}
+  .slide.muy-apretado .ae,.slide.ultra .ae{--ae-alto:300px; --ae-fig:262px}
+  @media(max-width:900px){
+    .ae{padding:60px 32px 0; gap:12px}
+    .ae-fig{margin-right:0}
+    .ae::after{right:40px}
+  }
+  /* Celular: el trabajador pequeno en la esquina de abajo, al lado del boton;
+     el texto usa todo el ancho y el boton no se parte en dos renglones. */
+  @media(max-width:640px){
+    .ae{--ae-alto:0px; --ae-fig:200px; grid-template-columns:minmax(0,1fr); gap:0; padding:56px 18px 0}
+    .ae-fig{position:absolute; right:6px; bottom:0; margin:0; z-index:0}
+    .ae-txt p{max-width:none; padding-right:84px}
+    .ae-btn{white-space:nowrap}
+    .ae::before{width:260px; height:260px; border-width:44px; right:-90px; top:-70px}
+    .ae::after{display:none}
+    .ae-tag{font-size:14.5px; padding:9px 20px}
+    .ae-txt{padding-bottom:28px}
+    .ae-tit{font-size:28px}
+    .ae-txt p{font-size:16px}
+    .ae-btn{margin-top:20px; padding:11px 16px 11px 20px; font-size:15.5px}
+  }
+
   /* ===== INDUCCION: EL CASO (lamina 9, condicion + acto = incidente) =====
      La tira de cuatro cuadros del curso anterior y, debajo, la formula en
      letra de verdad: en la imagen original venia pintada y en celular quedaba
@@ -5359,6 +5421,20 @@
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+  <!-- ACTIVIDAD DE ENTRENAMIENTO: CONCEPTOS BÁSICOS (portada; solo en la inducción) -->
+  <section class="slide light">
+    <div class="wrap">
+      <div class="ae rv up">
+        <span class="ae-tag" aria-hidden="true">Actividad de entrenamiento</span>
+        <div class="ae-txt">
+          <h2 class="ae-tit"><span class="sr-only">Actividad de entrenamiento: </span>Conceptos básicos</h2>
+          <p>Es hora de poner a prueba lo estudiado, realiza la siguiente actividad de entrenamiento.</p>
+          <button type="button" class="ae-btn" onclick="next()">Realizar actividad <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3.2c.9 0 1.6.7 1.6 1.6v6.1l.5-.1c.8-.1 1.5.4 1.7 1.1l.1.4.3-.1c.8-.2 1.6.3 1.8 1.1l.1.3.3-.1c.9-.1 1.7.5 1.8 1.4l.4 3.1c.2 1.6-.3 3.2-1.4 4.4l-.6.6H10l-3.6-4.6c-.5-.7-.4-1.7.3-2.2.6-.5 1.5-.4 2 .2l.7.8V4.8c0-.9.6-1.6 1.5-1.6z"/></svg></button>
+        </div>
+        <div class="ae-fig" data-foto="imagenes-induccion/actividad-trabajador" data-alt=""></div>
       </div>
     </div>
   </section>
@@ -7628,7 +7704,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-10-b";
+var VERSION_CURSO = "ind-2026-12-10-c";
 var PIN_ADMIN = "2026";
 /* ====== EXAMEN FINAL ======
    PREGUNTAS_EXAMEN: cuántas preguntas tiene el examen EN TOTAL. Las
