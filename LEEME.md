@@ -82,6 +82,13 @@ sitios:
 Las pantallas que más ganaron son las de portátil con Windows al 125-150 %
 (ventana de unos 1269×607 o 1349×625).
 
+**Después (15-dic-2026):** en celular, lo que entra de lado (`.rv.left`,
+`.rv.right`) se quedaba 22 px más abajo de su sitio, porque la regla del
+celular le ganaba a `.rv.in`. Se corrigió junto a esa regla (al principio del
+`<style>`); se nota en «¿Qué hacer en caso de emergencia?», «Indicadores de
+liderazgo visible» y «COPASST / Vigía SST». La reinducción tiene el mismo
+detalle.
+
 ## ¿Quiénes somos? (lámina 2)
 
 Va justo después de la portada y solo existe en la inducción. El organigrama
@@ -318,12 +325,42 @@ invitación en letra grande y, al lado, la foto con el marco en degradado
 
 - La foto es `imagenes-induccion/requisitos-legales.jpg` (el camión ECOPact).
   Para cambiarla basta subir otra con el mismo nombre, sin tocar el código.
-- Las tres láminas del tema (36, 37 y 38) llevan el mismo rótulo, «Control
+- Las cuatro láminas del tema (36 a 39) llevan el mismo rótulo, «Control
   operacional · Requisitos legales H&S». Así el distintivo «Nuevo» sale solo
   en la 36, donde empieza el tema, y el modo automático lee el rótulo una sola
   vez.
 
-## Descanso de 15 minutos (lámina 54)
+## Jerarquía legal: la pirámide de Kelsen (lámina 37)
+
+Va después de «Requisitos legales H&S» y solo existe en la inducción (clases
+`jl-*`, bloque `INDUCCION: JERARQUIA LEGAL` del `<style>`). Arriba, el
+recuadro cian con el icono de la hoja con el mazo en un círculo gris; debajo,
+la pirámide de Kelsen, de la norma de mayor rango a la de menor rango:
+
+| Nivel | Al lado |
+|---|---|
+| CP (Constitución Política) | Corte Constitucional |
+| Ley | Congreso de la República |
+| Decreto | Presidente de la República |
+| Resolución | Ministerios |
+| Ordenanza | — |
+
+- En el curso anterior la pirámide era un GIF que se arma nivel por nivel.
+  El GIF no llegó (la imagen enviada solo traía el primer cuadro, en blanco),
+  así que la pirámide está dibujada con la página y se arma igual: baja nivel
+  por nivel y después aparece el rótulo de cada uno. Así la letra se ve
+  nítida, sirve en los dos temas y el modo automático la lee («Constitución
+  Política. Corte Constitucional», «Ley. Congreso de la República»…).
+- La captura del original solo deja ver hasta «Ordenanza», sin su rótulo, y
+  asoma el borde de un nivel más abajo. Falta el GIF completo (o los nombres)
+  para terminarla.
+- Para agregar un nivel: otro `<li class="jl-niv">` en `.jl-pir`, y en el
+  `<style>` su color (`--c`) y su recorte (`--a`, `--b`), que salen del
+  triángulo completo y cambian para todos los niveles (el comentario del
+  bloque explica cómo se calculan).
+- En celular los rótulos pasan todos a la derecha de la pirámide, donde caben.
+
+## Descanso de 15 minutos (lámina 55)
 
 A la mitad de la inducción, entre «Cuatro comportamientos clave» (HSE-006) y
 «Identificación de peligros» (HSE-101), hay una lámina de descanso con cuenta
@@ -392,7 +429,7 @@ Cómo lee:
 
   Los números que dicen algo sí se leen: 1,8 metros, el 100 %, 24 horas, 5
   años, y los pasos numerados de una lista. Las normas que son contenido
-  (lámina 37, «Normas que aplican en Holcim») se dicen como se dicen:
+  (lámina 38, «Normas que aplican en Holcim») se dicen como se dicen:
   «Decreto 1072 de 2015», «ISO 45001».
 - Deletrea las siglas («E P P», «A R L») y dice «H y S». También dice
   «francos suizos», «salarios mínimos», «máximo», «versus», «metros» y

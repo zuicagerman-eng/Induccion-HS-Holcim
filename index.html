@@ -217,7 +217,10 @@
   .rv.in{opacity:1;transform:none}
   /* En celular la entrada lateral empuja el contenido fuera de la pantalla
      mientras dura la animación; ahí entra desde abajo. */
-  @media(max-width:720px){.rv.left,.rv.right{transform:translateY(22px)}}
+  @media(max-width:720px){.rv.left,.rv.right{transform:translateY(22px)}
+    /* INDUCCION: sin esto la regla de arriba le ganaba a .rv.in (mismo peso,
+       va despues) y lo que entra de lado se quedaba 22 px mas abajo. */
+    .rv.left.in,.rv.right.in{transform:none}}
   /* ===== Footer nav ===== */
   footer.nav{position:fixed;left:0;right:0;bottom:0;height:var(--footer);z-index:60;
     background:var(--navy);border-top:1px solid rgba(255,255,255,.08);
@@ -5127,6 +5130,92 @@
     .jc-vacio{padding:16px 14px; font-size:14.5px}
   }
 
+  /* ===== INDUCCION: JERARQUIA LEGAL (lamina 37, la piramide de Kelsen) =====
+     Como en el curso anterior: el recuadro cian con el icono en un circulo
+     gris a la derecha y, debajo, la piramide de Kelsen con la autoridad de
+     cada nivel a un lado. Alli era un GIF que arma la piramide nivel por
+     nivel; aqui esta dibujada (cada nivel es una franja del mismo triangulo,
+     recortada con clip-path) y se arma igual al abrir la lamina, con la letra
+     nitida, en los dos temas y leida por el modo automatico.
+       --ph alto de cada nivel; de el salen la separacion y el ancho
+       --c color del nivel   --a / --b lo que se recorta de cada lado arriba
+       y abajo (en %). Salen de un triangulo de 5 niveles con separacion de
+       0,12 niveles: si se cambia --pg hay que recalcularlos.
+     En celular los rotulos pasan todos a la derecha, donde caben. */
+  .jl-intro{position:relative; overflow:hidden; display:flex; align-items:center; gap:22px; margin-top:18px;
+    padding-left:28px; border-radius:14px; background:#04bbf1; box-shadow:var(--shadow)}
+  .slide .jl-intro p,.slide.light .jl-intro p,.slide.dark .jl-intro p{flex:1 1 0; min-width:0; padding:20px 0;
+    font-size:clamp(15px,1.2vw,17px); line-height:1.6; font-weight:700; color:#062a3d}
+  /* El circulo es mas alto que el recuadro: el recorte del recuadro le deja
+     solo el arco de la izquierda, como en el original. */
+  .jl-ico{position:relative; flex:none; align-self:stretch; width:168px; min-height:124px; display:grid; place-items:center}
+  .jl-ico::before{content:""; position:absolute; left:0; top:50%; width:250px; height:250px; border-radius:50%;
+    background:#f0f0f0; transform:translateY(-50%)}
+  .jl-ico svg{position:relative; display:block; width:94px; height:auto}
+  .jl-tit{display:table; margin:22px auto 0; padding-bottom:6px; border-bottom:2px dashed #04bbf1;
+    font-size:clamp(18px,1.55vw,22px); font-weight:800; line-height:1.2; color:#5f9e14; text-align:center}
+  .slide.dark .jl-tit{color:var(--green)}
+  .jl-pir{--ph:52px; --pg:calc(var(--ph) * .12); list-style:none; display:flex; flex-direction:column; gap:var(--pg);
+    width:calc(var(--ph) * 6.7); margin:20px auto 0; padding:0}
+  .jl-niv{position:relative; height:var(--ph)}
+  .jl-niv:nth-child(1){--c:#f2341e; --a:50%;     --b:40.876%}
+  .jl-niv:nth-child(2){--c:#fa7518; --a:39.781%; --b:30.657%}
+  .jl-niv:nth-child(3){--c:#ffcb00; --a:29.562%; --b:20.438%}
+  .jl-niv:nth-child(4){--c:#93b428; --a:19.343%; --b:10.219%}
+  .jl-niv:nth-child(5){--c:#00845f; --a:9.124%;  --b:0%}
+  /* El trapecio se pinta en ::before (con su recorte) para que la sombra siga
+     su forma: un clip-path en el mismo elemento se comeria la sombra. */
+  .jl-trap{--sombra:drop-shadow(0 6px 6px rgba(8,25,50,.18)); position:relative; z-index:1; display:grid; place-items:center;
+    height:100%; padding:0 12%; color:#fff; font-size:calc(var(--ph) * .42); font-weight:800; line-height:1;
+    letter-spacing:.2px; text-shadow:0 1px 2px rgba(0,0,0,.25); filter:var(--sombra); transition:transform .25s ease, filter .2s}
+  .jl-trap::before{content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+    clip-path:polygon(var(--a) 0, calc(100% - var(--a)) 0, calc(100% - var(--b)) 100%, var(--b) 100%);
+    background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0) 45%,rgba(0,0,0,.07)), var(--c)}
+  /* En los niveles amarillos la letra va oscura, como en el original. */
+  .jl-niv.osc .jl-trap{color:#1d1d1b; text-shadow:none}
+  /* La punta es un triangulo: la sigla va abajo, donde hay ancho. */
+  .jl-niv:first-child .jl-trap{place-items:end center; padding-bottom:calc(var(--ph) * .1)}
+  .jl-lbl{position:absolute; bottom:0; padding-bottom:3px; border-bottom:2.5px solid var(--c);
+    font-size:15px; font-weight:800; line-height:1.2; color:#1d2733; white-space:nowrap}
+  .jl-lbl.izq{right:calc(100% - var(--b) + 9px); text-align:right}
+  .jl-lbl.der{left:calc(100% - var(--b) + 9px)}
+  .slide.dark .jl-lbl{color:#fff}
+  /* Modo automatico: el nivel que se lee se adelanta con un filete blanco
+     (el recuadro normal no sigue la forma del trapecio). */
+  body.auto-on .slide .jl-niv.auto-lee{outline:none}
+  body.auto-on .slide .jl-niv.auto-lee .jl-trap{transform:scale(1.05);
+    filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff)
+      drop-shadow(0 8px 10px rgba(8,25,50,.32))}
+  body.auto-on .slide .jl-niv.auto-lee .jl-lbl{border-bottom-width:4px}
+  @media(prefers-reduced-motion:reduce){.jl-trap{transition:none}}
+  @media(max-height:820px){
+    .jl-intro{margin-top:14px}
+    .slide .jl-intro p,.slide.light .jl-intro p,.slide.dark .jl-intro p{padding:14px 0; font-size:15px; line-height:1.5}
+    .jl-ico{width:146px; min-height:104px} .jl-ico::before{width:220px; height:220px} .jl-ico svg{width:78px}
+    .jl-tit{margin-top:16px; font-size:18px}
+    .jl-pir{--ph:42px; margin-top:14px}
+    .jl-lbl{font-size:13.5px}
+  }
+  .slide.apretado .jl-intro{margin-top:10px}
+  .slide.apretado .jl-intro p{font-size:14px}
+  .slide.apretado .jl-ico{width:128px; min-height:92px} .slide.apretado .jl-ico::before{width:190px; height:190px}
+  .slide.apretado .jl-ico svg{width:66px}
+  .slide.apretado .jl-tit{margin-top:12px; font-size:17px; padding-bottom:4px}
+  .slide.apretado .jl-pir{--ph:36px; margin-top:10px}
+  .slide.apretado .jl-lbl{font-size:13px}
+  .slide.muy-apretado .jl-pir{--ph:32px}
+  .slide.ultra .jl-pir{--ph:29px}
+  .slide.muy-apretado .jl-intro p,.slide.ultra .jl-intro p{padding:10px 0; line-height:1.42}
+  @media(max-width:640px){
+    .jl-intro{gap:12px; padding-left:16px}
+    .slide .jl-intro p,.slide.light .jl-intro p,.slide.dark .jl-intro p{padding:14px 0; font-size:14.5px; line-height:1.5}
+    .jl-ico{width:84px; min-height:0} .jl-ico::before{width:150px; height:150px} .jl-ico svg{width:54px}
+    .jl-pir{--ph:34px; margin-left:0}
+    .jl-lbl{font-size:12.5px; white-space:normal; width:max-content;
+      max-width:calc(100vw - 60px - 100% + var(--b) - 9px)}
+    .jl-lbl.izq{right:auto; left:calc(100% - var(--b) + 9px); text-align:left}
+  }
+
   /* ===== AUDITORIA DE PRESENTACION (diciembre 2026) =====
      Se midio el curso entero en 11 tamanos de pantalla (de 1903x911 a un
      celular de 360x640) y aqui se corrige lo que se veia roto. Sobre todo en
@@ -6320,6 +6409,28 @@
       <p class="cb-txt">En este tema vamos a explorar los requisitos legales en Salud y Seguridad, cubriendo la jerarquía legal, las normativas vigentes, las prácticas implementadas en Holcim y los pasos clave para garantizar un entorno más seguro y saludable.</p>
       <figure class="mediaBox cb-foto" data-media="imagenes-induccion/requisitos-legales.jpg"></figure>
     </div>
+  </div>
+</section>
+<!-- INDUCCION: Jerarquia legal y la piramide de Kelsen (lamina 37). En el
+     curso anterior la piramide era un GIF que se arma nivel por nivel; aqui
+     esta dibujada (clases jl-*) y se arma igual. Los niveles van de mayor a
+     menor rango; cada uno lleva a un lado quien la expide o la guarda. -->
+<section class="slide nogate light" data-mod="3">
+  <div class="wrap">
+    <div class="eyebrow rv up">Control operacional · Requisitos legales H&amp;S</div>
+    <h2 class="rv up" style="--d:1">Jerarquía legal</h2>
+    <div class="jl-intro rv up" style="--d:2">
+      <p>Colombia cuenta con un orden jerárquico en sus normas, mediante el cual se puede establecer el orden de aplicabilidad entre ellas y proporcionar criterios para solucionar posibles contradicciones entre normas de distinto rango.</p>
+      <span class="jl-ico" aria-hidden="true"><svg viewBox="0 0 100 102"><rect x="1" y="2" width="62" height="84" rx="8" fill="#007382"/><path d="M14 12H60L80 32V96a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4z" fill="#fff" stroke="#233a5e" stroke-width="2.4" stroke-linejoin="round"/><path d="M60 12V28a4 4 0 0 0 4 4H80" fill="none" stroke="#233a5e" stroke-width="2.4" stroke-linejoin="round"/><path d="M23 62H58M23 72.5H52M23 83H50" stroke="#233a5e" stroke-width="2.4" stroke-linecap="round"/><path d="M43 35L25 52" stroke="#6b7480" stroke-width="4.6" stroke-linecap="round"/><g transform="rotate(38 44 32)" stroke="#233a5e" stroke-width="1.8" stroke-linejoin="round"><rect x="37" y="27" width="14" height="10" fill="#ffd23f"/><rect x="31" y="24.5" width="7" height="15" rx="2.2" fill="#8cc63f"/><rect x="50" y="24.5" width="7" height="15" rx="2.2" fill="#8cc63f"/></g><path d="M41.5 50H57.5" stroke="#6b7480" stroke-width="3.2" stroke-linecap="round"/><path d="M37.5 54.5H61.5" stroke="#6b7480" stroke-width="3.6" stroke-linecap="round"/><circle cx="77" cy="80" r="19" fill="#8cc63f" stroke="#233a5e" stroke-width="2.4"/><path d="M68.5 80.5l6.5 6.5 11-12.5" fill="none" stroke="#4e5c70" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g fill="#b9e07a" stroke="#007382" stroke-width="1.3" stroke-linejoin="round"><path d="M85 1.5L86.7 5.3L90.5 7L86.7 8.7L85 12.5L83.3 8.7L79.5 7L83.3 5.3Z"/><path d="M95 10L96.5 13.5L100 15L96.5 16.5L95 20L93.5 16.5L90 15L93.5 13.5Z"/><path d="M85 17.8L86.3 20.7L89.2 22L86.3 23.3L85 26.2L83.7 23.3L80.8 22L83.7 20.7Z"/></g></svg></span>
+    </div>
+    <h3 class="jl-tit rv up" style="--d:3">Pirámide de Kelsen</h3>
+    <ol class="jl-pir" aria-label="Pirámide de Kelsen, de la norma de mayor rango a la de menor rango">
+      <li class="jl-niv rv up" style="--d:6"><span class="jl-trap"><span aria-hidden="true">CP</span><span class="sr-only">Constitución Política</span></span><span class="jl-lbl izq rv left" style="--d:11">Corte Constitucional</span></li>
+      <li class="jl-niv rv up" style="--d:13"><span class="jl-trap">Ley</span><span class="jl-lbl der rv right" style="--d:18">Congreso de la República</span></li>
+      <li class="jl-niv osc rv up" style="--d:20"><span class="jl-trap">Decreto</span><span class="jl-lbl izq rv left" style="--d:25">Presidente de la República</span></li>
+      <li class="jl-niv osc rv up" style="--d:27"><span class="jl-trap">Resolución</span><span class="jl-lbl der rv right" style="--d:32">Ministerios</span></li>
+      <li class="jl-niv rv up" style="--d:34"><span class="jl-trap">Ordenanza</span></li>
+    </ol>
   </div>
 </section>
 <section class="slide nogate dark teal" data-mod="3">
@@ -8332,7 +8443,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-15-e";
+var VERSION_CURSO = "ind-2026-12-15-f";
 var PIN_ADMIN = "2026";
 /* ====== EXAMEN FINAL ======
    PREGUNTAS_EXAMEN: cuántas preguntas tiene el examen EN TOTAL. Las
