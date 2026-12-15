@@ -47,6 +47,12 @@ motor en un curso, hay que llevarlo al otro a mano.
    acepta una ruta con carpeta (`imagenes-induccion/logo-disensa`), el audio
    de una lámina se pausa al salir de ella y, con el reproductor en foco, las
    flechas mueven el audio en vez de cambiar de lámina.
+8. **Modo automático y descanso.** Ver sus secciones. Del motor solo usan
+   ganchos pequeños, marcados en el código: `goTo()` avisa con el evento
+   `lamina`, `pasoInteractivo()` deja en `accionar()` la parte que hace la
+   interacción, `next()` y `prev()` llaman a `alNavegarManual()`, y
+   `refreshNext()` cambia el botón a «Saltar descanso →» mientras corre la
+   cuenta atrás.
 
 ## Auditoría de presentación (3-dic-2026)
 
@@ -279,6 +285,99 @@ de la izquierda, b = la de la derecha). A `act-pe-2b` y `act-pe-4b` se les
 recortó la esquina de abajo a la derecha: traían pintado el chulo de
 «correcta» y delataban la respuesta.
 
+## Descanso de 15 minutos (lámina 53)
+
+A la mitad de la inducción, entre «Cuatro comportamientos clave» (HSE-006) y
+«Identificación de peligros» (HSE-101), hay una lámina de descanso con cuenta
+atrás. Se eligió ese punto porque ahí va, más o menos, la mitad del tiempo.
+
+- La cuenta arranca sola al llegar a la lámina. Se guarda la **hora en que
+  empezó** (clave `induccion_descanso`, vence a las 24 horas), no los segundos
+  que faltan: una recarga o una pestaña en segundo plano no la atrasa ni la
+  reinicia.
+- Mientras corre, el botón de abajo dice «Saltar descanso →» y la pestaña del
+  navegador muestra el tiempo que falta (☕ 12:34 · Descanso).
+- Al llegar a cero suena una campanita, el aro se pone verde y aparece
+  «Continuar con la Inducción →».
+- Avanzar mientras corre cuenta como saltarlo. Quien vuelva a la lámina
+  después de saltarlo ve «Tomar el descanso ahora». Volver atrás no la detiene.
+- Los minutos están en `MINUTOS_DESCANSO` (hoy 15). «Empezar de nuevo» y
+  `?nuevo=1` borran el descanso guardado.
+
+## Modo automático
+
+En la bienvenida se elige cómo ver la inducción:
+
+- **Modo manual:** el de siempre. Se lee a su ritmo y se avanza con «Siguiente».
+- **Modo automático:** el curso lee cada lámina en voz alta con la voz del
+  navegador, resalta lo que va diciendo, abre solo las tarjetas, pestañas y
+  pasos, y pasa a la siguiente lámina.
+
+Se puede encender o apagar en cualquier momento con el botón del parlante de
+la barra de arriba (junto al de tema). La elección se recuerda.
+
+**Tiempo para leer en grupo.** La voz no marca el ritmo. Cada lámina se queda
+en pantalla, como mínimo, lo que tarda en leerla alguien que lee despacio:
+`PPM_GRUPO` = 100 palabras por minuto, más 1,5 s por imagen (hasta 8). Si la
+voz termina antes, la lámina se queda quieta un rato («Tiempo para leer y
+mirar»), con un tope de 45 s de más por lámina.
+
+**Duración aproximada** (sin descanso ni examen; la calcula el menú de ajustes
+con el texto del curso):
+
+| Ritmo | Velocidad de la voz | Duración | Con el descanso |
+|---|---|---|---|
+| Pausado | 0,82 | unas 2 h 50 min | unas 3 horas |
+| Normal | 0,9 | unas 2 h 05 min | unas 2 h 20 min |
+| Ágil | 1 | unas 1 h 35 min | unas 1 h 50 min |
+
+Cómo lee:
+
+- En el orden en que está escrito. Cada interacción se hace cuando le toca: la
+  tarjeta se gira y se lee el reverso, la pestaña se abre y se lee lo que
+  muestra, el acordeón se abre y se lee.
+- El rótulo de arriba («Generalidades / Conceptos básicos») solo se lee cuando
+  cambia de tema. No
+  lee instrucciones de uso («Toca cada tarjeta…»), iconos, botones ni dos
+  veces lo mismo.
+- Deletrea las siglas («E P P», «H S E 0 0 1») y dice «H y S». El diccionario
+  está en `pronunciar()`: si una sigla nueva suena mal, se agrega a `SIGLAS`.
+- Hace pausas distintas: más largas después de un párrafo largo, cortas
+  después de un título, y nunca exactamente iguales.
+- Si la lámina tiene narración grabada (MP3), la reproduce en vez de leer el
+  texto con la voz del navegador (con «Sin voz» tampoco suena).
+
+Dónde se detiene:
+
+- **Actividades y pregunta de repaso:** lee la consigna, avisa que es el turno
+  de la persona (con frases que cambian) y espera. Lo que sale al responder
+  también lo lee. Al terminar una actividad cuenta 10 s antes de seguir;
+  tocar la lámina en ese momento lo deja en pausa (para repetirla, por ejemplo).
+- **Video:** lo reproduce y espera a que termine.
+- **Descanso:** espera la cuenta atrás, o a que lo salten, y avisa al terminar.
+- **Examen:** ahí se acaba. El examen se responde a su ritmo.
+- Si la persona se va a otra pestaña o ventana, se pone en pausa (menos en el
+  descanso, que sigue corriendo).
+
+La barra del modo ocupa el lugar del logo, abajo: pausar y continuar (también
+con la tecla **P**), lo que está haciendo («Leyendo en voz alta», «Tu
+turno»…), ajustes y salir. En ajustes se elige el **ritmo** (Pausado, Normal,
+Ágil) y la **voz**: por defecto, la mejor que tenga el equipo en español
+(primero de Colombia, luego de Latinoamérica y luego de España, y mejor si es
+"natural"), o «Sin voz», que solo resalta el texto el tiempo que se tarda en
+leerlo. Usar «Siguiente» o «Atrás» con el modo encendido corta lo que estaba
+diciendo y el modo sigue desde la lámina a la que se llegó.
+
+**La voz depende del equipo.** Edge en Windows trae voces naturales de
+Colombia (Salomé, Gonzalo) y es la mejor opción. Chrome usa las de Google. Si
+el equipo no tiene ninguna voz en español, el modo funciona igual en silencio
+y lo avisa.
+
+En el código: un `<script>` aparte al final (`MODO AUTOMATICO`). Usa
+JavaScript moderno a propósito: si un navegador muy viejo no lo entiende, el
+curso sigue en modo manual y el selector no aparece. Claves del navegador:
+`induccion_modo`, `induccion_auto_vel` e `induccion_auto_voz`.
+
 ## Pendientes antes de abrirla a la gente
 
 - [ ] **La app de Capacitaciones tiene que distinguir la inducción.** Hoy asigna
@@ -291,6 +390,7 @@ recortó la esquina de abajo a la derecha: traían pintado el chulo de
   esté corregida, se pone la URL que está en el comentario junto a `REPORTE_URL`.
 - [ ] El contenido nuevo de la inducción y las preguntas del examen sobre él.
 - [ ] La duración prevista: `MINUTOS_REINDUCCION` (hoy 60) y el texto "1 hora".
+  Con el modo automático en ritmo Pausado y el descanso, son unas 3 horas.
 - [ ] Si se quiere repartir un enlace de Google en vez del de github.io: un
   Apps Script que enmarque esta página, y su `/exec` en `ENLACE_PUBLICO`.
 
@@ -320,3 +420,7 @@ publicada, así que hace falta internet. Conviene medir en varios anchos:
 1440, 1280, 980, 768, 430 y 390. Y sobre todo en **pantallas bajas**:
 1269×607 y 1349×625, que es lo que deja un portátil con Windows al 125-150 %
 y donde más láminas tienen que encogerse.
+
+El navegador de pruebas no trae voces: para el modo automático se reemplaza
+`speechSynthesis` por una voz simulada que anota lo que dice, y con
+`AUTO.escala = 0.05` todas las esperas van veinte veces más rápido.

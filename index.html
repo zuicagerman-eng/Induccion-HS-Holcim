@@ -4795,6 +4795,162 @@
     .qz-msg{flex-basis:100%; text-align:center; font-size:16px}
   }
 
+  /* ===== DESCANSO DE 15 MINUTOS (mitad de la Induccion) =====
+     Aro con la cuenta atras a la izquierda y tres sugerencias a la derecha.
+     Sirve en tema oscuro (como esta disenada) y en claro (boton de tema). */
+  .ds{text-align:center;display:flex;flex-direction:column;align-items:center}
+  .ds .lead{margin-left:auto;margin-right:auto}
+  .ds-cuerpo{display:flex;align-items:center;justify-content:center;gap:clamp(22px,4vw,56px);margin-top:20px;width:100%}
+  .ds-reloj{position:relative;width:clamp(170px,22vw,232px);aspect-ratio:1;flex:none}
+  .ds-reloj svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+  .ds-pista{fill:none;stroke:rgba(255,255,255,.13);stroke-width:9}
+  .ds-avance{fill:none;stroke:url(#dsGrad);stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset 1s linear,stroke .4s,opacity .4s}
+  .ds-fin .ds-avance{stroke:#97d13b}
+  .ds-omitido .ds-avance{opacity:0}
+  .ds-tiempo{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
+  .ds-tiempo b{font-size:clamp(38px,4.6vw,54px);font-weight:800;letter-spacing:1px;line-height:1;font-variant-numeric:tabular-nums}
+  .ds-fin .ds-tiempo b{font-size:clamp(30px,3.6vw,42px);color:#b8e07a}
+  .ds-tiempo span{margin-top:8px;font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#8fd6f2}
+  .ds-tips{list-style:none;display:flex;flex-direction:column;gap:12px;max-width:440px;text-align:left}
+  .ds-tips li{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:14px;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13)}
+  .ds-ic{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--grad)}
+  .ds-ic svg{width:22px;height:22px;stroke:#062038;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .ds-tips b{display:block;font-size:15.5px;color:#fff}
+  .ds-tips p{margin:2px 0 0;font-size:13.5px;line-height:1.4;color:#c9d6e8}
+  .ds-acciones{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+  .ds-btn{border-radius:999px;padding:12px 26px;font-family:var(--font);font-weight:800;font-size:15px;cursor:pointer;transition:transform .2s,border-color .2s,color .2s}
+  .ds-btn:hover{transform:translateY(-1px)}
+  .ds-saltar,.ds-otra{background:transparent;color:#dbe6f5;border:2px solid rgba(255,255,255,.38)}
+  .ds-saltar:hover,.ds-otra:hover{border-color:#fff;color:#fff}
+  .ds-seguir{background:var(--grad);color:#062038;border:2px solid transparent;box-shadow:0 10px 24px -12px rgba(27,180,228,.9)}
+  .ds-nota{margin-top:12px;font-size:13px;color:#a9bad1;min-height:1.4em}
+  /* Tema claro */
+  .slide.light .ds-pista{stroke:#dbe4ee}
+  .slide.light .ds-tiempo{color:var(--navy)}
+  .slide.light .ds-tiempo span{color:var(--blue)}
+  .slide.light.ds-fin .ds-tiempo b{color:#4f8f12}
+  .slide.light .ds-tips li{background:#fff;border-color:#dbe4ee;box-shadow:var(--shadow)}
+  .slide.light .ds-tips b{color:var(--navy)}
+  .slide.light .ds-tips p{color:#4a5c73}
+  .slide.light .ds-saltar,.slide.light .ds-otra{color:var(--navy);border-color:#9fb1c7}
+  .slide.light .ds-saltar:hover,.slide.light .ds-otra:hover{border-color:var(--navy)}
+  .slide.light .ds-nota{color:#4a5c73}
+  @media(max-width:760px){
+    .ds-cuerpo{flex-direction:column;gap:16px;margin-top:14px}
+    .ds-reloj{width:min(170px,46vw)}
+    .ds-tips{gap:8px}
+    .ds-tips li{padding:9px 12px;gap:11px}
+    .ds-ic{width:36px;height:36px}
+    .ds-ic svg{width:19px;height:19px}
+    .ds-tips b{font-size:14.5px}
+    .ds-tips p{font-size:13px}
+    .ds-acciones{margin-top:16px}
+    .ds-btn{padding:11px 20px;font-size:14px}
+  }
+  /* Pantallas bajas: el aro se achica antes que el texto */
+  @media(max-height:700px) and (min-width:761px){
+    .ds-reloj{width:clamp(150px,19vw,190px)}
+    .ds-cuerpo{margin-top:12px}
+    .ds-tips li{padding:9px 14px}
+    .ds-acciones{margin-top:14px}
+  }
+
+  /* ===== MODO AUTOMATICO =====
+     Selector en la bienvenida, boton en la barra superior, barra de control
+     en el lugar del logo y el resaltado de lo que se esta leyendo. */
+  .wmodo{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px;margin:0 auto 12px}
+  .wmodo-op{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;border-radius:14px;
+    border:2px solid #d3dde9;background:#fff;cursor:pointer;font-family:var(--font);color:var(--ink);
+    transition:border-color .2s,box-shadow .2s,background .2s}
+  .wmodo-op:hover{border-color:#9fd8ee}
+  .wmodo-op.on{border-color:var(--cyan);background:#f2fbfe;box-shadow:0 0 0 3px rgba(27,180,228,.18)}
+  .wmodo-ic{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#e6edf5;transition:background .2s}
+  .wmodo-ic svg{width:19px;height:19px;stroke:#40556f;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .wmodo-op.on .wmodo-ic{background:var(--grad)}
+  .wmodo-op.on .wmodo-ic svg{stroke:#062038}
+  .wmodo-tx b{display:block;font-size:14px;color:var(--navy)}
+  .wmodo-tx small{display:block;font-size:12px;line-height:1.35;color:#4a5c73;margin-top:2px}
+  @media(max-width:520px){
+    .wmodo{grid-template-columns:1fr;gap:7px;margin-bottom:10px}
+    .wmodo-op{padding:7px 11px}
+    .wmodo-ic{width:32px;height:32px}
+    .wmodo-tx small{font-size:11.5px}
+  }
+  .wtool-auto{background:linear-gradient(160deg,#e6007e,#a4005a)}
+  #autoBtn{background:linear-gradient(160deg,#e6007e,#a4005a);box-shadow:0 8px 20px -8px rgba(230,0,126,.7)}
+  body.auto-on #autoBtn{background:linear-gradient(160deg,#97d13b,#1bb4e4);color:#062038;box-shadow:0 0 0 2px rgba(255,255,255,.55)}
+  body.auto-on #autoBtn svg{stroke:#062038}
+  /* Barra de control: ocupa el lugar del logo */
+  .autobar{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 12px}
+  body.auto-on .brandbar .barlogo{opacity:0}
+  body.auto-on .brandbar #scrollhint{display:none}
+  .ab-btn{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;cursor:pointer;padding:0;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.24);transition:background .2s,transform .2s}
+  .ab-btn:hover{background:rgba(255,255,255,.17);transform:translateY(-1px)}
+  .ab-btn svg{width:17px;height:17px;stroke:#e8f1fb;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+  .ab-play{background:var(--grad);border:none;box-shadow:0 8px 18px -10px rgba(27,180,228,.9)}
+  .ab-play:hover{background:var(--grad)}
+  .ab-play svg{stroke:#062038}
+  .ab-play .ab-i-play{display:none;fill:#062038;stroke-width:1.2}
+  .autobar.pausado .ab-play .ab-i-play{display:block}
+  .autobar.pausado .ab-play .ab-i-pausa{display:none}
+  .autobar.pausado .ab-play{animation:abLlama 1.6s ease-in-out infinite}
+  @keyframes abLlama{0%,100%{box-shadow:0 0 0 0 rgba(27,180,228,.55)}50%{box-shadow:0 0 0 7px rgba(27,180,228,0)}}
+  .ab-estado{display:flex;align-items:center;gap:8px;min-width:0;max-width:min(52vw,470px);padding:0 4px;
+    color:#dbe6f5;font-size:13px;font-weight:700}
+  .ab-estado > span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ab-ondas{flex:none;display:inline-flex;align-items:flex-end;gap:2px;height:14px}
+  .ab-ondas b{width:3px;height:30%;border-radius:2px;background:#8fd6f2;opacity:.4}
+  .autobar.hablando .ab-ondas b{opacity:1;animation:abOnda .9s ease-in-out infinite}
+  .autobar.hablando .ab-ondas b:nth-child(2){animation-delay:-.7s}
+  .autobar.hablando .ab-ondas b:nth-child(3){animation-delay:-.4s}
+  .autobar.hablando .ab-ondas b:nth-child(4){animation-delay:-.15s}
+  @keyframes abOnda{0%,100%{height:30%}50%{height:100%}}
+  .autobar.turno .ab-estado{color:#ffd36b}
+  .autobar.turno .ab-ondas b{background:#ffd36b}
+  /* Ajustes: suben desde la barra */
+  .ab-menu{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);width:min(360px,calc(100vw - 24px));
+    background:#0b2549;border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:14px 16px 12px;
+    box-shadow:0 24px 50px -18px rgba(0,0,0,.85);color:#dbe6f5;text-align:left;z-index:5}
+  .ab-fila{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 8px}
+  .ab-lbl{font-size:11.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#8fd6f2;flex:none}
+  .ab-seg{display:flex;background:rgba(255,255,255,.08);border-radius:999px;padding:3px}
+  .ab-seg button{border:none;background:transparent;color:#dbe6f5;font-family:var(--font);font-weight:700;font-size:13px;
+    padding:7px 12px;border-radius:999px;cursor:pointer}
+  .ab-seg button.on{background:var(--grad);color:#062038}
+  .ab-menu select{flex:1;min-width:0;max-width:230px;background:#132f57;color:#fff;border:1px solid rgba(255,255,255,.25);
+    border-radius:10px;padding:7px 9px;font-family:var(--font);font-size:13px}
+  .ab-dur{font-size:12.5px;line-height:1.45;color:#b9c7dc;margin:0 0 10px}
+  .ab-nota{font-size:12px;line-height:1.45;color:#ffd36b;margin-top:6px}
+  .ab-nota:empty{display:none}
+  /* Lo que se esta leyendo */
+  body.auto-on .slide .auto-lee{outline:3px solid rgba(27,180,228,.85);outline-offset:4px;transition:outline-color .25s}
+  @media(max-height:760px) and (min-width:641px){
+    .ab-btn{width:28px;height:28px}
+    .ab-btn svg{width:15px;height:15px}
+    .ab-estado{font-size:12.5px}
+  }
+  @media(max-width:640px){
+    .autobar{gap:6px;padding:0 8px}
+    .ab-btn{width:30px;height:30px}
+    .ab-btn svg{width:15px;height:15px}
+    .ab-estado{flex:1;justify-content:center;max-width:none;font-size:12px}
+    .ab-seg button{padding:6px 10px;font-size:12.5px}
+  }
+  /* El boton del modo es uno mas en la barra de arriba: en celular se aprietan
+     un poco los botones y la cuenta atras para que "1 / 113" no se salga por
+     la derecha. Por debajo de 350 px no cabe la cuenta atras y se esconde: es
+     para la sala, no para quien sigue el curso en su celular. */
+  @media(max-width:400px){
+    body header.hud{gap:6px;padding:0 10px}
+    body .hudacc{gap:5px}
+    body .fab{width:29px;height:29px}
+    body .fab svg{width:16px;height:16px}
+    body .ht-cuenta{padding:3px 7px;font-size:11.5px}
+  }
+  @media(max-width:350px){ body .hudtiempo{display:none} }
+
   /* ===== INDUCCION: EL CASO (lamina 9, condicion + acto = incidente) =====
      La tira de cuatro cuadros del curso anterior y, debajo, la formula en
      letra de verdad: en la imagen original venia pintada y en celular quedaba
@@ -5135,6 +5291,13 @@
             aria-label="Cambiar la modalidad">
       <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.1"/><path d="M2.6 20c0-3.4 2.9-5.2 6.4-5.2s6.4 1.8 6.4 5.2"/><path d="M16.4 10.9a3.1 3.1 0 1 0-1.7-5.7"/><path d="M18 14.9c2.1.7 3.4 2.3 3.4 5.1"/></svg>
       <span class="fab-tip" id="modoTip">Modalidad</span>
+    </button>
+    <!-- Modo automatico: lo muestra su propio script. -->
+    <button class="fab" id="autoBtn" hidden aria-pressed="false"
+            title="Modo automático: el curso lee en voz alta y avanza solo"
+            aria-label="Modo automático">
+      <svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18.3 6.3a8 8 0 0 1 0 11.4"/></svg>
+      <span class="fab-tip" id="autoTip">Automático</span>
     </button>
     <button class="fab fab-tema" id="temaBtn" title="Cambiar entre claro y oscuro" aria-label="Tema de la presentación">
       <svg viewBox="0 0 24 24" id="temaIcono"></svg>
@@ -6553,6 +6716,40 @@
     </div>
   </div>
 </section>
+<!-- DESCANSO DE 15 MINUTOS: a la mitad de la Induccion, entre los estandares
+     del sistema de gestion (HSE-001 a 006) y los de actividades (HSE-101 en
+     adelante). La cuenta atras arranca al llegar y sigue aunque se recargue la
+     pagina. "Saltar descanso" continua de inmediato. En modo automatico el
+     curso espera aqui a que termine (o a que alguien lo salte) y sigue solo.
+     Los minutos se cambian en MINUTOS_DESCANSO. -->
+<section class="slide dark nogate" data-mod="4" data-gate="descanso">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="wrap ds">
+    <div class="eyebrow rv up">Pausa · Mitad de la Inducción</div>
+    <h2 class="rv up" style="--d:1">Descanso de 15 minutos</h2>
+    <p class="lead rv up" style="--d:2">Vas por la mitad de la Inducción. Levántate, estira el cuerpo, toma agua y regresa cuando el reloj llegue a cero.</p>
+    <div class="ds-cuerpo rv up" style="--d:3">
+      <div class="ds-reloj" id="dsReloj" role="timer" aria-label="Tiempo de descanso restante" data-no-leer>
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <defs><linearGradient id="dsGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#97d13b"/><stop offset=".55" stop-color="#1bb4e4"/><stop offset="1" stop-color="#1877c4"/></linearGradient></defs>
+          <circle class="ds-pista" cx="60" cy="60" r="52"/><circle class="ds-avance" cx="60" cy="60" r="52"/>
+        </svg>
+        <div class="ds-tiempo"><b id="dsTiempo">15:00</b><span id="dsEstado">para volver</span></div>
+      </div>
+      <ul class="ds-tips">
+        <li><span class="ds-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l-1.6 17.1a1.6 1.6 0 0 1-1.6 1.4H9.2a1.6 1.6 0 0 1-1.6-1.4z"/><path d="M6.6 9.6c2.3-1.4 4.5 1.3 6.8 0 1.6-.9 3-.6 4 0"/></svg></span><div><b>Hidrátate</b><p>Toma agua y, si lo necesitas, ve al baño.</p></div></li>
+        <li><span class="ds-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.6" r="2"/><path d="M4.8 3.6l4.8 4.4h4.8l4.8-4.4"/><path d="M12 8v6.4"/><path d="M8.4 21l3.6-6.6 3.6 6.6"/></svg></span><div><b>Pausa activa</b><p>Estira cuello, hombros, espalda y piernas durante unos minutos.</p></div></li>
+        <li><span class="ds-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></span><div><b>Descansa la vista</b><p>Mira a lo lejos y parpadea: llevas un buen rato frente a la pantalla.</p></div></li>
+      </ul>
+    </div>
+    <div class="ds-acciones rv up" style="--d:4">
+      <button type="button" class="ds-btn ds-saltar" id="dsSaltar">Saltar descanso</button>
+      <button type="button" class="ds-btn ds-otra" id="dsOtra" hidden>Tomar el descanso ahora</button>
+      <button type="button" class="ds-btn ds-seguir" id="dsSeguir" hidden>Continuar con la Inducción →</button>
+    </div>
+    <p class="ds-nota rv up" style="--d:5" id="dsNota" data-no-leer></p>
+  </div>
+</section>
 <section class="slide nogate light" data-mod="4">
   <div class="wrap">
     <div class="eyebrow rv up">HSE-101 · Equipos móviles y tráfico en sitio</div>
@@ -7960,6 +8157,10 @@
         <span class="wtool-ic wtool-tema"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="#fff" stroke="none"/></svg></span>
         <span class="wtool-tx"><b>Tema</b> · alterna el fondo <b>oscuro</b> y <b>claro</b>. Con mucha luz o proyectando, el claro se lee mejor.</span>
       </div>
+      <div class="wtool" id="wtoolAuto" hidden>
+        <span class="wtool-ic wtool-auto"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18.3 6.3a8 8 0 0 1 0 11.4"/></svg></span>
+        <span class="wtool-tx"><b>Automático</b> · el curso lee cada lámina en voz alta, abre las tarjetas y avanza solo, dejando tiempo para leer. Se detiene en las actividades, en el descanso y en el examen. Lo pausas o lo quitas cuando quieras.</span>
+      </div>
       <div class="wtool">
         <span class="wtool-ic wtool-hora"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
         <span class="wtool-tx"><b>Hora y cuenta atrás</b> · el contador marca la <b>hora</b> que dura la Inducción sin examen. Es solo de referencia: al llegar a cero no se cierra nada.</span>
@@ -7968,6 +8169,18 @@
     <p>Ahora usa el botón de abajo para comenzar.</p>
    </div>
     <div class="wacts">
+      <!-- Como ver la Induccion. Lo enciende el script del modo automatico:
+           si el navegador no pudiera con el, el curso sigue en modo manual. -->
+      <div class="wmodo" id="wModo" role="radiogroup" aria-label="¿Cómo quieres ver la Inducción?" hidden>
+        <button type="button" class="wmodo-op on" data-modo="manual" role="radio" aria-checked="true">
+          <span class="wmodo-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M12 10.5V4a1.5 1.5 0 0 1 3 0v6.5"/><path d="M15 10.5V6a1.5 1.5 0 0 1 3 0v7.5c0 4-2.6 7-6.5 7-2.7 0-4.2-1.3-5.6-3.4L3.6 13a1.5 1.5 0 0 1 2.4-1.8L9 14"/></svg></span>
+          <span class="wmodo-tx"><b>Modo manual</b><small>Lees a tu ritmo y avanzas con «Siguiente».</small></span>
+        </button>
+        <button type="button" class="wmodo-op" data-modo="auto" role="radio" aria-checked="false">
+          <span class="wmodo-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18.3 6.3a8 8 0 0 1 0 11.4"/></svg></span>
+          <span class="wmodo-tx"><b>Modo automático</b><small>Te lee cada lámina en voz alta y avanza solo, con tiempo para leer.</small></span>
+        </button>
+      </div>
       <div class="wbtns">
         <button class="wstart" id="seguirBtn" style="display:none">Continuar donde quedé</button>
         <button class="wstart" id="startBtn">Iniciar</button>
@@ -7984,6 +8197,33 @@
   <!-- AUDITORIA: el aviso vive aqui, en la barra del logo, para no taparle
        texto a la diapositiva (antes flotaba dentro de .deck). -->
   <div id="scrollhint"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg><span>Desliza para ver más contenido</span></div>
+  <!-- MODO AUTOMATICO: pausa, estado, ajustes y salir. Ocupa el lugar del logo
+       mientras el modo esta encendido. -->
+  <div class="autobar" id="autoBar" hidden>
+    <button type="button" class="ab-btn ab-play" id="abPlay" aria-label="Pausar">
+      <svg class="ab-i-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5v14M15.5 5v14"/></svg>
+      <svg class="ab-i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+    </button>
+    <span class="ab-estado" aria-live="polite"><i class="ab-ondas" aria-hidden="true"><b></b><b></b><b></b><b></b></i><span id="abTxt">Modo automático</span></span>
+    <button type="button" class="ab-btn" id="abAjustes" aria-label="Ajustes de lectura" aria-expanded="false" aria-controls="abMenu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>
+    </button>
+    <button type="button" class="ab-btn" id="abSalir" aria-label="Salir del modo automático" title="Volver al modo manual">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="ab-menu" id="abMenu" role="dialog" aria-label="Ajustes del modo automático" hidden>
+      <div class="ab-fila"><span class="ab-lbl">Ritmo</span>
+        <div class="ab-seg" role="radiogroup" aria-label="Ritmo de lectura">
+          <button type="button" data-vel="pausada" role="radio">Pausado</button>
+          <button type="button" data-vel="normal" role="radio">Normal</button>
+          <button type="button" data-vel="agil" role="radio">Ágil</button>
+        </div>
+      </div>
+      <p class="ab-dur" id="abDur"></p>
+      <label class="ab-fila" for="abVoz"><span class="ab-lbl">Voz</span><select id="abVoz"></select></label>
+      <p class="ab-nota" id="abNota"></p>
+    </div>
+  </div>
 </div>
 
 <!-- MODAL: reportar problema -->
@@ -8053,7 +8293,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-10-g";
+var VERSION_CURSO = "ind-2026-12-15-a";
 var PIN_ADMIN = "2026";
 /* ====== EXAMEN FINAL ======
    PREGUNTAS_EXAMEN: cuántas preguntas tiene el examen EN TOTAL. Las
@@ -8323,6 +8563,7 @@ var MINUTOS_REINDUCCION = 60;
 try{
   if(new URLSearchParams(location.search).get('nuevo')){
     localStorage.removeItem('induccion_avance');
+    localStorage.removeItem('induccion_descanso');
     sessionStorage.removeItem('induccion_arranque');
   }
 }catch(e){}
@@ -8428,7 +8669,7 @@ function guardarAvance(){
     }));
   }catch(e){ /* sin almacenamiento: el curso sigue funcionando */ }
 }
-function borrarAvance(){ try{ localStorage.removeItem(CLAVE_AVANCE); }catch(e){} }
+function borrarAvance(){ try{ localStorage.removeItem(CLAVE_AVANCE); localStorage.removeItem('induccion_descanso'); }catch(e){} }
 
 document.addEventListener('DOMContentLoaded', function(){
   var ver = document.getElementById('wver');
@@ -8786,6 +9027,10 @@ function refreshNext(){
   if(gate==='video' && EXIGIR_VIDEO_COMPLETO && !videoEnded){ nextBtn.disabled=true; nextBtn.textContent='Ve el video para continuar'; return; }
   var r=reqStats(s);
   if(r.total>0 && r.done<r.total){ nextBtn.disabled=true; nextBtn.textContent='Explora todo ('+r.done+'/'+r.total+')'; return; }
+  /* En la lamina del descanso, mientras corre la cuenta, el boton dice lo que
+     de verdad hace: el descanso se puede saltar, pero que no sea sin querer. */
+  if(gate==='descanso' && window.descansoCorriendo && descansoCorriendo()){
+    nextBtn.disabled=false; nextBtn.textContent='Saltar descanso →'; return; }
   nextBtn.disabled=false; nextBtn.textContent='Siguiente →';
 }
 function markDone(el){ if(!el.classList.contains('req')||el.classList.contains('done'))return; el.classList.add('done'); refreshNext(); guardarAvance(); }
@@ -8910,6 +9155,9 @@ function goTo(i, dir){
   if(dir < 0) rearmar(slides[idx]);
   reveal(slides[idx]);
   chrome();
+  /* Aviso de "cambio de lamina" para quien lo necesite: el modo automatico
+     empieza a leer la nueva y el descanso arranca su cuenta atras. */
+  try{ document.dispatchEvent(new CustomEvent('lamina', { detail:{ i:idx, dir:dir } })); }catch(e){}
 }
 /* ====== AVANZAR POR DENTRO DE LA LAMINA ======
    Antes, la flecha con tarjetas sin explorar solo regañaba: "explora todas las
@@ -9007,7 +9255,12 @@ function pasoInteractivo(dir){
   /* En una pantalla baja la tarjeta que toca puede estar por debajo del borde:
      si no se acerca antes, la flecha "hace" algo que no se ve. */
   acercar(s, pend);
-
+  return accionar(s, pend);
+}
+/* Hace la interaccion de UN elemento pendiente. Va aparte porque el modo
+   automatico la usa tambien: el elige que elemento toca (en orden de lectura,
+   pestaña por pestaña) y aqui se decide como se acciona. */
+function accionar(s, pend){
   /* El deslizador suele ser hermano del elemento marcado, no hijo: se busca en
      la lamina, que en la practica no lleva dos. */
   var rango = (pend.matches && pend.matches('input[type=range]')) ? pend
@@ -9042,6 +9295,9 @@ function pasoInteractivo(dir){
 }
 
 function next(){
+  /* Con el modo automatico encendido, avanzar a mano corta lo que se esta
+     leyendo y el modo sigue desde donde quede la persona. */
+  if(window.alNavegarManual) window.alNavegarManual(1);
   var gate = slides[idx].getAttribute('data-gate');
   if(gate==='video' && EXIGIR_VIDEO_COMPLETO && !videoEnded){ toast('Observa el video completo para continuar'); return; }
   if(pasoInteractivo(1)) return;
@@ -9054,7 +9310,8 @@ function next(){
   if(iEx >= 0 && idx+1 >= iEx) vioPresentacion = true;
   goTo(idx+1, 1);
 }
-function prev(){ if(pasoInteractivo(-1)) return;
+function prev(){ if(window.alNavegarManual) window.alNavegarManual(-1);
+  if(pasoInteractivo(-1)) return;
   if(pasoScroll(slides[idx], -1)) return;     // subir antes de volver a la anterior
   if(idx>0) goTo(idx-1, -1); }
 nextBtn.addEventListener('click', next);
@@ -9693,6 +9950,134 @@ document.querySelectorAll('.qz').forEach(function(caja){
   caja.classList.add('rearmable');
   caja.__rearmar = reiniciar;
 });
+/* ====== DESCANSO DE 15 MINUTOS (mitad de la Induccion) ======
+   La cuenta atras arranca al llegar a la lamina. Se guarda la HORA en que
+   empezo, no los segundos que faltan: asi una recarga, o una pestaña en
+   segundo plano, no la atrasa ni la reinicia.
+   Estados: corriendo -> terminado (llego a cero) o saltado (alguien siguio).
+   Avanzar con "Siguiente" mientras corre cuenta como saltarlo; volver atras
+   no lo detiene. Si se salto, al regresar se ofrece tomarlo ahora.
+   El modo automatico pregunta por descansoCorriendo() y espera. */
+var MINUTOS_DESCANSO = 15;
+(function(){
+  var slide = document.querySelector('.slide[data-gate="descanso"]'); if(!slide) return;
+  var CLAVE = 'induccion_descanso', TOTAL = MINUTOS_DESCANSO * 60 * 1000;
+  var elT = document.getElementById('dsTiempo'), elE = document.getElementById('dsEstado'),
+      arco = slide.querySelector('.ds-avance'), nota = document.getElementById('dsNota'),
+      bSaltar = document.getElementById('dsSaltar'), bSeguir = document.getElementById('dsSeguir'),
+      bOtra = document.getElementById('dsOtra');
+  var LARGO = 2 * Math.PI * 52;          // perimetro del aro (r = 52 en el SVG)
+  var tic = 0, tituloOriginal = document.title;
+  arco.style.strokeDasharray = LARGO.toFixed(1);
+  var titulo = slide.querySelector('h2');
+  if(titulo) titulo.textContent = 'Descanso de ' + MINUTOS_DESCANSO + ' minutos';
+
+  function leer(){
+    try{
+      var t = JSON.parse(localStorage.getItem(CLAVE) || 'null');
+      if(t && t.fecha && Date.now() - t.fecha < 24 * 3600 * 1000) return t;
+    }catch(e){}
+    return null;
+  }
+  var st = leer();
+  function guardar(){
+    try{ st.fecha = Date.now(); localStorage.setItem(CLAVE, JSON.stringify(st)); }catch(e){}
+  }
+  function queda(){ return (st && st.estado === 'corriendo') ? Math.max(0, TOTAL - (Date.now() - st.inicio)) : 0; }
+  function aqui(){ return slides[idx] === slide; }
+  /* El reloj marca el final una vez por segundo. Quien pregunte antes (el modo
+     automatico, o un "Siguiente" justo en ese segundo) tiene que ver el
+     descanso como terminado, no como saltado. */
+  function alDia(){ if(st && st.estado === 'corriendo' && queda() <= 0) terminar(); }
+  window.descansoCorriendo = function(){ alDia(); return !!(st && st.estado === 'corriendo'); };
+  window.descansoEstado = function(){ alDia(); return st ? st.estado : 'nuevo'; };
+  window.descansoQueda = queda;
+
+  function dos(n){ return (n < 10 ? '0' : '') + n; }
+  function mmss(ms){ var t = Math.ceil(ms / 1000); return Math.floor(t / 60) + ':' + dos(t % 60); }
+
+  function pintar(){
+    if(st && st.estado === 'corriendo' && queda() <= 0){ terminar(); return; }
+    var e = st ? st.estado : 'nuevo', corre = (e === 'corriendo'), q = queda();
+    slide.classList.toggle('ds-corre', corre);
+    slide.classList.toggle('ds-fin', e === 'terminado');
+    slide.classList.toggle('ds-omitido', e === 'saltado');
+    if(corre){
+      elT.textContent = mmss(q); elE.textContent = 'para volver';
+      arco.style.strokeDashoffset = (LARGO * (1 - q / TOTAL)).toFixed(1);
+      nota.textContent = 'El curso te espera aquí. Si el grupo prefiere seguir, puedes saltar el descanso.';
+    } else if(e === 'terminado'){
+      elT.textContent = '¡Listo!'; elE.textContent = 'tiempo cumplido';
+      arco.style.strokeDashoffset = '0';
+      nota.textContent = 'Continúa cuando todos estén de vuelta.';
+    } else if(e === 'saltado'){
+      elT.textContent = '—'; elE.textContent = 'descanso omitido';
+      arco.style.strokeDashoffset = LARGO.toFixed(1);
+      nota.textContent = 'Saltaste el descanso. Si lo necesitas, puedes tomarlo ahora.';
+    } else {
+      elT.textContent = mmss(TOTAL); elE.textContent = 'para volver';
+      arco.style.strokeDashoffset = '0'; nota.textContent = '';
+    }
+    bSaltar.hidden = !corre; bSeguir.hidden = corre; bOtra.hidden = (e !== 'saltado');
+    /* En la pestaña del navegador tambien se ve cuanto falta, por si la
+       persona se fue a otra ventana mientras descansa. */
+    var t = (corre && aqui()) ? '☕ ' + mmss(q) + ' · Descanso' : tituloOriginal;
+    if(document.title !== t) document.title = t;
+  }
+  function arrancarTic(){ clearInterval(tic); tic = setInterval(pintar, 1000); }
+  function pararTic(){ clearInterval(tic); tic = 0; }
+  function iniciar(){
+    st = { inicio: Date.now(), estado: 'corriendo' }; guardar();
+    arrancarTic(); pintar(); refreshNext();
+  }
+  function terminar(){
+    st.estado = 'terminado'; guardar(); pararTic(); pintar(); refreshNext();
+    if(aqui()){ campanaDescanso(); toast('¡Terminó el descanso! Continuemos con la Inducción.'); }
+    try{ document.dispatchEvent(new CustomEvent('descanso', { detail:{ estado:'terminado' } })); }catch(e){}
+  }
+  function saltar(){
+    alDia();
+    if(st && st.estado === 'corriendo'){ st.estado = 'saltado'; guardar(); }
+    pararTic(); pintar(); refreshNext();
+  }
+  window.saltarDescanso = saltar;
+
+  bSaltar.addEventListener('click', function(){ saltar(); next(); });
+  bSeguir.addEventListener('click', function(){ next(); });
+  bOtra.addEventListener('click', function(){ iniciar(); });
+
+  document.addEventListener('lamina', function(ev){
+    if(aqui()){
+      if(!st) iniciar();
+      else { if(st.estado === 'corriendo') arrancarTic(); pintar(); }
+      return;
+    }
+    /* Paso por delante del descanso mientras corria: se dio por saltado. */
+    alDia();
+    if(st && st.estado === 'corriendo' && ev.detail && ev.detail.dir > 0 && slides.indexOf(slide) < idx) saltar();
+    else pintar();
+  });
+  /* Recarga en medio del descanso: el reloj sigue donde iba. */
+  if(st && st.estado === 'corriendo'){ if(queda() <= 0){ st.estado = 'terminado'; guardar(); } else arrancarTic(); }
+  pintar();
+})();
+/* Un aviso suave de tres notas al terminar el descanso. Lo genera el propio
+   navegador: no hay archivo de audio que subir. */
+function campanaDescanso(){
+  try{
+    var C = window.AudioContext || window.webkitAudioContext; if(!C) return;
+    var ctx = campanaDescanso.ctx || (campanaDescanso.ctx = new C());
+    if(ctx.state === 'suspended' && ctx.resume) ctx.resume();
+    [[659.25, 0], [880, 0.22], [1318.5, 0.44]].forEach(function(n){
+      var o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + n[1];
+      o.type = 'sine'; o.frequency.value = n[0];
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.18, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
+      o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.95);
+    });
+  }catch(e){}
+}
 /* ====== CARRUSEL DE EJEMPLOS (excavaciones) ======
    Los tres ejemplos se recorren con las flechas o con los puntos. Cada punto
    es barrera: "Siguiente" se libera cuando se han visto los tres. */
@@ -13727,5 +14112,851 @@ document.addEventListener('DOMContentLoaded', function(){
     <p class="admnota">Con el modo activo se quitan las barreras: puedes ir a cualquier diapositiva sin completar las interacciones ni el video. En el examen se señala cuál es la respuesta correcta de cada pregunta, sin marcarla.</p>
   </div>
 </div>
+<script>
+/* ====== MODO AUTOMATICO ======
+   Para quien se cansa de tanto texto: el curso lee cada lamina en voz alta
+   con la voz del navegador, abre solo las tarjetas, pestañas y pasos, y pasa
+   a la siguiente. El modo manual (el de siempre) no cambia en nada.
+
+   Como lee:
+    · En el orden en que esta escrito, resaltando lo que va diciendo. Cada
+      interaccion se hace cuando le llega el turno en ese orden (la tarjeta se
+      gira y se lee su reverso, la pestaña se abre y se lee su contenido).
+    · El rotulo de arriba solo se lee cuando cambia de tema: no repite
+      "HSE-001 · Sistema de gestion" en cada lamina. Tampoco lee las
+      instrucciones de uso ("Toca cada tarjeta...") ni dos veces lo mismo.
+    · Hace pausas variadas: mas largas tras un parrafo largo, cortas tras un
+      titulo, y nunca exactamente iguales, para que no suene a maquina.
+    · TIEMPO PARA LEER EN GRUPO: cada lamina se queda en pantalla, como
+      minimo, lo que tarda en leerla alguien que lee despacio (PPM_GRUPO
+      palabras por minuto) y un poco mas si tiene imagenes. No se calcula
+      para una sola persona que lee rapido.
+   Donde se detiene:
+    · En las actividades y en la pregunta de repaso: lee la consigna, dice que
+      es el turno de la persona y espera. Lo que aparece despues (la
+      respuesta, la siguiente pregunta, el resultado) tambien lo lee.
+    · En el video: lo reproduce y espera a que termine.
+    · En el descanso: espera a que acabe la cuenta atras (o a que lo salten).
+    · En el examen: ahi se acaba, el examen se responde a su ritmo.
+   La narracion grabada (MP3) de una lamina, si existe, se escucha en vez de
+   leer su texto con la voz del navegador.
+
+   Si el equipo no tiene voz en español, o se elige "Sin voz", el curso hace lo
+   mismo en silencio: resalta cada parte el tiempo que se tarda en leerla.
+
+   Este bloque va aparte y usa JavaScript moderno a proposito: si un navegador
+   muy viejo no lo entiende, el curso sigue funcionando en modo manual y el
+   selector de modo ni siquiera aparece. */
+(function(){
+'use strict';
+if(typeof slides === 'undefined' || !document.getElementById('autoBar')) return;
+
+/* ---------- Ajustes ---------- */
+var PPM_GRUPO = 100;        // palabras por minuto de quien lee despacio
+var PPM_VOZ   = 165;        // lo que dice por minuto una voz a velocidad 1
+var RITMOS = {
+  pausada: { rate:.82, f:1.4,  nombre:'Pausado' },
+  normal:  { rate:.9,  f:1,    nombre:'Normal'  },
+  agil:    { rate:1,   f:.72,  nombre:'Ágil'    }
+};
+var LS = { modo:'induccion_modo', vel:'induccion_auto_vel', voz:'induccion_auto_voz' };
+var FRASES = {
+  turno:         ['Ahora es tu turno.', 'Te toca a ti.', 'Es tu momento de practicar.', 'Ahora, ponlo en práctica.'],
+  turnoPregunta: ['Ahora es tu turno: elige una respuesta.', 'Te toca responder.', 'Piensa tu respuesta y elige una opción.'],
+  finDescanso:   ['Se terminó el descanso. Continuamos.', 'Listo, el descanso terminó. Retomemos la Inducción.', 'Tiempo cumplido. Seguimos con la Inducción.'],
+  examen:        ['Llegaste al examen final. Respóndelo a tu ritmo. ¡Éxitos!']
+};
+var TEXTOS = {
+  leyendo:'Leyendo en voz alta', silencio:'Resaltando el texto', pausa:'En pausa',
+  turno:'Tu turno', video:'Reproduciendo el video', narracion:'Escuchando la narración',
+  descanso:'Descanso', continuar:'Continuamos en un momento', mirando:'Tiempo para leer y mirar',
+  examen:'Examen final: respóndelo a tu ritmo', inicio:'Modo automático'
+};
+
+var tts = ('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window) ? window.speechSynthesis : null;
+function $(id){ return document.getElementById(id); }
+function leerLS(k, d){ try{ var v = localStorage.getItem(k); return v === null ? d : v; }catch(e){ return d; } }
+function guardarLS(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+
+var A = window.AUTO = {
+  activo:false, pausado:false, gen:0, estado:'',
+  vel: RITMOS[leerLS(LS.vel, 'normal')] ? leerLS(LS.vel, 'normal') : 'normal',
+  vozPref: leerLS(LS.voz, ''), voz:null, voces:[], utter:null,
+  elegido: leerLS(LS.modo, 'manual') === 'auto' ? 'auto' : 'manual',
+  ultimoRotulo:'', tReinicio:0, dijoExamen:false, palabrasCurso:0, durVideo:0,
+  escala:1          // solo para pruebas: < 1 acelera todas las esperas
+};
+function nuevaVisita(){
+  A.leidos = new Map(); A.veces = new Map(); A.dichos = []; A.intentos = new Map();
+  A.ignorar = new Set(); A.avisados = new Set(); A.palabras = 0; A.inicio = Date.now();
+  A.narrada = false; A.narrando = null; A.retomado = false; A.finDescansoDicho = false;
+  A.videoPorAuto = false; A.actual = null;
+}
+nuevaVisita();
+
+/* ---------- Utilidades ---------- */
+function F(){ return (RITMOS[A.vel] || RITMOS.normal).f; }
+function rnd(a, b){ return a + Math.random() * (b - a); }
+/* fijo: lo que espera a que termine una animacion (una tarjeta que gira, un
+   panel que se abre) no se acelera en las pruebas. */
+function esperar(ms, g, fijo){
+  if(!fijo) ms *= A.escala;
+  return new Promise(function(res){
+    var t0 = Date.now();
+    (function tic(){
+      if(g !== A.gen) return res(false);
+      var r = ms - (Date.now() - t0);
+      if(r <= 0) return res(true);
+      setTimeout(tic, Math.min(200, r));
+    })();
+  });
+}
+var RE_EMOJI = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}\u{20E3}]/gu;
+var RE_FLECHA = /\s*[\u2190-\u21FF\u27F5-\u27FF]\s*/g;   // "Peligro → Riesgo": la flecha es una pausa
+function limpio(t){
+  return (t || '').replace(RE_FLECHA, ', ').replace(RE_EMOJI, ' ').replace(/\s+/g, ' ')
+    .replace(/\s*,\s*([.!?;:])/g, '$1').replace(/^[,\s]+|[,\s]+$/g, '').trim();
+}
+function normal(t){
+  return limpio(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+function contar(t){ return limpio(t).split(' ').filter(Boolean).length; }
+function mmss(ms){ var t = Math.ceil(ms / 1000), s = t % 60; return Math.floor(t / 60) + ':' + (s < 10 ? '0' : '') + s; }
+function frase(k){
+  var l = FRASES[k]; A.ultFrase = A.ultFrase || {};
+  var i = Math.floor(Math.random() * l.length);
+  if(l.length > 1 && i === A.ultFrase[k]) i = (i + 1) % l.length;
+  A.ultFrase[k] = i; return l[i];
+}
+
+/* ---------- Que se lee ---------- */
+var INLINE = /^(SPAN|B|STRONG|EM|I|A|SMALL|SUP|SUB|BR|MARK|U|CODE|ABBR|S|Q|TIME|WBR|LABEL)$/;
+var BLOQUE = /^(H1|H2|H3|H4|H5|H6|P|LI|FIGCAPTION|BLOCKQUOTE|DT|DD|TH|TD)$/;
+/* Lo que nunca se lee: iconos, imagenes, botones, avisos de uso, contadores. */
+var SALTAR = 'script,style,svg,audio,video,iframe,img,canvas,select,input,textarea,' +
+  '.hint,.nuevotag,.vhint,.vskip,.puehint,.front .n,.qz-num,.narracion,.recap,[data-no-leer],[aria-hidden="true"]';
+/* Instrucciones de manejo: sobran cuando el curso las hace solo. */
+var RE_INSTR = /^[^0-9A-Za-zÁÉÍÓÚÑáéíóúñ¿¡]*(toca\b|toque\b|tocar\b|haz cli|haz click|da cli|da click|dale cli|pulsa\b|presiona\b|selecciona\b|arrastra\b|desliza el|desliza la|desliza para|explora\b|abre cada|abre las|abre los|pasa el cursor|usa las flechas|usa el bot|recorre\b|elige\b|revisa cada|revisa la informaci|reproduce el video|observa el video|mira el video|usa atr[aá]s|usa los botones)/i;
+
+function esHoja(el){
+  if(!limpio(el.textContent)) return false;
+  var t = el.getElementsByTagName('*');
+  for(var k = 0; k < t.length; k++){
+    var h = t[k];
+    if(h.closest('svg')) continue;
+    if(!INLINE.test(h.tagName)) return false;
+  }
+  return true;
+}
+/* Texto de un bloque, con un punto entre las partes que van en renglones
+   distintos ("Hidrátate" + "Toma agua..." no puede salir pegado). */
+/* todo: para calcular cuanto dura el curso cuenta tambien lo que hoy esta
+   escondido (otras pestañas, otros pasos del carrusel). */
+var SALTAR_CONTAR = SALTAR.replace(',[aria-hidden="true"]', '');
+function textoPlano(n, todo){
+  var out = '', saltar = todo ? SALTAR_CONTAR : SALTAR;
+  (function rec(x){
+    for(var c = x.firstChild; c; c = c.nextSibling){
+      if(c.nodeType === 3){ out += c.nodeValue; continue; }
+      if(c.nodeType !== 1) continue;
+      if(c.tagName === 'BR'){ out += ', '; continue; }
+      /* Botones no, salvo los temas de la portada de un modulo (.atajos). */
+      if(c.matches(saltar) || (c.tagName === 'BUTTON' && !c.closest('.atajos'))) continue;
+      /* Lo escondido no se lee, y una etiqueta en linea que se muestra como
+         caja (fichas en fila) es una parte aparte: no puede salir pegada. */
+      var d = todo ? '' : getComputedStyle(c).display;
+      if(d === 'none') continue;
+      var bloque = !INLINE.test(c.tagName) || (!!d && d !== 'inline' && d !== 'contents');
+      if(bloque) out += ' • ';
+      rec(c);
+      if(bloque) out += ' • ';
+    }
+  })(n);
+  out = out.replace(/\s*•[\s•]*/g, '•')
+           .replace(/([.!?:;,¿¡])•/g, '$1 ')
+           .replace(/^•|•$/g, '')
+           .replace(/•/g, '. ');
+  return limpio(out);
+}
+function textoDe(el){
+  if(el.classList.contains('tabbtn')) return limpio(el.textContent).replace(/^\d+\s*[·.\-|:)]\s*/, '');
+  return textoPlano(el);
+}
+function visible(el, s){
+  if(!el.getClientRects().length) return false;
+  var r = el.getBoundingClientRect();
+  if(r.width < 2 || r.height < 2) return false;
+  var cs = getComputedStyle(el);
+  if(cs.visibility === 'hidden') return false;
+  for(var a = el; a && a !== s; a = a.parentElement){
+    var st = a === el ? cs : getComputedStyle(a);
+    if(st.display === 'none') return false;
+    /* Lo que entra con animacion (.rv) cuenta desde ya: en un instante se ve. */
+    if(!a.classList.contains('rv') && parseFloat(st.opacity) < 0.08) return false;
+    if(a.classList.contains('face')){
+      var f = a.closest('.flip');
+      if(f){ var girada = f.classList.contains('flipped');
+        if(a.classList.contains('back') ? !girada : girada) return false; }
+    }
+    /* Recortado por una caja sin desplazamiento: acordeon cerrado, carrusel. */
+    if(a !== el && /hidden|clip/.test(st.overflowX + ' ' + st.overflowY)){
+      var ar = a.getBoundingClientRect();
+      var ix = Math.min(r.right, ar.right) - Math.max(r.left, ar.left);
+      var iy = Math.min(r.bottom, ar.bottom) - Math.max(r.top, ar.top);
+      if(ix <= 1 || iy <= 1 || ix * iy < 0.3 * r.width * r.height) return false;
+    }
+  }
+  return true;
+}
+function esPendiente(el){
+  return el.classList.contains('req') && !el.classList.contains('done') &&
+         !el.classList.contains('tabbtn') && !A.ignorar.has(el);
+}
+/* Recorre la lamina en orden de lectura y devuelve bloques de texto y
+   elementos por accionar. Lo de dentro de un elemento pendiente (el frente de
+   una tarjeta, la cabecera de un acordeon) espera a que se accione. */
+function coleccionar(raiz, s){
+  var out = [];
+  (function walk(el){
+    for(var c = el.firstElementChild; c; c = c.nextElementSibling){
+      if(c.matches(SALTAR)) continue;
+      if(c !== raiz && esPendiente(c)){
+        if(visible(c, s)) out.push({ tipo:'req', el:c });
+        continue;
+      }
+      if(c.tagName === 'BUTTON'){
+        if(c.classList.contains('tabbtn') && c.classList.contains('on') && visible(c, s)) out.push({ tipo:'bloque', el:c });
+        continue;
+      }
+      /* "Contenido del modulo" y sus temas se leen juntos, de corrido. */
+      if(c.classList.contains('atajos')){
+        if(visible(c, s) && textoDe(c)) out.push({ tipo:'bloque', el:c });
+        continue;
+      }
+      if(BLOQUE.test(c.tagName) || c.classList.contains('opt') || esHoja(c)){
+        if(visible(c, s) && textoDe(c)) out.push({ tipo:'bloque', el:c });
+        continue;
+      }
+      walk(c);
+    }
+  })(raiz);
+  return out;
+}
+function noLeido(el){
+  if((A.veces.get(el) || 0) >= 4) return false;
+  var t = normal(textoDe(el));
+  return !!t && A.leidos.get(el) !== t;
+}
+function marcarLeido(el){ if(el) A.leidos.set(el, normal(textoDe(el))); }
+function esActividad(s){ return !!s.querySelector('.ac, .qz'); }
+function esPregunta(el){ return !!(el && el.matches('#quiz, .quiz')); }
+function rangoAlInicio(el, s){
+  var r = el.matches('input[type=range]') ? el : (el.querySelector('input[type=range]') || s.querySelector('input[type=range]'));
+  return !!r && +r.value <= +(r.min || 0);
+}
+/* Pestañas: se abren en orden, cada una cuando ya se leyo lo visible. */
+function siguientePestana(s){
+  var cajas = s.querySelectorAll('.tabs2, .tabs3');
+  for(var c = 0; c < cajas.length; c++){
+    var bs = cajas[c].querySelectorAll('.tabbtn'), vs = cajas[c].querySelectorAll('.vista');
+    for(var k = 0; k < bs.length; k++){
+      var b = bs[k], v = vs[k];
+      var falta = !b.classList.contains('done') || (v && v.querySelector('.req:not(.done)'));
+      if(falta && !b.classList.contains('on') && !A.ignorar.has(b)) return b;
+    }
+  }
+  return null;
+}
+function siguientePaso(s){
+  var items = coleccionar(s, s), act = esActividad(s);
+  for(var k = 0; k < items.length; k++){
+    var it = items[k];
+    if(it.tipo === 'bloque'){ if(noLeido(it.el)) return it; continue; }
+    if(act) continue;                                  // en una actividad no se toca nada
+    if(esPregunta(it.el)){
+      var dentro = coleccionar(it.el, s).filter(function(x){ return x.tipo === 'bloque' && noLeido(x.el); });
+      if(dentro.length) return dentro[0];
+      return { tipo:'turno', el:it.el };
+    }
+    /* Un deslizador ya muestra su primer paso: se lee antes de moverlo. */
+    if(rangoAlInicio(it.el, s)){
+      var resto = items.slice(k + 1).filter(function(x){ return x.tipo === 'bloque' && noLeido(x.el); });
+      if(resto.length) return resto[0];
+    }
+    return { tipo:'accion', el:it.el };
+  }
+  if(act){
+    var r = reqStats(s);
+    return (r.total > 0 && r.done < r.total) ? { tipo:'turno', el:null } : null;
+  }
+  if(s.getAttribute('data-gate') === 'video' && !videoEnded){
+    var vid = s.querySelector('iframe');
+    if(vid && visible(vid, s)) return { tipo:'video' };
+    var vista = vid && vid.closest('.vista'), caja = vista && vista.closest('.tabs2, .tabs3');
+    if(caja){
+      var n = Array.prototype.indexOf.call(caja.querySelectorAll('.vista'), vista);
+      var bt = caja.querySelectorAll('.tabbtn')[n];
+      if(bt && !A.ignorar.has(bt)) return { tipo:'pestana', el:bt };
+    }
+  }
+  var tab = siguientePestana(s);
+  if(tab) return { tipo:'pestana', el:tab };
+  if(s.classList.contains('nogate')) return null;
+  var pend = Array.prototype.filter.call(s.querySelectorAll('.req:not(.done)'), function(x){
+    return !x.classList.contains('tabbtn') && !A.ignorar.has(x); });
+  return pend.length ? { tipo:'accion', el:pend[0] } : null;
+}
+
+/* ---------- Voz ---------- */
+function deletrear(w){ return w.replace(/[.\-]/g, '').split('').join(' '); }
+var SIGLAS = /\b(HSE|HSS|SST|EPP|PUE|ITS|ATS|CCM|IPVR|HS|PSM|KPI|NTC|ARL|IVMS|SVE|SMMLV|DEA|RUC|SGA|DME|OMS|OIT|HSEMS|ACGIH|CHF|PCOS|EPS|SG|IP)\b/g;
+function pronunciar(t){
+  return t
+    .replace(/H\s*&\s*S/g, 'H y S').replace(/&/g, ' y ')
+    .replace(/\bB\.\s?[oO]\.\s?G\.?/g, 'B O G')
+    .replace(/\bC-V\.?P\.?C\.?/g, 'C V P C').replace(/\bV\.P\.C\.?/g, 'V P C').replace(/\bT\.I\.F\.?/g, 'T I F')
+    .replace(/\bR\.U\.C\.?/g, 'R U C').replace(/\bA\.T\.?(?=\s|$)/g, 'A T')
+    .replace(/\bHAZ-ID\b/g, 'HAZ I D')
+    .replace(/\b([A-Z]{2,5})-(\d{3})\b/g, function(m, l, d){ return deletrear(l) + ' ' + d.split('').join(' '); })
+    .replace(/\b([A-Z]{2,5})-([A-Z]{2,5})\b/g, function(m, a, b){ return a + ' ' + b; })
+    .replace(/\bEPP(\d)/g, 'EPP $1').replace(/\b5S\b/g, '5 S')
+    .replace(SIGLAS, function(m){ return deletrear(m); })
+    .replace(/\s[·•|]\s/g, '. ').replace(/[·•]/g, ', ').replace(/\s[–—]\s/g, ', ').replace(/\s\/\s/g, ', ')
+    .replace(/[«»"“”]/g, '').replace(/\s+/g, ' ').trim();
+}
+/* Frases cortas: Chrome, con las voces de Google, se calla sin avisar si una
+   frase dura mas de unos 15 segundos. 170 letras son unos 10 s en "Pausado". */
+function trocear(t){
+  var partes = t.replace(/([.!?;:])\s+/g, '$1\n').split('\n').map(function(x){ return x.trim(); }).filter(Boolean);
+  var out = [];
+  partes.forEach(function(p){
+    while(p.length > 170){
+      var corte = p.lastIndexOf(', ', 150);
+      if(corte < 50) corte = p.lastIndexOf(' ', 150);
+      if(corte < 50) corte = 150;
+      out.push(p.slice(0, corte + 1).trim()); p = p.slice(corte + 1).trim();
+    }
+    if(out.length && out[out.length - 1].length + p.length < 90) out[out.length - 1] += ' ' + p;
+    else if(p) out.push(p);
+  });
+  return out;
+}
+function msHabla(t){ return contar(t) / (PPM_VOZ * (RITMOS[A.vel] || RITMOS.normal).rate) * 60000; }
+function msLectura(t){ return Math.max(900, contar(t) * 60000 / PPM_GRUPO) * F(); }
+
+function puntaje(v){
+  var p = 0, l = (v.lang || '').toLowerCase().replace('_', '-'), n = (v.name || '').toLowerCase();
+  if(l === 'es-co') p += 50;
+  else if(/^es-(mx|us|419|pe|cl|ar|ve|ec|bo|uy|py|cr|pa|gt|hn|sv|ni|do|pr|cu)/.test(l)) p += 30;
+  else if(l === 'es-es') p += 15; else p += 10;
+  if(/natural|neural|online|premium|enhanced|mejorad/.test(n)) p += 40;
+  if(/google/.test(n)) p += 20;
+  if(v.localService) p += 3;
+  return p;
+}
+function cargarVoces(){
+  if(!tts) return [];
+  var todas = []; try{ todas = tts.getVoices() || []; }catch(e){}
+  A.voces = todas.filter(function(v){ return /^es([-_]|$)/i.test(v.lang || ''); })
+                 .sort(function(a, b){ return puntaje(b) - puntaje(a); });
+  return A.voces;
+}
+function elegirVoz(){
+  if(!tts || A.vozPref === 'silencio'){ A.voz = null; return; }
+  A.voz = A.voces.filter(function(v){ return v.voiceURI === A.vozPref; })[0] || A.voces[0] || null;
+}
+function prepararVoz(){
+  return new Promise(function(res){
+    if(!tts){ A.voz = null; return res(); }
+    if(cargarVoces().length){ elegirVoz(); return res(); }
+    var listo = false;
+    function fin(){ if(listo) return; listo = true; cargarVoces(); elegirVoz(); res(); }
+    try{ tts.addEventListener('voiceschanged', fin, { once:true }); }catch(e){}
+    setTimeout(fin, 1600);
+  });
+}
+if(tts){
+  var alCambiarVoces = function(){ cargarVoces(); if(A.activo) elegirVoz(); if(!$('abMenu').hidden) pintarMenu(); };
+  try{ tts.addEventListener('voiceschanged', alCambiarVoces); }catch(e){ tts.onvoiceschanged = alCambiarVoces; }
+  cargarVoces();
+}
+/* Algunos navegadores solo dejan hablar si la primera frase sale de un clic.
+   Se dice una frase vacia en el mismo clic que enciende el modo. */
+function desbloquearVoz(){
+  if(!tts) return;
+  try{ tts.cancel(); var u = new SpeechSynthesisUtterance(' '); u.volume = 0; tts.speak(u); }catch(e){}
+}
+function cancelarVoz(){ if(tts){ try{ tts.cancel(); }catch(e){} } hablando(false); }
+var fallas = 0;
+function hablarTrozo(t, g){
+  return new Promise(function(res){
+    if(g !== A.gen) return res(false);
+    if(!A.voz || !tts){ hablando(false); return esperar(msLectura(t), g).then(res); }
+    var u = new SpeechSynthesisUtterance(pronunciar(t));
+    u.voice = A.voz; u.lang = A.voz.lang || 'es-CO';
+    u.rate = (RITMOS[A.vel] || RITMOS.normal).rate; u.pitch = 1; u.volume = 1;
+    var fin = false, perro = 0;
+    function cerrar(ok){ if(fin) return; fin = true; clearTimeout(perro); hablando(false); res(ok && g === A.gen); }
+    u.onstart = function(){ if(!fin) hablando(true); };
+    u.onend = function(){ fallas = 0; cerrar(true); };
+    u.onerror = function(e){
+      var tipo = e && e.error;
+      if(tipo === 'interrupted' || tipo === 'canceled') return cerrar(false);
+      /* La voz fallo (red, voz que ya no esta): se prueba otra y, si no hay,
+         se sigue en silencio. El texto se deja a la vista lo que dura leerlo. */
+      if(++fallas >= 2){
+        fallas = 0;
+        var otra = A.voces.filter(function(v){ return v !== A.voz && v.localService; })[0] || null;
+        A.voz = otra;
+        if(!otra) toast('La voz dejó de responder: el curso sigue resaltando el texto.');
+      }
+      esperar(msLectura(t), g).then(function(){ cerrar(true); });
+    };
+    A.utter = u;     // Chrome pierde la frase si nadie la guarda, y nunca avisa que termino
+    perro = setTimeout(function(){ cerrar(true); try{ tts.cancel(); }catch(e){} }, (msHabla(t) * 2.5 + 5000) * A.escala);
+    try{ if(tts.paused) tts.resume(); tts.speak(u); }
+    catch(e){ esperar(msLectura(t), g).then(function(){ cerrar(true); }); }
+  });
+}
+async function hablar(texto, g){
+  var trozos = trocear(texto);
+  for(var k = 0; k < trozos.length; k++){
+    if(!await hablarTrozo(trozos[k], g)) return false;
+  }
+  return true;
+}
+async function decir(texto, g){
+  estado(A.voz ? 'leyendo' : 'silencio');
+  var ok = await hablar(texto, g);
+  if(ok) await esperar(rnd(500, 800) * F(), g);
+  return ok;
+}
+
+/* ---------- Pasos del recorrido ---------- */
+function quitarResaltado(){
+  Array.prototype.forEach.call(document.querySelectorAll('.auto-lee'), function(e){ e.classList.remove('auto-lee'); });
+}
+function pausaTras(el, txt){
+  var f = F();
+  if(/^H[1-3]$/.test(el.tagName) || el.matches('.eyebrow, .tabbtn, .hero-title')) return rnd(650, 1050) * f;
+  return (Math.min(2600, Math.max(450, contar(txt) * 110)) + rnd(0, 380)) * f;
+}
+async function leerBloque(el, g){
+  var s = slides[idx], txt = textoDe(el), n = normal(txt), act = esActividad(s);
+  A.veces.set(el, (A.veces.get(el) || 0) + 1);
+  if(!n){ marcarLeido(el); return; }
+  /* El rotulo solo cuando cambia de tema; instrucciones y repeticiones, nunca. */
+  if(el.matches('.eyebrow') && n === A.ultimoRotulo){ marcarLeido(el); return; }
+  if(!act && RE_INSTR.test(txt)){ marcarLeido(el); return; }
+  if(!act && A.dichos.indexOf(n) >= 0){ marcarLeido(el); return; }
+  A.actual = el;
+  el.classList.add('auto-lee');
+  acercar(s, el);
+  estado(A.voz ? 'leyendo' : 'silencio');
+  var ok = await hablar(txt, g);
+  el.classList.remove('auto-lee');
+  if(A.actual === el) A.actual = null;
+  if(!ok) return;
+  A.leidos.set(el, n);
+  A.dichos.push(n); if(A.dichos.length > 8) A.dichos.shift();
+  if(el.matches('.eyebrow')) A.ultimoRotulo = n;
+  A.palabras += contar(txt);
+  await esperar(pausaTras(el, txt), g);
+}
+async function accion(paso, g){
+  var s = slides[idx], el = paso.el;
+  var n = (A.intentos.get(el) || 0) + 1; A.intentos.set(el, n);
+  if(n > 10){ A.ignorar.add(el); return; }        // no responde: se deja, para no quedar dando vueltas
+  var antes = new Map();
+  coleccionar(s, s).forEach(function(it){ if(it.tipo === 'bloque') antes.set(it.el, normal(textoDe(it.el))); });
+  acercar(s, el);
+  try{ if(paso.tipo === 'pestana') el.click(); else accionar(s, el); }catch(e){}
+  if(!await esperar(paso.tipo === 'pestana' ? 420 : 560, g, true)) return;
+  if(paso.tipo === 'pestana') return;              // su contenido se lee en orden en la vuelta siguiente
+  /* Se lee lo que aparecio o cambio con la accion, y lo de dentro del elemento. */
+  var nuevos = coleccionar(s, s).filter(function(it){
+    return it.tipo === 'bloque' && noLeido(it.el) &&
+           (antes.get(it.el) !== normal(textoDe(it.el)) || el.contains(it.el));
+  });
+  for(var k = 0; k < nuevos.length; k++){
+    if(g !== A.gen) return;
+    await leerBloque(nuevos[k].el, g);
+  }
+}
+async function turno(paso, g){
+  var s = slides[idx], el = paso.el;
+  var txt = esPregunta(el) ? 'Tu turno: responde la pregunta' : 'Tu turno: realiza la actividad';
+  estado('turno', txt);
+  var clave = el || s;
+  if(!A.avisados.has(clave)){
+    A.avisados.add(clave);
+    if(!await decir(frase(el ? 'turnoPregunta' : 'turno'), g)) return;
+    estado('turno', txt);
+  }
+  /* Espera mirando: lo que aparezca (la respuesta, la pregunta siguiente, el
+     resultado) se lee en cuanto sale. */
+  while(g === A.gen){
+    var hecho = el ? el.classList.contains('done') : (function(){ var r = reqStats(s); return !(r.total > 0 && r.done < r.total); })();
+    /* Lo que sale al responder (la explicacion, el resultado) entra con una
+       transicion: se le da un momento para que se vea y se lea en la vuelta
+       siguiente. */
+    if(hecho){ await esperar(750, g, true); return; }
+    var nuevo = coleccionar(s, s).filter(function(it){ return it.tipo === 'bloque' && noLeido(it.el); })[0];
+    if(nuevo){ await leerBloque(nuevo.el, g); estado('turno', txt); continue; }
+    await esperar(450, g);
+  }
+}
+function conTiempo(p, ms){ return Promise.race([p, new Promise(function(r){ setTimeout(function(){ r('tiempo'); }, ms); })]); }
+async function verVideo(g){
+  estado('video');
+  A.videoPorAuto = true;
+  var ok = false;
+  try{
+    if(window.vplayer){
+      vplayer.setVolume(1).catch(function(){});
+      ok = (await conTiempo(vplayer.play().then(function(){ return 'si'; }), 4000)) === 'si';
+    }
+  }catch(e){ ok = false; }
+  if(!ok && g === A.gen) estado('video', 'Pulsa ▶ en el video para verlo');
+  while(g === A.gen && !videoEnded) await esperar(500, g);
+  if(g === A.gen) await esperar(rnd(900, 1400) * F(), g);
+}
+function narracionLista(s){ var c = s.querySelector('.narracion.listo'); return c ? c.querySelector('audio') : null; }
+function escucharNarracion(a, g){
+  return new Promise(function(res){
+    estado('narracion');
+    cancelarVoz();
+    if(!A.narrando){ try{ a.currentTime = 0; }catch(e){} }
+    A.narrando = a;
+    var fin = false, t = 0;
+    function cerrar(ok){ if(fin) return; fin = true; a.removeEventListener('ended', alTerminar); clearInterval(t); res(ok); }
+    function alTerminar(){ A.narrando = null; cerrar(true); }
+    a.addEventListener('ended', alTerminar);
+    t = setInterval(function(){ if(g !== A.gen){ try{ a.pause(); }catch(e){} cerrar(false); } }, 250);
+    try{ var p = a.play(); if(p && p.catch) p.catch(function(){ cerrar(false); }); }
+    catch(e){ cerrar(false); }
+  });
+}
+async function esperarDescanso(g){
+  var espero = false;
+  while(g === A.gen && window.descansoCorriendo && descansoCorriendo()){
+    espero = true;
+    estado('descanso', 'Descanso · faltan ' + mmss(descansoQueda()));
+    await esperar(1000, g);
+  }
+  /* El aviso solo si el descanso termino mientras se esperaba aqui. */
+  if(espero && g === A.gen && window.descansoEstado && descansoEstado() === 'terminado' && !A.finDescansoDicho){
+    A.finDescansoDicho = true;
+    await decir(frase('finDescanso'), g);
+  }
+}
+async function cuentaContinuar(g){
+  var total = A.retomado ? 3 : 10;
+  for(var k = total; k > 0; k--){
+    estado('continuar', 'Continuamos en ' + k + ' s · toca la lámina para quedarte');
+    if(!await esperar(1000, g)) return false;
+  }
+  return true;
+}
+function imagenesVisibles(s){
+  return Array.prototype.filter.call(s.querySelectorAll('img'), function(im){
+    var r = im.getBoundingClientRect(); return r.width > 60 && r.height > 60 && visible(im, s); }).length;
+}
+/* Lo que la lamina se queda, como minimo, para que el grupo alcance a leer. */
+async function reposoFinal(s, g){
+  var minimo = (A.palabras * 60000 / PPM_GRUPO + Math.min(imagenesVisibles(s), 8) * 1500) * F();
+  var espera = Math.max(rnd(1300, 2100) * F(), Math.min(minimo - (Date.now() - A.inicio), 45000));
+  if(espera > 3500) estado('mirando');
+  await esperar(espera, g);
+}
+function avanzar(){
+  if(idx >= N - 1) return;
+  var s = slides[idx], r = reqStats(s);
+  if(r.total > 0 && r.done < r.total) return;
+  if(s.getAttribute('data-gate') === 'video' && EXIGIR_VIDEO_COMPLETO && !videoEnded) return;
+  maxUnlocked = Math.max(maxUnlocked, idx + 1);
+  var iEx = iExamen();
+  if(iEx >= 0 && idx + 1 >= iEx) vioPresentacion = true;
+  goTo(idx + 1, 1);
+}
+async function recorrer(g){
+  var i0 = idx, s = slides[i0];
+  var vivo = function(){ return g === A.gen && idx === i0 && A.activo && !A.pausado; };
+  if(!vivo()) return;
+  if(s.getAttribute('data-mod') === 'EX'){
+    estado('examen');
+    if(!A.dijoExamen){ A.dijoExamen = true; await decir(frase('examen'), g); estado('examen'); }
+    return;
+  }
+  estado(A.voz ? 'leyendo' : 'silencio');
+  if(!await esperar(rnd(600, 900) * F(), g, true)) return;      // que la lamina termine de entrar
+
+  /* Con «Sin voz» elegido a proposito tampoco suena la narracion grabada. */
+  var aud = A.vozPref === 'silencio' ? null : narracionLista(s);
+  if(aud && !A.narrada){
+    var tit = s.querySelector('h2, .hero-title');
+    if(tit && noLeido(tit)) await leerBloque(tit, g);
+    if(!vivo()) return;
+    var ok = await escucharNarracion(aud, g);
+    if(!vivo()) return;
+    A.narrada = true;          // si fallo, el texto se lee con la voz
+    if(ok) coleccionar(s, s).forEach(function(it){ if(it.tipo === 'bloque') marcarLeido(it.el); });
+  }
+  for(var vueltas = 0; vueltas < 500 && vivo(); vueltas++){
+    var paso = siguientePaso(s);
+    if(!paso) break;
+    if(paso.tipo === 'bloque') await leerBloque(paso.el, g);
+    else if(paso.tipo === 'turno') await turno(paso, g);
+    else if(paso.tipo === 'video') await verVideo(g);
+    else await accion(paso, g);
+  }
+  if(!vivo()) return;
+  if(s.getAttribute('data-gate') === 'descanso'){ await esperarDescanso(g); if(!vivo()) return; }
+  if(esActividad(s)){ if(!await cuentaContinuar(g)) return; }
+  else await reposoFinal(s, g);
+  if(!vivo()) return;
+  avanzar();
+}
+
+/* ---------- Encender, pausar, apagar ---------- */
+function programar(ms){ clearTimeout(A.tReinicio); A.tReinicio = setTimeout(arrancar, ms); }
+function arrancar(){
+  A.gen++;
+  var g = A.gen;
+  cancelarVoz();
+  pintar();
+  if(!A.activo || A.pausado) return;
+  recorrer(g).catch(function(e){ try{ console.error('Modo automático:', e); }catch(x){} });
+}
+function activar(conGesto){
+  if(conGesto) desbloquearVoz();
+  A.activo = true; A.pausado = false; A.elegido = 'auto';
+  guardarLS(LS.modo, 'auto');
+  document.body.classList.add('auto-on');
+  estado('inicio');
+  pintar();
+  prepararVoz().then(function(){
+    if(!A.voz && A.vozPref !== 'silencio' && !A.avisoSinVoz){
+      A.avisoSinVoz = true;
+      toast(tts ? 'Este equipo no tiene voz en español: el curso resaltará cada parte y avanzará solo.'
+                : 'Este navegador no lee en voz alta: el curso resaltará cada parte y avanzará solo.');
+    }
+    if(A.activo) programar(250);
+  });
+}
+function desactivar(){
+  A.activo = false; A.pausado = false; A.gen++; A.elegido = 'manual';
+  clearTimeout(A.tReinicio);
+  guardarLS(LS.modo, 'manual');
+  cancelarVoz(); quitarResaltado();
+  if(A.narrando){ try{ A.narrando.pause(); }catch(e){} }
+  document.body.classList.remove('auto-on');
+  cerrarMenu();
+  pintar();
+}
+function pausar(motivo){
+  if(!A.activo || A.pausado) return;
+  A.pausado = true; A.gen++;
+  clearTimeout(A.tReinicio);
+  cancelarVoz(); quitarResaltado();
+  if(A.videoPorAuto && window.vplayer && slides[idx].getAttribute('data-gate') === 'video'){ try{ vplayer.pause(); }catch(e){} }
+  if(A.narrando){ try{ A.narrando.pause(); }catch(e){} }
+  estado('pausa', motivo || TEXTOS.pausa);
+  pintar();
+}
+function reanudar(){
+  if(!A.activo) return;
+  desbloquearVoz();
+  A.pausado = false; A.retomado = true;
+  programar(120);
+}
+/* Avanzar o retroceder a mano: se corta lo que se estaba diciendo y el modo
+   sigue desde donde quede la persona. */
+window.alNavegarManual = function(dir){
+  if(!A.activo) return;
+  if(dir > 0 && A.actual) marcarLeido(A.actual);
+  A.gen++; cancelarVoz(); quitarResaltado(); A.retomado = true;
+  if(!A.pausado) programar(500);
+};
+document.addEventListener('lamina', function(){
+  nuevaVisita();
+  if(!A.activo) return;
+  A.gen++; cancelarVoz(); quitarResaltado();
+  if(!A.pausado){ estado(A.voz ? 'leyendo' : 'silencio'); programar(380); }
+});
+/* Al terminar una actividad, tocar la lamina la deja quieta (por ejemplo,
+   para corregir las que fallo). */
+document.getElementById('deck').addEventListener('pointerdown', function(){
+  if(A.activo && !A.pausado && A.estado === 'continuar') pausar('En pausa · pulsa ▶ para continuar');
+}, true);
+/* Si la persona se va a otra pestaña o ventana, el curso la espera. En el
+   descanso no: la cuenta atras sigue y al volver todo sigue su curso. */
+document.addEventListener('visibilitychange', function(){
+  if(document.hidden && A.activo && !A.pausado && A.estado !== 'descanso') pausar('En pausa · pulsa ▶ para continuar');
+});
+document.addEventListener('keydown', function(e){
+  if(!A.activo || e.ctrlKey || e.metaKey || e.altKey) return;
+  if(e.key !== 'p' && e.key !== 'P') return;
+  var f = e.target;
+  if(f && f.closest && f.closest('input,select,textarea,[contenteditable="true"]')) return;
+  var wc = $('welcome'); if(wc && !wc.classList.contains('hide')) return;
+  e.preventDefault();
+  if(A.pausado) reanudar(); else pausar();
+});
+
+/* ---------- Barra, menu y boton ---------- */
+function hablando(on){ var b = $('autoBar'); if(b) b.classList.toggle('hablando', !!on); }
+function estado(e, txt){
+  A.estado = e;
+  var t = txt || TEXTOS[e] || '';
+  var el = $('abTxt');
+  if(el){
+    /* Las cuentas que cambian cada segundo no se anuncian al lector de pantalla. */
+    el.parentNode.setAttribute('aria-live', (e === 'continuar' || e === 'descanso') ? 'off' : 'polite');
+    if(el.textContent !== t) el.textContent = t;
+  }
+  var bar = $('autoBar');
+  if(bar){
+    bar.classList.toggle('turno', e === 'turno' || e === 'continuar');
+    bar.classList.toggle('pausado', !!A.pausado);
+  }
+}
+function pintar(){
+  var bar = $('autoBar'), btn = $('autoBtn'), play = $('abPlay');
+  if(bar){ bar.hidden = !A.activo; bar.classList.toggle('pausado', !!A.pausado); }
+  if(play){
+    play.setAttribute('aria-label', A.pausado ? 'Continuar' : 'Pausar');
+    play.title = A.pausado ? 'Continuar (tecla P)' : 'Pausar (tecla P)';
+  }
+  if(btn){
+    btn.setAttribute('aria-pressed', A.activo ? 'true' : 'false');
+    btn.title = A.activo ? 'Modo automático encendido · pulsa para volver al modo manual'
+                         : 'Modo automático: el curso lee en voz alta y avanza solo';
+  }
+  if(A.activo && A.pausado && A.estado !== 'pausa') estado('pausa');
+}
+function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
+var PAISES = { 'Mexico':'México', 'Spain':'España', 'United States':'Estados Unidos', 'Peru':'Perú', 'Panama':'Panamá',
+  'Dominican Republic':'República Dominicana', 'Equatorial Guinea':'Guinea Ecuatorial', 'Latin America':'Latinoamérica' };
+function nombreVoz(v){
+  return (v.name || '').replace(/^(Microsoft|Google)\s+/, '').replace(/\s*Online/, '')
+    .replace(/\s*\(Natural\)/, ' (natural)')
+    .replace(/\s+-\s+Spanish\s*\(([^)]+)\)/, function(m, p){ return ' · ' + (PAISES[p] || p); });
+}
+function contarCurso(){
+  var n = 0;
+  slides.forEach(function(s){
+    if(s.getAttribute('data-mod') === 'EX' || s.getAttribute('data-gate') === 'descanso') return;
+    n += contar(textoPlano(s, true));
+  });
+  A.palabrasCurso = n;
+}
+/* Cuanto dura, mas o menos, la Induccion entera en modo automatico. */
+function estimar(vel){
+  if(!A.palabrasCurso) contarCurso();
+  var r = RITMOS[vel];
+  var habla = A.palabrasCurso * 60000 / (PPM_VOZ * r.rate) * 1.25;
+  var grupo = A.palabrasCurso * 60000 / PPM_GRUPO * r.f;
+  return Math.max(habla, grupo) + slides.length * 2500 * r.f + (A.durVideo || 300) * 1000 + 6 * 60000;
+}
+function fmtDur(ms){
+  var m = Math.round(ms / 60000 / 5) * 5, h = Math.floor(m / 60); m = m % 60;
+  return h ? h + ' h' + (m ? ' ' + (m < 10 ? '0' : '') + m + ' min' : '') : m + ' min';
+}
+function pintarMenu(){
+  Array.prototype.forEach.call(document.querySelectorAll('#abMenu .ab-seg button'), function(b){
+    var on = b.getAttribute('data-vel') === A.vel;
+    b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false');
+  });
+  var sel = $('abVoz');
+  if(sel){
+    var html = '<option value="">Automática' + (A.voces[0] ? ' · ' + esc(nombreVoz(A.voces[0])) : '') + '</option>';
+    A.voces.forEach(function(v){ html += '<option value="' + esc(v.voiceURI) + '">' + esc(nombreVoz(v)) + '</option>'; });
+    html += '<option value="silencio">Sin voz: solo resaltar el texto</option>';
+    sel.innerHTML = html;
+    sel.value = A.vozPref || '';
+    if(sel.value !== (A.vozPref || '')) sel.value = '';
+  }
+  var dur = $('abDur');
+  if(dur) dur.textContent = 'Duración aproximada con este ritmo: ' + fmtDur(estimar(A.vel)) +
+    ', sin contar el descanso ni el examen.';
+  var nota = $('abNota');
+  if(nota) nota.textContent = !tts ? 'Este navegador no lee en voz alta: el curso resalta cada parte y avanza solo.'
+    : (!A.voces.length ? 'Este equipo no tiene voces en español instaladas: el curso resalta cada parte y avanza solo.' : '');
+}
+function abrirMenu(){
+  if(window.vplayer && !A.durVideo){ try{ vplayer.getDuration().then(function(d){ A.durVideo = d; pintarMenu(); }).catch(function(){}); }catch(e){} }
+  pintarMenu();
+  $('abMenu').hidden = false; $('abAjustes').setAttribute('aria-expanded', 'true');
+}
+function cerrarMenu(){ var m = $('abMenu'); if(m) m.hidden = true; var b = $('abAjustes'); if(b) b.setAttribute('aria-expanded', 'false'); }
+
+$('abPlay').addEventListener('click', function(){ if(A.pausado) reanudar(); else pausar(); });
+$('abSalir').addEventListener('click', function(){ desactivar(); toast('Modo manual: avanzas tú con «Siguiente».'); });
+$('abAjustes').addEventListener('click', function(e){ e.stopPropagation(); if($('abMenu').hidden) abrirMenu(); else cerrarMenu(); });
+$('abMenu').addEventListener('click', function(e){
+  e.stopPropagation();
+  var b = e.target.closest && e.target.closest('[data-vel]');
+  if(!b) return;
+  A.vel = b.getAttribute('data-vel'); guardarLS(LS.vel, A.vel);
+  pintarMenu();
+});
+$('abVoz').addEventListener('change', function(){
+  A.vozPref = this.value; guardarLS(LS.voz, A.vozPref);
+  elegirVoz();
+  /* Lo que se estaba diciendo se repite con la voz nueva. */
+  if(A.activo && !A.pausado){ desbloquearVoz(); A.gen++; cancelarVoz(); quitarResaltado(); programar(200); }
+});
+document.addEventListener('click', function(e){
+  var m = $('abMenu');
+  if(m && !m.hidden && !(e.target.closest && e.target.closest('#abMenu, #abAjustes'))) cerrarMenu();
+});
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape') cerrarMenu(); });
+
+var bAuto = $('autoBtn');
+if(bAuto){
+  bAuto.hidden = false;
+  bAuto.addEventListener('click', function(){
+    if(A.activo){ desactivar(); toast('Modo manual: avanzas tú con «Siguiente».'); }
+    else { activar(true); toast('Modo automático: el curso lee y avanza solo. Lo pausas abajo.'); }
+  });
+}
+
+/* ---------- Bienvenida: como ver la Induccion ---------- */
+(function(){
+  var caja = $('wModo'); if(!caja) return;
+  caja.hidden = false;
+  var guia = $('wtoolAuto'); if(guia) guia.hidden = false;
+  var ops = caja.querySelectorAll('.wmodo-op');
+  function marcar(m){
+    A.elegido = m;
+    Array.prototype.forEach.call(ops, function(o){
+      var on = o.getAttribute('data-modo') === m;
+      o.classList.toggle('on', on); o.setAttribute('aria-checked', on ? 'true' : 'false');
+      o.tabIndex = on ? 0 : -1;
+    });
+  }
+  marcar(A.elegido);
+  Array.prototype.forEach.call(ops, function(o){
+    o.addEventListener('click', function(){ marcar(o.getAttribute('data-modo')); guardarLS(LS.modo, A.elegido); });
+    o.addEventListener('keydown', function(e){
+      if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].indexOf(e.key) < 0) return;
+      e.preventDefault();
+      var otro = A.elegido === 'auto' ? 'manual' : 'auto';
+      marcar(otro); guardarLS(LS.modo, otro);
+      caja.querySelector('[data-modo="' + otro + '"]').focus();
+    });
+  });
+  ['startBtn', 'seguirBtn'].forEach(function(id){
+    var b = $(id); if(!b) return;
+    b.addEventListener('click', function(){
+      if(A.elegido === 'auto'){ desbloquearVoz(); setTimeout(function(){ activar(false); }, 700); }
+      else if(A.activo) desactivar();
+    });
+  });
+})();
+})();
+</script>
 </body>
 </html>
