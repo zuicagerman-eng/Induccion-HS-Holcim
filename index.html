@@ -735,6 +735,7 @@
     font-size:27px;font-weight:800;color:#fff}
   .exmarca.ok{background:var(--ok)} .exmarca.no{background:var(--danger)}
   .exguardado{font-size:13px;border-radius:11px;padding:11px 14px;margin-top:16px;line-height:1.5}
+  .exatencion{display:inline-block;margin-top:6px;font-size:.9em;color:var(--muted)}
   .exguardado.ok{background:rgba(63,181,89,.16);border:1px solid rgba(63,181,89,.5);color:#d6f5de}
   .exguardado.no{background:rgba(245,183,0,.14);border:1px solid rgba(245,183,0,.5);color:#ffe9b0}
   .exrevi{margin-top:18px}
@@ -5044,6 +5045,187 @@
   .ab-nota:empty{display:none}
   /* Lo que se esta leyendo */
   body.auto-on .slide .auto-lee{outline:3px solid rgba(27,180,228,.85);outline-offset:4px;transition:outline-color .25s}
+  /* Karaoke: la palabra que la voz esta diciendo, como con un resaltador.
+     Lo pinta la API de resaltados: no cambia el tamano de nada. */
+  ::highlight(auto-palabra){background-color:#ffe066;color:#0b2545}
+  /* Lo que le falta al modulo, junto al estado */
+  .ab-falta{flex:none;display:inline-flex;align-items:center;gap:7px;padding:4px 11px 4px 9px;border-radius:999px;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#b9c7dc;font-size:12px;font-weight:700;white-space:nowrap}
+  .ab-falta::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mod,#1bb4e4);box-shadow:0 0 0 3px rgba(255,255,255,.08)}
+  .ab-falta[hidden]{display:none}
+  @media(max-width:900px){ .ab-falta{display:none} }
+
+  /* ===== PREGUNTA RELAMPAGO (modo automatico) =====
+     Una tarjeta blanca sobre el curso, con el reloj de 45 s en anillo. Un
+     clic y sigue. Sin movimiento si la persona lo pidio en su equipo. */
+  .rl{position:fixed;inset:0;z-index:190;display:flex;align-items:center;justify-content:center;padding:18px;
+    background:rgba(4,15,35,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .25s}
+  .rl[hidden]{display:none}
+  .rl.ver{opacity:1}
+  .rl-caja{position:relative;width:min(560px,100%);max-height:100%;overflow:auto;background:#fff;color:var(--ink);border-radius:22px;
+    padding:24px 26px 18px;box-shadow:0 34px 80px -24px rgba(0,0,0,.65);transform:translateY(16px) scale(.96);
+    transition:transform .4s cubic-bezier(.2,1.25,.4,1)}
+  .rl.ver .rl-caja{transform:none}
+  .rl-caja::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--grad)}
+  .rl-cab{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .rl-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 13px 6px 9px;border-radius:999px;
+    background:linear-gradient(135deg,#ffd23f,#ef7d00);color:#3b1d00;font-weight:800;font-size:12px;letter-spacing:.8px;text-transform:uppercase}
+  .rl-chip svg{width:15px;height:15px;fill:#3b1d00}
+  .rl-reloj{position:relative;flex:none;width:46px;height:46px}
+  .rl-reloj svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .rl-reloj circle{fill:none;stroke-width:3.4}
+  .rl-pista{stroke:#e3eaf3}
+  .rl-arco{stroke:#1877c4;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--rl-p,1) * 100);transition:stroke-dashoffset .1s linear,stroke .3s}
+  .rl-reloj b{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;font-weight:800;color:#1877c4;font-variant-numeric:tabular-nums}
+  .rl.urge .rl-arco{stroke:#e23b32}
+  .rl.urge .rl-reloj b{color:#e23b32}
+  .rl-preg{margin:16px 0 16px;font-size:clamp(19px,2.3vw,24px);line-height:1.25;font-weight:800;color:var(--ink)}
+  .rl-ops{display:grid;gap:10px}
+  .rl-op{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;border-radius:14px;cursor:pointer;
+    background:#f3f7fc;border:1.5px solid #d5e1ef;color:var(--ink);font:600 16px/1.3 var(--font);
+    transition:transform .15s,background .15s,border-color .15s,box-shadow .15s}
+  .rl-op:hover:not(:disabled){transform:translateY(-2px);border-color:#1bb4e4;background:#fff;box-shadow:0 12px 24px -16px rgba(24,119,196,.7)}
+  .rl-op:focus-visible{outline:3px solid #1877c4;outline-offset:2px}
+  .rl-op:disabled{cursor:default}
+  .rl-letra{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#1d4370;color:#fff;font-weight:800;font-size:14px}
+  .rl-op.bien{background:#eaf7e5;border-color:#3fb559;opacity:1}
+  .rl-op.bien .rl-letra{background:#3fb559}
+  .rl-op.mal{background:#fdecea;border-color:#e23b32;animation:rlNo .4s}
+  .rl-op.mal .rl-letra{background:#e23b32}
+  .rl-op:disabled:not(.bien):not(.mal){opacity:.55}
+  @keyframes rlNo{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+  .rl-msg{min-height:1.35em;margin:12px 2px 0;font-weight:800;font-size:15px}
+  .rl-msg.bien{color:#2b7a1f}
+  .rl-msg.mal{color:#b3261e}
+  .rl-pie{margin:6px 2px 0;font-size:12.5px;color:var(--muted)}
+  .confeti{position:absolute;z-index:5;width:8px;height:13px;margin:-6px 0 0 -4px;border-radius:2px;pointer-events:none;opacity:0;
+    animation:confeti 1.3s cubic-bezier(.15,.7,.3,1) forwards}
+  @keyframes confeti{0%{transform:translate(0,0) rotate(0);opacity:1}80%{opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+  @media(max-width:640px){
+    .rl{padding:12px}
+    .rl-caja{padding:20px 16px 14px;border-radius:18px}
+    .rl-op{font-size:15px;padding:11px 12px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .rl,.rl-caja,.rl-arco{transition:none}
+    .rl-op.mal{animation:none}
+    .confeti{display:none}
+  }
+
+  /* ===== LAVADO DE CARA =====
+     Avance por modulos arriba, Siguiente que se llena y se enciende, y el
+     cierre de cada modulo con su celebracion. */
+  .hudbar.portramos{display:flex;gap:3px;height:4px;bottom:-2px;background:transparent;padding:0 1px}
+  .hudbar.portramos #hudfill{display:none}
+  .hseg{position:relative;flex:1 1 0;min-width:4px;height:100%;border-radius:3px;background:rgba(255,255,255,.11);overflow:hidden;
+    transition:background .3s,box-shadow .3s}
+  .hseg b{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--c);border-radius:inherit;transition:width .5s cubic-bezier(.3,.7,.3,1)}
+  .hseg.hecho b{opacity:.75}
+  .hseg.actual{background:rgba(255,255,255,.17);box-shadow:0 0 12px -2px var(--c)}
+  #next{position:relative;overflow:hidden;isolation:isolate}
+  #next.cargando:disabled{opacity:1;color:#d7e5f6;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);
+    background:linear-gradient(90deg,rgba(151,209,59,.5),rgba(27,180,228,.5)) 0 0/calc(var(--avance,0) * 100%) 100% no-repeat,rgba(255,255,255,.08);
+    transition:background-size .45s ease}
+  #next.listo{animation:nextListo 1.15s ease 2}
+  #next.listo::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:linear-gradient(100deg,transparent 25%,rgba(255,255,255,.75) 50%,transparent 75%);
+    transform:translateX(-110%);animation:nextBrillo 1.15s ease 2}
+  @keyframes nextListo{0%,100%{transform:none}45%{transform:translateY(-2px) scale(1.05);
+    box-shadow:0 0 0 6px rgba(151,209,59,.32),0 12px 30px -8px rgba(27,180,228,1)}}
+  @keyframes nextBrillo{to{transform:translateX(110%)}}
+  /* Cierre de modulo: el sello respira y debajo van los modulos hechos */
+  .slide.cierre .done-badge{position:relative;box-shadow:0 18px 40px -16px rgba(27,180,228,.9)}
+  .slide.cierre.active .done-badge::before,.slide.cierre.active .done-badge::after{content:"";position:absolute;inset:-4px;border-radius:50%;
+    border:3px solid rgba(151,209,59,.7);animation:selloOnda 2.4s ease-out infinite;pointer-events:none}
+  .slide.cierre.active .done-badge::after{animation-delay:1.2s}
+  @keyframes selloOnda{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+  .logro{display:flex;flex-direction:column;align-items:center;gap:9px;margin:-6px auto 20px}
+  .logro-tramos{display:flex;gap:6px}
+  .logro-tramos i{width:34px;height:8px;border-radius:999px;background:rgba(255,255,255,.16)}
+  .logro-tramos i.on{background:var(--c)}
+  .logro-tramos i.ult{box-shadow:0 0 0 3px rgba(255,255,255,.14),0 0 16px var(--c)}
+  .logro-tx{font-size:12.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#bfd2ea}
+  .slide.light .logro-tramos i{background:#d6e0ec}
+  .slide.light .logro-tramos i.on{background:var(--c)}
+  .slide.light .logro-tx{color:var(--muted)}
+  @media(max-height:700px){ .logro{margin:-4px auto 12px;gap:6px} .logro-tramos i{width:26px;height:7px} }
+  .slide.cierre .rotfila{justify-content:center}
+
+  /* ===== IDENTIDAD PROPIA DE LA INDUCCION: cada modulo con su color =====
+     La reinduccion lleva el mismo degradado en todo. La induccion se recorre
+     como una ruta de seis lineas de color, las mismas de la barra de avance y
+     de la bienvenida: el color del modulo marca el rotulo de cada lamina (con
+     su rayita delante), la luz del fondo, la linea bajo el titulo de cada
+     portada y su numero grande, y el punto junto al nombre del modulo arriba.
+     Lo que se toca (Siguiente, pestanas, botones) sigue con el degradado
+     Holcim: el color dice donde estas; el degradado, lo que puedes hacer.
+     --mc es el color del modulo; --mcl, su version para fondo oscuro y --mcd,
+     para fondo claro (las dos pasan 4,5:1 de contraste con el texto). */
+  .slide{--mc:#97d13b;--mcl:#a6dc52;--mcd:#4b7a12}
+  .slide[data-mod="2"],.slide[data-mod="EX"]{--mc:#1bb4e4;--mcl:#4cc7ef;--mcd:#0a6c8f}
+  .slide[data-mod="3"]{--mc:#1877c4;--mcl:#7ab4ec;--mcd:#155c9a}
+  .slide[data-mod="4"]{--mc:#17868a;--mcl:#4cc6ca;--mcd:#0c6266}
+  .slide[data-mod="5"]{--mc:#ef7d00;--mcl:#ff9f3d;--mcd:#a14f00}
+  .slide[data-mod="6"]{--mc:#e6007e;--mcl:#ff63b4;--mcd:#a3005a}
+  .slide:not([data-mod="EX"]) .eyebrow{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--mcl)}
+  .slide.light:not([data-mod="EX"]) .eyebrow{color:var(--mcd)}
+  /* La rayita cuelga a la izquierda, fuera del texto: no ocupa sitio, asi
+     ningun rotulo se parte en dos lineas por ella. */
+  .slide:not([data-mod="EX"]) .eyebrow{position:relative}
+  .slide:not([data-mod="EX"]) .eyebrow::before{content:"";position:absolute;left:-22px;top:.5em;width:14px;height:4px;
+    border-radius:2px;background:var(--mc)}
+  @media(max-width:640px){ .slide:not([data-mod="EX"]) .eyebrow::before{left:-13px;width:8px;height:3px} }
+  .slide:not([data-mod="EX"]) .gline{background:linear-gradient(90deg,var(--mc),color-mix(in srgb,var(--mc) 22%,transparent))}
+  .slide .b1{background:var(--mc)}
+  .slide .b2{background:var(--mcl)}
+  .slide.dark{background:radial-gradient(900px 520px at 80% 6%,color-mix(in srgb,var(--mc) 21%,transparent),transparent 60%),
+    radial-gradient(760px 520px at 4% 96%,color-mix(in srgb,var(--mc) 10%,transparent),transparent 55%),var(--navy)}
+  .slide.dark.teal{background:radial-gradient(900px 520px at 82% 6%,color-mix(in srgb,var(--mc) 26%,transparent),transparent 62%),
+    radial-gradient(760px 520px at 4% 96%,rgba(27,180,228,.12),transparent 55%),
+    linear-gradient(155deg,#05242c 0%,#06203a 58%,#071a38 100%)}
+  .slide.light{background:radial-gradient(880px 500px at 88% 2%,color-mix(in srgb,var(--mc) 11%,transparent),transparent 60%),var(--light)}
+  .slide.light.mint{background:radial-gradient(880px 500px at 86% 4%,color-mix(in srgb,var(--mc) 14%,transparent),transparent 60%),
+    radial-gradient(720px 480px at 0% 100%,rgba(27,180,228,.1),transparent 55%),#f1f7f3}
+  /* Portada de cada modulo: su numero, grande y apenas visible detras del titulo */
+  .portadaMod .heroTxt{position:relative;isolation:isolate}
+  .portadaMod .heroTxt[data-num]::before{content:attr(data-num);position:absolute;z-index:-1;left:-.05em;top:-.56em;
+    font-size:clamp(120px,15vw,210px);font-weight:900;line-height:1;letter-spacing:-.05em;pointer-events:none;
+    background:linear-gradient(180deg,var(--mc) 15%,transparent 80%);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.36}
+  .slide.light .portadaMod .heroTxt[data-num]::before{opacity:.26}
+  /* Arriba, junto al nombre del modulo, su punto de color */
+  #modlabel::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px;
+    background:var(--mc-actual,#97d13b);box-shadow:0 0 0 2px color-mix(in srgb,var(--mc-actual,#97d13b) 30%,transparent)}
+  /* Los botones de arriba laten tres veces al abrir y se quedan quietos: un
+     latido que no para en dos horas de curso distrae de lo que importa. */
+  .fab::after{animation-iteration-count:3}
+  /* Portada de la bienvenida */
+  .whero{position:relative;flex:none;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;
+    margin:-32px -30px 20px;padding:24px 28px 20px;text-align:left;color:#fff;overflow:hidden;
+    background:radial-gradient(120% 150% at 100% 0%,rgba(27,180,228,.5),transparent 55%),
+               radial-gradient(90% 130% at 0% 100%,rgba(151,209,59,.32),transparent 60%),#071a38}
+  .whero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--grad)}
+  .whero-k{display:block;font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#9fd5f0}
+  .whero-t{display:block;font-size:30px;font-weight:800;line-height:1.1;margin:5px 0 6px;letter-spacing:-.3px}
+  .whero-s{display:block;font-size:13px;font-weight:600;color:#c9d8ec}
+  .whero-mods{display:flex;gap:5px;flex:none;padding-bottom:2px}
+  .whero-mods i{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-size:12px;
+    font-weight:800;color:#062038;background:var(--c);box-shadow:0 8px 16px -10px var(--c)}
+  @media(max-height:900px){
+    .whero{margin:-22px -24px 14px;padding:16px 22px 14px}
+    .whero-t{font-size:25px;margin:3px 0 4px}
+  }
+  @media(max-height:640px){ .whero-s{display:none} .whero-t{font-size:21px} }
+  /* En pantallas bajas la portada ya lleva la marca: el pie del logo se va
+     y ese espacio queda para la guia. */
+  @media(max-height:700px){ .wbox .wfoot{display:none} .wbox{padding-bottom:8px} }
+  @media(max-width:520px){
+    .whero{flex-direction:column;align-items:flex-start;gap:10px}
+    .whero-mods i{width:23px;height:23px;font-size:11px;border-radius:7px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    #next.listo,#next.listo::after{animation:none}
+    .slide.cierre.active .done-badge::before,.slide.cierre.active .done-badge::after{animation:none;display:none}
+  }
   @media(max-height:760px) and (min-width:641px){
     .ab-btn{width:28px;height:28px}
     .ab-btn svg{width:15px;height:15px}
@@ -8447,6 +8629,18 @@
 <!-- POP-UP GUÍA -->
 <div id="welcome">
   <div class="wbox">
+   <!-- LAVADO DE CARA: portada de la bienvenida. Los seis cuadros son los
+        modulos con su color, los mismos de la barra de avance de arriba. -->
+   <div class="whero">
+     <div class="whero-txt">
+       <span class="whero-k">Salud &amp; Seguridad · Holcim Colombia</span>
+       <b class="whero-t">Inducción H&amp;S</b>
+       <span class="whero-s">6 módulos · 3 actividades · examen final</span>
+     </div>
+     <div class="whero-mods" aria-hidden="true">
+       <i style="--c:#97d13b" title="Generalidades y conceptos básicos">1</i><i style="--c:#1bb4e4" title="Planeación estratégica H&amp;S">2</i><i style="--c:#1877c4" title="Control operacional">3</i><i style="--c:#17868a" title="Controles complementarios">4</i><i style="--c:#ef7d00" title="Controles críticos">5</i><i style="--c:#e6007e" title="Comunicación y consulta">6</i>
+     </div>
+   </div>
    <div class="wbody">
     <h3>Guía para navegar el curso</h3>
     <p><span class="wn">1.</span> Asegúrate de revisar todo el contenido para avanzar de forma correcta y completar el curso satisfactoriamente.</p>
@@ -8515,6 +8709,7 @@
       <svg class="ab-i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
     </button>
     <span class="ab-estado" aria-live="polite"><i class="ab-ondas" aria-hidden="true"><b></b><b></b><b></b><b></b></i><span id="abTxt">Modo automático</span></span>
+    <span class="ab-falta" id="abFalta" hidden></span>
     <button type="button" class="ab-btn" id="abAjustes" aria-label="Ajustes de lectura" aria-expanded="false" aria-controls="abMenu">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>
     </button>
@@ -8533,6 +8728,21 @@
       <label class="ab-fila" for="abVoz"><span class="ab-lbl">Voz</span><select id="abVoz"></select></label>
       <p class="ab-nota" id="abNota"></p>
     </div>
+  </div>
+</div>
+
+<!-- PREGUNTA RELAMPAGO (modo automatico): la arma el script con el titulo de
+     una lamina recien leida y dos temas que no han salido. -->
+<div class="rl" id="relampago" role="dialog" aria-modal="true" aria-labelledby="rlPreg" aria-describedby="rlPie" hidden>
+  <div class="rl-caja">
+    <div class="rl-cab">
+      <span class="rl-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4 13.6h6.6L9.5 22 20 9.6h-6.7z"/></svg>Pregunta relámpago</span>
+      <span class="rl-reloj" aria-hidden="true"><svg viewBox="0 0 36 36"><circle class="rl-pista" cx="18" cy="18" r="15" pathLength="100"/><circle class="rl-arco" cx="18" cy="18" r="15" pathLength="100"/></svg><b id="rlSeg">45</b></span>
+    </div>
+    <h3 class="rl-preg" id="rlPreg"></h3>
+    <div class="rl-ops" id="rlOps"></div>
+    <p class="rl-msg" id="rlMsg" aria-live="assertive"></p>
+    <p class="rl-pie" id="rlPie">Un clic para confirmar que sigues el curso. Queda en tu registro.</p>
   </div>
 </div>
 
@@ -8603,7 +8813,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-15-g";
+var VERSION_CURSO = "ind-2026-12-15-h";
 var PIN_ADMIN = "2026";
 /* ====== EXAMEN FINAL ======
    PREGUNTAS_EXAMEN: cuántas preguntas tiene el examen EN TOTAL. Las
@@ -8874,6 +9084,7 @@ try{
   if(new URLSearchParams(location.search).get('nuevo')){
     localStorage.removeItem('induccion_avance');
     localStorage.removeItem('induccion_descanso');
+    localStorage.removeItem('induccion_atencion');
     sessionStorage.removeItem('induccion_arranque');
   }
 }catch(e){}
@@ -8979,7 +9190,7 @@ function guardarAvance(){
     }));
   }catch(e){ /* sin almacenamiento: el curso sigue funcionando */ }
 }
-function borrarAvance(){ try{ localStorage.removeItem(CLAVE_AVANCE); localStorage.removeItem('induccion_descanso'); }catch(e){} }
+function borrarAvance(){ try{ localStorage.removeItem(CLAVE_AVANCE); localStorage.removeItem('induccion_descanso'); localStorage.removeItem('induccion_atencion'); }catch(e){} }
 
 document.addEventListener('DOMContentLoaded', function(){
   var ver = document.getElementById('wver');
@@ -9255,6 +9466,93 @@ var CLAVES = (function(){
 function claveDe(i){ return CLAVES[i] || ''; }
 function indiceDe(clave){ var i = CLAVES.indexOf(clave); return i < 0 ? -1 : i; }
 function infoMod(m){ return MODULOS[m] || MODULOS['1']; }
+/* LAVADO DE CARA: el avance de arriba va por modulos. Un tramo por modulo,
+   de su color y de largo proporcional a sus laminas: los terminados quedan
+   llenos, el actual se llena a medida que se avanza y brilla. */
+var tramos = null;
+function pintarTramos(){
+  var bar = document.querySelector('.hudbar');
+  if(!bar) return;
+  if(!tramos){
+    tramos = [];
+    slides.forEach(function(s, i){
+      var m = modDe(i), t = tramos[tramos.length - 1];
+      if(t && t.m === m){ t.hasta = i; return; }
+      tramos.push({ m:m, desde:i, hasta:i });
+    });
+    tramos.forEach(function(t){
+      var info = infoMod(t.m), el = document.createElement('i');
+      el.className = 'hseg';
+      el.style.flexGrow = t.hasta - t.desde + 1;
+      el.style.setProperty('--c', info.c);
+      el.title = (t.m === 'EX' ? '' : 'Módulo ' + t.m + ' · ') + info.t;
+      el.appendChild(document.createElement('b'));
+      bar.appendChild(el);
+      t.el = el;
+    });
+    bar.classList.add('portramos');
+  }
+  document.documentElement.style.setProperty('--mc-actual', infoMod(modDe(idx)).c);
+  tramos.forEach(function(t){
+    var p = idx > t.hasta ? 1 : idx < t.desde ? 0 : (idx - t.desde + 1) / (t.hasta - t.desde + 1);
+    t.el.firstChild.style.width = (p * 100) + '%';
+    t.el.classList.toggle('actual', idx >= t.desde && idx <= t.hasta);
+    t.el.classList.toggle('hecho', idx > t.hasta);
+  });
+}
+/* Confeti sin lienzo: unas tiras de colores que salen del centro de la caja
+   y se apagan solas. Nada si la persona pidio menos movimiento. */
+function lanzarConfeti(caja, n, origen){
+  if(!caja || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  var colores = ['#97d13b', '#1bb4e4', '#1877c4', '#ef7d00', '#e6007e', '#ffd23f'];
+  origen = origen || { x:'50%', y:'45%' };
+  for(var k = 0; k < (n || 30); k++){
+    var c = document.createElement('i');
+    c.className = 'confeti';
+    var ang = Math.random() * Math.PI * 2, dist = 90 + Math.random() * 190;
+    c.style.cssText = 'left:' + origen.x + ';top:' + origen.y + ';' +
+      '--x:' + Math.round(Math.cos(ang) * dist) + 'px;--y:' + Math.round(Math.sin(ang) * dist - 50) + 'px;' +
+      '--r:' + Math.round(Math.random() * 720 - 360) + 'deg;background:' + colores[k % colores.length] + ';' +
+      'animation-delay:' + Math.round(Math.random() * 140) + 'ms';
+    caja.appendChild(c);
+  }
+  setTimeout(function(){ Array.prototype.forEach.call(caja.querySelectorAll('.confeti'), function(c){ c.remove(); }); }, 1700);
+}
+window.lanzarConfeti = lanzarConfeti;
+/* Cierre de cada modulo: bajo el sello, cuantos modulos van (los seis tramos
+   con sus colores) y, al llegar, confeti. Es solo dibujo: la voz no lo lee. */
+(function(){
+  var total = 0;
+  slides.forEach(function(s, i){ var m = modDe(i); if(/^\d+$/.test(m)) total = Math.max(total, +m); });
+  slides.forEach(function(s, i){
+    var sello = s.querySelector('.done-badge'), m = +modDe(i);
+    if(!sello || !m) return;
+    var fila = document.createElement('div');
+    fila.className = 'logro rv up';
+    fila.style.setProperty('--d', '1');
+    fila.setAttribute('aria-hidden', 'true');
+    var html = '<span class="logro-tramos">';
+    for(var k = 1; k <= total; k++)
+      html += '<i class="' + (k <= m ? 'on' : '') + (k === m ? ' ult' : '') + '" style="--c:' + infoMod(String(k)).c + '"></i>';
+    fila.innerHTML = html + '</span><span class="logro-tx">' + (m >= total ? '¡Los ' + total + ' módulos completos!' : m + ' de ' + total + ' módulos') + '</span>';
+    sello.parentNode.insertBefore(fila, sello.nextSibling);
+    s.classList.add('cierre');
+  });
+  /* El numero grande de cada portada de modulo ("02"), solo de adorno. */
+  slides.forEach(function(s, i){
+    var t = s.querySelector('.portadaMod .heroTxt'), m = modDe(i);
+    if(t && /^\d+$/.test(m)) t.setAttribute('data-num', (m.length < 2 ? '0' : '') + m);
+  });
+  document.addEventListener('lamina', function(){
+    var s = slides[idx];
+    if(!s || !s.classList.contains('cierre')) return;
+    setTimeout(function(){
+      if(slides[idx] !== s) return;
+      var sello = s.querySelector('.done-badge'), r = sello.getBoundingClientRect(), base = s.getBoundingClientRect();
+      lanzarConfeti(s, 46, { x:(r.left - base.left + r.width / 2) + 'px', y:(r.top - base.top + s.scrollTop + r.height / 2) + 'px' });
+    }, 380);
+  });
+})();
 function tituloDe(i){
   var h = slides[i].querySelector('h2, .hero-title');
   if(!h) return 'Diapositiva ' + (i+1);
@@ -9329,7 +9627,25 @@ function reveal(s){ s.querySelectorAll('.rv').forEach(function(el){ el.classList
 function clearReveal(s){ s.querySelectorAll('.rv').forEach(function(el){ el.classList.remove('in'); }); if(window.cierraAuto) cierraAuto(s); }
 /* ====== BARRERA DE INTERACCIÓN ====== */
 function reqStats(s){ if(s.classList.contains('nogate')) return {total:0,done:0}; return { total:s.querySelectorAll('.req').length, done:s.querySelectorAll('.req.done').length }; }
+/* LAVADO DE CARA: el boton Siguiente cuenta lo que falta sin leerlo. Mientras
+   falta explorar, se va llenando (1/4, 2/4...) y, si se desbloquea en la
+   misma lamina, se enciende con un destello: asi se ve que ya se puede seguir. */
+var nextVisto = { i:-1, bloq:false, t:0 };
 function refreshNext(){
+  refreshNextBase();
+  var r = reqStats(slides[idx]);
+  var cargando = nextBtn.disabled && r.total > 0 && r.done < r.total;
+  nextBtn.classList.toggle('cargando', cargando);
+  if(cargando) nextBtn.style.setProperty('--avance', (r.done / r.total).toFixed(3));
+  if(nextVisto.i !== idx){ nextBtn.classList.remove('listo'); }
+  else if(nextVisto.bloq && !nextBtn.disabled && idx < N - 1){
+    nextBtn.classList.remove('listo'); void nextBtn.offsetWidth; nextBtn.classList.add('listo');
+    clearTimeout(nextVisto.t);
+    nextVisto.t = setTimeout(function(){ nextBtn.classList.remove('listo'); }, 2600);
+  }
+  nextVisto.i = idx; nextVisto.bloq = nextBtn.disabled;
+}
+function refreshNextBase(){
   var s=slides[idx];
   if(idx===N-1){ nextBtn.disabled=true; nextBtn.textContent='✓ Completado'; return; }
   if(window.ADMIN){ nextBtn.disabled=false; nextBtn.textContent='Siguiente →'; return; }
@@ -9349,6 +9665,7 @@ function chrome(){
   guardarAvance();
   elCur.textContent = idx+1; var ml=document.getElementById('modlabel'); if(ml){var mm=slides[idx].getAttribute('data-mod'); ml.textContent=(mm==='EX')?'Examen final':(mm==='6')?'Módulo 6 · Comunicación y consulta':(mm==='5')?'Módulo 5 · Controles críticos':(mm==='4')?'Módulo 4 · Controles complementarios':(mm==='3')?'Módulo 3 · Control operacional':(mm==='2')?'Módulo 2 · Planeación':'Módulo 1';}
   fill.style.width = ((idx+1)/N*100)+'%';
+  pintarTramos();
   prevBtn.disabled = (idx===0);
   var gate = slides[idx].getAttribute('data-gate');
   refreshNext();
@@ -13911,6 +14228,7 @@ document.addEventListener('DOMContentLoaded', function(){
       }
     });
     var seg = Math.round((Date.now() - inicio) / 1000);
+    var atn = (window.AUTO && AUTO.atencion) ? AUTO.atencion() : { preguntas:0, correctas:0, sinRespuesta:0 };
 
     document.getElementById('exMarca').className = 'exmarca ' + (aprobo ? 'ok' : 'no');
     document.getElementById('exMarca').textContent = pct + '%';
@@ -13933,7 +14251,12 @@ document.addEventListener('DOMContentLoaded', function(){
       (aprobo ? '<br>Descarga tu <b>certificado</b> con el botón de abajo. ' +
                 '<b>No cierres esta ventana</b> hasta que el aviso diga que terminó de guardarse.'
               : '<br>Abajo están las que fallaste. Puedes <b>responder solo esas</b>: ' +
-                'lo que ya acertaste no hay que volverlo a hacer.');
+                'lo que ya acertaste no hay que volverlo a hacer.') +
+      /* Las preguntas relampago del modo automatico quedan a la vista de la
+         persona: es lo mismo que va en su registro. */
+      (atn.preguntas
+        ? '<br><span class="exatencion">Preguntas relámpago: ' + AUTO.resumenAtencion() + '.</span>'
+        : '');
 
     /* Se dice QUE fallo y de que modulo es, no cual era la respuesta: estas
        mismas preguntas se vuelven a hacer. El detalle completo —con las
@@ -14026,7 +14349,14 @@ document.addEventListener('DOMContentLoaded', function(){
       sesionPlanta: SESION ? SESION.planta : '',
       sesionFecha:  SESION ? fechaCorta(SESION.fecha) : '',
       sesionHora:   SESION ? SESION.hora : '',
-      navegador: navigator.userAgent, respuestas: detalle
+      navegador: navigator.userAgent, respuestas: detalle,
+      /* Constancia de atencion del modo automatico: las preguntas relampago
+         que salieron, cuantas acerto y cuantas se quedaron sin respuesta. */
+      modoCurso:            (window.AUTO && AUTO.elegido === 'auto') ? 'Automático' : 'Manual',
+      atencion:             (window.AUTO && AUTO.resumenAtencion) ? AUTO.resumenAtencion() : '',
+      atencionPreguntas:    atn.preguntas,
+      atencionCorrectas:    atn.correctas,
+      atencionSinRespuesta: atn.sinRespuesta
     };
 
     /* El registro va PRIMERO y solo, sin el PDF. Antes viajaban juntos y el
@@ -14487,13 +14817,17 @@ var FRASES = {
   turno:         ['Ahora es tu turno.', 'Te toca a ti.', 'Es tu momento de practicar.', 'Ahora, ponlo en práctica.'],
   turnoPregunta: ['Ahora es tu turno: elige una respuesta.', 'Te toca responder.', 'Piensa tu respuesta y elige una opción.'],
   finDescanso:   ['Se terminó el descanso. Continuamos.', 'Listo, el descanso terminó. Retomemos la Inducción.', 'Tiempo cumplido. Seguimos con la Inducción.'],
-  examen:        ['Llegaste al examen final. Respóndelo a tu ritmo. ¡Éxitos!']
+  examen:        ['Llegaste al examen final. Respóndelo a tu ritmo. ¡Éxitos!'],
+  relampago:     ['¿De cuál de estos temas acabamos de hablar?', '¿Qué tema estuvimos viendo hace un momento?', '¿Cuál de estos temas acaba de explicar el curso?'],
+  relampagoBien: ['¡Correcto!', '¡Muy bien!', '¡Exacto!', '¡Así es!'],
+  relampagoMal:  ['Casi.', 'No era esa.', 'Por poco.']
 };
 var TEXTOS = {
   leyendo:'Leyendo en voz alta', silencio:'Resaltando el texto', pausa:'En pausa',
   turno:'Tu turno', video:'Reproduciendo el video', narracion:'Escuchando la narración',
   descanso:'Descanso', continuar:'Continuamos en un momento', mirando:'Tiempo para leer y mirar',
-  examen:'Examen final: respóndelo a tu ritmo', inicio:'Modo automático'
+  examen:'Examen final: respóndelo a tu ritmo', inicio:'Modo automático',
+  relampago:'Pregunta relámpago · responde para seguir'
 };
 
 var tts = ('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window) ? window.speechSynthesis : null;
@@ -14507,6 +14841,7 @@ var A = window.AUTO = {
   vozPref: leerLS(LS.voz, ''), voz:null, voces:[], utter:null,
   elegido: leerLS(LS.modo, 'manual') === 'auto' ? 'auto' : 'manual',
   ultimoRotulo:'', tReinicio:0, dijoExamen:false, palabrasCurso:0, durVideo:0,
+  vistas:[], contacto:Date.now(), relampago:null,
   escala:1          // solo para pruebas: < 1 acelera todas las esperas
 };
 function nuevaVisita(){
@@ -14827,8 +15162,118 @@ function desbloquearVoz(){
   try{ tts.cancel(); var u = new SpeechSynthesisUtterance(' '); u.volume = 0; tts.speak(u); }catch(e){}
 }
 function cancelarVoz(){ if(tts){ try{ tts.cancel(); }catch(e){} } hablando(false); }
+
+/* ---------- Karaoke: la palabra que la voz va diciendo ----------
+   Se marca con la API de resaltados de CSS, sin tocar el HTML de la lamina:
+   nada se mueve ni cambia de tamano. Cada frase arranca y termina con la voz,
+   asi que el marcador nunca se desfasa mas alla de una frase. La palabra
+   exacta la da el navegador (onboundary) cuando avisa; si no avisa —las voces
+   de Google en Chrome no lo hacen— se calcula con lo que va durando la frase,
+   y la velocidad se corrige con cada frase que termina. Lo que la voz dice y
+   no esta escrito ("H y S" por "H&S", "versus" por "vs") deja el marcador en
+   la palabra anterior. Sin la API (navegadores viejos) queda el marco del
+   bloque, como antes. */
+var KAR = { ok: !!(window.CSS && CSS.highlights && typeof window.Highlight === 'function'), msLetra: {} };
+var RE_PALABRA = /[0-9A-Za-zÀ-ÖØ-öø-ÿ]+/g;
+function claveK(w){ return w.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+function palabrasEscritas(el){
+  var out = [];
+  (function rec(x){
+    for(var c = x.firstChild; c; c = c.nextSibling){
+      if(c.nodeType === 3){
+        var m, t = c.nodeValue; RE_PALABRA.lastIndex = 0;
+        while((m = RE_PALABRA.exec(t))) out.push({ k: claveK(m[0]), n: c, a: m.index, b: m.index + m[0].length });
+        continue;
+      }
+      if(c.nodeType !== 1 || c.matches(SALTAR) || (c.tagName === 'BUTTON' && !c.closest('.atajos'))) continue;
+      if(getComputedStyle(c).display === 'none') continue;
+      rec(c);
+    }
+  })(el);
+  return out;
+}
+function palabrasDichas(t){
+  var out = [], m; RE_PALABRA.lastIndex = 0;
+  while((m = RE_PALABRA.exec(t))) out.push({ k: claveK(m[0]), i: m.index, d: -1 });
+  return out;
+}
+/* A cada palabra dicha, la palabra escrita que le toca. Se avanza siempre
+   hacia adelante, mirando unas pocas palabras: lo que la voz omite (una
+   instruccion de manejo, un codigo) se salta. */
+function alinearK(plan, dichas){
+  var dom = plan.dom, p = plan.p;
+  for(var h = 0; h < dichas.length; h++){
+    var w = dichas[h], j = -1, q;
+    /* Siglas deletreadas: "H S E" es una sola palabra en pantalla. */
+    if(w.k.length === 1 && p < dom.length && dom[p].k.length > 1 && dom[p].k.indexOf(plan.acc + w.k) === 0){
+      plan.acc += w.k; w.d = p;
+      if(plan.acc === dom[p].k){ p++; plan.acc = ''; }
+      continue;
+    }
+    plan.acc = '';
+    var lim = Math.min(dom.length, p + (w.k.length <= 2 ? 3 : 9));
+    for(q = p; q < lim && j < 0; q++) if(dom[q].k === w.k) j = q;
+    /* Un salto largo solo si la palabra siguiente tambien cuadra. */
+    if(j < 0 && w.k.length >= 4){
+      var sig = dichas[h + 1], tope = Math.min(dom.length, p + 120);
+      for(q = lim; q < tope && j < 0; q++)
+        if(dom[q].k === w.k && (!sig || (dom[q + 1] && dom[q + 1].k === sig.k))) j = q;
+    }
+    if(j >= 0) p = j + 1;
+    w.d = j;
+  }
+  plan.p = p;
+}
+function claveVozK(){ return (A.voz ? A.voz.voiceURI : '') + '|' + (RITMOS[A.vel] || RITMOS.normal).rate; }
+function buscarK(dichas, ci){ var h = 0; while(h + 1 < dichas.length && dichas[h + 1].i <= ci) h++; return h; }
+function marcarK(m, h){
+  if(h === m.ult) return;
+  m.ult = h;
+  var w = m.dichas[h], d = w && w.d >= 0 ? m.plan.dom[w.d] : null;
+  if(!d || d === m.plan.ultima) return;
+  m.plan.ultima = d;
+  try{
+    var r = document.createRange(); r.setStart(d.n, d.a); r.setEnd(d.n, d.b);
+    CSS.highlights.set('auto-palabra', new Highlight(r));
+  }catch(e){}
+}
+function limpiarK(){ if(KAR.ok){ try{ CSS.highlights.delete('auto-palabra'); }catch(e){} } }
+/* Lo que se le pasa a la voz por cada frase de un bloque con karaoke. */
+function marcaK(plan, texto){
+  if(!plan) return null;
+  var dichas = palabrasDichas(texto);
+  alinearK(plan, dichas);
+  /* Solo pruebas: cuantas palabras dichas no encontraron su par escrito. */
+  if(window.__karLog) window.__karLog.push({ t: texto, n: dichas.length, sin: dichas.filter(function(w){ return w.d < 0; }).map(function(w){ return w.k; }) });
+  return dichas.length ? { plan: plan, texto: texto, dichas: dichas, ult: -1, t0: 0, tim: 0, porLimite: false } : null;
+}
+function empezarK(m){
+  if(!m) return;
+  m.t0 = Date.now(); m.ult = -1; m.porLimite = false;
+  var porLetra = KAR.msLetra[claveVozK()] || msHabla(m.texto) / Math.max(1, m.texto.length);
+  marcarK(m, 0);
+  clearInterval(m.tim);
+  m.tim = setInterval(function(){
+    if(!m.porLimite) marcarK(m, buscarK(m.dichas, (Date.now() - m.t0) / porLetra));
+  }, 60);
+}
+function limiteK(m, e){
+  if(!m || !m.t0 || (e && e.name && e.name !== 'word')) return;
+  m.porLimite = true;
+  marcarK(m, buscarK(m.dichas, (e && e.charIndex) || 0));
+}
+function pararK(m, ok){
+  if(!m) return;
+  clearInterval(m.tim);
+  /* La velocidad real de esta voz, para calcular mejor la frase siguiente. */
+  if(ok && m.t0 && !m.porLimite && m.texto.length > 25){
+    var k = claveVozK(), med = (Date.now() - m.t0) / m.texto.length, ant = KAR.msLetra[k];
+    KAR.msLetra[k] = ant ? ant * 0.6 + med * 0.4 : med;
+  }
+}
+
 var fallas = 0;
-function hablarTrozo(t, g){
+function hablarTrozo(t, g, marca){
   return new Promise(function(res){
     if(g !== A.gen) return res(false);
     if(!A.voz || !tts){ hablando(false); return esperar(msLectura(t), g).then(res); }
@@ -14836,9 +15281,10 @@ function hablarTrozo(t, g){
     u.voice = A.voz; u.lang = A.voz.lang || 'es-CO';
     u.rate = (RITMOS[A.vel] || RITMOS.normal).rate; u.pitch = 1; u.volume = 1;
     var fin = false, perro = 0;
-    function cerrar(ok){ if(fin) return; fin = true; clearTimeout(perro); hablando(false); res(ok && g === A.gen); }
-    u.onstart = function(){ if(!fin) hablando(true); };
-    u.onend = function(){ fallas = 0; cerrar(true); };
+    function cerrar(ok){ if(fin) return; fin = true; clearTimeout(perro); pararK(marca, false); hablando(false); res(ok && g === A.gen); }
+    u.onstart = function(){ if(fin) return; hablando(true); empezarK(marca); };
+    u.onboundary = function(e){ if(!fin) limiteK(marca, e); };
+    u.onend = function(){ fallas = 0; pararK(marca, true); cerrar(true); };
     u.onerror = function(e){
       var tipo = e && e.error;
       if(tipo === 'interrupted' || tipo === 'canceled') return cerrar(false);
@@ -14858,14 +15304,19 @@ function hablarTrozo(t, g){
     catch(e){ esperar(msLectura(t), g).then(function(){ cerrar(true); }); }
   });
 }
-async function hablar(texto, g){
+async function hablar(texto, g, el){
   /* Se pronuncia antes de trocear: "PUE" pasa a "P U E" y el trozo se mide
-     ya con lo que de verdad va a decir. */
+     ya con lo que de verdad va a decir. Con el bloque escrito (el) cada
+     palabra se va marcando mientras suena. */
   var trozos = trocear(pronunciar(texto));
-  for(var k = 0; k < trozos.length; k++){
-    if(!await hablarTrozo(trozos[k], g)) return false;
-  }
-  return true;
+  var plan = (el && KAR.ok && A.voz && tts) ? { dom: palabrasEscritas(el), p: 0, acc: '', ultima: null } : null;
+  if(plan && !plan.dom.length) plan = null;
+  try{
+    for(var k = 0; k < trozos.length; k++){
+      if(!await hablarTrozo(trozos[k], g, marcaK(plan, trozos[k]))) return false;
+    }
+    return true;
+  }finally{ if(plan) limpiarK(); }
 }
 async function decir(texto, g){
   estado(A.voz ? 'leyendo' : 'silencio');
@@ -14877,6 +15328,7 @@ async function decir(texto, g){
 /* ---------- Pasos del recorrido ---------- */
 function quitarResaltado(){
   Array.prototype.forEach.call(document.querySelectorAll('.auto-lee'), function(e){ e.classList.remove('auto-lee'); });
+  limpiarK();
 }
 function pausaTras(el, txt){
   var f = F();
@@ -14944,7 +15396,7 @@ async function leerBloque(el, g){
   el.classList.add('auto-lee');
   acercar(s, el);
   estado(A.voz ? 'leyendo' : 'silencio');
-  var ok = await hablar(txt, g);
+  var ok = await hablar(txt, g, el);
   el.classList.remove('auto-lee');
   if(A.actual === el) A.actual = null;
   if(!ok) return;
@@ -15106,7 +15558,181 @@ async function recorrer(g){
   if(esActividad(s)){ if(!await cuentaContinuar(g)) return; }
   else await reposoFinal(s, g);
   if(!vivo()) return;
+  A.vistas.push(i0); if(A.vistas.length > 40) A.vistas.shift();
+  if(debePreguntar(s)){ await relampago(g); if(!vivo()) return; }
   avanzar();
+}
+
+/* ---------- Preguntas relampago ----------
+   El modo automatico puede quedarse sonando sin nadie delante. Tras
+   ATENCION_MIN minutos sin que la persona toque nada, al terminar una lamina
+   sale una pregunta de un clic sobre lo que se acaba de ver: le devuelve la
+   atencion y deja constancia de que estaba ahi. Sin respuesta en
+   RELAMPAGO_SEG segundos, el curso se pausa y espera. Lo que pasa se guarda
+   en este equipo (induccion_atencion) y viaja con el resultado del examen.
+   Nunca en una actividad (ya pide respuesta), en el descanso ni en el examen. */
+var ATENCION_MIN = 8, RELAMPAGO_SEG = 45, LS_ATENCION = 'induccion_atencion';
+function contacto(e){ if(e && e.isTrusted === false) return; A.contacto = Date.now(); }
+['pointerdown', 'keydown', 'wheel'].forEach(function(t){ document.addEventListener(t, contacto, { capture:true, passive:true }); });
+function leerAtencion(){
+  var r = null;
+  try{ r = JSON.parse(localStorage.getItem(LS_ATENCION) || 'null'); }catch(e){}
+  if(!r || typeof r !== 'object') r = {};
+  ['preguntas', 'correctas', 'incorrectas', 'sinRespuesta'].forEach(function(k){ r[k] = +r[k] || 0; });
+  if(!Array.isArray(r.detalle)) r.detalle = [];
+  return r;
+}
+function anotarAtencion(res, seg){
+  var r = leerAtencion();
+  r.preguntas++;
+  if(res === 'bien') r.correctas++; else if(res === 'mal') r.incorrectas++; else r.sinRespuesta++;
+  r.detalle.push({ lamina: idx + 1, resultado: res, segundos: seg, fecha: new Date().toISOString() });
+  if(r.detalle.length > 40) r.detalle = r.detalle.slice(-40);
+  try{ localStorage.setItem(LS_ATENCION, JSON.stringify(r)); }catch(e){}
+  return r;
+}
+A.atencion = leerAtencion;
+A.resumenAtencion = function(){
+  var r = leerAtencion();
+  if(!r.preguntas) return '';
+  return r.correctas + ' de ' + r.preguntas + ' correctas' +
+    (r.incorrectas ? ' · ' + r.incorrectas + ' incorrecta' + (r.incorrectas > 1 ? 's' : '') : '') +
+    (r.sinRespuesta ? ' · ' + r.sinRespuesta + ' sin responder' : '');
+};
+function debePreguntar(s){
+  if(!A.activo || A.pausado || idx < 2) return false;
+  if(s.getAttribute('data-mod') === 'EX' || s.getAttribute('data-gate') === 'descanso' || esActividad(s)) return false;
+  return Date.now() - A.contacto >= ATENCION_MIN * 60000 * A.escala;
+}
+/* Los temas posibles: el titulo de cada lamina de contenido. Fuera portadas,
+   actividades, cierres de modulo, video, descanso y examen, y los titulos que
+   se repiten ("Conceptos basicos" esta dos veces). */
+var TEMAS = null;
+function tituloLimpio(h){
+  var c = h.cloneNode(true);
+  Array.prototype.forEach.call(c.querySelectorAll('.sr-only, .nuevotag, [aria-hidden="true"]'), function(x){ x.remove(); });
+  Array.prototype.forEach.call(c.querySelectorAll('br'), function(x){ x.replaceWith(' '); });
+  return limpio(c.textContent);
+}
+function temas(){
+  if(TEMAS) return TEMAS;
+  var cuenta = {}, lista = [];
+  slides.forEach(function(s, i){
+    if(s.getAttribute('data-mod') === 'EX' || s.getAttribute('data-gate') || s.querySelector('.hero-title, .ac, .qz')) return;
+    var eb = s.querySelector('.eyebrow'), h = s.querySelector('h2');
+    if(!eb || !h || /completad/i.test(eb.textContent)) return;
+    var t = tituloLimpio(h);
+    if(t.length < 4 || t.length > 72 || /^(actividad\b|¡)/i.test(t)) return;
+    var k = normal(t); cuenta[k] = (cuenta[k] || 0) + 1;
+    lista.push({ i: i, t: t, k: k });
+  });
+  TEMAS = lista.filter(function(x){ return cuenta[x.k] === 1; });
+  return TEMAS;
+}
+/* Dos temas que comparten una palabra larga ("Trabajo en alturas", "Trabajo
+   en solitario") no van juntos: la pregunta tiene que ser facil para quien
+   estaba, no un acertijo. */
+function parecidos(a, b){
+  var pb = normal(b).split(' ');
+  return normal(a).split(' ').some(function(w){ return w.length >= 6 && pb.indexOf(w) >= 0; });
+}
+function mezclar(l){
+  for(var k = l.length - 1; k > 0; k--){ var j = Math.floor(Math.random() * (k + 1)), x = l[k]; l[k] = l[j]; l[j] = x; }
+  return l;
+}
+function armarRelampago(){
+  var ts = temas(), porI = {};
+  ts.forEach(function(x){ porI[x.i] = x; });
+  /* La buena: una de las ultimas tres laminas leidas en esta sesion, sin
+     repetir el tema de la pregunta anterior (si no hay otro, se pregunta en
+     la lamina siguiente). Las otras dos: temas que todavia no han salido o
+     que quedaron muy atras. */
+  var recientes = A.vistas.slice(-3).filter(function(i){ return porI[i] && porI[i].t !== A.temaPreguntado; });
+  if(!recientes.length) return null;
+  var buena = porI[recientes[Math.floor(Math.random() * recientes.length)]];
+  var cerca = A.vistas.slice(-10);
+  var pool = mezclar(ts.filter(function(x){ return x.i > idx + 2 && cerca.indexOf(x.i) < 0 && !parecidos(x.t, buena.t); }));
+  if(pool.length < 2) pool = pool.concat(mezclar(ts.filter(function(x){ return x.i < idx - 15 && cerca.indexOf(x.i) < 0 && !parecidos(x.t, buena.t); })));
+  var malas = [];
+  for(var k = 0; k < pool.length && malas.length < 2; k++){
+    if(!malas.some(function(m){ return parecidos(m.t, pool[k].t); })) malas.push(pool[k]);
+  }
+  if(malas.length < 2) return null;
+  A.temaPreguntado = buena.t;
+  return { preg: frase('relampago'), buena: buena, ops: mezclar([buena].concat(malas)) };
+}
+function confeti(caja){ if(window.lanzarConfeti) lanzarConfeti(caja, 28); }
+function cerrarRelampago(){
+  var box = $('relampago');
+  A.relampago = null;
+  if(!box || box.hidden) return;
+  box.classList.remove('ver');
+  setTimeout(function(){ if(!A.relampago) box.hidden = true; }, 260);
+}
+async function relampago(g){
+  var q = armarRelampago(), box = $('relampago');
+  if(!q || !box) return;
+  var ops = $('rlOps'), msg = $('rlMsg'), seg = $('rlSeg'), caja = box.querySelector('.rl-caja');
+  $('rlPreg').textContent = q.preg;
+  ops.innerHTML = ''; msg.textContent = ''; msg.className = 'rl-msg';
+  q.ops.forEach(function(o, k){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'rl-op';
+    b.innerHTML = '<span class="rl-letra" aria-hidden="true">' + 'ABC'.charAt(k) + '</span><span class="rl-txt"></span>';
+    b.querySelector('.rl-txt').textContent = o.t;
+    if(o === q.buena) b.setAttribute('data-ok', '1');
+    ops.appendChild(b);
+  });
+  A.relampago = { buena: q.buena.t, lamina: idx + 1 };
+  box.classList.remove('urge'); box.style.setProperty('--rl-p', 1);
+  seg.textContent = RELAMPAGO_SEG;
+  box.hidden = false;
+  void box.offsetWidth;
+  box.classList.add('ver');
+  try{ ops.querySelector('.rl-op').focus({ preventScroll:true }); }catch(e){}
+  estado('relampago');
+  try{
+    var t0 = Date.now(), limite = RELAMPAGO_SEG * 1000 * A.escala;
+    /* La voz lee la pregunta y las opciones mientras corre el tiempo. */
+    hablar('Pregunta relámpago. ' + q.preg + ' ' + q.ops.map(function(o, k){ return 'ABC'.charAt(k) + ': ' + o.t + '.'; }).join(' '), g)
+      .catch(function(){});
+    var r = await new Promise(function(res){
+      var fin = false, tic = 0;
+      function terminar(v){ if(fin) return; fin = true; clearInterval(tic); ops.removeEventListener('click', alClic); res(v); }
+      function alClic(e){ var b = e.target.closest('.rl-op'); if(b && !b.disabled) terminar({ b: b, ok: b.hasAttribute('data-ok') }); }
+      ops.addEventListener('click', alClic);
+      tic = setInterval(function(){
+        if(g !== A.gen) return terminar(null);
+        var queda = Math.max(0, limite - (Date.now() - t0));
+        box.style.setProperty('--rl-p', (queda / limite).toFixed(3));
+        seg.textContent = Math.ceil(queda / limite * RELAMPAGO_SEG);
+        box.classList.toggle('urge', queda / limite <= 0.25);
+        if(queda <= 0) terminar({ tiempo: true });
+      }, 100);
+    });
+    if(!r) return;
+    cancelarVoz();
+    if(r.tiempo){
+      anotarAtencion('sin', null);
+      pausar('¿Sigues ahí? · pulsa ▶ para continuar');
+      return;
+    }
+    A.contacto = Date.now();
+    anotarAtencion(r.ok ? 'bien' : 'mal', Math.round((Date.now() - t0) / A.escala / 100) / 10);
+    Array.prototype.forEach.call(ops.querySelectorAll('.rl-op'), function(b){
+      b.disabled = true;
+      if(b.hasAttribute('data-ok')) b.classList.add('bien');
+    });
+    if(!r.ok) r.b.classList.add('mal');
+    var bien = frase('relampagoBien'), casi = frase('relampagoMal');
+    msg.className = 'rl-msg ' + (r.ok ? 'bien' : 'mal');
+    msg.textContent = r.ok ? bien + ' Seguimos.' : casi + ' Era «' + q.buena.t + '». Seguimos.';
+    if(r.ok) confeti(caja);
+    await decir(r.ok ? bien : casi + ' Era: ' + q.buena.t + '.', g);
+    await esperar(r.ok ? 700 : 1400, g, true);
+  }finally{
+    cerrarRelampago();
+  }
 }
 
 /* ---------- Encender, pausar, apagar ---------- */
@@ -15225,6 +15851,7 @@ function pintar(){
                          : 'Modo automático: el curso lee en voz alta y avanza solo';
   }
   if(A.activo && A.pausado && A.estado !== 'pausa') estado('pausa');
+  pintarFalta();
 }
 function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
 var PAISES = { 'Mexico':'México', 'Spain':'España', 'United States':'Estados Unidos', 'Peru':'Perú', 'Panama':'Panamá',
@@ -15249,6 +15876,35 @@ function estimar(vel){
   var habla = A.palabrasCurso * 60000 / (PPM_VOZ * r.rate) * 1.25;
   var grupo = A.palabrasCurso * 60000 / PPM_GRUPO * r.f;
   return Math.max(habla, grupo) + slides.length * 2500 * r.f + (A.durVideo || 300) * 1000 + 6 * 60000;
+}
+/* Lo que se queda, mas o menos, UNA lamina en modo automatico: lo que tarda
+   la voz o, si es mas, lo que tarda en leerla el grupo, mas su entrada. Con
+   esto la barra dice cuanto le falta al modulo. Las palabras se cuentan una
+   vez por lamina. */
+function estimarLamina(s, vel){
+  if(!s || s.getAttribute('data-mod') === 'EX' || s.getAttribute('data-gate') === 'descanso') return 0;
+  var r = RITMOS[vel || A.vel] || RITMOS.normal;
+  if(s.__palabras === undefined) s.__palabras = contar(textoPlano(s, true));
+  var p = s.__palabras;
+  return Math.max(p * 60000 / (PPM_VOZ * r.rate) * 1.25, p * 60000 / PPM_GRUPO * r.f) + 2500 * r.f;
+}
+A.estimarLamina = estimarLamina;
+/* Lo que le falta al modulo en curso, para la barra: "Módulo 4 · faltan ~40 min". */
+function faltaModulo(){
+  var m = modDe(idx), ms = 0;
+  if(m === 'EX') return -1;
+  for(var i = idx; i < N && modDe(i) === m; i++) ms += estimarLamina(slides[i]);
+  return ms;
+}
+function pintarFalta(){
+  var el = $('abFalta'); if(!el) return;
+  var ms = A.activo ? faltaModulo() : -1;
+  if(ms < 0){ el.hidden = true; return; }
+  var min = Math.round(ms / 60000), m = modDe(idx);
+  el.hidden = false;
+  el.style.setProperty('--mod', infoMod(m).c);
+  el.textContent = 'Módulo ' + m + ' · ' + (min < 1 ? 'menos de 1 min' : 'faltan ~' + min + ' min');
+  el.title = 'Tiempo aproximado que le queda al módulo ' + m + ' (' + infoMod(m).t + ') en el modo automático';
 }
 function fmtDur(ms){
   var m = Math.round(ms / 60000 / 5) * 5, h = Math.floor(m / 60); m = m % 60;

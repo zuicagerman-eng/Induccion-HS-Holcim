@@ -509,7 +509,131 @@ y lo avisa.
 En el código: un `<script>` aparte al final (`MODO AUTOMATICO`). Usa
 JavaScript moderno a propósito: si un navegador muy viejo no lo entiende, el
 curso sigue en modo manual y el selector no aparece. Claves del navegador:
-`induccion_modo`, `induccion_auto_vel` e `induccion_auto_voz`.
+`induccion_modo`, `induccion_auto_vel`, `induccion_auto_voz` e
+`induccion_atencion`.
+
+## Lavado de cara (15-dic-2026)
+
+### Cuánto dura el audio
+
+Medido con el texto del curso y la función `estimarLamina()` (voz a ritmo
+Normal, o el tiempo de lectura del grupo si es mayor). No incluye el video
+de bienvenida ni el descanso.
+
+| Módulo | Láminas | Actividades | Pausado | Normal | Ágil |
+|---|---|---|---|---|---|
+| 1 · Generalidades | 17 | 2 (video, escenas) | 23 min | 16 min | 12 min |
+| 2 · Planeación estratégica | 10 | 1 | 14 min | 10 min | 7 min |
+| 3 · Control operacional | 16 | 1 | 19 min | 13 min | 10 min |
+| 4 · Controles complementarios | 49 | 0 | 74 min | 53 min | 38 min |
+| 5 · Controles críticos | 15 | 0 | 11 min | 8 min | 6 min |
+| 6 · Comunicación y consulta | 9 | 0 | 17 min | 12 min | 9 min |
+| **Total** | | | **2 h 38** | **1 h 53** | **1 h 21** |
+
+El tramo más largo sin ninguna interacción va de la lámina 58 a la 116: unos
+58 minutos de solo escuchar (los módulos 4, 5 y 6 no tienen actividades). Le
+siguen 43 a 56 (15 min) y 27 a 41 (12 min). Las láminas más largas son el
+video de bienvenida (3,4 min), «Objetivo principal» (2,7 min) y «Alcance y
+requisitos» (2,5 min). Por eso el modo automático ahora tiene lo que sigue.
+
+### Karaoke: la palabra que se está diciendo
+
+Mientras la voz lee, la palabra que dice se marca en amarillo, como con un
+resaltador, y el bloque sigue con su marco azul. Lo pinta la API de
+resaltados de CSS (`CSS.highlights`): no se toca el HTML de la lámina y nada
+cambia de tamaño. La palabra exacta la da el navegador cuando avisa por dónde
+va (`onboundary`: Edge, Safari y las voces instaladas en Windows). Las voces
+de Google en Chrome no avisan: ahí se calcula con lo que va durando cada
+frase y la velocidad se corrige con cada frase que termina. Cada frase empieza
+y termina con la voz, así que el marcador nunca se desfasa más de una frase.
+Lo que la voz dice y no está escrito («H y S» por «H&S», «versus» por «vs»)
+deja el marcador en la palabra anterior. Sin voz, o en navegadores sin esa
+API, queda solo el marco del bloque, como antes.
+
+### Preguntas relámpago (constancia de atención)
+
+El modo automático puede quedarse sonando sin nadie delante. Si pasan
+`ATENCION_MIN` (8) minutos sin que la persona toque nada (clic, tecla o
+rueda del ratón), al terminar la lámina sale una pregunta de un clic:
+«¿De cuál de estos temas acabamos de hablar?», con tres temas. La buena es el
+título de una de las tres últimas láminas leídas; las otras dos son temas que
+todavía no han salido (o que quedaron muy atrás), nunca dos parecidos. No
+repite el tema de la pregunta anterior: si las tres últimas láminas son del
+mismo tema que ya se preguntó, espera a la siguiente. La voz lee la pregunta
+y las opciones, y un anillo cuenta 45 s (`RELAMPAGO_SEG`).
+
+- Acierta: confeti y «¡Correcto!». Falla: se marca cuál era. En los dos casos
+  sigue solo.
+- No responde en 45 s: el curso se pausa con «¿Sigues ahí?» y espera.
+- Nunca sale en una actividad (ya pide respuesta), en el descanso ni en el
+  examen. Con el ritmo Normal salen unas 12 en todo el curso; menos si la
+  persona interactúa.
+
+Todo queda en el navegador (`induccion_atencion`: preguntas, correctas,
+incorrectas, sin respuesta y el detalle de cada una con lámina, segundos y
+fecha). Se borra con «Empezar de nuevo» y con `?nuevo=1`. El resultado del
+examen lo muestra («Preguntas relámpago: 9 de 10 correctas · 1 sin
+responder») y lo manda con el registro, en columnas nuevas que Apps Script
+agrega al final: `modoCurso`, `atencion`, `atencionPreguntas`,
+`atencionCorrectas` y `atencionSinRespuesta`.
+
+### Cuánto le falta al módulo
+
+En la barra del modo automático, junto al estado, sale «Módulo 4 · faltan
+~37 min» con el punto del color del módulo. Se recalcula en cada lámina y con
+el ritmo elegido. En pantallas de menos de 900 px de ancho no se muestra,
+porque no cabe.
+
+### Lo visual
+
+- **Avance por módulos:** la línea de debajo de la barra superior va en seis
+  tramos, uno por módulo, de su color y de largo proporcional a sus láminas
+  (más uno corto para el examen). El tramo del módulo actual brilla y se
+  llena a medida que se avanza. Al pasar el ratón dice qué módulo es.
+- **Siguiente:** mientras falta explorar, el botón se va llenando
+  («Explora todo (2/4)» con la mitad pintada). Si se desbloquea en la misma
+  lámina, se enciende con un destello y un pequeño salto.
+- **Cierre de cada módulo** (láminas 17, 27, 43, 92, 107 y 116): el sello
+  respira con dos ondas, debajo se ven los seis módulos con los terminados de
+  su color («2 de 6 módulos») y al llegar sale confeti. Es solo dibujo: la voz
+  no lo lee.
+- **Bienvenida:** arriba, una portada con el nombre del curso, «6 módulos ·
+  3 actividades · examen final» y los seis módulos en sus colores. En
+  pantallas bajas el pie del logo se quita para dejarle espacio a la guía.
+- **Botones de arriba:** laten tres veces al abrir el curso y se quedan
+  quietos (antes latían sin parar durante todo el curso).
+- Con «reducir movimiento» activado en el equipo no hay confeti, latidos ni
+  destellos.
+
+### Identidad propia: un color por módulo
+
+Para que la inducción no se confunda con la reinducción (que es toda verde y
+azul Holcim), cada módulo tiene su color y lo lleva en toda la lámina:
+
+| Módulo | Color | Rótulo en fondo oscuro | Rótulo en fondo claro |
+|---|---|---|---|
+| 1 | verde `#97d13b` | `#a6dc52` | `#4b7a12` |
+| 2 | celeste `#1bb4e4` | `#4cc7ef` | `#0a6c8f` |
+| 3 | azul `#1877c4` | `#7ab4ec` | `#155c9a` |
+| 4 | verde azulado `#17868a` | `#4cc6ca` | `#0c6266` |
+| 5 | naranja `#ef7d00` | `#ff9f3d` | `#a14f00` |
+| 6 | magenta `#e6007e` | `#ff63b4` | `#a3005a` |
+
+- El rótulo de arriba del título va en el color del módulo, con una rayita
+  delante que cuelga a la izquierda (no ocupa sitio, así ningún rótulo se
+  parte en dos renglones por ella). Los dos tonos de rótulo pasan 4,5:1 de
+  contraste.
+- La línea bajo el título, las viñetas y el resplandor del fondo toman el
+  color del módulo, en tema oscuro y en claro.
+- La portada de cada módulo lleva su número («02», «03»…) grande y casi
+  transparente detrás del título.
+- Arriba, junto al nombre del módulo, un punto de su color.
+- Lo que se toca (Siguiente, pestañas, botones) sigue con el degradado
+  Holcim: el color dice dónde está la persona; el degradado, lo que puede
+  hacer. El examen conserva el rótulo con el degradado Holcim.
+- Está en las variables `--mc`, `--mcl` y `--mcd` de `.slide[data-mod]`. El
+  módulo 1 no lleva `data-mod` (el avance guardado depende de eso) y toma el
+  verde por defecto.
 
 ## Pendientes antes de abrirla a la gente
 
