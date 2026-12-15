@@ -8293,7 +8293,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-15-a";
+var VERSION_CURSO = "ind-2026-12-15-b";
 var PIN_ADMIN = "2026";
 /* ====== EXAMEN FINAL ======
    PREGUNTAS_EXAMEN: cuántas preguntas tiene el examen EN TOTAL. Las
@@ -14417,7 +14417,7 @@ function pronunciar(t){
     .replace(/\bB\.\s?[oO]\.\s?G\.?/g, 'B O G')
     .replace(/\bC-V\.?P\.?C\.?/g, 'C V P C').replace(/\bV\.P\.C\.?/g, 'V P C').replace(/\bT\.I\.F\.?/g, 'T I F')
     .replace(/\bR\.U\.C\.?/g, 'R U C').replace(/\bA\.T\.?(?=\s|$)/g, 'A T')
-    .replace(/\bHAZ-ID\b/g, 'HAZ I D')
+    .replace(/\bHAZ-ID\b/g, 'HAZ I D').replace(/\biCare\b/g, 'ai quer')
     .replace(/\b([A-Z]{2,5})-(\d{3})\b/g, function(m, l, d){ return deletrear(l) + ' ' + d.split('').join(' '); })
     .replace(/\b([A-Z]{2,5})-([A-Z]{2,5})\b/g, function(m, a, b){ return a + ' ' + b; })
     .replace(/\bEPP(\d)/g, 'EPP $1').replace(/\b5S\b/g, '5 S')
@@ -14542,14 +14542,25 @@ function pausaTras(el, txt){
   if(/^H[1-3]$/.test(el.tagName) || el.matches('.eyebrow, .tabbtn, .hero-title')) return rnd(650, 1050) * f;
   return (Math.min(2600, Math.max(450, contar(txt) * 110)) + rnd(0, 380)) * f;
 }
+/* Dentro de un parrafo se callan solo las frases que son instrucciones de
+   manejo: "Cuatro controles criticos. Presiona los numeros..." queda en
+   "Cuatro controles criticos." */
+function sinInstrucciones(t){
+  var partes = t.replace(/([.!?:;])\s+/g, '$1\n').split('\n');
+  var quedan = partes.filter(function(p){ return !RE_INSTR.test(p); });
+  if(quedan.length === partes.length) return t;
+  return quedan.join(' ').replace(/[:;,]\s*$/, '.');
+}
 async function leerBloque(el, g){
   var s = slides[idx], txt = textoDe(el), n = normal(txt), act = esActividad(s);
   A.veces.set(el, (A.veces.get(el) || 0) + 1);
   if(!n){ marcarLeido(el); return; }
-  /* El rotulo solo cuando cambia de tema; instrucciones y repeticiones, nunca. */
+  /* El rotulo solo cuando cambia de tema; instrucciones y repeticiones, nunca.
+     En las actividades la consigna si se lee: ahi la persona tiene que actuar. */
   if(el.matches('.eyebrow') && n === A.ultimoRotulo){ marcarLeido(el); return; }
-  if(!act && RE_INSTR.test(txt)){ marcarLeido(el); return; }
-  if(!act && A.dichos.indexOf(n) >= 0){ marcarLeido(el); return; }
+  if(!act) txt = sinInstrucciones(txt);
+  var nd = normal(txt);
+  if(!nd || (!act && A.dichos.indexOf(nd) >= 0)){ marcarLeido(el); return; }
   A.actual = el;
   el.classList.add('auto-lee');
   acercar(s, el);
@@ -14559,7 +14570,7 @@ async function leerBloque(el, g){
   if(A.actual === el) A.actual = null;
   if(!ok) return;
   A.leidos.set(el, n);
-  A.dichos.push(n); if(A.dichos.length > 8) A.dichos.shift();
+  A.dichos.push(nd); if(A.dichos.length > 8) A.dichos.shift();
   if(el.matches('.eyebrow')) A.ultimoRotulo = n;
   A.palabras += contar(txt);
   await esperar(pausaTras(el, txt), g);
