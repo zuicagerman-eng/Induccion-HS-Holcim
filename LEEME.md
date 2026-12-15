@@ -360,7 +360,45 @@ la pirámide de Kelsen, de la norma de mayor rango a la de menor rango:
   bloque explica cómo se calculan).
 - En celular los rótulos pasan todos a la derecha de la pirámide, donde caben.
 
-## Descanso de 15 minutos (lámina 55)
+## Actividad de entrenamiento: Control operacional (módulo 3, láminas 41 y 42)
+
+Al final del módulo 3, después de «Estándares de salud y seguridad». La
+portada (lámina 41) es igual a las de los módulos 1 y 2 (clases `ae-*`, el
+mismo trabajador de brazos cruzados) y «Realizar actividad» lleva a la
+actividad (lámina 42).
+
+La actividad son cuatro preguntas, una a la vez, armadas como en el curso
+anterior: a la izquierda el enunciado y sus respuestas en píldoras verdes con
+un círculo; a la derecha el trabajador, que pregunta a pregunta se va poniendo
+los EPP (silueta gris → casco y gafas → protección auditiva → tapabocas); en
+medio, la línea punteada con el número de la pregunta. Usa el mismo motor de
+la actividad del módulo 2 (`qz-*`) con la variante `qz-lado`, bloque
+`INDUCCION: CUESTIONARIO CON EL DIBUJO AL LADO` del `<style>`.
+
+- Al elegir, la respuesta se pone azul oscuro, como en el original, con ✓ y
+  anillo verde o ✕ y anillo rojo; si falló, la correcta queda marcada con ✓.
+  Debajo sale «¡Correcto!» o «Incorrecto. La respuesta correcta es «…».».
+- En el original se respondían las cuatro y el botón «Calificar» daba el
+  puntaje. Aquí, igual que en el módulo 2, cada respuesta se califica al
+  tocarla y al final «Ver resultado →» muestra el puntaje con «Repetir
+  actividad». La barrera se cumple al llegar al final, sin exigir 4 de 4.
+- En celular el dibujo va pequeño a la derecha del enunciado y la línea con el
+  número queda acostada entre el enunciado y las respuestas.
+
+| Pregunta | Respuesta correcta | Dónde lo dice el curso |
+|---|---|---|
+| 1 · ¿Evaluamos los requisitos legales para garantizar su cumplimiento? | Verdadero | Lámina 39, «Evaluación del Cumplimiento» |
+| 2 · ¿La matriz IPVR gestiona peligros, riesgos y controles de tareas rutinarias/estándar? | Verdadero (por confirmar) | Láminas 31 y 33: el ATS es para la tarea no estándar; la IPVR cubre las actividades de todas las áreas |
+| 3 · ¿Qué actividades requieren permiso de trabajo? | Todas las anteriores | Lámina 30, «Actividades que requieren permiso de trabajo» |
+| 4 · La gestión de cambios incluye analizar los riesgos y definir controles | Verdadero | Lámina 35, paso 2 «Evaluar riesgos» |
+
+Dibujos: `imagenes-induccion/act-co-1.png` … `act-co-4.png` (uno por
+pregunta, fondo transparente). Se recortaron de las capturas del curso
+anterior porque no llegaron los archivos originales; a la de la pregunta 2 le
+faltaba el borde de arriba y se completó con el de la 3, que es el mismo
+fondo. Si aparecen los originales, basta con reemplazarlos con el mismo nombre.
+
+## Descanso de 15 minutos (lámina 57)
 
 A la mitad de la inducción, entre «Cuatro comportamientos clave» (HSE-006) y
 «Identificación de peligros» (HSE-101), hay una lámina de descanso con cuenta
@@ -402,8 +440,8 @@ con el texto del curso):
 
 | Ritmo | Velocidad de la voz | Duración | Con el descanso |
 |---|---|---|---|
-| Pausado | 0,95 | unas 2 h 45 min | unas 3 horas |
-| Normal | 1,1 | unas 2 h | unas 2 h 15 min |
+| Pausado | 0,95 | unas 2 h 50 min | unas 3 h 05 min |
+| Normal | 1,1 | unas 2 h 05 min | unas 2 h 20 min |
 | Ágil | 1,3 | unas 1 h 30 min | unas 1 h 45 min |
 
 Cómo lee:

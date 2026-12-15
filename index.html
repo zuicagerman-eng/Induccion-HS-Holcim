@@ -4820,6 +4820,99 @@
     .qz-msg{flex-basis:100%; text-align:center; font-size:16px}
   }
 
+  /* ===== INDUCCION: CUESTIONARIO CON EL DIBUJO AL LADO (actividad del modulo 3) =====
+     Variante .qz-lado del cuestionario de arriba, como en el curso anterior:
+     a la izquierda el enunciado y sus respuestas en pildoras verdes con un
+     circulo de radio; a la derecha el trabajador, que pregunta a pregunta se
+     va poniendo los EPP; entre los dos, una linea punteada con el numero de la
+     pregunta. El motor es el mismo (data-ok en la correcta, la barrera en
+     .qz-fin). La respuesta elegida se pone azul oscuro, como en el original,
+     con ✓ (anillo verde) o ✕ (anillo rojo); si fallo, la correcta queda con
+     ✓ y borde verde. Los selectores llevan .qz.qz-lado para ganarle a los del
+     cuestionario de arriba, incluso a los de .slide.apretado.
+       --qz-dib ancho maximo del dibujo (los cuatro miden 376 x 357) */
+  .qz.qz-lado{--qz-dib:360px; --qz-gap:76px}
+  .qz.qz-lado .qz-marco{padding:24px 30px; border:1px solid rgba(11,37,69,.08); border-radius:18px; background:#fff; color:#14202c;
+    box-shadow:0 22px 46px -32px rgba(4,14,32,.6)}
+  /* 58 % para el texto y 42 % para el dibujo: con la mitad exacta, en
+     pantallas bajas las respuestas largas de la pregunta 3 se partian en dos
+     renglones y la lamina tenia que achicar la letra. La linea y el numero
+     van en la mitad del espacio entre las dos columnas. */
+  .qz.qz-lado .qz-paso{position:relative; grid-template-columns:minmax(0,58fr) minmax(0,42fr); gap:0 var(--qz-gap); align-items:center}
+  .qz.qz-lado .qz-paso::before,.qz.qz-lado .qz-num{left:calc((100% - var(--qz-gap)) * .58 + var(--qz-gap) / 2)}
+  .qz.qz-lado .qz-paso::before{content:""; position:absolute; top:0; bottom:0; border-left:1px dashed #c4c4c4}
+  .qz.qz-lado .qz-num{position:absolute; z-index:1; top:0; translate:-50% 0; display:grid; place-items:center;
+    width:36px; height:36px; padding:0; border-radius:50%; background:#1d4370; box-shadow:0 0 0 2px #79b7da; font-size:17px; line-height:1}
+  .qz.qz-lado .qz-enun{margin:0 0 14px; font-size:17px; font-weight:600; line-height:1.5}
+  .qz.qz-lado .qz-ops{display:flex; flex-direction:column; align-items:flex-start; gap:14px}
+  .qz.qz-lado .qz-op{flex-direction:row; align-items:flex-start; gap:9px; max-width:100%; padding:7px 15px 7px 11px;
+    border:1px dashed #a9b98c; border-radius:14px; background:#dbeab9; color:#2b2f33; font-size:17px; font-weight:500;
+    line-height:1.45; text-align:left; box-shadow:none}
+  .qz.qz-lado .qz-op::before{content:""; flex:none; box-sizing:border-box; width:15px; height:15px; margin-top:calc((1.45em - 15px) / 2);
+    border:1.5px solid #4e6e83; border-radius:50%}
+  .qz.qz-lado .qz-paso:not(.qz-respondida) .qz-op:hover{transform:translateY(-2px); border-color:#7f9a52; background:#d2e5a5}
+  .qz.qz-lado .qz-op:focus-visible{outline:3px solid #1877c4; outline-offset:2px}
+  .qz.qz-lado .qz-op.bien,.qz.qz-lado .qz-op.mal{border-style:solid}
+  .qz.qz-lado .qz-op.bien{border-color:var(--ok); box-shadow:0 0 0 3px rgba(63,181,89,.4)}
+  .qz.qz-lado .qz-op.mal{border-color:var(--danger); box-shadow:0 0 0 3px rgba(226,59,50,.4)}
+  .qz.qz-lado .qz-op.elegida{background:#1d4370; color:#fff}
+  .qz.qz-lado .qz-op.bien::before,.qz.qz-lado .qz-op.mal::before{display:grid; place-items:center; width:19px; height:19px;
+    margin-top:calc((1.45em - 19px) / 2); border:0; color:#fff; font-size:12px; font-weight:900; line-height:1}
+  .qz.qz-lado .qz-op.bien::before{content:"✓"; background:var(--ok)}
+  .qz.qz-lado .qz-op.mal::before{content:"✕"; background:var(--danger)}
+  .qz.qz-lado .qz-op.bien::after,.qz.qz-lado .qz-op.mal::after{content:none}
+  .qz.qz-lado .qz-dib{justify-self:center; width:min(100%, var(--qz-dib)); aspect-ratio:376 / 357}
+  .qz.qz-lado .qz-dib img{display:block; width:100%; height:100%; object-fit:contain}
+  @media(max-height:820px){
+    .qz.qz-lado{--qz-dib:320px}
+    .qz.qz-lado .qz-marco{padding:18px 26px}
+    .qz.qz-lado .qz-enun{margin-bottom:12px; font-size:16px}
+    .qz.qz-lado .qz-ops{gap:12px}
+    .qz.qz-lado .qz-op{padding:6px 14px 6px 10px; font-size:16px}
+  }
+  .slide.apretado .qz.qz-lado{--qz-dib:250px; --qz-gap:64px}
+  .slide.apretado .qz.qz-lado .qz-marco{padding:14px 24px}
+  .slide.apretado .qz.qz-lado .qz-num{width:32px; height:32px; font-size:15px}
+  .slide.apretado .qz.qz-lado .qz-enun{margin-bottom:10px; font-size:15px; line-height:1.45}
+  .slide.apretado .qz.qz-lado .qz-ops{gap:10px}
+  .slide.apretado .qz.qz-lado .qz-op{gap:8px; padding:5px 13px 5px 10px; font-size:15px}
+  .slide.muy-apretado .qz.qz-lado,.slide.ultra .qz.qz-lado{--qz-dib:215px}
+  .slide.muy-apretado .qz.qz-lado .qz-ops,.slide.ultra .qz.qz-lado .qz-ops{gap:8px}
+  .slide.muy-apretado .qz.qz-lado .qz-op,.slide.ultra .qz.qz-lado .qz-op{padding:4px 12px 4px 9px; font-size:14.5px; line-height:1.4}
+  @media(max-width:1000px){
+    .qz.qz-lado{--qz-gap:52px}
+    .qz.qz-lado .qz-paso{grid-template-columns:minmax(0,58fr) minmax(0,42fr); align-items:center}
+  }
+  /* Celular: el dibujo pequeno a la derecha del enunciado; debajo, la linea
+     punteada acostada con el numero en la mitad, y las respuestas a todo el
+     ancho. La linea es el fondo del propio numero y el circulo su ::before. */
+  @media(max-width:640px){
+    .qz.qz-lado{--qz-dib:112px}
+    .qz.qz-lado .qz-marco{padding:14px 14px 16px}
+    .qz.qz-lado .qz-paso{grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"enun dib" "num num" "ops ops";
+      align-content:start; gap:10px 12px}
+    .qz.qz-lado .qz-paso::before{content:none}
+    .qz.qz-lado .qz-izq{display:contents}
+    .qz.qz-lado .qz-enun{grid-area:enun; margin:0; font-size:15.5px}
+    .qz.qz-lado .qz-dib{grid-area:dib; width:var(--qz-dib)}
+    .qz.qz-lado .qz-num{grid-area:num; position:relative; z-index:0; left:auto; translate:none; width:auto; height:32px;
+      border-radius:0; box-shadow:none; background:repeating-linear-gradient(90deg,#c4c4c4 0 3px,transparent 3px 6px) center / 100% 1px no-repeat;
+      font-size:15px}
+    .qz.qz-lado .qz-num::before{content:""; position:absolute; z-index:-1; left:50%; top:0; translate:-50% 0; width:32px; height:32px;
+      border-radius:50%; background:#1d4370; box-shadow:0 0 0 2px #79b7da}
+    .qz.qz-lado .qz-ops{grid-area:ops; gap:10px}
+    .qz.qz-lado .qz-op{gap:8px; padding:6px 12px 6px 9px; font-size:15px}
+    .slide.apretado .qz.qz-lado .qz-num{width:auto; height:30px}
+    .slide.apretado .qz.qz-lado .qz-num::before{width:30px; height:30px}
+  }
+  /* Celulares angostos (360): el dibujo un poco menor para que el enunciado
+     no quede en una columna de dos palabras por renglon. */
+  @media(max-width:380px){
+    .qz.qz-lado{--qz-dib:96px}
+    .qz.qz-lado .qz-enun{font-size:15px}
+    .qz.qz-lado .qz-op{padding:5px 11px 5px 9px; font-size:14.5px; line-height:1.4}
+  }
+
   /* ===== DESCANSO DE 15 MINUTOS (mitad de la Induccion) =====
      Aro con la cuenta atras a la izquierda y tres sugerencias a la derecha.
      Sirve en tema oscuro (como esta disenada) y en claro (boton de tema). */
@@ -6493,6 +6586,73 @@
     </div>
   </div>
 </section>
+<!-- ACTIVIDAD DE ENTRENAMIENTO: CONTROL OPERACIONAL (portada; solo en la inducción) -->
+<section class="slide dark teal" data-mod="3">
+    <div class="wrap">
+      <div class="ae rv up">
+        <span class="ae-tag" aria-hidden="true">Actividad de entrenamiento</span>
+        <div class="ae-txt">
+          <h2 class="ae-tit"><span class="sr-only">Actividad de entrenamiento: </span>Control operacional</h2>
+          <p>Es hora de poner a prueba lo estudiado, realiza la siguiente actividad de entrenamiento.</p>
+          <button type="button" class="ae-btn" onclick="next()">Realizar actividad <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3.2c.9 0 1.6.7 1.6 1.6v6.1l.5-.1c.8-.1 1.5.4 1.7 1.1l.1.4.3-.1c.8-.2 1.6.3 1.8 1.1l.1.3.3-.1c.9-.1 1.7.5 1.8 1.4l.4 3.1c.2 1.6-.3 3.2-1.4 4.4l-.6.6H10l-3.6-4.6c-.5-.7-.4-1.7.3-2.2.6-.5 1.5-.4 2 .2l.7.8V4.8c0-.9.6-1.6 1.5-1.6z"/></svg></button>
+        </div>
+        <div class="ae-fig" data-foto="imagenes-induccion/actividad-trabajador" data-alt=""></div>
+      </div>
+    </div>
+  </section>
+<!-- ACTIVIDAD: CONTROL OPERACIONAL (la abre "Realizar actividad" de la lámina anterior).
+     Variante .qz-lado del cuestionario: respuestas en píldoras y el trabajador al
+     lado, que se va poniendo los EPP (imagenes-induccion/act-co-1..4.png).
+     Cada respuesta correcta lleva data-ok. -->
+<section class="slide light" data-mod="3">
+    <div class="wrap">
+      <div class="eyebrow rv up">Actividad de entrenamiento</div>
+      <h2 class="rv up" style="--d:1"><span class="sr-only">Actividad: </span>Control operacional</h2>
+      <p class="lead rv up" style="--d:2">Haz clic sobre la respuesta que consideres correcta para cada enunciado.</p>
+      <div class="qz qz-lado rv up" id="qzCO" style="--d:3">
+        <div class="qz-marco">
+          <div class="qz-paso on" role="group" aria-label="Pregunta 1 de 4">
+            <span class="qz-num" aria-hidden="true">1</span>
+            <div class="qz-izq">
+              <p class="qz-enun">¿En Holcim evaluamos los requisitos legales para garantizar su cumplimiento?</p>
+              <div class="qz-ops"><button type="button" class="qz-op"><span>Falso.</span></button><button type="button" class="qz-op" data-ok="1"><span>Verdadero.</span></button></div>
+            </div>
+            <div class="qz-dib" data-foto="imagenes-induccion/act-co-1" data-alt=""></div>
+          </div>
+          <div class="qz-paso" role="group" aria-label="Pregunta 2 de 4">
+            <span class="qz-num" aria-hidden="true">2</span>
+            <div class="qz-izq">
+              <p class="qz-enun">¿La matriz IPVR es una herramienta para gestionar los peligros, riesgos y controles en SST de tareas rutinarias/estándar?</p>
+              <div class="qz-ops"><button type="button" class="qz-op" data-ok="1"><span>Verdadero.</span></button><button type="button" class="qz-op"><span>Falso.</span></button></div>
+            </div>
+            <div class="qz-dib" data-foto="imagenes-induccion/act-co-2" data-alt=""></div>
+          </div>
+          <div class="qz-paso" role="group" aria-label="Pregunta 3 de 4">
+            <span class="qz-num" aria-hidden="true">3</span>
+            <div class="qz-izq">
+              <p class="qz-enun">¿Cuáles de las siguientes actividades requieren permiso de trabajo?</p>
+              <div class="qz-ops"><button type="button" class="qz-op"><span>Aislamiento de Energías - LOTOTO, trabajo en alturas e izaje de Cargas.</span></button><button type="button" class="qz-op"><span>Trabajo en Espacios Confinados, excavación y trabajo en Caliente.</span></button><button type="button" class="qz-op"><span>Trabajos en Alta y Media Tensión y trabajos con Harina Caliente.</span></button><button type="button" class="qz-op" data-ok="1"><span>Todas las anteriores</span></button></div>
+            </div>
+            <div class="qz-dib" data-foto="imagenes-induccion/act-co-3" data-alt=""></div>
+          </div>
+          <div class="qz-paso" role="group" aria-label="Pregunta 4 de 4">
+            <span class="qz-num" aria-hidden="true">4</span>
+            <div class="qz-izq">
+              <p class="qz-enun">La gestión de cambios debe incluir el análisis de los riesgos asociados al cambio y la definición de los controles necesarios para gestionarlos.</p>
+              <div class="qz-ops"><button type="button" class="qz-op"><span>Falso.</span></button><button type="button" class="qz-op" data-ok="1"><span>Verdadero.</span></button></div>
+            </div>
+            <div class="qz-dib" data-foto="imagenes-induccion/act-co-4" data-alt=""></div>
+          </div>
+          <div class="qz-fin" aria-live="polite"><span class="qz-nota"></span><p></p></div>
+        </div>
+        <div class="qz-pie">
+          <span class="qz-msg" aria-live="polite"></span>
+          <button type="button" class="qz-btn qz-sig" hidden>Siguiente pregunta →</button>
+          <button type="button" class="qz-btn qz-otra" hidden>Repetir actividad</button>
+        </div>
+      </div>
+    </div>
+  </section>
 <section class="slide dark" data-mod="3">
   <div class="wrap" style="text-align:center">
     <div class="done-badge rv scale"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
@@ -8443,7 +8603,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-15-f";
+var VERSION_CURSO = "ind-2026-12-15-g";
 var PIN_ADMIN = "2026";
 /* ====== EXAMEN FINAL ======
    PREGUNTAS_EXAMEN: cuántas preguntas tiene el examen EN TOTAL. Las
@@ -10048,7 +10208,9 @@ function cierraAuto(s){
 })();
 /* ====== INDUCCION: CUESTIONARIO DE IMAGENES ======
    Sirve para cualquier .qz de la lamina: ver el bloque del mismo nombre en el
-   <style>. La barrera es el boton invisible de resultado (.qz-fin). */
+   <style> (y la variante .qz-lado, la del modulo 3). La barrera es el boton
+   invisible de resultado (.qz-fin). La respuesta que se toco queda con
+   .elegida, ademas de .bien o .mal. */
 document.querySelectorAll('.qz').forEach(function(caja){
   var pasos = Array.prototype.slice.call(caja.querySelectorAll('.qz-paso'));
   var fin = caja.querySelector('.qz-fin'), msg = caja.querySelector('.qz-msg');
@@ -10070,12 +10232,13 @@ document.querySelectorAll('.qz').forEach(function(caja){
         paso.classList.add('qz-respondida');
         var ok = op.hasAttribute('data-ok');
         if(ok) aciertos++;
-        op.classList.add(ok ? 'bien' : 'mal');
+        op.classList.add(ok ? 'bien' : 'mal', 'elegida');
         var buena = paso.querySelector('.qz-op[data-ok]');
         if(!ok) buena.classList.add('bien');
         ops.forEach(function(o){ o.setAttribute('aria-disabled','true'); });
         msg.className = 'qz-msg ' + (ok ? 'bien' : 'mal');
-        msg.textContent = ok ? '¡Correcto!' : 'Incorrecto. La respuesta correcta es «' + buena.textContent.trim() + '».';
+        /* sin el punto final de la opcion: «Verdadero.». se veia raro */
+        msg.textContent = ok ? '¡Correcto!' : 'Incorrecto. La respuesta correcta es «' + buena.textContent.trim().replace(/\.$/, '') + '».';
         bSig.textContent = i === pasos.length - 1 ? 'Ver resultado →' : 'Siguiente pregunta →';
         bSig.hidden = false; bSig.focus();
       });
@@ -10093,7 +10256,7 @@ document.querySelectorAll('.qz').forEach(function(caja){
   function reiniciar(){
     aciertos = 0;
     pasos.forEach(function(p){ p.classList.remove('qz-respondida');
-      p.querySelectorAll('.qz-op').forEach(function(o){ o.classList.remove('bien','mal'); o.removeAttribute('aria-disabled'); }); });
+      p.querySelectorAll('.qz-op').forEach(function(o){ o.classList.remove('bien','mal','elegida'); o.removeAttribute('aria-disabled'); }); });
     ver(0);
   }
   bOtra.addEventListener('click', function(){ reiniciar(); var p = pasos[0].querySelector('.qz-op'); if(p) p.focus(); });
