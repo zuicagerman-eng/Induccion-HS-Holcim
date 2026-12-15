@@ -14,7 +14,7 @@ repositorio y sigue funcionando por su lado: lo que se cambie aquí no la toca.
 |---|---|
 | `index.html` | **Propio.** Salió de la reinducción del 3-dic-2026 (su versión `2026-12-03-b`). |
 | Imágenes y PDF comunes | **Se leen del repositorio de la reinducción** (variable `BASE`). No se copian. |
-| Imágenes y audio que solo usa la inducción | En las carpetas `imagenes-induccion/` y `audio-induccion/` de este repositorio. Toda ruta que empiece por una carpeta terminada en `-induccion/` se lee de aquí (`BASE_PROPIA`). |
+| Imágenes, audio y PDF que solo usa la inducción | En las carpetas `imagenes-induccion/`, `audio-induccion/` y `documentos-induccion/` de este repositorio. Toda ruta que empiece por una carpeta terminada en `-induccion/` se lee de aquí (`BASE_PROPIA`). |
 | Avance guardado en el navegador | **Propio:** claves `induccion_*`. La reinducción usa `hse001_*`. |
 
 **Regla:** en el repositorio de la reinducción no se borra ni se renombra nada
@@ -47,7 +47,11 @@ motor en un curso, hay que llevarlo al otro a mano.
    acepta una ruta con carpeta (`imagenes-induccion/logo-disensa`), el audio
    de una lámina se pausa al salir de ella y, con el reproductor en foco, las
    flechas mueven el audio en vez de cambiar de lámina.
-8. **Modo automático y descanso.** Ver sus secciones. Del motor solo usan
+8. **PDF propios con «Ver más».** `data-pdf` acepta una ruta con carpeta
+   (`data-pdf="documentos-induccion/ipvr-niveles-riesgo"`, sin el `.pdf`): ese
+   PDF se busca en este repositorio. Sin carpeta sigue como antes
+   (`documentos/<clave>.pdf` de la reinducción y, de respaldo, Drive).
+9. **Modo automático y descanso.** Ver sus secciones. Del motor solo usan
    ganchos pequeños, marcados en el código: `goTo()` avisa con el evento
    `lamina`, `pasoInteractivo()` deja en `accionar()` la parte que hace la
    interacción, `next()` y `prev()` llaman a `alNavegarManual()`, y
@@ -284,6 +288,25 @@ Dibujos: `imagenes-induccion/act-pe-1a.png` … `act-pe-4b.png` (a = respuesta
 de la izquierda, b = la de la derecha). A `act-pe-2b` y `act-pe-4b` se les
 recortó la esquina de abajo a la derecha: traían pintado el chulo de
 «correcta» y delataban la respuesta.
+
+## Lámina 33 · IPVR: documentos de la Matriz IPVR
+
+Debajo de las tres tarjetas (Técnica, Definición, Deber) hay dos cuadros grises
+con «Ver más», como en el diseño original. Cada uno abre su PDF en el visor
+del curso, sin salir de la lámina:
+
+| Cuadro | Archivo |
+|---|---|
+| Cargos, roles, responsabilidades y autoridades | `documentos-induccion/ipvr-cargos-roles.pdf` |
+| Niveles de riesgo | `documentos-induccion/ipvr-niveles-riesgo.pdf` |
+
+- Los PDF se subieron sin los datos internos del archivo (programa, rutas de
+  la computadora en la que se hicieron, miniaturas); se ven igual.
+- Los dibujos de la derecha están hechos en el propio HTML. La marca de
+  Holcim de fondo es `imagenes/logo-esquina.png` de la reinducción, en gris.
+- Abrirlos no es obligatorio para avanzar. El modo automático no lee las
+  invitaciones («Da clic en el botón…»).
+- Estilos: `.pdfgris` (en la hoja de estilos, junto a `.pdfmini`).
 
 ## Descanso de 15 minutos (lámina 53)
 

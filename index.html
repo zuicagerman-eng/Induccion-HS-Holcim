@@ -3508,6 +3508,28 @@
     stroke-linecap:round;stroke-linejoin:round}
   @media(max-height:820px){.pdfmini .miniico{width:44px;height:44px}
     .pdfmini .miniico svg{width:26px;height:26px}}
+  /* INDUCCION: tarjetas grises "Ver más" (lámina IPVR), como en el diseño
+     original: texto arriba, el botón debajo, el dibujo a color a la derecha y
+     la marca de Holcim de fondo, apenas visible. */
+  .pdfgris{margin-top:14px}
+  .pdfgris .pdfmini{position:relative;overflow:hidden;isolation:isolate;background:#efefef;color:#1f2a3a;
+    display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"txt ico" "btn ico";
+    align-items:center;gap:8px 18px;padding:14px 22px}
+  .pdfgris .pdfmini>span:not(.miniico){grid-area:txt;font-size:14px;font-weight:400;line-height:1.45;color:#1f2a3a}
+  .pdfgris .pdfmini b{font-weight:800;color:#0b2545}
+  .pdfgris .pdfbtn{grid-area:btn;justify-self:start;padding:8px 22px;box-shadow:0 4px 10px rgba(11,37,69,.22)}
+  .pdfgris .pdfmini .miniico{grid-area:ico;order:0;width:66px;height:62px;background:none;border-radius:0}
+  .pdfgris .pdfmini .miniico svg{width:100%;height:100%;stroke:none;fill:none}
+  .pdfgris .pdfmini .marca{position:absolute;z-index:-1;right:-34px;bottom:-62px;height:190px;width:auto;
+    opacity:.07;filter:grayscale(1);pointer-events:none}
+  @media(max-height:820px){.pdfgris{margin-top:12px}
+    .pdfgris .pdfmini{padding:11px 18px;gap:6px 14px}
+    .pdfgris .pdfmini>span:not(.miniico){font-size:13.5px}
+    .pdfgris .pdfbtn{padding:7px 20px}
+    .pdfgris .pdfmini .miniico{width:56px;height:52px}}
+  .slide.ultra .pdfgris{margin-top:10px}
+  .slide.ultra .pdfgris .pdfmini{padding:9px 14px;gap:5px 12px}
+  .slide.ultra .pdfgris .pdfmini .miniico{width:48px;height:46px}
   .acc-body .tdd{margin-top:7px} .acc-body .tdd b{color:var(--blue)}
   /* welcome */
   #welcome{position:fixed;inset:0;z-index:300;background:rgba(4,15,35,.78);display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(3px)}
@@ -6243,7 +6265,10 @@
         <div class="tcaja"><p>Permite definir las medidas que se deben implementar para controlar el Riesgo y aislar el peligro de manera priorizada.</p></div>
       </article>
     </div>
-    <div class="pdfrow rv up" style="--d:2">
+    <!-- INDUCCION: los dos documentos de la Matriz IPVR, en documentos-induccion/ -->
+    <div class="pdfrow pdfgris rv up" style="--d:3">
+      <div class="pdfmini"><span>Da clic en el botón “Ver más” para conocer los <b>cargos, roles, responsabilidades y autoridades.</b></span><button class="pdfbtn" data-pdf="documentos-induccion/ipvr-cargos-roles" data-title="Matriz IPVR · Cargo, roles, responsabilidades y autoridades">Ver más</button><span class="miniico"><svg viewBox="0 0 72 70" aria-hidden="true"><g fill="none" stroke="#233a5e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 35H25M25 14V56M25 14H29M25 56H29"/><path d="M47 14H52M52 7V21M52 7H56M52 21H56"/><path d="M47 56H52M52 49V63M52 49H56M52 63H56"/></g><g fill="#ffd23f" stroke="#233a5e" stroke-width="2.2" stroke-linejoin="round"><rect x="2" y="26" width="17" height="18" rx="2.5"/><rect x="29" y="5" width="18" height="18" rx="2.5"/><rect x="29" y="47" width="18" height="18" rx="2.5"/><rect x="56" y="2.5" width="9" height="9" rx="1.6"/><rect x="56" y="16.5" width="9" height="9" rx="1.6"/><rect x="56" y="44.5" width="9" height="9" rx="1.6"/><rect x="56" y="58.5" width="9" height="9" rx="1.6"/></g><g stroke="#233a5e" stroke-width="1.5"><path d="M5.4 42.8c0-5 10.2-5 10.2 0z" fill="#29a3dd"/><circle cx="10.5" cy="33.2" r="2.9" fill="#f4a259"/><path d="M32.6 21.8c0-5 10.8-5 10.8 0z" fill="#29a3dd"/><circle cx="38" cy="12.2" r="3.1" fill="#f4a259"/><path d="M32.6 63.8c0-5 10.8-5 10.8 0z" fill="#29a3dd"/><circle cx="38" cy="54.2" r="3.1" fill="#f4a259"/></g></svg></span><img class="marca" data-img="imagenes/logo-esquina.png" alt="" aria-hidden="true"></div>
+      <div class="pdfmini"><span>Da clic en el botón “Ver más” para conocer los <b>Niveles de riesgo.</b></span><button class="pdfbtn" data-pdf="documentos-induccion/ipvr-niveles-riesgo" data-title="Matriz IPVR · Nivel de riesgo">Ver más</button><span class="miniico"><svg viewBox="0 0 70 70" aria-hidden="true"><g fill="none" stroke-width="10.5"><path d="M13.50 66.00A21.5 21.5 0 0 1 17.61 53.36" stroke="#e8473b"/><path d="M17.61 53.36A21.5 21.5 0 0 1 28.36 45.55" stroke="#f39a1e"/><path d="M28.36 45.55A21.5 21.5 0 0 1 41.64 45.55" stroke="#8cc63e"/><path d="M41.64 45.55A21.5 21.5 0 0 1 52.39 53.36" stroke="#1bb4e4"/><path d="M52.39 53.36A21.5 21.5 0 0 1 56.50 66.00" stroke="#1f6fb8"/></g><path d="M8 66A27 27 0 0 1 62 66M19 66A16 16 0 0 1 51 66M8 66H19M51 66H62" fill="none" stroke="#233a5e" stroke-width="2.2" stroke-linejoin="round"/><path d="M35 66L48.7 50.8" stroke="#233a5e" stroke-width="2.8" stroke-linecap="round"/><circle cx="35" cy="66" r="3.4" fill="#ffd23f" stroke="#233a5e" stroke-width="2"/><path d="M35 3.5L54 36H16Z" fill="#ffd23f" stroke="#233a5e" stroke-width="2.4" stroke-linejoin="round"/><path d="M35 13.5V24.5" stroke="#233a5e" stroke-width="3.6" stroke-linecap="round"/><circle cx="35" cy="30.2" r="2.1" fill="#233a5e"/></svg></span><img class="marca" data-img="imagenes/logo-esquina.png" alt="" aria-hidden="true"></div>
     </div>
   </div>
 </section>
@@ -8293,7 +8318,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-15-c";
+var VERSION_CURSO = "ind-2026-12-15-d";
 var PIN_ADMIN = "2026";
 /* ====== EXAMEN FINAL ======
    PREGUNTAS_EXAMEN: cuántas preguntas tiene el examen EN TOTAL. Las
@@ -10167,10 +10192,14 @@ function verPdf(url,externo){
   if(externo){ pdfOpen.classList.remove('on'); pdfOpen.removeAttribute('href'); }
   else { pdfOpen.href=url; pdfOpen.classList.add('on'); }
 }
+/* INDUCCION: una clave con carpeta (data-pdf="documentos-induccion/ipvr-niveles-riesgo")
+   es un PDF que solo usa la Inducción: vive en este repositorio (BASE_PROPIA),
+   como las fotos de imagenes-induccion/. Sin carpeta, documentos/<clave>. */
+function rutaPdf(key){ return key.indexOf('/') >= 0 ? key : 'documentos/' + key; }
 function faltaPdf(key){
   pdfFrame.style.display='none'; pdfOpen.classList.remove('on'); pdfMissing.style.display='grid';
   pdfMissing.innerHTML='<b>Documento disponible próximamente.</b><br>Este material aún no está publicado. Puedes continuar con la capacitación con normalidad.'+
-    '<br><br><span style="font-size:12px;opacity:.6">(Para el administrador: sube <b>documentos/'+key+'.pdf</b> al repositorio.)</span>';
+    '<br><br><span style="font-size:12px;opacity:.6">(Para el administrador: sube <b>'+rutaPdf(key)+'.pdf</b> al repositorio.)</span>';
 }
 function openPdf(key,title){
   pdfTitle.innerHTML=title;
@@ -10178,7 +10207,7 @@ function openPdf(key,title){
   pdfFrame.src='about:blank'; modal.classList.add('show');
   /* 1º el PDF publicado en el propio sitio (lo ve cualquiera, sin permisos).
      2º si no está, el respaldo de Drive (puede pedir acceso fuera de Holcim). */
-  var rutas=[asset('documentos/'+key+'.pdf'), 'documentos/'+key+'.pdf'];
+  var rutas=[asset(rutaPdf(key)+'.pdf'), rutaPdf(key)+'.pdf'];
   var i=0;
   (function probar(){
     if(i>=rutas.length){
