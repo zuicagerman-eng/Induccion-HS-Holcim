@@ -8293,7 +8293,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-15-b";
+var VERSION_CURSO = "ind-2026-12-15-c";
 var PIN_ADMIN = "2026";
 /* ====== EXAMEN FINAL ======
    PREGUNTAS_EXAMEN: cuántas preguntas tiene el examen EN TOTAL. Las
@@ -14125,6 +14125,10 @@ document.addEventListener('DOMContentLoaded', function(){
     · El rotulo de arriba solo se lee cuando cambia de tema: no repite
       "HSE-001 · Sistema de gestion" en cada lamina. Tampoco lee las
       instrucciones de uso ("Toca cada tarjeta...") ni dos veces lo mismo.
+    · Ni lo obvio: codigos como HSE-001, el año del rotulo, numerales y
+      articulos, la norma citada debajo de una definicion, los avisos de
+      "tu avance queda guardado" o "usando el boton Siguiente" (ver
+      sinObviedades y SALTAR).
     · Hace pausas variadas: mas largas tras un parrafo largo, cortas tras un
       titulo, y nunca exactamente iguales, para que no suene a maquina.
     · TIEMPO PARA LEER EN GRUPO: cada lamina se queda en pantalla, como
@@ -14155,9 +14159,11 @@ if(typeof slides === 'undefined' || !document.getElementById('autoBar')) return;
 var PPM_GRUPO = 100;        // palabras por minuto de quien lee despacio
 var PPM_VOZ   = 165;        // lo que dice por minuto una voz a velocidad 1
 var RITMOS = {
-  pausada: { rate:.82, f:1.4,  nombre:'Pausado' },
-  normal:  { rate:.9,  f:1,    nombre:'Normal'  },
-  agil:    { rate:1,   f:.72,  nombre:'Ágil'    }
+  /* rate: velocidad de la voz (1 = la normal de esa voz). Se subio a pedido:
+     a .9 sonaba lenta. f: cuanto se estiran las esperas y el tiempo de lectura. */
+  pausada: { rate:.95, f:1.4,  nombre:'Pausado' },
+  normal:  { rate:1.1, f:1,    nombre:'Normal'  },
+  agil:    { rate:1.3, f:.72,  nombre:'Ágil'    }
 };
 var LS = { modo:'induccion_modo', vel:'induccion_auto_vel', voz:'induccion_auto_voz' };
 var FRASES = {
@@ -14233,11 +14239,16 @@ function frase(k){
 /* ---------- Que se lee ---------- */
 var INLINE = /^(SPAN|B|STRONG|EM|I|A|SMALL|SUP|SUB|BR|MARK|U|CODE|ABBR|S|Q|TIME|WBR|LABEL)$/;
 var BLOQUE = /^(H1|H2|H3|H4|H5|H6|P|LI|FIGCAPTION|BLOCKQUOTE|DT|DD|TH|TD)$/;
-/* Lo que nunca se lee: iconos, imagenes, botones, avisos de uso, contadores. */
+/* Lo que nunca se lee: iconos, imagenes, botones, avisos de uso, contadores.
+   Tampoco lo obvio: el codigo grande de la portada (HSE-001), los avisos de
+   la portada de cada modulo ("Usa Atras y Siguiente... tu avance queda
+   guardado"), las invitaciones a abrir una guia en PDF ("Consulta la guia
+   visual...") y la norma de donde sale una definicion (Resolucion 1401:2007). */
 var SALTAR = 'script,style,svg,audio,video,iframe,img,canvas,select,input,textarea,' +
-  '.hint,.nuevotag,.vhint,.vskip,.puehint,.front .n,.qz-num,.narracion,.recap,[data-no-leer],[aria-hidden="true"]';
+  '.hint,.nuevotag,.vhint,.vskip,.puehint,.front .n,.qz-num,.narracion,.recap,' +
+  '.hero-code,.hero-hint,.pdfmini,.sg-norma,span.norma,[data-no-leer],[aria-hidden="true"]';
 /* Instrucciones de manejo: sobran cuando el curso las hace solo. */
-var RE_INSTR = /^[^0-9A-Za-zÁÉÍÓÚÑáéíóúñ¿¡]*(toca\b|toque\b|tocar\b|haz cli|haz click|da cli|da click|dale cli|pulsa\b|presiona\b|selecciona\b|arrastra\b|desliza el|desliza la|desliza para|explora\b|abre cada|abre las|abre los|pasa el cursor|usa las flechas|usa el bot|recorre\b|elige\b|revisa cada|revisa la informaci|reproduce el video|observa el video|mira el video|usa atr[aá]s|usa los botones)/i;
+var RE_INSTR = /^[^0-9A-Za-zÁÉÍÓÚÑáéíóúñ¿¡]*(toca\b|toque\b|tocar\b|haz cli|haz click|da cli|da click|dale cli|pulsa\b|presiona\b|selecciona\b|arrastra\b|desliza el|desliza la|desliza para|explora\b|abre cada|abre las|abre los|pasa el cursor|pasa por cada|pasa sobre|voltea\b|usa las flechas|usa el bot|recorre\b|elige\b|revisa cada|revisa la informaci|reproduce el video|observa el video|mira el video|usa atr[aá]s|usa los botones)/i;
 
 function esHoja(el){
   if(!limpio(el.textContent)) return false;
@@ -14410,7 +14421,7 @@ function siguientePaso(s){
 
 /* ---------- Voz ---------- */
 function deletrear(w){ return w.replace(/[.\-]/g, '').split('').join(' '); }
-var SIGLAS = /\b(HSE|HSS|SST|EPP|PUE|ITS|ATS|CCM|IPVR|HS|PSM|KPI|NTC|ARL|IVMS|SVE|SMMLV|DEA|RUC|SGA|DME|OMS|OIT|HSEMS|ACGIH|CHF|PCOS|EPS|SG|IP)\b/g;
+var SIGLAS = /\b(HSE|HSS|SST|SSTA|EPP|PUE|ITS|ATS|CCM|IPVR|HS|PSM|KPI|NTC|ARL|IVMS|SVE|SMMLV|DEA|RUC|SGA|DME|OMS|OIT|HSEMS|ACGIH|CHF|PCOS|EPS|SG|IP|FDS|MEWP)\b/g;
 function pronunciar(t){
   return t
     .replace(/H\s*&\s*S/g, 'H y S').replace(/&/g, ' y ')
@@ -14421,20 +14432,31 @@ function pronunciar(t){
     .replace(/\b([A-Z]{2,5})-(\d{3})\b/g, function(m, l, d){ return deletrear(l) + ' ' + d.split('').join(' '); })
     .replace(/\b([A-Z]{2,5})-([A-Z]{2,5})\b/g, function(m, a, b){ return a + ' ' + b; })
     .replace(/\bEPP(\d)/g, 'EPP $1').replace(/\b5S\b/g, '5 S')
+    .replace(/\bmillones\s+CHF\b/g, 'millones de francos suizos').replace(/\bCHF\b/g, 'francos suizos')
+    .replace(/\bSMMLV\b/g, 'salarios mínimos').replace(/\bISO, EN, ANSI, AS\b/g, 'ISO, E N, ANSI, A S')
+    .replace(/\bvs\.?(?=\s)/gi, 'versus').replace(/\bm[aá]x\.(?=\s)/gi, 'máximo').replace(/\bm[ií]n\.(?=\s)/gi, 'mínimo')
+    .replace(/(\d)\s?lbs?\b/g, '$1 libras').replace(/(\d)\s?m\b/g, '$1 metros')
     .replace(SIGLAS, function(m){ return deletrear(m); })
     .replace(/\s[·•|]\s/g, '. ').replace(/[·•]/g, ', ').replace(/\s[–—]\s/g, ', ').replace(/\s\/\s/g, ', ')
     .replace(/[«»"“”]/g, '').replace(/\s+/g, ' ').trim();
 }
 /* Frases cortas: Chrome, con las voces de Google, se calla sin avisar si una
-   frase dura mas de unos 15 segundos. 170 letras son unos 10 s en "Pausado". */
+   frase dura mas de unos 15 segundos. 180 letras son unos 11 s en "Pausado".
+   Se mide el texto ya pronunciado ("P U E" ocupa mas que "PUE"). */
+/* "3." al comienzo de un paso o "máx." no cierran una frase: van con lo que
+   sigue, para que la voz no diga "tres" y se quede callada. */
+var RE_PEGAR = /^[(\[]?(?:\d{1,2}|[a-zA-Z])[.)\]]$|(?:^|[\s(])(?:vs|m[aá]x|m[ií]n|aprox|art|ej|p[aá]g|n[uú]m|nro)\.$/i;
 function trocear(t){
   var partes = t.replace(/([.!?;:])\s+/g, '$1\n').split('\n').map(function(x){ return x.trim(); }).filter(Boolean);
+  for(var k = partes.length - 2; k >= 0; k--){
+    if(RE_PEGAR.test(partes[k])){ partes[k] += ' ' + partes[k + 1]; partes.splice(k + 1, 1); }
+  }
   var out = [];
   partes.forEach(function(p){
-    while(p.length > 170){
-      var corte = p.lastIndexOf(', ', 150);
-      if(corte < 50) corte = p.lastIndexOf(' ', 150);
-      if(corte < 50) corte = 150;
+    while(p.length > 180){
+      var corte = p.lastIndexOf(', ', 160);
+      if(corte < 50) corte = p.lastIndexOf(' ', 160);
+      if(corte < 50) corte = 160;
       out.push(p.slice(0, corte + 1).trim()); p = p.slice(corte + 1).trim();
     }
     if(out.length && out[out.length - 1].length + p.length < 90) out[out.length - 1] += ' ' + p;
@@ -14493,7 +14515,7 @@ function hablarTrozo(t, g){
   return new Promise(function(res){
     if(g !== A.gen) return res(false);
     if(!A.voz || !tts){ hablando(false); return esperar(msLectura(t), g).then(res); }
-    var u = new SpeechSynthesisUtterance(pronunciar(t));
+    var u = new SpeechSynthesisUtterance(t);
     u.voice = A.voz; u.lang = A.voz.lang || 'es-CO';
     u.rate = (RITMOS[A.vel] || RITMOS.normal).rate; u.pitch = 1; u.volume = 1;
     var fin = false, perro = 0;
@@ -14520,7 +14542,9 @@ function hablarTrozo(t, g){
   });
 }
 async function hablar(texto, g){
-  var trozos = trocear(texto);
+  /* Se pronuncia antes de trocear: "PUE" pasa a "P U E" y el trozo se mide
+     ya con lo que de verdad va a decir. */
+  var trozos = trocear(pronunciar(texto));
   for(var k = 0; k < trozos.length; k++){
     if(!await hablarTrozo(trozos[k], g)) return false;
   }
@@ -14539,8 +14563,8 @@ function quitarResaltado(){
 }
 function pausaTras(el, txt){
   var f = F();
-  if(/^H[1-3]$/.test(el.tagName) || el.matches('.eyebrow, .tabbtn, .hero-title')) return rnd(650, 1050) * f;
-  return (Math.min(2600, Math.max(450, contar(txt) * 110)) + rnd(0, 380)) * f;
+  if(/^H[1-3]$/.test(el.tagName) || el.matches('.eyebrow, .tabbtn, .hero-title')) return rnd(450, 800) * f;
+  return (Math.min(1900, Math.max(350, contar(txt) * 80)) + rnd(0, 300)) * f;
 }
 /* Dentro de un parrafo se callan solo las frases que son instrucciones de
    manejo: "Cuatro controles criticos. Presiona los numeros..." queda en
@@ -14551,6 +14575,43 @@ function sinInstrucciones(t){
   if(quedan.length === partes.length) return t;
   return quedan.join(' ').replace(/[:;,]\s*$/, '.');
 }
+/* Lo obvio no se dice: lo que esta en pantalla para ubicarse o para citar,
+   pero que en voz alta solo estorba. Los numeros que dicen algo (1,8 metros,
+   el 100 %, 24 horas, los pasos 1, 2, 3 de una lista) si se leen.
+    · Codigos de estandar: "HSE-001 · Sistema de gestion" queda en "Sistema
+      de gestion"; "El HSE-005 no trata..." en "El estandar no trata...".
+    · El año del rotulo: "Salud & Seguridad · 2026 · Modulo 2".
+    · Articulos y numerales: "Art. 2.2.4.6.7", "Numerales 3.1 – 3.2", el
+      "4.5" o "6.1.3" que encabeza un requisito, el "(KPI #1)".
+    · El numero repetido entre parentesis: "noventa (90) dias".
+    · Las normas se dicen como se dicen: "Decreto 1072 de 2015", "ISO 45001".
+    · "usando el boton Siguiente", "presiona Siguiente para presentarlo": en
+      este modo el curso avanza solo.
+    · Un numero o una letra suelta que solo marca el orden en el dibujo. */
+var NUM_PAL = '(?:uno|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|mil)';
+var RE_NUM_REPE = new RegExp('(\\b' + NUM_PAL + ')\\s*\\(\\d+\\)', 'gi');
+var RE_MARCA = /^[(\[]?(?:\d{1,2}|[a-zA-Z])[.)\]]?$/;
+function sinObviedades(t){
+  var x = t.split(/\s+·\s+/).filter(function(p){
+    return !/^(?:[A-Z]{2,5}-\d{3}|(?:19|20)\d{2})$/.test(p.trim());
+  }).join(' · ');
+  x = x
+    .replace(/\b(el|del|al)\s+[A-Z]{2,5}-\d{3}\b/gi, '$1 estándar')
+    .replace(/[\s·:,;]*\b(?:consultar|consulte|consulta|ver|seg[uú]n)\s+[A-Z]{2,5}-\d{3}\b/gi, '')
+    .replace(/\s*\b[A-Z]{2,5}-\d{3}\b/g, '')
+    .replace(/\bArt(?:\.|[íi]culo)\s*\d+(?:\.\d+)+\s*/gi, '')
+    .replace(/(,?)\s*\bnumeral(?:es)?\s+\d+(?:\.\d+)*(?:\s*(?:[–—-]|y|a|,)\s*\d+(?:\.\d+)*)*/gi, function(m, coma){ return coma ? ',' : ''; })
+    .replace(/(^|[.:;]\s+)\d+(?:\.\d+)+\s+(?=[A-Za-zÁÉÍÓÚÑáéíóúñ])/g, '$1')
+    .replace(/\s*\([^()]*#\s*\d+[^()]*\)/g, '')
+    .replace(RE_NUM_REPE, '$1')
+    .replace(/\b(Decreto|Resoluci[oó]n|Ley|Circular)\s+0*(\d+):((?:19|20)\d{2})\b/g, '$1 $2 de $3')
+    .replace(/\b(ISO|NTC)\s+(\d{4,5}):(?:19|20)\d{2}\b/g, '$1 $2')
+    .replace(/[\s,]*\b(?:usando|con|mediante)\s+el\s+bot[oó]n\s+(?:Siguiente|Atr[aá]s)\b/gi, '')
+    .replace(/[\s,:;]*\b(?:presiona|pulsa|toca|oprime|haz clic en|da clic en)\s+(?:el\s+bot[oó]n\s+)?(?:Siguiente|Atr[aá]s)\b,?(?:\s+para\s+[^.!?;]*)?/gi, '');
+  x = x.replace(/\s+([.,;:!?)])/g, '$1').replace(/([(¿¡])\s+/g, '$1').replace(/,\s*,/g, ',')
+       .replace(/\s{2,}/g, ' ').replace(/^[\s·.,;:]+|[\s·,;]+$/g, '').trim();
+  return RE_MARCA.test(x) ? '' : x;
+}
 async function leerBloque(el, g){
   var s = slides[idx], txt = textoDe(el), n = normal(txt), act = esActividad(s);
   A.veces.set(el, (A.veces.get(el) || 0) + 1);
@@ -14559,6 +14620,7 @@ async function leerBloque(el, g){
      En las actividades la consigna si se lee: ahi la persona tiene que actuar. */
   if(el.matches('.eyebrow') && n === A.ultimoRotulo){ marcarLeido(el); return; }
   if(!act) txt = sinInstrucciones(txt);
+  txt = sinObviedades(txt);
   var nd = normal(txt);
   if(!nd || (!act && A.dichos.indexOf(nd) >= 0)){ marcarLeido(el); return; }
   A.actual = el;

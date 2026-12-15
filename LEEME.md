@@ -327,9 +327,9 @@ con el texto del curso):
 
 | Ritmo | Velocidad de la voz | Duración | Con el descanso |
 |---|---|---|---|
-| Pausado | 0,82 | unas 2 h 50 min | unas 3 horas |
-| Normal | 0,9 | unas 2 h 05 min | unas 2 h 20 min |
-| Ágil | 1 | unas 1 h 35 min | unas 1 h 50 min |
+| Pausado | 0,95 | unas 2 h 45 min | unas 3 horas |
+| Normal | 1,1 | unas 2 h | unas 2 h 15 min |
+| Ágil | 1,3 | unas 1 h 30 min | unas 1 h 45 min |
 
 Cómo lee:
 
@@ -338,10 +338,30 @@ Cómo lee:
   muestra, el acordeón se abre y se lee.
 - El rótulo de arriba («Generalidades / Conceptos básicos») solo se lee cuando
   cambia de tema. No
-  lee instrucciones de uso («Toca cada tarjeta…»), iconos, botones ni dos
-  veces lo mismo.
-- Deletrea las siglas («E P P», «H S E 0 0 1») y dice «H y S». El diccionario
-  está en `pronunciar()`: si una sigla nueva suena mal, se agrega a `SIGLAS`.
+  lee instrucciones de uso («Toca cada tarjeta…», «Voltea cada tarjeta…»),
+  iconos, botones ni dos veces lo mismo.
+- **Calla lo obvio** (`sinObviedades()` y la lista `SALTAR`):
+  - los códigos de estándar: «HSE-001 · Sistema de gestión» se dice
+    «Sistema de gestión», y el «HSE-001» grande de la portada no se dice;
+  - el año del rótulo («Salud & Seguridad · 2026 · Módulo 2»);
+  - la norma citada debajo de una definición («Resolución 1401:2007»);
+  - los artículos y numerales («Art. 2.2.4.6.7», «Numerales 3.1 – 3.2», el
+    «4.5» que encabeza un requisito, el «(KPI #1)»);
+  - el número repetido entre paréntesis («noventa (90) días»);
+  - los números o letras sueltos que solo marcan el orden en el dibujo;
+  - las notas de uso: «usando el botón Siguiente», «presiona Siguiente para
+    presentarlo», «Tu avance queda guardado», «Consulta la guía visual…».
+
+  Los números que dicen algo sí se leen: 1,8 metros, el 100 %, 24 horas, 5
+  años, y los pasos numerados de una lista. Las normas que son contenido
+  (lámina «Requisitos legales») se dicen como se dicen: «Decreto 1072 de
+  2015», «ISO 45001».
+- Deletrea las siglas («E P P», «A R L») y dice «H y S». También dice
+  «francos suizos», «salarios mínimos», «máximo», «versus», «metros» y
+  «libras» en vez de CHF, SMMLV, máx., vs., m y lbs. El diccionario está en
+  `pronunciar()`: si una sigla nueva suena mal, se agrega a `SIGLAS`.
+- Un «3.» al comienzo de un paso va con su frase: la voz no dice «tres» y se
+  queda callada.
 - Hace pausas distintas: más largas después de un párrafo largo, cortas
   después de un título, y nunca exactamente iguales.
 - Si la lámina tiene narración grabada (MP3), la reproduce en vez de leer el
