@@ -308,7 +308,22 @@ del curso, sin salir de la lámina:
   invitaciones («Da clic en el botón…»).
 - Estilos: `.pdfgris` (en la hoja de estilos, junto a `.pdfmini`).
 
-## Descanso de 15 minutos (lámina 53)
+## Requisitos legales H&S (lámina 36)
+
+Abre el tema de requisitos legales, justo después de «Así lo hacemos en
+Holcim» (los 8 pasos de la gestión del cambio), y solo existe en la
+inducción. Usa el mismo diseño de «Conceptos básicos» (lámina 7): la
+invitación en letra grande y, al lado, la foto con el marco en degradado
+(clases `cb-*`). En celular la foto va debajo del texto.
+
+- La foto es `imagenes-induccion/requisitos-legales.jpg` (el camión ECOPact).
+  Para cambiarla basta subir otra con el mismo nombre, sin tocar el código.
+- Las tres láminas del tema (36, 37 y 38) llevan el mismo rótulo, «Control
+  operacional · Requisitos legales H&S». Así el distintivo «Nuevo» sale solo
+  en la 36, donde empieza el tema, y el modo automático lee el rótulo una sola
+  vez.
+
+## Descanso de 15 minutos (lámina 54)
 
 A la mitad de la inducción, entre «Cuatro comportamientos clave» (HSE-006) y
 «Identificación de peligros» (HSE-101), hay una lámina de descanso con cuenta
@@ -377,8 +392,8 @@ Cómo lee:
 
   Los números que dicen algo sí se leen: 1,8 metros, el 100 %, 24 horas, 5
   años, y los pasos numerados de una lista. Las normas que son contenido
-  (lámina «Requisitos legales») se dicen como se dicen: «Decreto 1072 de
-  2015», «ISO 45001».
+  (lámina 37, «Normas que aplican en Holcim») se dicen como se dicen:
+  «Decreto 1072 de 2015», «ISO 45001».
 - Deletrea las siglas («E P P», «A R L») y dice «H y S». También dice
   «francos suizos», «salarios mínimos», «máximo», «versus», «metros» y
   «libras» en vez de CHF, SMMLV, máx., vs., m y lbs. El diccionario está en
