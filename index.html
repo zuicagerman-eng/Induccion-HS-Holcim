@@ -4495,6 +4495,52 @@
   }
   @media(prefers-reduced-motion:reduce){ .qs-capas::before,.qs-capas::after{transition:none} }
 
+  /* ===== INDUCCION: ¡RECUERDA! (lamina 53) =====
+     Tres recordatorios en zigzag, como en el material original: el icono en un
+     cuadro blanco con marco en degradado, montado sobre el borde de su franja.
+     La del medio (detener la actividad ante un riesgo grave inminente) va en
+     celeste, con letra azul oscuro para que se lea bien (el blanco sobre
+     celeste no llega al contraste minimo), y con el aviso animado.
+     El cuadro del icono tiene tamano fijo (--rc-ico): se ve aunque la imagen
+     tarde en llegar y la lamina no salta cuando aparece. */
+  .rc{--rc-ico:132px; display:flex; flex-direction:column; gap:20px; margin-top:18px}
+  .rc-fila{display:flex; align-items:center; width:min(100%,920px); margin-right:auto}
+  .rc-fila.der{flex-direction:row-reverse; margin-left:auto; margin-right:0}
+  .rc-ico{position:relative; z-index:1; flex:none; width:var(--rc-ico); height:var(--rc-ico); padding:4px;
+    border-radius:18px; background:var(--grad); box-shadow:0 16px 30px -18px rgba(11,37,69,.65)}
+  .rc-ico .mediaBox{display:block!important; width:100%; height:100%; padding:0; border-radius:14px; background:#fff;
+    box-shadow:none; overflow:hidden}
+  .slide .rc-ico .mediaBox img,.slide .rc-ico .mediaBox video{width:100%; height:100%; max-height:none; object-fit:contain;
+    border-radius:0; background:#fff}
+  .rc-caja{flex:1 1 auto; min-width:0; min-height:calc(var(--rc-ico) - 30px); margin-left:-16px; padding:16px 26px 16px 40px;
+    display:flex; flex-direction:column; justify-content:center; border-radius:0 18px 18px 0; background:#1d3f73; color:#fff;
+    box-shadow:var(--shadow)}
+  .rc-fila.der .rc-caja{margin-left:0; margin-right:-16px; padding:16px 40px 16px 26px; border-radius:18px 0 0 18px;
+    text-align:center}
+  .rc-caja p{font-size:clamp(16px,1.55vw,20px); line-height:1.5; text-wrap:pretty}
+  .rc-caja.cian{background:#1bb4e4; color:#0b2545}
+  .rc-caja.cian b{font-weight:800}
+  .rc-caja .rc-fuente{margin-top:10px; padding-left:10px; border-left:3px solid #97d13b; font-size:13px; line-height:1.35;
+    color:#cfdcec}
+  .rc-fuente b{color:#fff}
+  .slide.dark .rc-caja:not(.cian){background:linear-gradient(160deg,#22528f,#173f72); border:1px solid rgba(255,255,255,.14);
+    box-shadow:none}
+  @media(min-width:1500px) and (min-height:900px){ .rc{--rc-ico:150px; gap:24px} }
+  @media(max-height:820px){ .rc{--rc-ico:118px; gap:16px; margin-top:14px} }
+  .slide.apretado .rc{--rc-ico:106px; gap:12px; margin-top:10px}
+  .slide.apretado .rc-caja{padding-top:12px; padding-bottom:12px}
+  .slide.apretado .rc-caja p{font-size:16px}
+  .slide.muy-apretado .rc,.slide.ultra .rc{--rc-ico:92px; gap:10px}
+  .slide.muy-apretado .rc-caja p,.slide.ultra .rc-caja p{font-size:15px; line-height:1.42}
+  @media(max-width:640px){
+    .rc{--rc-ico:78px; gap:14px; margin-top:14px}
+    .rc-ico{padding:3px; border-radius:14px}
+    .rc-ico .mediaBox{border-radius:11px}
+    .rc-caja{margin-left:-12px; padding:12px 14px 12px 24px; border-radius:0 14px 14px 0}
+    .rc-fila.der .rc-caja{margin-right:-12px; padding:12px 24px 12px 14px; border-radius:14px 0 0 14px}
+    .rc-caja p{font-size:15.5px; line-height:1.45}
+  }
+
   /* ===== INDUCCION: SEGURIDAD (lamina 8, los cuatro conceptos en una) =====
      Acto inseguro, condicion insegura, incidente y accidente de trabajo, cada
      uno en su pestana. Usa el motor de pestanas del curso (.tabs3): hay que
@@ -7166,6 +7212,32 @@
     <div class="accgrid" style="margin-top:12px"><div class="acc rv up"><div class="acc-head"><span class="stripe" style="background:#97d13b"></span><h4>Protege a las personas de forma inmediata</h4><span class="chev">+</span></div><div class="acc-body"><p>Permite activar oportunamente la atención médica, el acompañamiento y las medidas de control, reduciendo riesgos de complicaciones y facilitando la recuperación.</p></div></div><div class="acc rv up"><div class="acc-head"><span class="stripe" style="background:#1bb4e4"></span><h4>Evita la repetición de eventos</h4><span class="chev">+</span></div><div class="acc-body"><p>Facilita la identificación de causas y la implementación de acciones correctivas, evitando que otros se expongan a riesgos ya identificados.</p></div></div><div class="acc rv up"><div class="acc-head"><span class="stripe" style="background:#1877c4"></span><h4>Fortalece la cultura de Seguridad y Salud</h4><span class="chev">+</span></div><div class="acc-body"><p>Promueve la confianza, el aprendizaje organizacional y la mejora continua.</p></div></div><div class="acc rv up"><div class="acc-head"><span class="stripe" style="background:#97d13b"></span><h4>Permite una gestión legal adecuada</h4><span class="chev">+</span></div><div class="acc-body"><p>Garantiza el cumplimiento de las obligaciones ante la ARL y las autoridades, evitando reprocesos y pérdida de credibilidad.</p></div></div><div class="acc rv up"><div class="acc-head"><span class="stripe" style="background:#ef7d00"></span><h4>Enfoque proactivo de recursos</h4><span class="chev">+</span></div><div class="acc-body"><p>Evita desvíos innecesarios de tiempo y presupuesto, enfocando los recursos en capacitación, prevención y mejores condiciones de trabajo.</p></div></div><div class="acc rv up"><div class="acc-head"><span class="stripe" style="background:#e6007e"></span><h4>Genera beneficios reales para todos</h4><span class="chev">+</span></div><div class="acc-body"><p>El reporte oportuno no es una carga ni una sanción: es una acción de corresponsabilidad que protege a las personas y fortalece la organización.</p></div></div>
   </div>
 </div></section>
+<!-- INDUCCION: ¡Recuerda! (lamina 53), cierra el tema de reporte de eventos.
+     Tres recordatorios en zigzag con sus iconos (imagenes-induccion/recuerda-*).
+     El aviso del medio es un MP4 que se repite (el GIF original pesaba 487 KB
+     y el video 29 KB); si el video no carga, sale el mismo aviso quieto en
+     PNG. La fuente no se lee en voz alta (data-no-leer). Clases rc-*. -->
+<section class="slide nogate light" data-mod="4">
+  <div class="wrap">
+    <div class="eyebrow rv up">HSE-002 · Reporte y gestión de eventos</div>
+    <h2 class="rv up" style="--d:1">¡Recuerda!</h2>
+    <div class="gline rv up" style="--d:1"></div>
+    <div class="rc">
+      <div class="rc-fila rv left" style="--d:2">
+        <div class="rc-ico" aria-hidden="true"><figure class="mediaBox" data-media="imagenes-induccion/recuerda-consulta.png"></figure></div>
+        <div class="rc-caja"><p>Si tienes dudas, consulta con tu supervisor o el área H&amp;S.</p></div>
+      </div>
+      <div class="rc-fila der rv right" style="--d:4">
+        <div class="rc-ico" aria-hidden="true"><figure class="mediaBox" data-media="imagenes-induccion/recuerda-alerta"></figure></div>
+        <div class="rc-caja cian"><p>Ante <b>situaciones de riesgo grave inminente</b>, tú puedes detener la actividad y no permitir su continuación, hasta tanto se corrijan las condiciones de riesgo.</p></div>
+      </div>
+      <div class="rc-fila rv left" style="--d:6">
+        <div class="rc-ico" aria-hidden="true"><figure class="mediaBox" data-media="imagenes-induccion/recuerda-acuerdo.png"></figure></div>
+        <div class="rc-caja"><p>El mejor empleador es el que invierte en prevención y el mejor trabajador es el que siempre se cuida en su labor.</p><p class="rc-fuente" data-no-leer><b>Fuente:</b> Ministerio de Trabajo Colombia</p></div>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="slide nogate dark teal" data-mod="4">
   <div class="wrap">
     <div class="eyebrow rv up">HSE-003 · Elementos de protección personal</div>
@@ -8933,7 +9005,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-16-a";
+var VERSION_CURSO = "ind-2026-12-16-b";
 var PIN_ADMIN = "2026";
 /* ====== EXAMEN FINAL ======
    PREGUNTAS_EXAMEN: cuántas preguntas tiene el examen EN TOTAL. Las

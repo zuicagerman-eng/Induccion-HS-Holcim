@@ -426,7 +426,34 @@ y «Reporte oportuno» (clara).
 - **Voz:** dice «H F A C S» y «Rízon» (Reason, como en inglés).
 - **Código:** las clases son `qs-*`.
 
-## Descanso de 15 minutos (lámina 58)
+## ¡Recuerda! (módulo 4, lámina 53)
+
+Va después de «Reporte oportuno» y cierra el tema de reporte de eventos
+(HSE-002). Lleva el mismo rótulo, así que no sale «Nuevo». Es clara, como la
+52, y en el tema oscuro se ve oscura.
+
+- **Tres mensajes en zigzag:** consultar con el supervisor o el área H&S,
+  detener la actividad ante un riesgo grave inminente, y la frase del
+  Ministerio de Trabajo. Cada uno lleva su ícono en un cuadro blanco con marco
+  en degradado, montado sobre la caja. Como en el original, el del medio va
+  al revés (ícono a la derecha).
+- **Colores:** azul Holcim (#1d3f73) con letra blanca y, en el del medio, cian
+  (#1bb4e4) como en el original. Sobre el cian la letra va azul oscuro y no
+  blanca: blanco sobre ese cian no se lee bien (no pasa el contraste mínimo).
+- **Alerta animada:** el GIF que llegó pesaba 487 KB. Se convirtió a video MP4
+  (`recuerda-alerta.mp4`, 29 KB) que se repite solo y sin sonido, y queda
+  `recuerda-alerta.png` (el primer cuadro) por si el video no carga.
+- **Fuente:** «Ministerio de Trabajo Colombia» se ve debajo de la frase, pero
+  la voz no la lee (`data-no-leer`).
+- **Tamaños:** cabe sin deslizar en 1366×768, 1920×1080, 1280×600 (con el
+  segundo ajuste) y tableta. En celular los íconos se achican y las cajas
+  toman casi todo el ancho; en 390 de ancho cabe y en 360×740 se desliza un
+  poco.
+- **Íconos:** `recuerda-consulta.png` y `recuerda-acuerdo.png` (400×400, sin el
+  margen blanco que traían, 8–10 KB).
+- **Código:** las clases son `rc-*`.
+
+## Descanso de 15 minutos (lámina 59)
 
 A la mitad de la inducción, entre «Cuatro comportamientos clave» (HSE-006) y
 «Identificación de peligros» (HSE-101), hay una lámina de descanso con cuenta
@@ -468,7 +495,7 @@ con el texto del curso):
 
 | Ritmo | Velocidad de la voz | Duración | Con el descanso |
 |---|---|---|---|
-| Pausado | 0,95 | unas 2 h 50 min | unas 3 h 05 min |
+| Pausado | 0,95 | unas 2 h 55 min | unas 3 h 10 min |
 | Normal | 1,1 | unas 2 h 05 min | unas 2 h 20 min |
 | Ágil | 1,3 | unas 1 h 35 min | unas 1 h 50 min |
 
@@ -553,14 +580,14 @@ de bienvenida ni el descanso.
 | 1 · Generalidades | 17 | 2 (video, escenas) | 23 min | 16 min | 12 min |
 | 2 · Planeación estratégica | 10 | 1 | 14 min | 10 min | 7 min |
 | 3 · Control operacional | 16 | 1 | 19 min | 13 min | 10 min |
-| 4 · Controles complementarios | 50 | 0 | 77 min | 55 min | 40 min |
+| 4 · Controles complementarios | 51 | 0 | 78 min | 56 min | 40 min |
 | 5 · Controles críticos | 15 | 0 | 11 min | 8 min | 6 min |
 | 6 · Comunicación y consulta | 9 | 0 | 17 min | 12 min | 9 min |
-| **Total** | | | **2 h 41** | **1 h 55** | **1 h 23** |
+| **Total** | | | **2 h 42** | **1 h 56** | **1 h 23** |
 
-El tramo más largo sin ninguna interacción va de la lámina 59 a la 117: unos
+El tramo más largo sin ninguna interacción va de la lámina 60 a la 118: unos
 58 minutos de solo escuchar (los módulos 4, 5 y 6 no tienen actividades). Le
-siguen 43 a 57 (17 min) y 27 a 41 (12 min). Las láminas más largas son el
+siguen 43 a 58 (18 min) y 27 a 41 (12 min). Las láminas más largas son el
 video de bienvenida (3,4 min), «Objetivo principal» (2,7 min) y «Alcance y
 requisitos» (2,5 min). Por eso el modo automático ahora tiene lo que sigue.
 
@@ -621,7 +648,7 @@ porque no cabe.
 - **Siguiente:** mientras falta explorar, el botón se va llenando
   («Explora todo (2/4)» con la mitad pintada). Si se desbloquea en la misma
   lámina, se enciende con un destello y un pequeño salto.
-- **Cierre de cada módulo** (láminas 17, 27, 43, 93, 108 y 117): el sello
+- **Cierre de cada módulo** (láminas 17, 27, 43, 94, 109 y 118): el sello
   respira con dos ondas, debajo se ven los seis módulos con los terminados de
   su color («2 de 6 módulos») y al llegar sale confeti. Es solo dibujo: la voz
   no lo lee.
