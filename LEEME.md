@@ -16,6 +16,7 @@ repositorio y sigue funcionando por su lado: lo que se cambie aquí no la toca.
 | Imágenes y PDF comunes | **Se leen del repositorio de la reinducción** (variable `BASE`). No se copian. |
 | Imágenes, audio y PDF que solo usa la inducción | En las carpetas `imagenes-induccion/`, `audio-induccion/` y `documentos-induccion/` de este repositorio. Toda ruta que empiece por una carpeta terminada en `-induccion/` se lee de aquí (`BASE_PROPIA`). |
 | Avance guardado en el navegador | **Propio:** claves `induccion_*`. La reinducción usa `hse001_*`. |
+| Ajustes del administrador | **Propio:** `config-induccion/ajustes.json`. Lo escribe el panel de administrador (ver «Ajustes del administrador»); no hace falta editarlo a mano. |
 
 **Regla:** en el repositorio de la reinducción no se borra ni se renombra nada
 de `imagenes/` ni de `documentos/` sin revisar antes si la inducción lo usa. Si
@@ -1006,6 +1007,9 @@ curso sigue en modo manual y el selector no aparece. Claves del navegador:
 `induccion_modo`, `induccion_auto_vel`, `induccion_auto_voz` e
 `induccion_atencion`.
 
+Las actividades y las preguntas pueden **resolverse solas** u **omitirse** en
+este modo: lo decide el administrador (ver «Ajustes del administrador»).
+
 ## Lavado de cara (15-dic-2026)
 
 ### Cuánto dura el audio
@@ -1129,6 +1133,78 @@ azul Holcim), cada módulo tiene su color y lo lleva en toda la lámina:
   módulo 1 no lleva `data-mod` (el avance guardado depende de eso) y toma el
   verde por defecto.
 
+## Ajustes del administrador (valen para todos)
+
+En el modo administrador (Ctrl+Shift+A y el PIN) el panel tiene arriba
+**«Ajustes para todos»** y un **candado** junto a cada lámina. Se guardan en
+`config-induccion/ajustes.json`, en este mismo repositorio: valen para todos
+los que abren el curso, con el mismo enlace de siempre.
+
+| Ajuste | Qué hace |
+|---|---|
+| **Candado de una lámina** | El participante se la salta: con «Siguiente», «Atrás», los puntos de abajo o al retomar el avance. No cuenta en «Paso X / Y», en la barra de módulos ni en los tiempos del modo automático (menú, módulo y reloj). La portada (lámina 1) y el examen no se bloquean. Si la bloqueada es la última antes del examen, el examen se abre igual. |
+| **Modo automático: actividades y preguntas** | *Esperan respuesta*: lo de siempre. *Se resuelven solas*: deja unos segundos para pensar, con la cuenta a la vista (6 s con el ritmo normal), y marca la respuesta correcta; las de varios pasos, paso a paso. La pregunta relámpago lee la pregunta, da 8 s y muestra la respuesta sin pausar el curso y sin anotar atención (no la contestó nadie). *Se omiten*: salta las tres actividades con su portada (láminas 15-16, 25-26 y 41-42), no hace preguntas relámpago y la pregunta del video se responde sola. **Solo cambia el modo automático:** a mano todo sigue igual. |
+| **Documentos PDF («Ver más»)** | Desactivados, se ocultan los botones «Ver más» y los recuadros que abren un PDF, y la instrucción de la lámina 20 (sus tres tarjetas quedan como lista de documentos). |
+
+El examen final no cambia con ninguno de los tres.
+
+### Cómo se guarda
+
+- Lo que se toca en el panel se ve enseguida **solo en esa pestaña**: es un
+  borrador («Cambios sin guardar»). «Descartar» vuelve a lo guardado.
+- **«Guardar para todos»** escribe el archivo en GitHub: un commit en `main`
+  con un mensaje como «Ajustes del curso: 2 láminas bloqueadas · PDF activados
+  · actividades en automático: se omiten». GitHub Pages lo publica en uno o dos
+  minutos y el panel avisa «✓ Publicado» cuando ya lo sirve.
+- Cada persona lee el archivo al abrir el curso (con un sufijo que cambia cada
+  minuto, para no quedarse con una copia vieja) y guarda una copia en su
+  navegador (`induccion_ajustes`): si un día no carga, usa la última que tuvo.
+- El equipo que guardó usa lo suyo durante 15 minutos mientras se publica
+  (`induccion_ajustes_propio`).
+
+### La clave (token) de GitHub
+
+Guardar pide, la primera vez en cada equipo, una clave de GitHub que solo
+puede escribir en **este** repositorio. **No va en el código**: se queda en el
+navegador de quien la escribe (`induccion_gh_token`: en `localStorage` si se
+marca «Recordarla en este equipo»; si no, solo mientras la pestaña esté
+abierta). «Olvidar la clave en este equipo» la borra. Si GitHub la rechaza
+(vencida o sin permiso), el panel lo dice y la vuelve a pedir.
+
+Para crearla (con la cuenta dueña del repositorio):
+
+1. GitHub → foto de perfil → **Settings** → **Developer settings** →
+   **Personal access tokens** → **Fine-grained tokens** → **Generate new token**.
+2. Un nombre (por ejemplo «Ajustes inducción») y un vencimiento (90 días o un año).
+3. **Repository access** → **Only select repositories** → `Induccion-HS-Holcim`.
+4. **Permissions** → **Repository permissions** → **Contents**: *Read and write*
+   (Metadata: *Read-only* se pone solo).
+5. **Generate token**, copiarla (empieza por `github_pat_`) y pegarla en el panel.
+
+Quien tenga la clave puede cambiar archivos de este repositorio: no se manda por
+chat ni se pega en el código. Si se filtra, se borra en esa misma página de
+GitHub (**Delete**) y se crea otra.
+
+### Detalles
+
+- Cada bloqueo se guarda por la **clave** de la lámina (módulo + título, la
+  misma del avance guardado), no por su número: si se agregan láminas, sigue en
+  la misma. El archivo lleva también el número y el título, solo para leerlo a
+  simple vista.
+- Si a una lámina bloqueada le cambian el título, el bloqueo deja de
+  encontrarla: el panel lo avisa y ofrece «Quitarlos».
+- El administrador, con su modo activo, ve todas las láminas con la numeración
+  real; en una bloqueada, el distintivo de arriba se pone rojo («Lámina
+  bloqueada para los participantes»). Al salir del modo vuelve a ver como
+  participante. El botón **«Láminas y ajustes»** del distintivo vuelve a abrir
+  el panel.
+- **Antes de subir cambios desde otro equipo, `git pull`**: el panel hace
+  commits en `main` y, si no, el `git push` choca.
+- El PIN no protege nada (va en el HTML): lo que protege los ajustes es la clave.
+- En el código: `AJUSTES_REPO` (dónde se guarda), el bloque `AJUSTES DEL
+  ADMINISTRADOR` (lectura, bloqueo y guardado), `ajPanel` (el panel) y, en el
+  modo automático, `resolverTurno` y el `__resolver` de cada actividad.
+
 ## Pendientes antes de abrirla a la gente
 
 - [ ] **La app de Capacitaciones tiene que distinguir la inducción.** Hoy asigna
@@ -1176,3 +1252,7 @@ y donde más láminas tienen que encogerse.
 El navegador de pruebas no trae voces: para el modo automático se reemplaza
 `speechSynthesis` por una voz simulada que anota lo que dice, y con
 `AUTO.escala = 0.05` todas las esperas van veinte veces más rápido.
+
+Los ajustes del administrador se prueban sirviendo un `ajustes.json` inventado
+y simulando `api.github.com` (lectura del `sha`, guardado, y los errores 401,
+403, 409 y sin red): nunca contra el repositorio de verdad.

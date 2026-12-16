@@ -766,10 +766,11 @@
   .exavisorep{font-size:13px;color:#b9c9de;margin:0 0 10px;line-height:1.45}
 
   /* ====== PANEL DE ADMINISTRADOR ====== */
-  #admbadge{position:fixed;left:50%;transform:translateX(-50%);top:8px;z-index:80;display:none;
+  /* Justo debajo de la barra de arriba: encima tapaba sus botones (Automático, Tema…). */
+  #admbadge{position:fixed;left:50%;transform:translateX(-50%);top:calc(var(--hud, 60px) + 6px);z-index:80;display:none;
     background:#ef7d00;color:#04121f;font-weight:800;font-size:11.5px;letter-spacing:1px;
     padding:5px 12px;border-radius:999px;box-shadow:0 8px 24px -10px rgba(0,0,0,.7)}
-  body.admin #admbadge{display:block}
+  body.admin #admbadge{display:flex;align-items:center;gap:8px;padding-right:5px}
   #admpanel{position:fixed;inset:0;z-index:90;background:rgba(4,12,22,.82);
     display:none;align-items:center;justify-content:center;padding:20px}
   #admpanel.show{display:flex}
@@ -800,6 +801,86 @@
   .admnota{font-size:12px;color:rgba(255,255,255,.62);padding:11px 18px;margin:0;
     background:#0b1b2e;border-top:1px solid rgba(255,255,255,.12)}
   @media(max-width:640px){#pips,body.admin #pips{display:none}.nbtn{padding:12px 18px}}
+  /* ====== AJUSTES DEL ADMINISTRADOR (valen para todos) ======
+     PDF apagados, aviso de lámina bloqueada y la parte del panel que los
+     maneja: ajustes arriba, candado en cada lámina y la barra de guardar. */
+  body.sin-pdf .pdfrow, body.sin-pdf .pdfbtn, body.sin-pdf .solo-pdf{display:none !important}
+  body.admin.en-bloqueada #admbadge{background:#e23b32;color:#fff}
+  #admbadge span{white-space:nowrap}
+  .admb-bloq{display:none}
+  .admb-bloq::before{content:"· "}
+  body.admin.en-bloqueada .admb-bloq{display:inline}
+  body.admin.en-bloqueada .admb-salir{display:none}
+  #admabrir{background:#04121f;color:#fff;border:0;border-radius:999px;padding:3px 10px;font:inherit;font-size:11px;
+    letter-spacing:.3px;cursor:pointer;white-space:nowrap}
+  #admabrir:hover{background:#163252}
+  body.admin.en-bloqueada #admabrir{background:#fff;color:#a3221b}
+  @media(max-width:640px){#admbadge{font-size:10px;letter-spacing:.4px;width:max-content;max-width:calc(100% - 24px);
+    flex-wrap:wrap;justify-content:center;text-align:center;row-gap:3px}
+    #admbadge span{white-space:normal}
+    .admb-salir{display:none !important}
+    body.admin.en-bloqueada #admbadge > span:first-child{display:none}
+    .admb-bloq::before{content:none}}
+  #pips i.bloq{opacity:.22}
+  .admaj{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.11);border-radius:12px;
+    padding:12px 14px;display:grid;gap:12px;margin-top:4px}
+  .admaj[hidden]{display:none}
+  .admaj-cab{display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap;justify-content:space-between}
+  .admaj-cab b{font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#1bb4e4}
+  .admaj-cab span{font-size:11.5px;color:rgba(255,255,255,.58)}
+  .admaj-fila{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
+  .admaj-tx{flex:1 1 250px;min-width:0}
+  .admaj-tx b{display:block;color:#fff;font-size:13.5px;font-weight:800}
+  .admaj-tx small{display:block;color:rgba(255,255,255,.66);font-size:12px;line-height:1.4;margin-top:3px}
+  .admseg{display:inline-flex;flex-wrap:wrap;gap:3px;padding:3px;border-radius:10px;
+    background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.14)}
+  .admseg button{background:transparent;border:0;color:#cfe0f2;font-weight:700;font-size:12.5px;line-height:1.1;
+    padding:8px 11px;border-radius:7px;cursor:pointer;font-family:inherit}
+  .admseg button:hover{background:rgba(255,255,255,.1)}
+  .admseg button[aria-checked="true"]{background:#1bb4e4;color:#04121f}
+  .admaj-aviso{margin:0;font-size:12px;line-height:1.45;color:#ffd38a}
+  .admaj-aviso button{background:none;border:0;padding:0;color:#9fe3fa;font:inherit;font-weight:700;
+    text-decoration:underline;cursor:pointer}
+  .admit{display:flex;min-width:0}
+  .admit .admgo{flex:1;min-width:0}
+  .admit .admgo:not(:only-child){border-top-right-radius:0;border-bottom-right-radius:0}
+  .admlock{flex:none;width:38px;display:grid;place-items:center;cursor:pointer;color:rgba(255,255,255,.45);
+    background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-left:0;
+    border-radius:0 9px 9px 0;transition:.15s;font-family:inherit;padding:0}
+  .admlock:hover{background:rgba(255,255,255,.13);color:#fff}
+  .admlock svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .admlock[aria-pressed="true"]{background:rgba(226,59,50,.26);border-color:rgba(226,59,50,.6);color:#ffa59e}
+  .admit.bloq .admgo{border-color:rgba(226,59,50,.45)}
+  .admit.bloq .admgo .tt{opacity:.62;text-decoration:line-through;text-decoration-color:rgba(255,165,158,.85)}
+  .admpie{border-top:1px solid rgba(255,255,255,.12);background:#0e2238;padding:10px 18px;display:flex;
+    flex-wrap:wrap;align-items:center;gap:8px 12px}
+  .admpie[hidden]{display:none}
+  .admest{flex:1 1 260px;margin:0;font-size:12.5px;line-height:1.4;color:#dce8f5}
+  .admest.ok{color:#a9e06a}
+  .admest.err{color:#ff9b93}
+  .admpie-bt{display:flex;gap:8px;flex-wrap:wrap}
+  .admpie-bt button,.admclave button{border:0;border-radius:9px;padding:9px 14px;font-weight:700;font-size:13px;
+    line-height:1;cursor:pointer;background:rgba(255,255,255,.12);color:#fff;font-family:inherit}
+  .admpie-bt button:hover,.admclave button:hover{background:rgba(255,255,255,.2)}
+  .admpie-bt button[hidden]{display:none}
+  .admpie .prim{background:#1bb4e4;color:#04121f}
+  .admpie .prim:hover{background:#4cc8ef}
+  .admpie-bt button:disabled{opacity:.45;cursor:default}
+  .admclave{flex:1 1 100%;display:grid;gap:8px;padding:10px 12px;border-radius:10px;
+    background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.12)}
+  .admclave[hidden]{display:none}
+  .admclave label{font-size:12.5px;line-height:1.4;color:#dce8f5}
+  .admclave-fila{display:flex;gap:8px}
+  .admclave input[type=password]{flex:1;min-width:0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);
+    border-radius:9px;padding:9px 11px;color:#fff;font-size:13.5px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .admchk{display:flex;align-items:center;gap:7px}
+  .admclave details{font-size:12px;color:rgba(255,255,255,.78);line-height:1.5}
+  .admclave summary{cursor:pointer;color:#9fe3fa;font-weight:700}
+  .admclave ol{margin:6px 0 0;padding-left:20px}
+  .admolvidar{background:none;border:0;padding:0;color:rgba(255,255,255,.6);font:inherit;font-size:12px;
+    text-decoration:underline;cursor:pointer}
+  .admolvidar[hidden]{display:none}
+  @media(max-width:640px){.admseg{display:flex;width:100%}.admseg button{flex:1 1 auto}}
   /* ===== HERO ===== */
   .hero-code{font-weight:800;letter-spacing:3px;font-size:clamp(40px,8vw,84px);line-height:.98}
   .hero-title{font-weight:800;font-size:clamp(22px,4.6vw,44px);margin-top:4px}
@@ -7559,7 +7640,7 @@
       <div class="eyebrow rv up">Lineamientos organizacionales</div>
       <h2 class="rv up" style="--d:1">Políticas y declaraciones</h2>
       <div class="infobanner rv up" style="--d:2">Establecen nuestro enfoque en la seguridad de los empleados y la protección del medio ambiente, buscando prevenir riesgos y cumplir con las normativas locales. Reflejan el compromiso con la Salud y Seguridad en todos los niveles y <b>otorgan autoridad para detener trabajos inseguros</b>.</div>
-      <p class="lead rv up" style="--d:3">Lee estos tres documentos importantes. Haz clic en <b>“Ver más”</b> para abrirlos aquí mismo.</p>
+      <p class="lead rv up solo-pdf" style="--d:3">Lee estos tres documentos importantes. Haz clic en <b>“Ver más”</b> para abrirlos aquí mismo.</p>
       <div class="pdfcards">
         <div class="pdfcard rv up" style="--d:0">
           <div class="pic"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h6M10 16h6"/></svg></div>
@@ -10422,8 +10503,14 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-16-p";
+var VERSION_CURSO = "ind-2026-12-16-q";
 var PIN_ADMIN = "2026";
+/* Dónde guarda el panel de administrador sus ajustes (láminas bloqueadas,
+   PDF y actividades del modo automático): un archivo del mismo repositorio
+   del curso, así valen para todos con el mismo enlace. Guardar pide la clave
+   (token) de GitHub del administrador, que se queda solo en su navegador.
+   Ver «Ajustes del administrador» en el LEEME. */
+var AJUSTES_REPO = { dueno:"zuicagerman-eng", repo:"Induccion-HS-Holcim", rama:"main", ruta:"config-induccion/ajustes.json" };
 /* ====== EXAMEN FINAL ======
    PREGUNTAS_EXAMEN: cuántas preguntas tiene el examen EN TOTAL. Las
    obligatorias van dentro de esa cuenta, no aparte: con 30 y 21 obligatorias,
@@ -10746,6 +10833,7 @@ try{
     for(var i = idx; i < slides.length; i++){
       var s = slides[i];
       if(s.getAttribute('data-mod') === 'EX') break;
+      if(window.estaBloqueada && estaBloqueada(i)) continue;     // bloqueada u omitida: no se ve
       if(s.getAttribute('data-gate') === 'descanso'){
         var e = window.descansoEstado ? descansoEstado() : 'nuevo';
         ms += e === 'corriendo' ? descansoQueda() : (e === 'nuevo' ? MINUTOS_DESCANSO * 60000 : 0);
@@ -10882,7 +10970,13 @@ document.addEventListener('DOMContentLoaded', function(){
 
   if(hay){
     btnSeguir.style.display = '';
-    btnSeguir.textContent = 'Continuar en el paso ' + (reIdx + 1) + ' de ' + slides.length;
+    /* Sin contar las láminas bloqueadas, como la barra de arriba. */
+    var textoSeguir = function(){
+      var tot = totalPasos();
+      return 'Continuar en el paso ' + Math.min(tot, pasoVisible(reIdx) + (estaBloqueada(reIdx) ? 1 : 0)) + ' de ' + tot;
+    };
+    btnSeguir.textContent = textoSeguir();
+    document.addEventListener('ajustes', function(){ btnSeguir.textContent = textoSeguir(); });
     btnIniciar.textContent = 'Empezar de nuevo';
     btnIniciar.classList.add('secundario');
     nota.style.display = '';
@@ -11149,7 +11243,13 @@ function pintarTramos(){
   }
   document.documentElement.style.setProperty('--mc-actual', infoMod(modDe(idx)).c);
   tramos.forEach(function(t){
-    var p = idx > t.hasta ? 1 : idx < t.desde ? 0 : (idx - t.desde + 1) / (t.hasta - t.desde + 1);
+    /* Las láminas bloqueadas no cuentan: ni en el largo del tramo ni en lo
+       avanzado. Un módulo con todas bloqueadas desaparece de la barra. */
+    var tot = 0, hechas = 0;
+    for(var k = t.desde; k <= t.hasta; k++){ if(estaBloqueada(k)) continue; tot++; if(k <= idx) hechas++; }
+    t.el.style.flexGrow = tot;
+    t.el.style.display = tot ? '' : 'none';
+    var p = idx > t.hasta ? 1 : idx < t.desde ? 0 : (tot ? hechas / tot : 1);
     t.el.firstChild.style.width = (p * 100) + '%';
     t.el.classList.toggle('actual', idx >= t.desde && idx <= t.hasta);
     t.el.classList.toggle('hecho', idx > t.hasta);
@@ -11320,13 +11420,14 @@ function markDone(el){ if(!el.classList.contains('req')||el.classList.contains('
 function chrome(){
   cargarMediosCercanos();
   guardarAvance();
-  elCur.textContent = idx+1; var ml=document.getElementById('modlabel'); if(ml){var mm=slides[idx].getAttribute('data-mod'); ml.textContent=(mm==='EX')?'Examen final':(mm==='6')?'Módulo 6 · Comunicación y consulta':(mm==='5')?'Módulo 5 · Controles críticos':(mm==='4')?'Módulo 4 · Controles complementarios':(mm==='3')?'Módulo 3 · Control operacional':(mm==='2')?'Módulo 2 · Planeación':'Módulo 1';}
-  fill.style.width = ((idx+1)/N*100)+'%';
+  elCur.textContent = pasoVisible(idx); elTot.textContent = totalPasos(); var ml=document.getElementById('modlabel'); if(ml){var mm=slides[idx].getAttribute('data-mod'); ml.textContent=(mm==='EX')?'Examen final':(mm==='6')?'Módulo 6 · Comunicación y consulta':(mm==='5')?'Módulo 5 · Controles críticos':(mm==='4')?'Módulo 4 · Controles complementarios':(mm==='3')?'Módulo 3 · Control operacional':(mm==='2')?'Módulo 2 · Planeación':'Módulo 1';}
+  fill.style.width = (pasoVisible(idx)/totalPasos()*100)+'%';
+  document.body.classList.toggle('en-bloqueada', bloqueadaParaTodos(idx));
   pintarTramos();
   prevBtn.disabled = (idx===0);
   var gate = slides[idx].getAttribute('data-gate');
   refreshNext();
-  pipEls.forEach(function(p,k){ p.className = ''; if(k===idx) p.classList.add('on'); if(k>maxUnlocked) p.classList.add('lock'); });
+  pipEls.forEach(function(p,k){ p.className = ''; if(k===idx) p.classList.add('on'); if(k>maxUnlocked) p.classList.add('lock'); if(bloqueadaParaTodos(k)) p.classList.add('bloq'); });
   pipFlags.forEach(function(f){ f.classList.toggle('lock', (+f.getAttribute('data-i')) > maxUnlocked); });
   var enExamen = vioPresentacion && idx === iExamen();
   /* El boton de modalidad de la barra entra y sale con la lamina del examen. */
@@ -11427,6 +11528,7 @@ function rearmar(s){
 }
 
 function goTo(i, dir){
+  i = destinoLibre(i, dir);          // si la pedida está bloqueada, la siguiente libre
   if(i<0||i>=N||i>maxUnlocked||i===idx) return;
   clearReveal(slides[idx]);
   slides[idx].classList.remove('active');
@@ -11613,6 +11715,179 @@ document.addEventListener('keydown', function(e){ var ap=document.getElementById
   /* Los mandos de presentacion mandan casi siempre AvPag/RePag, no flechas. */
   if(e.key==='ArrowRight' || e.key==='PageDown') next();
   if(e.key==='ArrowLeft'  || e.key==='PageUp')   prev(); });
+/* ====== AJUSTES DEL ADMINISTRADOR (valen para todos) ======
+   Desde su panel (Ctrl+Shift+A) el administrador decide tres cosas que se
+   guardan y valen para TODOS los que abren el curso, con el mismo enlace:
+     · láminas bloqueadas: el participante se las salta, como si no
+       estuvieran; tampoco cuentan en «Paso X / Y», en la barra de módulos ni
+       en los tiempos del modo automático;
+     · los documentos PDF («Ver más»): se pueden apagar;
+     · las actividades y preguntas del modo automático: esperan respuesta (lo
+       de siempre), se resuelven solas o se omiten.
+   Se guardan en config-induccion/ajustes.json, dentro del mismo repositorio
+   (AJUSTES_REPO). Al abrir, el curso usa enseguida la copia que dejó la última
+   vez en este equipo y, apenas llega, la del sitio.
+   Cada lámina se reconoce por su clave (módulo + título, ver CLAVES), no por su
+   número: si mañana se agrega una lámina, el bloqueo sigue en la misma.
+   La portada (lámina 1) y el examen no se pueden bloquear. */
+var AJ_LS = 'induccion_ajustes', AJ_LS_PROPIO = 'induccion_ajustes_propio', AJ_TOKEN = 'induccion_gh_token';
+var EVAL_AUTO = ['esperar', 'resolver', 'omitir'];
+function normalizarAjustes(o){
+  o = (o && typeof o === 'object') ? o : {};
+  var n = { bloq:{}, lista:[], pdf: o.pdf !== false,
+            evalAuto: EVAL_AUTO.indexOf(o.evaluacionesAuto) >= 0 ? o.evaluacionesAuto : 'esperar',
+            actualizado: typeof o.actualizado === 'string' ? o.actualizado : '' };
+  (Array.isArray(o.bloqueadas) ? o.bloqueadas : []).forEach(function(b){
+    var c = typeof b === 'string' ? b : (b && typeof b.clave === 'string' ? b.clave : '');
+    if(!c || n.bloq[c]) return;
+    n.bloq[c] = true;
+    n.lista.push({ clave:c, lamina:(b && +b.lamina) || 0, titulo:(b && typeof b.titulo === 'string') ? b.titulo : '' });
+  });
+  return n;
+}
+var AJ = normalizarAjustes({}), AJ_PUBLICADO = null;
+/* Lo que se escribe en el archivo: legible a simple vista, con el número y el
+   título de cada lámina bloqueada (solo de referencia: manda la clave). */
+function ajustesParaGuardar(a){
+  return {
+    _leeme: 'Lo escribe el panel de administrador del curso (Ctrl+Shift+A). Ver «Ajustes del administrador» en LEEME.md.',
+    actualizado: a.actualizado,
+    pdf: a.pdf,
+    evaluacionesAuto: a.evalAuto,
+    bloqueadas: a.lista.map(function(b){
+      var i = indiceDe(b.clave);
+      return { clave:b.clave, lamina:i >= 0 ? i + 1 : b.lamina, titulo:i >= 0 ? tituloDe(i) : b.titulo };
+    })
+  };
+}
+function bloqueable(i){ return i > 0 && i < N && modDe(i) !== 'EX'; }
+function bloqueadaParaTodos(i){ return !!(AJ && bloqueable(i) && AJ.bloq[claveDe(i)]); }
+function conActividad(i){ return !!(slides[i] && slides[i].querySelector('.ac, .qz')); }
+/* La portada de una actividad («Actividad de entrenamiento: …») va con ella:
+   si la actividad se omite, la portada sobra. */
+function portadaDeActividad(i){ return conActividad(i + 1) && /^actividad\b/i.test(tituloDe(i)); }
+function omitidaEnAuto(i){
+  return AJ.evalAuto === 'omitir' && !!(window.AUTO && AUTO.activo) && (conActividad(i) || portadaDeActividad(i));
+}
+/* Para el participante. El administrador, con su modo activo, lo ve todo. */
+function estaBloqueada(i){
+  if(!AJ || window.ADMIN || !bloqueable(i)) return false;
+  return !!AJ.bloq[claveDe(i)] || omitidaEnAuto(i);
+}
+/* goTo() pregunta aquí adónde ir: si la lámina pedida está bloqueada, a la
+   siguiente libre en la misma dirección (y si hacia allá no hay, a la otra). */
+function destinoLibre(i, dir){
+  if(i < 0 || i >= N || !estaBloqueada(i)) return i;
+  var paso = dir < 0 ? -1 : 1, j = i;
+  while(j >= 0 && j < N && estaBloqueada(j)) j += paso;
+  if(j < 0 || j >= N){ j = i; while(j >= 0 && j < N && estaBloqueada(j)) j -= paso; }
+  if(j < 0 || j >= N) return i;
+  /* Pasar por encima de láminas bloqueadas no es colarse: la que sigue queda
+     desbloqueada y, si es el examen, cuenta como haber visto la presentación. */
+  if(j > i && i <= maxUnlocked){
+    maxUnlocked = Math.max(maxUnlocked, j);
+    if(j === iExamen()) vioPresentacion = true;
+  }
+  return j;
+}
+/* «Paso X / Y» sin las bloqueadas. El administrador ve la numeración real. */
+function pasoVisible(i){
+  if(window.ADMIN) return i + 1;
+  for(var k = 0, n = 0; k <= i && k < N; k++) if(!estaBloqueada(k)) n++;
+  return Math.max(1, n);
+}
+function totalPasos(){
+  if(window.ADMIN) return N;
+  for(var k = 0, n = 0; k < N; k++) if(!estaBloqueada(k)) n++;
+  return n;
+}
+function aplicarAjustes(a, sinPintar){
+  AJ = a;
+  document.body.classList.toggle('sin-pdf', !AJ.pdf);
+  slides.forEach(function(s, i){ s.classList.toggle('lam-bloqueada', bloqueadaParaTodos(i)); });
+  if(sinPintar) return;
+  /* Si la persona está justo en una lámina que se acaba de bloquear, sigue. */
+  if(estaBloqueada(idx)){ var j = destinoLibre(idx, 1); if(j !== idx) goTo(j, 1); }
+  chrome();
+  try{ document.dispatchEvent(new CustomEvent('ajustes', { detail:AJ })); }catch(e){}
+}
+function leerJSONLocal(k){ try{ return JSON.parse(localStorage.getItem(k) || 'null'); }catch(e){ return null; } }
+function traerAjustes(){
+  /* El sitio guarda los archivos en caché unos minutos: con un sufijo que
+     cambia cada minuto, un cambio se nota enseguida sin pedirlo cada vez. */
+  return fetch(asset(AJUSTES_REPO.ruta) + '?m=' + Math.floor(Date.now() / 60000), { cache:'no-store' }).then(function(r){
+    if(r.status === 404) return {};          // todavía no hay ajustes guardados: los de siempre
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  });
+}
+(function(){
+  var copia = leerJSONLocal(AJ_LS);
+  if(copia){ AJ_PUBLICADO = normalizarAjustes(copia); aplicarAjustes(AJ_PUBLICADO, true); }
+  traerAjustes().then(function(o){
+    var n = normalizarAjustes(o);
+    /* Lo que el administrador acaba de guardar desde ESTE equipo manda
+       mientras el sitio termina de publicarlo (uno o dos minutos). */
+    var propio = leerJSONLocal(AJ_LS_PROPIO);
+    if(propio && propio.hasta > Date.now() && propio.ajustes && String(propio.ajustes.actualizado || '') > n.actualizado)
+      n = normalizarAjustes(propio.ajustes);
+    try{ localStorage.setItem(AJ_LS, JSON.stringify(ajustesParaGuardar(n))); }catch(e){}
+    AJ_PUBLICADO = n;
+    if(!window.AJ_EDITANDO) aplicarAjustes(n);
+    if(window.ajPanel) ajPanel.pintar();
+  }).catch(function(){ /* sin red: queda la copia de este equipo, o lo de siempre */ });
+})();
+/* Guardar para todos: escribe el archivo en GitHub con la clave del
+   administrador. Si alguien guardó entre tanto, se vuelve a leer y se
+   reintenta una vez (gana lo último que se guardó). */
+function base64Utf8(t){
+  var b = new TextEncoder().encode(t), s = '';
+  for(var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
+  return btoa(s);
+}
+function errorGitHub(status){
+  var m = status === 401 ? 'La clave no es válida o ya venció. Escriba una nueva.'
+    : status === 403 ? 'La clave no tiene permiso para guardar en este repositorio: debe tener acceso a ' + AJUSTES_REPO.repo + ' con «Contents: Read and write».'
+    : status === 404 ? 'La clave no tiene acceso a este repositorio.'
+    : (status === 409 || status === 422) ? 'Alguien más guardó al mismo tiempo. Vuelva a intentarlo.'
+    : status === 0 ? 'No se pudo conectar con GitHub. Revise la conexión a internet.'
+    : 'GitHub respondió con un error (' + status + '). Intente de nuevo en un momento.';
+  return { status:status, mensaje:m };
+}
+function mensajeCommit(c){
+  var n = c.bloqueadas.length;
+  var ev = { esperar:'esperan respuesta', resolver:'se resuelven solas', omitir:'se omiten' }[c.evaluacionesAuto];
+  return 'Ajustes del curso: ' + (n === 1 ? '1 lámina bloqueada' : n + ' láminas bloqueadas') +
+    ' · PDF ' + (c.pdf ? 'activados' : 'desactivados') + ' · actividades en automático: ' + ev;
+}
+function guardarEnGitHub(contenido, token){
+  var R = AJUSTES_REPO;
+  var url = 'https://api.github.com/repos/' + R.dueno + '/' + R.repo + '/contents/' + R.ruta;
+  /* Solo cabeceras que GitHub acepta desde otra página (CORS): sin la de
+     versión, la API responde con la de 2022-11-28, que es la que se usa. */
+  var cab = { 'Authorization':'Bearer ' + token, 'Accept':'application/vnd.github+json' };
+  var texto = JSON.stringify(contenido, null, 2) + '\n';
+  function red(p){ return p.catch(function(){ throw errorGitHub(0); }); }
+  function leerSha(){
+    return red(fetch(url + '?ref=' + encodeURIComponent(R.rama) + '&t=' + Date.now(), { headers:cab, cache:'no-store' })).then(function(r){
+      if(r.status === 404) return null;        // el archivo todavía no existe: se crea
+      if(!r.ok) throw errorGitHub(r.status);
+      return r.json().then(function(j){ return (j && j.sha) || null; });
+    });
+  }
+  function escribir(sha, reintento){
+    var cuerpo = { message:mensajeCommit(contenido), content:base64Utf8(texto), branch:R.rama };
+    if(sha) cuerpo.sha = sha;
+    return red(fetch(url, { method:'PUT', body:JSON.stringify(cuerpo), headers:{ 'Authorization':cab.Authorization,
+      'Accept':cab.Accept, 'Content-Type':'application/json' } })).then(function(r){
+      if(r.ok) return true;
+      if((r.status === 409 || r.status === 422) && !reintento) return leerSha().then(function(s2){ return escribir(s2, true); });
+      throw errorGitHub(r.status);
+    });
+  }
+  return leerSha().then(function(sha){ return escribir(sha, false); });
+}
+
 /* reveal de la primera slide */
 reveal(slides[0]); chrome();
 /* ====== VIDEO VIMEO ====== */
@@ -12228,6 +12503,28 @@ function cierraAuto(s){
     var primera = ets.filter(function(et){ return !et.classList.contains('usada'); })[0]; if(primera) primera.focus();
   });
 
+  /* Para el modo automático con «Se resuelven solas» (ajuste del
+     administrador): el paso siguiente para dejarla bien hecha. Pone en su
+     escena la etiqueta que va, una por una (si alguien ya había puesto una
+     mal, primero la devuelve al banco) y al final califica. */
+  caja.__resolver = function(){
+    if(calificada){
+      if(!btnOtra.hidden) return { pensar:false, clave:caja, el:btnOtra, hacer:function(){ btnOtra.click(); } };
+      return null;
+    }
+    for(var i = 0; i < escs.length; i++){
+      var et = etDe(escs[i].getAttribute('data-k'));
+      if(!et || puesto[i] === et) continue;
+      return { pensar:true, clave:caja, el:slots[i], espera:760, hacer:(function(i, et){ return function(){
+        if(puesto[i]) quitar(i);
+        for(var j in puesto){ if(puesto[j] === et) quitar(+j); }
+        seleccionar(et);
+        setTimeout(function(){ if(!calificada) poner(et, i); }, 320);   // se ve elegirla y soltarla
+      }; })(i, et) };
+    }
+    return { pensar:false, clave:caja, el:btnCal, hacer:function(){ btnCal.click(); } };
+  };
+
   caja.classList.add('rearmable');
   caja.__rearmar = function(){
     fijas = {}; calificada = false; caja.classList.remove('calificada');
@@ -12289,6 +12586,17 @@ document.querySelectorAll('.qz').forEach(function(caja){
     ver(0);
   }
   bOtra.addEventListener('click', function(){ reiniciar(); var p = pasos[0].querySelector('.qz-op'); if(p) p.focus(); });
+  /* Para el modo automático con «Se resuelven solas»: marcar la correcta de
+     la pregunta que está a la vista y, ya respondida, pasar a la siguiente. */
+  caja.__resolver = function(){
+    if(actual >= pasos.length) return null;
+    var paso = pasos[actual];
+    if(!paso.classList.contains('qz-respondida')){
+      var buena = paso.querySelector('.qz-op[data-ok]');
+      return buena ? { pensar:true, clave:paso, el:buena, hacer:function(){ buena.click(); } } : null;
+    }
+    return { pensar:false, clave:bSig, el:bSig, hacer:function(){ bSig.click(); } };
+  };
   caja.classList.add('rearmable');
   caja.__rearmar = reiniciar;
 });
@@ -16306,7 +16614,7 @@ document.addEventListener('DOMContentLoaded', function(){
 
   function construir(){
     if(construido) return; construido = true;
-    var html = '', modActual = null;
+    var html = ajPanel.html(), modActual = null;
     for(var i=0;i<N;i++){
       var m = modDe(i);
       if(m !== modActual){
@@ -16314,17 +16622,22 @@ document.addEventListener('DOMContentLoaded', function(){
         modActual = m;
         html += '<div class="admmod" style="--cm:'+infoMod(m).c+'">Módulo '+m+' · '+infoMod(m).t+'</div><div class="admgrid">';
       }
-      html += '<button type="button" class="admgo" data-i="'+i+'" style="--cm:'+infoMod(m).c+'">' +
-              '<span class="nn">'+(i+1)+'</span><span class="tt">'+tituloDe(i).replace(/</g,'&lt;')+'</span></button>';
+      /* Cada lámina con su candado al lado (menos la portada y el examen). */
+      html += '<div class="admit" data-i="'+i+'"><button type="button" class="admgo" data-i="'+i+'" style="--cm:'+infoMod(m).c+'">' +
+              '<span class="nn">'+(i+1)+'</span><span class="tt">'+tituloDe(i).replace(/</g,'&lt;')+'</span></button>' +
+              (bloqueable(i) ? '<button type="button" class="admlock" data-i="'+i+'" aria-pressed="false"></button>' : '') + '</div>';
     }
     if(modActual !== null) html += '</div>';
     lista.innerHTML = html;
     lista.addEventListener('click', function(e){
+      var c = e.target.closest ? e.target.closest('.admlock') : null;
+      if(c){ ajPanel.alternar(+c.getAttribute('data-i')); return; }
       var b = e.target.closest ? e.target.closest('.admgo') : null;
       if(!b) return;
       goTo(+b.getAttribute('data-i'), 1);
       marcarActual();
     });
+    ajPanel.montar(lista);
   }
 
   function marcarActual(){
@@ -16334,7 +16647,7 @@ document.addEventListener('DOMContentLoaded', function(){
   }
 
   function abrir(){
-    construir(); marcarActual();
+    construir(); marcarActual(); ajPanel.alAbrir();
     panel.classList.add('show');
     var act = lista.querySelector('.admgo.cur');
     if(act){ try{ act.scrollIntoView({block:'center'}); }catch(e){} }
@@ -16346,19 +16659,23 @@ document.addEventListener('DOMContentLoaded', function(){
     document.body.classList.add('admin');
     maxUnlocked = N-1; videoEnded = true; vioPresentacion = true;
     try{ sessionStorage.setItem('induccion_admin','1'); }catch(e){}
-    chrome();
+    aplicarAjustes(AJ);          // el administrador ve todas las láminas: se rehacen la barra y las cuentas
     if(!silencioso) abrir();
   }
 
   function desactivar(){
+    if(window.AJ_EDITANDO) toast('Quedaron ajustes sin guardar: solo se ven en esta pestaña.');
     window.ADMIN = false;
     document.body.classList.remove('admin');
     try{ sessionStorage.removeItem('induccion_admin'); }catch(e){}
     panel.classList.remove('show');
-    chrome();
+    aplicarAjustes(AJ);          // vuelve a ver como participante: sin las bloqueadas (si está en una, sigue)
   }
 
   cerrar.addEventListener('click', function(){ panel.classList.remove('show'); });
+  /* El distintivo de arriba vuelve a abrir el panel (láminas, candados y ajustes). */
+  var botonPanel = document.getElementById('admabrir');
+  if(botonPanel) botonPanel.addEventListener('click', abrir);
   panel.addEventListener('click', function(e){ if(e.target === panel) panel.classList.remove('show'); });
 
   /* La búsqueda mira TODO el texto de cada diapositiva, no solo el título, para
@@ -16373,10 +16690,11 @@ document.addEventListener('DOMContentLoaded', function(){
   }
   buscar.addEventListener('input', function(){
     var q = buscar.value.trim().toLowerCase(), T = q ? textos() : null;
-    lista.querySelectorAll('.admgo').forEach(function(b){
+    lista.querySelectorAll('.admit').forEach(function(b){
       var i = +b.getAttribute('data-i');
       b.style.display = (!q || T[i].indexOf(q) >= 0) ? '' : 'none';
     });
+    var aj = lista.querySelector('.admaj'); if(aj) aj.hidden = !!q;   // buscando, los ajustes estorban
     // oculta los encabezados de módulo que se quedaron sin resultados
     lista.querySelectorAll('.admgrid').forEach(function(g){
       var visibles = Array.prototype.some.call(g.children, function(b){ return b.style.display !== 'none'; });
@@ -16399,8 +16717,214 @@ document.addEventListener('DOMContentLoaded', function(){
   // si ya se activó en esta pestaña, se mantiene al recargar
   try{ if(sessionStorage.getItem('induccion_admin') === '1') activar(true); }catch(e){}
 });
+/* ====== PANEL: AJUSTES QUE VALEN PARA TODOS ======
+   Arriba del panel, las actividades del modo automático y los PDF; en cada
+   lámina, su candado. Lo que se toca se ve enseguida en esta pestaña (es un
+   borrador) y solo vale para todos al pulsar «Guardar para todos», que
+   escribe config-induccion/ajustes.json en GitHub con la clave (token) del
+   administrador. La clave no va en el código: se pide la primera vez y se
+   queda solo en este navegador. */
+var ajPanel = (function(){
+  var borrador = null, estado = { txt:'', tipo:'' }, guardando = false, genPub = 0, lista = null;
+  var DESC = {
+    esperar: 'Se detiene en cada actividad y pregunta hasta que alguien responda (lo de siempre).',
+    resolver: 'Da unos segundos para pensar, con la cuenta a la vista, y marca solo la respuesta correcta. Para proyectar a un grupo sin detener el ritmo.',
+    omitir: 'Salta las actividades (con su portada) y no hace preguntas relámpago. La pregunta del video se responde sola.'
+  };
+  var CERRADO = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+  var ABIERTO = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.7-1.5"/></svg>';
+  function $(id){ return document.getElementById(id); }
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
+  function clonar(a){
+    return { bloq:Object.keys(a.bloq).reduce(function(o, k){ o[k] = true; return o; }, {}),
+             lista:a.lista.map(function(b){ return { clave:b.clave, lamina:b.lamina, titulo:b.titulo }; }),
+             evalAuto:a.evalAuto, pdf:a.pdf, actualizado:a.actualizado };
+  }
+  function base(){ return AJ_PUBLICADO || normalizarAjustes({}); }
+  function claves(a){ return Object.keys(a.bloq).sort().join('\n'); }
+  function iguales(a, b){ return a.pdf === b.pdf && a.evalAuto === b.evalAuto && claves(a) === claves(b); }
+  function hayCambios(){ return !!borrador && !iguales(borrador, base()); }
+  function leerToken(){ try{ return localStorage.getItem(AJ_TOKEN) || sessionStorage.getItem(AJ_TOKEN) || ''; }catch(e){ return ''; } }
+  function guardarToken(t, recordar){
+    try{ localStorage.removeItem(AJ_TOKEN); sessionStorage.removeItem(AJ_TOKEN); (recordar ? localStorage : sessionStorage).setItem(AJ_TOKEN, t); }catch(e){}
+  }
+  function olvidarToken(){ try{ localStorage.removeItem(AJ_TOKEN); sessionStorage.removeItem(AJ_TOKEN); }catch(e){} }
+  function ponerEstado(txt, tipo){ estado = { txt:txt || '', tipo:tipo || '' }; pintar(); }
+  function fecha(iso){
+    var d = new Date(iso); if(isNaN(d.getTime())) return '';
+    try{ return d.toLocaleString('es-CO', { day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' }); }
+    catch(e){ return iso.slice(0, 16).replace('T', ' '); }
+  }
+  function asegurar(){ if(!borrador) borrador = clonar(window.AJ_EDITANDO ? AJ : base()); }
+  function previsualizar(){
+    window.AJ_EDITANDO = hayCambios();
+    aplicarAjustes(clonar(borrador));
+    pintar();
+  }
+  function cambio(){ if(!guardando) estado = { txt:'', tipo:'' }; previsualizar(); }
+  function alternar(i){
+    if(!bloqueable(i) || guardando) return;
+    asegurar();
+    var c = claveDe(i);
+    if(borrador.bloq[c]){ delete borrador.bloq[c]; borrador.lista = borrador.lista.filter(function(b){ return b.clave !== c; }); }
+    else { borrador.bloq[c] = true; borrador.lista.push({ clave:c, lamina:i + 1, titulo:tituloDe(i) }); }
+    cambio();
+  }
+  function html(){
+    return '<section class="admaj" aria-label="Ajustes que valen para todos">' +
+      '<div class="admaj-cab"><b>Ajustes para todos</b><span id="ajPublicado"></span></div>' +
+      '<div class="admaj-fila"><div class="admaj-tx"><b>Modo automático: actividades y preguntas</b>' +
+        '<small id="ajEvalDesc"></small></div>' +
+        '<div class="admseg" role="radiogroup" aria-label="Actividades y preguntas en modo automático">' +
+          '<button type="button" role="radio" data-eval="esperar">Esperan respuesta</button>' +
+          '<button type="button" role="radio" data-eval="resolver">Se resuelven solas</button>' +
+          '<button type="button" role="radio" data-eval="omitir">Se omiten</button></div></div>' +
+      '<div class="admaj-fila"><div class="admaj-tx"><b>Documentos PDF («Ver más»)</b>' +
+        '<small>Desactivados, no se muestran los botones ni los recuadros que abren un PDF.</small></div>' +
+        '<div class="admseg" role="radiogroup" aria-label="Documentos PDF">' +
+          '<button type="button" role="radio" data-pdf="1">Activados</button>' +
+          '<button type="button" role="radio" data-pdf="0">Desactivados</button></div></div>' +
+      '<div class="admaj-fila"><div class="admaj-tx"><b>Láminas bloqueadas: <span id="ajNbloq">0</span></b>' +
+        '<small>Toque el candado de una lámina para bloquearla: los participantes se la saltan. Usted la sigue viendo mientras esté en este modo. La portada y el examen no se bloquean.</small></div></div>' +
+      '<p class="admaj-aviso" id="ajHuerfanos" hidden></p>' +
+    '</section>';
+  }
+  function pintar(){
+    if(!lista || !lista.querySelector('.admaj')) return;
+    var a = borrador || AJ;
+    Array.prototype.forEach.call(lista.querySelectorAll('.admseg [data-eval]'), function(b){
+      b.setAttribute('aria-checked', b.getAttribute('data-eval') === a.evalAuto ? 'true' : 'false'); });
+    Array.prototype.forEach.call(lista.querySelectorAll('.admseg [data-pdf]'), function(b){
+      b.setAttribute('aria-checked', (b.getAttribute('data-pdf') === '1') === a.pdf ? 'true' : 'false'); });
+    $('ajEvalDesc').textContent = DESC[a.evalAuto];
+    var n = 0;
+    Array.prototype.forEach.call(lista.querySelectorAll('.admit'), function(it){
+      var i = +it.getAttribute('data-i'), on = bloqueable(i) && !!a.bloq[claveDe(i)], l = it.querySelector('.admlock');
+      it.classList.toggle('bloq', on); if(on) n++;
+      if(!l) return;
+      l.setAttribute('aria-pressed', on ? 'true' : 'false');
+      l.innerHTML = on ? CERRADO : ABIERTO;
+      l.title = on ? 'Bloqueada: los participantes se la saltan. Toque para desbloquearla.' : 'Bloquear esta lámina para los participantes';
+      l.setAttribute('aria-label', (on ? 'Desbloquear' : 'Bloquear') + ' la lámina ' + (i + 1));
+    });
+    $('ajNbloq').textContent = n;
+    var huerf = a.lista.filter(function(b){ return indiceDe(b.clave) < 0; }), av = $('ajHuerfanos');
+    av.hidden = !huerf.length;
+    if(huerf.length) av.innerHTML = (huerf.length === 1 ? 'Un bloqueo guardado ya no encuentra su lámina' : huerf.length + ' bloqueos guardados ya no encuentran su lámina') +
+      ' (le cambiaron el título): ' + huerf.map(function(b){ return '«' + esc(b.titulo || b.clave) + '»'; }).join(', ') +
+      '. Bloquee de nuevo la lámina si hace falta. <button type="button" id="ajQuitarHuerf">Quitarlos</button>';
+    $('ajPublicado').textContent = AJ_PUBLICADO && AJ_PUBLICADO.actualizado ? 'Guardados el ' + fecha(AJ_PUBLICADO.actualizado) : 'Todavía no se ha guardado ningún ajuste';
+    var cambios = hayCambios(), conClave = !$('ajClave').hidden;
+    $('ajPie').hidden = !(cambios || estado.txt || conClave);
+    var e = $('ajEstado');
+    e.textContent = estado.txt || (cambios ? 'Cambios sin guardar: por ahora solo se ven en esta pestaña.' : '');
+    e.className = 'admest' + (estado.tipo ? ' ' + estado.tipo : '');
+    $('ajGuardar').disabled = !cambios || guardando;
+    $('ajGuardar').textContent = guardando ? 'Guardando…' : 'Guardar para todos';
+    $('ajDescartar').hidden = !cambios || guardando;
+    $('ajOlvidar').hidden = !leerToken() || conClave;
+  }
+  function pedirClave(){
+    $('ajClave').hidden = false;
+    pintar();
+    setTimeout(function(){ try{ $('ajToken').focus(); }catch(e){} }, 30);
+  }
+  function usarClave(){
+    var t = ($('ajToken').value || '').trim();
+    if(!t){ try{ $('ajToken').focus(); }catch(e){} return; }
+    guardarToken(t, $('ajRecordar').checked);
+    $('ajToken').value = '';
+    $('ajClave').hidden = true;
+    guardar();
+  }
+  function guardar(){
+    if(guardando || !hayCambios()) return;
+    var token = leerToken();
+    if(!token){ estado = { txt:'', tipo:'' }; pedirClave(); return; }
+    guardando = true;
+    var nuevo = clonar(borrador);
+    /* Los bloqueos que ya no encuentran su lámina (o que nombran una que no se
+       puede bloquear, como el examen) no se arrastran. */
+    nuevo.lista = nuevo.lista.filter(function(b){ var i = indiceDe(b.clave); return i >= 0 && bloqueable(i); });
+    nuevo.bloq = {}; nuevo.lista.forEach(function(b){ nuevo.bloq[b.clave] = true; });
+    nuevo.actualizado = new Date().toISOString();
+    var contenido = ajustesParaGuardar(nuevo);
+    ponerEstado('Guardando en GitHub…', '');
+    guardarEnGitHub(contenido, token).then(function(){
+      guardando = false;
+      AJ_PUBLICADO = normalizarAjustes(contenido); borrador = clonar(AJ_PUBLICADO); window.AJ_EDITANDO = false;
+      try{
+        localStorage.setItem(AJ_LS, JSON.stringify(contenido));
+        localStorage.setItem(AJ_LS_PROPIO, JSON.stringify({ ajustes:contenido, hasta:Date.now() + 15 * 60000 }));
+      }catch(e){}
+      aplicarAjustes(clonar(AJ_PUBLICADO));
+      ponerEstado('Guardado. En uno o dos minutos lo verán todos los que abran el curso.', '');
+      esperarPublicacion(contenido.actualizado);
+    }, function(err){
+      guardando = false;
+      var st = err && err.status;
+      if(st === 401 || st === 403 || st === 404){ olvidarToken(); $('ajClave').hidden = false; }
+      ponerEstado((err && err.mensaje) || 'No se pudo guardar. Intente de nuevo.', 'err');
+    });
+  }
+  /* El sitio tarda un poco en publicar: se mira cada pocos segundos hasta que
+     el archivo publicado es el que se acaba de guardar. */
+  function esperarPublicacion(marca){
+    var g = ++genPub, t0 = Date.now();
+    (function mirar(){
+      fetch(asset(AJUSTES_REPO.ruta) + '?t=' + Date.now(), { cache:'no-store' })
+        .then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; })
+        .then(function(o){
+          if(g !== genPub) return;
+          if(o && o.actualizado === marca){
+            try{ localStorage.removeItem(AJ_LS_PROPIO); }catch(e){}
+            if(!hayCambios()) ponerEstado('✓ Publicado: ya lo ven todos los que abran el curso.', 'ok');
+            return;
+          }
+          if(Date.now() - t0 < 6 * 60000) setTimeout(mirar, 8000);
+          else if(!hayCambios()) ponerEstado('Quedó guardado en GitHub, pero la publicación está tardando más de lo normal. Revise en unos minutos.', '');
+        });
+    })();
+  }
+  function descartar(){
+    if(guardando) return;
+    borrador = clonar(base());
+    estado = { txt:'', tipo:'' };
+    previsualizar();
+  }
+  function montar(l){
+    lista = l;
+    lista.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('.admseg button') : null;
+      if(b){
+        if(guardando) return;
+        asegurar();
+        if(b.hasAttribute('data-eval')) borrador.evalAuto = b.getAttribute('data-eval');
+        else borrador.pdf = b.getAttribute('data-pdf') === '1';
+        cambio();
+        return;
+      }
+      if(e.target.closest && e.target.closest('#ajQuitarHuerf')){
+        asegurar();
+        borrador.lista = borrador.lista.filter(function(x){ return indiceDe(x.clave) >= 0; });
+        borrador.bloq = {}; borrador.lista.forEach(function(x){ borrador.bloq[x.clave] = true; });
+        cambio();
+      }
+    });
+    $('ajGuardar').addEventListener('click', guardar);
+    $('ajDescartar').addEventListener('click', descartar);
+    $('ajTokenOk').addEventListener('click', usarClave);
+    $('ajToken').addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); usarClave(); } });
+    $('ajOlvidar').addEventListener('click', function(){ olvidarToken(); ponerEstado('Se olvidó la clave en este equipo.', ''); });
+  }
+  function alAbrir(){
+    if(!window.AJ_EDITANDO && !guardando) borrador = clonar(base());
+    pintar();
+  }
+  return { html:html, montar:montar, alAbrir:alAbrir, alternar:alternar, pintar:pintar };
+})();
 </script>
-<div id="admbadge">MODO ADMINISTRADOR · Ctrl+Shift+A para salir</div>
+<div id="admbadge"><span>MODO ADMINISTRADOR</span><span class="admb-salir">· Ctrl+Shift+A para salir</span><span class="admb-bloq" title="Los participantes se saltan esta lámina">LÁMINA BLOQUEADA PARA LOS PARTICIPANTES</span><button type="button" id="admabrir">Láminas y ajustes</button></div>
 <!-- Aqui se arma el examen en papel justo antes de imprimir, y se vacia al
      terminar: son decenas de hojas y no tienen por que vivir en memoria. -->
 <div id="impresion" aria-hidden="true"></div>
@@ -16468,6 +16992,31 @@ document.addEventListener('DOMContentLoaded', function(){
       <button id="admcerrar" type="button">Cerrar</button>
     </div>
     <div class="admlist" id="admlist"></div>
+    <div class="admpie" id="ajPie" hidden>
+      <p class="admest" id="ajEstado" role="status" aria-live="polite"></p>
+      <div class="admpie-bt">
+        <button type="button" id="ajDescartar">Descartar</button>
+        <button type="button" id="ajGuardar" class="prim">Guardar para todos</button>
+      </div>
+      <div class="admclave" id="ajClave" hidden>
+        <label for="ajToken">Para guardar para todos hace falta la clave (token) de GitHub del curso. Se pide una sola vez en cada equipo.</label>
+        <div class="admclave-fila">
+          <input id="ajToken" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+          <button type="button" id="ajTokenOk" class="prim">Guardar</button>
+        </div>
+        <label class="admchk"><input type="checkbox" id="ajRecordar" checked> Recordarla en este equipo</label>
+        <details><summary>¿Cómo se consigue la clave?</summary>
+          <ol>
+            <li>Entre a GitHub con la cuenta dueña del curso.</li>
+            <li>Vaya a <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens</b> y pulse <b>Generate new token</b>.</li>
+            <li>En <b>Repository access</b> elija <b>Only select repositories</b> y marque <b>Induccion-HS-Holcim</b>.</li>
+            <li>En los permisos del repositorio, a <b>Contents</b> dele <b>Read and write</b>.</li>
+            <li>Genere la clave, cópiela y péguela aquí. Queda guardada solo en este navegador.</li>
+          </ol>
+        </details>
+      </div>
+      <button type="button" class="admolvidar" id="ajOlvidar" hidden>Olvidar la clave en este equipo</button>
+    </div>
     <p class="admnota">Con el modo activo se quitan las barreras: puedes ir a cualquier diapositiva sin completar las interacciones ni el video. En el examen se señala cuál es la respuesta correcta de cada pregunta, sin marcarla.</p>
   </div>
 </div>
@@ -16528,6 +17077,7 @@ var LS = { modo:'induccion_modo', vel:'induccion_auto_vel', voz:'induccion_auto_
 var FRASES = {
   turno:         ['Ahora es tu turno.', 'Te toca a ti.', 'Es tu momento de practicar.', 'Ahora, ponlo en práctica.'],
   turnoPregunta: ['Ahora es tu turno: elige una respuesta.', 'Te toca responder.', 'Piensa tu respuesta y elige una opción.'],
+  pensar:        ['¿Cuál es la respuesta? Piénsalo unos segundos.', 'Tómate unos segundos para pensarlo.', 'Piensa tu respuesta; en unos segundos la vemos.'],
   finDescanso:   ['Se terminó el descanso. Continuamos.', 'Listo, el descanso terminó. Retomemos la Inducción.', 'Tiempo cumplido. Seguimos con la Inducción.'],
   examen:        ['Llegaste al examen final. Respóndelo a tu ritmo. ¡Éxitos!'],
   relampago:     ['¿De cuál de estos temas acabamos de hablar?', '¿Qué tema estuvimos viendo hace un momento?', '¿Cuál de estos temas acaba de explicar el curso?'],
@@ -16539,7 +17089,8 @@ var TEXTOS = {
   turno:'Tu turno', video:'Reproduciendo el video', narracion:'Escuchando la narración',
   descanso:'Descanso', continuar:'Continuamos en un momento', mirando:'Tiempo para leer y mirar',
   examen:'Examen final: respóndelo a tu ritmo', inicio:'Modo automático',
-  relampago:'Pregunta relámpago · responde para seguir'
+  relampago:'Pregunta relámpago · responde para seguir',
+  relampagoSola:'Pregunta relámpago · la respuesta sale en unos segundos'
 };
 
 var tts = ('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window) ? window.speechSynthesis : null;
@@ -16560,7 +17111,7 @@ function nuevaVisita(){
   A.leidos = new Map(); A.veces = new Map(); A.dichos = []; A.intentos = new Map();
   A.ignorar = new Set(); A.avisados = new Set(); A.palabras = 0; A.inicio = Date.now();
   A.narrada = false; A.narrando = null; A.retomado = false; A.finDescansoDicho = false;
-  A.videoPorAuto = false; A.actual = null;
+  A.videoPorAuto = false; A.actual = null; A.pensados = new Set();
 }
 nuevaVisita();
 
@@ -17162,6 +17713,51 @@ async function turno(paso, g){
     await esperar(450, g);
   }
 }
+/* ---------- Actividades que se resuelven solas ----------
+   Ajuste del administrador (panel, Ctrl+Shift+A), para proyectar a un grupo:
+     · «Se resuelven solas»: en vez de quedarse esperando a que alguien
+       conteste, deja unos segundos para pensar —con la cuenta a la vista— y
+       marca él mismo la respuesta correcta. Lo que aparece después (la
+       explicación, el resultado) se lee en la vuelta siguiente, como siempre.
+       Las actividades de varios pasos se resuelven paso a paso.
+     · «Se omiten»: las actividades ni se muestran (ver estaBloqueada) y la
+       pregunta del video se responde sin esperar.
+   Cada actividad sabe cuál es su paso siguiente (__resolver, en su bloque);
+   la pregunta del video es de un solo clic. */
+var SEG_PENSAR = 6;
+function modoEval(){ return (typeof AJ !== 'undefined' && AJ && AJ.evalAuto) || 'esperar'; }
+function pasoResolver(s, el){
+  if(el && el.matches('#quiz, .quiz')){
+    if(el.classList.contains('answered')) return null;
+    var buena = el.querySelector('.opt[data-correct="1"]');
+    return buena ? { pensar:true, clave:el, el:buena, hacer:function(){ buena.click(); } } : null;
+  }
+  var cajas = s.querySelectorAll('.ac, .qz');
+  for(var k = 0; k < cajas.length; k++){
+    var r = typeof cajas[k].__resolver === 'function' ? cajas[k].__resolver() : null;
+    if(r) return r;
+  }
+  return null;
+}
+async function resolverTurno(paso, g){
+  var s = slides[idx], r = pasoResolver(s, paso.el);
+  if(!r) return turno(paso, g);          // algo que no sabe resolver: espera, como siempre
+  if(r.pensar && modoEval() === 'resolver' && !A.pensados.has(r.clave)){
+    A.pensados.add(r.clave);
+    if(!A.avisados.has('pensar')){
+      A.avisados.add('pensar');
+      if(!await decir(frase('pensar'), g)) return;
+    }
+    for(var k = Math.max(3, Math.round(SEG_PENSAR * F())); k > 0; k--){
+      estado('turno', 'Piensa la respuesta · ' + k + ' s');
+      if(!await esperar(1000, g)) return;
+    }
+  }
+  estado(A.voz ? 'leyendo' : 'silencio');
+  if(r.el) acercar(s, r.el);
+  try{ r.hacer(); }catch(e){}
+  await esperar(r.espera || 750, g, true);
+}
 function conTiempo(p, ms){ return Promise.race([p, new Promise(function(r){ setTimeout(function(){ r('tiempo'); }, ms); })]); }
 async function verVideo(g){
   estado('video');
@@ -17244,6 +17840,13 @@ async function recorrer(g){
     if(!A.dijoExamen){ A.dijoExamen = true; await decir(frase('examen'), g); estado('examen'); }
     return;
   }
+  /* Bloqueada por el administrador, o actividad que se omite (ajuste del
+     panel): no se lee, se pasa a la siguiente libre. */
+  if(window.estaBloqueada && estaBloqueada(i0)){
+    var j = destinoLibre(i0, 1);          // desbloquea la que sigue (y, si es el examen, lo habilita)
+    if(j !== i0) goTo(j, 1);
+    return;
+  }
   estado(A.voz ? 'leyendo' : 'silencio');
   if(!await esperar(rnd(600, 900) * F(), g, true)) return;      // que la lamina termine de entrar
 
@@ -17262,7 +17865,7 @@ async function recorrer(g){
     var paso = siguientePaso(s);
     if(!paso) break;
     if(paso.tipo === 'bloque') await leerBloque(paso.el, g);
-    else if(paso.tipo === 'turno') await turno(paso, g);
+    else if(paso.tipo === 'turno') await (modoEval() === 'esperar' ? turno(paso, g) : resolverTurno(paso, g));
     else if(paso.tipo === 'video') await verVideo(g);
     else await accion(paso, g);
   }
@@ -17285,6 +17888,7 @@ async function recorrer(g){
    en este equipo (induccion_atencion) y viaja con el resultado del examen.
    Nunca en una actividad (ya pide respuesta), en el descanso ni en el examen. */
 var ATENCION_MIN = 8, RELAMPAGO_SEG = 45, LS_ATENCION = 'induccion_atencion';
+var RELAMPAGO_SOLA_SEG = 8;       // con «Se resuelven solas»: segundos para pensar, ya leída la pregunta
 function contacto(e){ if(e && e.isTrusted === false) return; A.contacto = Date.now(); }
 ['pointerdown', 'keydown', 'wheel'].forEach(function(t){ document.addEventListener(t, contacto, { capture:true, passive:true }); });
 function leerAtencion(){
@@ -17315,6 +17919,7 @@ A.resumenAtencion = function(){
 function debePreguntar(s){
   if(!A.activo || A.pausado || idx < 2) return false;
   if(s.getAttribute('data-mod') === 'EX' || s.getAttribute('data-gate') === 'descanso' || esActividad(s)) return false;
+  if(modoEval() === 'omitir') return false;              // «Se omiten»: sin preguntas relámpago
   return Date.now() - A.contacto >= ATENCION_MIN * 60000 * A.escala;
 }
 /* Los temas posibles: el titulo de cada lamina de contenido. Fuera portadas,
@@ -17396,19 +18001,26 @@ async function relampago(g){
     if(o === q.buena) b.setAttribute('data-ok', '1');
     ops.appendChild(b);
   });
+  /* Con «Se resuelven solas» (ajuste del administrador) la respuesta sale sola
+     a los pocos segundos y el curso sigue: nadie tiene que tocar nada. */
+  var sola = modoEval() === 'resolver', SEG = sola ? RELAMPAGO_SOLA_SEG : RELAMPAGO_SEG;
+  var pie = $('rlPie');
+  if(pie) pie.textContent = sola ? 'Piensa tu respuesta: en unos segundos aparece la correcta.'
+                                 : 'Un clic para confirmar que sigues el curso. Queda en tu registro.';
   A.relampago = { buena: q.buena.t, lamina: idx + 1 };
   box.classList.remove('urge'); box.style.setProperty('--rl-p', 1);
-  seg.textContent = RELAMPAGO_SEG;
+  seg.textContent = SEG;
   box.hidden = false;
   void box.offsetWidth;
   box.classList.add('ver');
   try{ ops.querySelector('.rl-op').focus({ preventScroll:true }); }catch(e){}
-  estado('relampago');
+  estado(sola ? 'relampagoSola' : 'relampago');
   try{
-    var t0 = Date.now(), limite = RELAMPAGO_SEG * 1000 * A.escala;
-    /* La voz lee la pregunta y las opciones mientras corre el tiempo. */
+    var t0 = Date.now(), limite = SEG * 1000 * A.escala, tCuenta = t0, leyendo = sola;
+    /* La voz lee la pregunta y las opciones mientras corre el tiempo. Si se
+       resuelve sola, la cuenta empieza cuando termina de leerlas. */
     hablar('Pregunta relámpago. ' + q.preg + ' ' + q.ops.map(function(o, k){ return 'ABC'.charAt(k) + ': ' + o.t + '.'; }).join(' '), g)
-      .catch(function(){});
+      .catch(function(){}).then(function(){ if(leyendo){ leyendo = false; tCuenta = Date.now(); } });
     var r = await new Promise(function(res){
       var fin = false, tic = 0;
       function terminar(v){ if(fin) return; fin = true; clearInterval(tic); ops.removeEventListener('click', alClic); res(v); }
@@ -17416,22 +18028,26 @@ async function relampago(g){
       ops.addEventListener('click', alClic);
       tic = setInterval(function(){
         if(g !== A.gen) return terminar(null);
-        var queda = Math.max(0, limite - (Date.now() - t0));
+        if(leyendo && Date.now() - t0 > 30000 * A.escala){ leyendo = false; tCuenta = Date.now(); }
+        if(leyendo) return;
+        var queda = Math.max(0, limite - (Date.now() - tCuenta));
         box.style.setProperty('--rl-p', (queda / limite).toFixed(3));
-        seg.textContent = Math.ceil(queda / limite * RELAMPAGO_SEG);
+        seg.textContent = Math.ceil(queda / limite * SEG);
         box.classList.toggle('urge', queda / limite <= 0.25);
         if(queda <= 0) terminar({ tiempo: true });
       }, 100);
     });
     if(!r) return;
     cancelarVoz();
-    if(r.tiempo){
+    if(r.tiempo && !sola){
       anotarAtencion('sin', null);
       pausar('¿Sigues ahí? · pulsa ▶ para continuar');
       return;
     }
     A.contacto = Date.now();
-    anotarAtencion(r.ok ? 'bien' : 'mal', Math.round((Date.now() - t0) / A.escala / 100) / 10);
+    /* Respondida sola no deja constancia de atención: no la contestó nadie. */
+    if(r.tiempo) r = { ok:true, sola:true };
+    else anotarAtencion(r.ok ? 'bien' : 'mal', Math.round((Date.now() - t0) / A.escala / 100) / 10);
     Array.prototype.forEach.call(ops.querySelectorAll('.rl-op'), function(b){
       b.disabled = true;
       if(b.hasAttribute('data-ok')) b.classList.add('bien');
@@ -17439,9 +18055,10 @@ async function relampago(g){
     if(!r.ok) r.b.classList.add('mal');
     var bien = frase('relampagoBien'), casi = frase('relampagoMal');
     msg.className = 'rl-msg ' + (r.ok ? 'bien' : 'mal');
-    msg.textContent = r.ok ? bien + ' Seguimos.' : casi + ' Era «' + q.buena.t + '». Seguimos.';
-    if(r.ok) confeti(caja);
-    await decir(r.ok ? bien : casi + ' Era: ' + q.buena.t + '.', g);
+    msg.textContent = r.sola ? 'La respuesta: «' + q.buena.t + '». Seguimos.'
+      : r.ok ? bien + ' Seguimos.' : casi + ' Era «' + q.buena.t + '». Seguimos.';
+    if(r.ok && !r.sola) confeti(caja);           // respondida sola no se celebra
+    await decir(r.sola ? 'La respuesta era: ' + q.buena.t + '.' : r.ok ? bien : casi + ' Era: ' + q.buena.t + '.', g);
     await esperar(r.ok ? 700 : 1400, g, true);
   }finally{
     cerrarRelampago();
@@ -17463,6 +18080,7 @@ function activar(conGesto){
   A.activo = true; A.pausado = false; A.elegido = 'auto';
   guardarLS(LS.modo, 'auto');
   document.body.classList.add('auto-on');
+  if(modoEval() === 'omitir') chrome();      // sin las actividades: «Paso X / Y» y la barra cambian
   estado('inicio');
   pintar();
   prepararVoz().then(function(){
@@ -17481,6 +18099,7 @@ function desactivar(){
   cancelarVoz(); quitarResaltado();
   if(A.narrando){ try{ A.narrando.pause(); }catch(e){} }
   document.body.classList.remove('auto-on');
+  if(modoEval() === 'omitir') chrome();
   cerrarMenu();
   pintar();
 }
@@ -17514,6 +18133,9 @@ document.addEventListener('lamina', function(){
   A.gen++; cancelarVoz(); quitarResaltado();
   if(!A.pausado){ estado(A.voz ? 'leyendo' : 'silencio'); programar(380); }
 });
+/* Si cambian los ajustes del administrador, las cuentas de tiempo se rehacen
+   sin las láminas bloqueadas. */
+document.addEventListener('ajustes', function(){ A.palabrasCurso = 0; pintarFalta(); });
 /* Al terminar una actividad, tocar la lamina la deja quieta (por ejemplo,
    para corregir las que fallo). */
 document.getElementById('deck').addEventListener('pointerdown', function(){
@@ -17574,13 +18196,23 @@ function nombreVoz(v){
     .replace(/\s*\(Natural\)/, ' (natural)')
     .replace(/\s+-\s+Spanish\s*\(([^)]+)\)/, function(m, p){ return ' · ' + (PAISES[p] || p); });
 }
+/* Las láminas bloqueadas no cuentan, ni las actividades si se omiten (aunque
+   el modo automático no haya arrancado: el menú calcula la duración antes). */
+function lamLibre(i){
+  if(!window.estaBloqueada) return true;
+  if(estaBloqueada(i)) return false;
+  return !(modoEval() === 'omitir' && !window.ADMIN && bloqueable(i) && (conActividad(i) || portadaDeActividad(i)));
+}
 function contarCurso(){
-  var n = 0;
-  slides.forEach(function(s){
+  var n = 0, l = 0, video = false;
+  slides.forEach(function(s, i){
+    if(!lamLibre(i)) return;
+    l++;
+    if(s.getAttribute('data-gate') === 'video') video = true;
     if(s.getAttribute('data-mod') === 'EX' || s.getAttribute('data-gate') === 'descanso') return;
     n += contar(textoPlano(s, true));
   });
-  A.palabrasCurso = n;
+  A.palabrasCurso = n; A.laminasCurso = l; A.hayVideo = video;
 }
 /* Cuanto dura, mas o menos, la Induccion entera en modo automatico. */
 function estimar(vel){
@@ -17588,7 +18220,7 @@ function estimar(vel){
   var r = RITMOS[vel];
   var habla = A.palabrasCurso * 60000 / (PPM_VOZ * r.rate) * 1.25;
   var grupo = A.palabrasCurso * 60000 / PPM_GRUPO * r.f;
-  return Math.max(habla, grupo) + slides.length * 2500 * r.f + (A.durVideo || 300) * 1000 + 6 * 60000;
+  return Math.max(habla, grupo) + A.laminasCurso * 2500 * r.f + (A.hayVideo ? (A.durVideo || 300) * 1000 : 0) + 6 * 60000;
 }
 /* Lo que se queda, mas o menos, UNA lamina en modo automatico: lo que tarda
    la voz o, si es mas, lo que tarda en leerla el grupo, mas su entrada. Con
@@ -17606,7 +18238,7 @@ A.estimarLamina = estimarLamina;
 function faltaModulo(){
   var m = modDe(idx), ms = 0;
   if(m === 'EX') return -1;
-  for(var i = idx; i < N && modDe(i) === m; i++) ms += estimarLamina(slides[i]);
+  for(var i = idx; i < N && modDe(i) === m; i++) if(lamLibre(i)) ms += estimarLamina(slides[i]);
   return ms;
 }
 function pintarFalta(){
