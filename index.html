@@ -4594,6 +4594,35 @@
     .ps-caja p{font-size:15.5px; line-height:1.5}
   }
 
+  /* ===== INDUCCION: CONSTRUCCION (lamina 58, desafios y estandar) =====
+     Como en el material original: a la izquierda dos rotulos verdes con su
+     lista de puntos (.subverde y .lineat, los de "¿Que son los EPP?"); a la
+     derecha las portadas de los Standard Design Criteria con el marco en
+     degradado. El marco guarda la proporcion de la imagen desde el principio
+     (aspect-ratio): la lamina no salta cuando llega. En tableta y celular va
+     todo en una columna y las portadas debajo. */
+  .cx{--cx-foto:clamp(300px,40vw,500px); display:grid; grid-template-columns:minmax(0,1fr) var(--cx-foto);
+    gap:clamp(20px,3vw,40px); align-items:center; margin-top:16px}
+  .cx-txt .lineat{margin-top:2px}
+  .cx-txt .lineat + .subverde{margin-top:16px}
+  .cx-marco{padding:4px; border-radius:18px; background:var(--grad); box-shadow:0 20px 44px -24px rgba(11,37,69,.75)}
+  .cx-marco .mediaBox{display:block!important; width:100%; aspect-ratio:1000/688; padding:0; border-radius:14px;
+    background:#fff; box-shadow:none; overflow:hidden}
+  .slide .cx-marco .mediaBox img{width:100%; height:100%; max-height:none; object-fit:contain; border-radius:0;
+    background:#fff}
+  @media(max-height:820px){ .cx{--cx-foto:clamp(280px,36vw,460px); margin-top:12px} .cx-txt .lineat + .subverde{margin-top:12px} }
+  .slide.apretado .cx{--cx-foto:clamp(260px,32vw,400px); margin-top:8px}
+  .slide.apretado .cx-txt .lineat + .subverde{margin-top:8px}
+  .slide.muy-apretado .cx,.slide.ultra .cx{--cx-foto:clamp(240px,28vw,340px)}
+  @media(max-width:900px){
+    .cx{grid-template-columns:1fr; justify-items:stretch}
+    .cx-marco{width:min(100%,520px); justify-self:center}
+  }
+  @media(max-width:640px){
+    .cx-marco{padding:3px; border-radius:14px}
+    .cx-marco .mediaBox{border-radius:11px}
+  }
+
   /* ===== INDUCCION: SEGURIDAD (lamina 8, los cuatro conceptos en una) =====
      Acto inseguro, condicion insegura, incidente y accidente de trabajo, cada
      uno en su pestana. Usa el motor de pestanas del curso (.tabs3): hay que
@@ -7382,6 +7411,34 @@
     </div>
   </div>
 </section>
+<!-- INDUCCION: Construcción (lamina 58), después de «Generalidades de construcción».
+     Desafíos y lo que debe contemplar el estándar, con las portadas de los
+     Standard Design Criteria (imagenes-induccion/stdc-portadas.jpg). Clases cx-*. -->
+<section class="slide nogate light mint" data-mod="4">
+  <div class="wrap">
+    <div class="eyebrow rv up">HSE-004 · Construcción</div>
+    <h2 class="rv up" style="--d:1">Construcción</h2>
+    <div class="gline rv up" style="--d:1"></div>
+    <div class="cx">
+      <div class="cx-txt">
+        <h3 class="subverde rv up" style="--d:2">Desafíos en la construcción:</h3>
+        <ul class="lineat rv up" style="--d:2">
+          <li>Falta de competencia</li>
+          <li>Falta de recursos</li>
+          <li>Los desafíos de los proyectos “pequeños” generalmente se subestiman</li>
+        </ul>
+        <h3 class="subverde rv up" style="--d:3">Estándar de construcción se debe contemplar:</h3>
+        <ul class="lineat rv up" style="--d:3">
+          <li>Reglas según el tamaño del proyecto</li>
+          <li>Criterios de diseño y códigos de construcción en H&amp;S</li>
+          <li>Revisión de ingeniería</li>
+          <li>Requisitos mínimos de construcción en materia de seguridad y salud</li>
+        </ul>
+      </div>
+      <div class="cx-marco rv scale" style="--d:4"><figure class="mediaBox" data-media="imagenes-induccion/stdc-portadas.jpg" role="img" aria-label="Portadas de los Standard Design Criteria (StDC) de Holcim: Basic Requirements y Mechanical Equipment, edición de marzo de 2022."></figure></div>
+    </div>
+  </div>
+</section>
 <section class="slide nogate light" data-mod="4">
   <div class="wrap">
     <div class="eyebrow rv up">HSE-005 · Gestión de seguridad de procesos (PSM)</div>
@@ -9079,7 +9136,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-16-d";
+var VERSION_CURSO = "ind-2026-12-16-e";
 var PIN_ADMIN = "2026";
 /* ====== EXAMEN FINAL ======
    PREGUNTAS_EXAMEN: cuántas preguntas tiene el examen EN TOTAL. Las
