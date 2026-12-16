@@ -643,9 +643,14 @@ comportamientos clave» (64), con el mismo rótulo (HSE-005), así que no sale
 
 ## Descanso de 15 minutos (lámina 65)
 
-A la mitad de la inducción, entre «Cuatro comportamientos clave» (HSE-006) y
-«Identificación de peligros» (HSE-101), hay una lámina de descanso con cuenta
-atrás. Se eligió ese punto porque ahí va, más o menos, la mitad del tiempo.
+A la mitad de la inducción, entre «Cuatro comportamientos clave» (64) y «Sala
+de apoyo y lactancia materna» (66), las dos de HSE-006, hay una lámina de
+descanso con cuenta atrás. Se eligió ese punto porque ahí va, más o menos, la
+mitad del tiempo.
+
+- El descanso tiene su propio rótulo, pero no corta el tema: la lámina que
+  sigue continúa el de antes y no lleva «Nuevo». La voz sí repite «Bienestar y
+  limpieza» al volver, para retomar.
 
 - La cuenta arranca sola al llegar a la lámina. Se guarda la **hora en que
   empezó** (clave `induccion_descanso`, vence a las 24 horas), no los segundos
@@ -659,6 +664,39 @@ atrás. Se eligió ese punto porque ahí va, más o menos, la mitad del tiempo.
   después de saltarlo ve «Tomar el descanso ahora». Volver atrás no la detiene.
 - Los minutos están en `MINUTOS_DESCANSO` (hoy 15). «Empezar de nuevo» y
   `?nuevo=1` borran el descanso guardado.
+
+## Sala de apoyo y lactancia materna (módulo 4, lámina 66)
+
+Es la primera después del descanso (65) y va antes de «Identificación de
+peligros» (67, HSE-101). Lleva el rótulo de «Cuatro comportamientos clave»
+(HSE-006 · Bienestar y limpieza). Es clara, después del descanso, que es
+oscuro.
+
+- **Arriba:** la ilustración de la mamá y el texto de entrada en una tarjeta
+  gris clara, con el logo de Holcim de fondo, apenas visible, como en el
+  original. La tarjeta es igual en los dos temas, porque el pelo del dibujo es
+  casi negro y sobre fondo oscuro se perdería.
+- **Abajo:** «¿Por qué son importantes estas salas?» en verde, los dos puntos
+  con la línea de degradado de siempre y la franja azul del cierre, con la
+  rayita blanca a la izquierda y el degradado abajo. A la derecha, la foto de
+  la sala con el marco en degradado.
+- **Texto:** el del original. Se arregló el final del primer párrafo, que
+  tenía las comillas descuadradas («para trabajadores. “Salas de Apoyo y
+  Lactancia Materna. “»): ahora dice «…nuestro espacio para trabajadores: las
+  “Salas de apoyo y lactancia materna”.». «Filiales» va en minúscula.
+- **Voz:** lee el título, el párrafo, el subtítulo, los dos puntos y la franja.
+- **Imágenes:** dos nuevas. `imagenes-induccion/lactancia-ilustracion.png`
+  (454×420, 19 KB) llegó como PNG de 2000×2000 y 394 KB con fondo
+  transparente; se recortó al dibujo y se redujo a 96 colores, sin perder la
+  transparencia. `imagenes-induccion/lactancia-sala.jpg` (576×641, 40 KB) llegó
+  como PNG de 353 KB. Ninguna está en la reinducción. El logo de fondo es el de
+  la reinducción (`imagenes/logo-esquina.png`), no una copia.
+- **Tableta y celular:** en celular la ilustración queda a la izquierda y el
+  texto la rodea; la foto pasa debajo de la franja.
+- **Tamaños:** cabe sin deslizar en 1366×768, 1920×1080 y tableta, y en
+  1280×600 con el ajuste automático. En celular hay que deslizar (unos 500 px en
+  390×844 y 610 px en 360×740).
+- **Código:** las clases son `sl-*`.
 
 ## Modo automático
 
@@ -684,7 +722,7 @@ con el texto del curso):
 | Ritmo | Velocidad de la voz | Duración | Con el descanso |
 |---|---|---|---|
 | Pausado | 0,95 | unas 3 h | unas 3 h 15 min |
-| Normal | 1,1 | unas 2 h 10 min | unas 2 h 25 min |
+| Normal | 1,1 | unas 2 h 15 min | unas 2 h 30 min |
 | Ágil | 1,3 | unas 1 h 40 min | unas 1 h 55 min |
 
 Cómo lee:
@@ -768,13 +806,13 @@ de bienvenida ni el descanso.
 | 1 · Generalidades | 17 | 2 (video, escenas) | 23 min | 16 min | 12 min |
 | 2 · Planeación estratégica | 10 | 1 | 14 min | 10 min | 7 min |
 | 3 · Control operacional | 16 | 1 | 19 min | 13 min | 10 min |
-| 4 · Controles complementarios | 57 | 0 | 84 min | 60 min | 43 min |
+| 4 · Controles complementarios | 58 | 0 | 86 min | 62 min | 44 min |
 | 5 · Controles críticos | 15 | 0 | 11 min | 8 min | 6 min |
 | 6 · Comunicación y consulta | 9 | 0 | 17 min | 12 min | 9 min |
-| **Total** | | | **2 h 48** | **2 h 00** | **1 h 26** |
+| **Total** | | | **2 h 50** | **2 h 02** | **1 h 28** |
 
-El tramo más largo sin ninguna interacción va de la lámina 66 a la 124: unos
-58 minutos de solo escuchar (los módulos 4, 5 y 6 no tienen actividades). Le
+El tramo más largo sin ninguna interacción va de la lámina 66 a la 125: unos
+59 minutos de solo escuchar (los módulos 4, 5 y 6 no tienen actividades). Le
 siguen 43 a 64 (23 min) y 27 a 41 (12 min). Las láminas más largas son el
 video de bienvenida (3,4 min), «Objetivo principal» (2,7 min) y «Alcance y
 requisitos» (2,5 min). Por eso el modo automático ahora tiene lo que sigue.
@@ -836,7 +874,7 @@ porque no cabe.
 - **Siguiente:** mientras falta explorar, el botón se va llenando
   («Explora todo (2/4)» con la mitad pintada). Si se desbloquea en la misma
   lámina, se enciende con un destello y un pequeño salto.
-- **Cierre de cada módulo** (láminas 17, 27, 43, 100, 115 y 124): el sello
+- **Cierre de cada módulo** (láminas 17, 27, 43, 101, 116 y 125): el sello
   respira con dos ondas, debajo se ven los seis módulos con los terminados de
   su color («2 de 6 módulos») y al llegar sale confeti. Es solo dibujo: la voz
   no lo lee.

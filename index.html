@@ -4880,6 +4880,70 @@
     .pl-et{padding:6px 10px; font-size:13px}
   }
 
+  /* ===== INDUCCION: SALA DE APOYO Y LACTANCIA MATERNA (lamina 66) =====
+     Como en el original: arriba, la ilustracion y el texto de entrada en una
+     tarjeta gris clara con la marca de Holcim apenas visible; abajo, por que
+     son importantes las salas (la lista de puntos de siempre), la franja azul
+     de cierre y la foto de la sala con el marco en degradado.
+     La tarjeta no cambia con el tema: el dibujo tiene el pelo casi negro y
+     sobre un fondo oscuro se perderia. */
+  .sl-intro{--sl-ilus:clamp(110px,11vw,170px); position:relative; isolation:isolate; overflow:hidden;
+    display:grid; grid-template-columns:var(--sl-ilus) minmax(0,1fr); align-items:center;
+    gap:clamp(14px,2.4vw,32px); margin-top:16px; padding:12px clamp(18px,2.6vw,34px) 12px 16px;
+    border-radius:16px; background:#eef2f5; color:#1f2a3a; box-shadow:0 14px 34px -24px rgba(11,37,69,.5)}
+  .sl-intro .mediaBox{display:block!important; width:var(--sl-ilus); aspect-ratio:454 / 420}
+  .slide .sl-intro .mediaBox img{width:100%; height:100%; max-width:none; max-height:none; object-fit:contain}
+  .sl-intro p{font-size:clamp(14.5px,1.15vw,16px); line-height:1.6; text-wrap:pretty}
+  .sl-intro p b{color:#0b2545; font-weight:800}
+  .sl-intro .marca{position:absolute; z-index:-1; right:-36px; bottom:-64px; height:210px; width:auto;
+    opacity:.07; filter:grayscale(1); pointer-events:none}
+  .sl-fila{--sl-foto:clamp(190px,16vw,250px); display:grid; grid-template-columns:minmax(0,1fr) var(--sl-foto);
+    gap:clamp(18px,3vw,40px); align-items:center; margin-top:16px}
+  .sl-txt{min-width:0}
+  .sl-txt .subverde{margin:0 0 2px}
+  /* La franja azul del final: rayita blanca a la izquierda y el degradado de
+     la marca abajo, como en el original. */
+  .sl-cierre{position:relative; overflow:hidden; margin-top:12px; padding:13px 24px 16px 34px; border-radius:12px;
+    background:#1d3f73; color:#fff; font-size:clamp(14.5px,1.15vw,16px); font-weight:800; line-height:1.5;
+    text-align:center; text-wrap:balance; box-shadow:var(--shadow)}
+  .sl-cierre::before{content:""; position:absolute; left:16px; top:12px; bottom:14px; width:2px; border-radius:2px;
+    background:rgba(255,255,255,.85)}
+  .sl-cierre::after{content:""; position:absolute; left:0; right:0; bottom:0; height:4px; background:var(--grad)}
+  .slide.dark .sl-cierre{background:linear-gradient(160deg,#22528f,#173f72); box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+  .sl-foto .mediaBox{display:block!important; width:100%; aspect-ratio:576 / 641}
+  .slide .sl-foto .mediaBox img{width:100%; height:100%; max-height:none; object-fit:cover}
+  /* El espacio queda reservado desde el principio (no salta nada al cargar),
+     pero el marco no se ve hasta que llega la imagen. */
+  .sl-intro .mediaBox,.sl-foto .mediaBox{transition:opacity .35s}
+  .sl-intro .mediaBox:not(.ready),.sl-foto .mediaBox:not(.ready){opacity:0}
+  @media(min-width:1500px) and (min-height:900px){ .sl-fila{--sl-foto:270px} }
+  @media(max-height:820px){
+    .sl-intro{margin-top:12px; padding-top:10px; padding-bottom:10px}
+    .sl-fila{margin-top:12px}
+    .sl-cierre{margin-top:10px; padding-top:11px; padding-bottom:14px}
+  }
+  .slide.apretado .sl-intro{--sl-ilus:92px; margin-top:10px}
+  .slide.apretado .sl-intro p,.slide.apretado .sl-cierre{font-size:14px; line-height:1.5}
+  .slide.apretado .sl-fila{--sl-foto:180px; margin-top:10px}
+  .slide.muy-apretado .sl-intro,.slide.ultra .sl-intro{--sl-ilus:78px}
+  .slide.muy-apretado .sl-fila,.slide.ultra .sl-fila{--sl-foto:150px}
+  .slide.muy-apretado .sl-intro p,.slide.ultra .sl-intro p,
+  .slide.muy-apretado .sl-cierre,.slide.ultra .sl-cierre{font-size:13.4px}
+  /* Angosta: la foto pasa debajo del texto. En celular el dibujo queda a la
+     izquierda del parrafo y el texto lo rodea. */
+  @media(max-width:720px){
+    .sl-fila{grid-template-columns:1fr; justify-items:center}
+    .sl-txt{width:100%}
+    .sl-foto{width:min(100%,300px)}
+  }
+  @media(max-width:640px){
+    .sl-intro{display:block; padding:12px 14px}
+    .sl-intro .mediaBox{float:left; width:96px; margin:2px 12px 4px 0}
+    .sl-intro p{font-size:15px}
+    .sl-cierre{font-size:15px; padding:12px 18px 15px 28px}
+    .sl-cierre::before{left:12px}
+  }
+
   /* ===== INDUCCION: SEGURIDAD (lamina 8, los cuatro conceptos en una) =====
      Acto inseguro, condicion insegura, incidente y accidente de trabajo, cada
      uno en su pestana. Usa el motor de pestanas del curso (.tabs3): hay que
@@ -7950,6 +8014,29 @@
     <p class="ds-nota rv up" style="--d:5" id="dsNota" data-no-leer></p>
   </div>
 </section>
+<section class="slide nogate light mint" data-mod="4">
+  <div class="wrap">
+    <div class="eyebrow rv up">HSE-006 · Bienestar y limpieza</div>
+    <h2 class="rv up" style="--d:1">Sala de apoyo y lactancia materna</h2>
+    <div class="gline rv up" style="--d:1"></div>
+    <div class="sl-intro rv up" style="--d:2">
+      <figure class="mediaBox plain" data-media="imagenes-induccion/lactancia-ilustracion.png" aria-hidden="true"></figure>
+      <p>La lactancia materna es un proceso natural y fundamental para la salud y el desarrollo óptimo de los bebés. Sin embargo, para muchas madres continuar con la lactancia después de regresar al trabajo puede ser todo un desafío. Es ahí donde entra en juego nuestro espacio para trabajadores: las <b>“Salas de apoyo y lactancia materna”</b>.</p>
+      <img class="marca" data-img="imagenes/logo-esquina.png" alt="" aria-hidden="true">
+    </div>
+    <div class="sl-fila">
+      <div class="sl-txt rv up" style="--d:3">
+        <h3 class="subverde">¿Por qué son importantes estas salas?</h3>
+        <ul class="lineat">
+          <li>Promueven la salud y el bienestar de los bebés al permitir que continúen recibiendo leche materna, que es la mejor alimentación para ellos.</li>
+          <li>Son clave para apoyar a las madres trabajadoras, ya que les permiten mantener la lactancia materna sin tener que sacrificar su carrera laboral o profesional.</li>
+        </ul>
+        <p class="sl-cierre">Creando así entornos laborales más inclusivos y solidarios para las familias de Holcim y sus filiales.</p>
+      </div>
+      <div class="sl-foto rv scale" style="--d:4"><figure class="mediaBox" data-media="imagenes-induccion/lactancia-sala.jpg" role="img" aria-label="Sala de lactancia de Holcim: pared azul con el letrero «Sala de lactancia», lavamanos con dispensadores de jabón y toallas, nevera pequeña, sillón, mesa y canecas de colores."></figure></div>
+    </div>
+  </div>
+</section>
 <section class="slide nogate light" data-mod="4">
   <div class="wrap">
     <div class="eyebrow rv up">HSE-101 · Equipos móviles y tráfico en sitio</div>
@@ -9521,7 +9608,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-16-i";
+var VERSION_CURSO = "ind-2026-12-16-j";
 var PIN_ADMIN = "2026";
 /* ====== EXAMEN FINAL ======
    PREGUNTAS_EXAMEN: cuántas preguntas tiene el examen EN TOTAL. Las
@@ -10313,7 +10400,9 @@ var pipEls = [], pipFlags = [];
     var txt = (rot.textContent || '').replace(/\s+/g,' ').trim().toLowerCase();
     if(!txt) return;
     if(txt === anterior) return;
-    anterior = txt;
+    /* El descanso tiene su propio rotulo, pero no corta el tema: la lamina que
+       sigue a la pausa continua el de antes y no estrena distintivo. */
+    if(s.getAttribute('data-gate') !== 'descanso') anterior = txt;
     var tag = document.createElement('span');
     /* "rv scale" lo engancha al mismo aparecer que usa el resto: asi entra cada
        vez que se abre la diapositiva, no solo la primera. */
