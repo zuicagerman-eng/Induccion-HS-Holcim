@@ -569,9 +569,9 @@ forzado.
 
 ## Gestión de la seguridad de procesos (módulo 4, lámina 62)
 
-Va después de «El propósito del PSM» (61) y antes de «Cuatro comportamientos
-clave» (63), con el mismo rótulo (HSE-005), así que no sale «Nuevo» y la voz no
-lo repite. Es oscura, entre la 61, que es clara, y la 63, oscura con celeste.
+Va después de «El propósito del PSM» (61) y antes de «Enfoque de seguridad de
+procesos» (63), con el mismo rótulo (HSE-005), así que no sale «Nuevo» y la voz
+no lo repite. Es oscura, entre la 61 y la 63, que son claras.
 
 - **Subtítulo:** «Responsabilidad compartida: integridad y controles críticos»,
   en verde como los demás subtítulos del curso.
@@ -601,7 +601,47 @@ lo repite. Es oscura, entre la 61, que es clara, y la 63, oscura con celeste.
   390×844 y 560 px en 360×740).
 - **Código:** las clases son `gs-*`.
 
-## Descanso de 15 minutos (lámina 64)
+## Enfoque de seguridad de procesos (módulo 4, lámina 63)
+
+Va después de «Gestión de la seguridad de procesos» (62) y antes de «Cuatro
+comportamientos clave» (64), con el mismo rótulo (HSE-005), así que no sale
+«Nuevo» y la voz no lo repite. Es clara, entre la 62 y la 64, que son oscuras.
+
+- **Planta con puntos:** el dibujo de la planta de cemento con los nueve puntos
+  titilantes del original, en el mismo sitio y con los mismos colores (azules y
+  naranjas). Al pasar el cursor por un punto, al tocarlo o al llegarle con el
+  teclado sale un globo con su nombre. Sale un globo a la vez y se queda puesto
+  hasta que se abre otro, se toca el dibujo fuera de los puntos o se pulsa Esc:
+  así quien presenta puede soltar el ratón sin que el nombre se vaya. El globo
+  no se sale del dibujo: si no cabe arriba va debajo, y a los lados se corre lo
+  necesario.
+- **Barrera:** hay que ver los nueve puntos para seguir («Explora todo (n/9)»),
+  como en la rueda del SG-SST. Un punto visto deja de titilar, así se ve cuáles
+  faltan. Con la flecha del teclado o el control de presentación, cada pulsación
+  abre el punto siguiente, del 1 al 9. Al volver atrás a la lámina, queda como
+  recién abierta.
+- **Contraste:** en los puntos naranjas el número y el globo van con letra azul
+  oscuro, porque el blanco no llega al mínimo.
+- **Texto:** el del original, con mayúscula solo al inicio («Enfoque de
+  seguridad de procesos», «Combustibles tradicionales (sólidos, líquidos,
+  gas)»). La instrucción («Pase el cursor sobre los puntos titilantes…») va con
+  el tú de las demás instrucciones del curso y dice también «toca», por el
+  celular.
+- **Voz:** lee el título y abre los puntos uno por uno, en orden, leyendo cada
+  nombre; no dice la instrucción ni los números. Deletrea DSCOP («D S C O P»),
+  que se agregó a la lista de siglas (`SIGLAS`).
+- **Imagen:** `imagenes-induccion/planta-psm.png` (1282×670, 108 KB). Llegó
+  como PNG de 1334×800 y 370 KB; se le recortó el cielo vacío y unas marcas
+  sueltas del borde, se dejó el fondo de un solo color y se redujo a 16 colores,
+  sin cambio visible. La reinducción no la tiene.
+- **Tamaño:** la planta ocupa todo el alto que queda debajo del título, sin
+  pasar del ancho, así que cabe sin deslizar en todos los tamaños probados,
+  también en celular (1366×768, 1920×1080, 1280×600, tableta, 390×844 y
+  360×740).
+- **Código:** las clases son `pl-*`; la posición de cada punto va en `--x` y
+  `--y`, en porcentaje del dibujo.
+
+## Descanso de 15 minutos (lámina 65)
 
 A la mitad de la inducción, entre «Cuatro comportamientos clave» (HSE-006) y
 «Identificación de peligros» (HSE-101), hay una lámina de descanso con cuenta
@@ -645,7 +685,7 @@ con el texto del curso):
 |---|---|---|---|
 | Pausado | 0,95 | unas 3 h | unas 3 h 15 min |
 | Normal | 1,1 | unas 2 h 10 min | unas 2 h 25 min |
-| Ágil | 1,3 | unas 1 h 35 min | unas 1 h 50 min |
+| Ágil | 1,3 | unas 1 h 40 min | unas 1 h 55 min |
 
 Cómo lee:
 
@@ -728,14 +768,14 @@ de bienvenida ni el descanso.
 | 1 · Generalidades | 17 | 2 (video, escenas) | 23 min | 16 min | 12 min |
 | 2 · Planeación estratégica | 10 | 1 | 14 min | 10 min | 7 min |
 | 3 · Control operacional | 16 | 1 | 19 min | 13 min | 10 min |
-| 4 · Controles complementarios | 56 | 0 | 83 min | 60 min | 43 min |
+| 4 · Controles complementarios | 57 | 0 | 84 min | 60 min | 43 min |
 | 5 · Controles críticos | 15 | 0 | 11 min | 8 min | 6 min |
 | 6 · Comunicación y consulta | 9 | 0 | 17 min | 12 min | 9 min |
-| **Total** | | | **2 h 47** | **1 h 59** | **1 h 26** |
+| **Total** | | | **2 h 48** | **2 h 00** | **1 h 26** |
 
-El tramo más largo sin ninguna interacción va de la lámina 65 a la 123: unos
+El tramo más largo sin ninguna interacción va de la lámina 66 a la 124: unos
 58 minutos de solo escuchar (los módulos 4, 5 y 6 no tienen actividades). Le
-siguen 43 a 63 (22 min) y 27 a 41 (12 min). Las láminas más largas son el
+siguen 43 a 64 (23 min) y 27 a 41 (12 min). Las láminas más largas son el
 video de bienvenida (3,4 min), «Objetivo principal» (2,7 min) y «Alcance y
 requisitos» (2,5 min). Por eso el modo automático ahora tiene lo que sigue.
 
@@ -796,7 +836,7 @@ porque no cabe.
 - **Siguiente:** mientras falta explorar, el botón se va llenando
   («Explora todo (2/4)» con la mitad pintada). Si se desbloquea en la misma
   lámina, se enciende con un destello y un pequeño salto.
-- **Cierre de cada módulo** (láminas 17, 27, 43, 99, 114 y 123): el sello
+- **Cierre de cada módulo** (láminas 17, 27, 43, 100, 115 y 124): el sello
   respira con dos ondas, debajo se ven los seis módulos con los terminados de
   su color («2 de 6 módulos») y al llegar sale confeti. Es solo dibujo: la voz
   no lo lee.
