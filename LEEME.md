@@ -510,9 +510,9 @@ menta), entre la 57 y la 59, que son oscuras.
 
 ## Fases del proyecto de construcción (módulo 4, lámina 59)
 
-Va después de «Construcción» (58) y antes de «Gestión de seguridad de procesos
-(PSM)» (60), con el mismo rótulo (HSE-004), así que no sale «Nuevo» y la voz no
-lo repite. Es oscura, entre la 58 y la 60, que son claras.
+Va después de «Construcción» (58) y antes de «Lineamientos» (60), con el mismo
+rótulo (HSE-004), así que no sale «Nuevo» y la voz no lo repite. Es oscura,
+entre la 58 y la 60, que son claras.
 
 - **Izquierda:** las portadas de los Standard Design Criteria (StDC) de Holcim,
   «Electrical Equipment Systems» y «Civil and Structural Works», con el marco
@@ -532,7 +532,42 @@ lo repite. Es oscura, entre la 58 y la 60, que son claras.
   blanco y se pasó a JPG.
 - **Código:** las clases son `fp-*`.
 
-## Descanso de 15 minutos (lámina 62)
+## Lineamientos (módulo 4, lámina 60)
+
+Va después de «Fases del proyecto de construcción» (59) y antes de «El
+propósito del PSM» (61), con el mismo rótulo (HSE-004), así que no sale
+«Nuevo» y la voz no lo repite. Es clara (variante menta), entre la 59, que es
+oscura, y la 61, clara sin menta: así se distinguen también con el tema
+forzado.
+
+- **Franjas:** tres, en zigzag como en el original, cada una con su ícono en un
+  círculo blanco del lado redondeado: verde (seguimiento y examen, ícono a la
+  izquierda), celeste (gestión del cambio, a la derecha) y azul (formación,
+  competencia y autorización, a la izquierda). La azul lleva la lista de puntos
+  de siempre, con letra blanca.
+- **Contraste:** sobre el verde y el celeste la letra va en azul oscuro, como
+  en «¡Recuerda!», porque el blanco no llega al mínimo. Por lo mismo, cuando la
+  voz lee esas franjas el contorno sale en azul oscuro en lugar de celeste.
+- **Texto:** se corrigió «mediante el proyecto avanza» → «a medida que el
+  proyecto avanza», «contra con una matriz» → «contar con una matriz» y la
+  frase de gestión del cambio, a la que le faltaban comas y un «que». Los
+  títulos van con mayúscula solo al inicio («Gestión del cambio»,
+  «Formación, competencia y autorización», sin la coma antes de «y»).
+- **Íconos:** el portapapeles es el GIF animado que ya tiene la reinducción
+  (`imagenes/reporta(D35).gif`, el mismo dibujo), así que no se copió. Los
+  otros dos son nuevos: `imagenes-induccion/lineamientos-cambio.png` y
+  `lineamientos-formacion.png` (240×240, unos 5 KB cada uno), recortados para
+  que llenen el círculo como el GIF.
+- **Celular:** el ícono pasa arriba, al lado del título, y el texto va debajo a
+  todo lo ancho, para que la columna no quede angosta.
+- **Tamaños:** cabe sin deslizar en 1366×768, 1920×1080 y tableta, y en
+  1280×600 con el ajuste automático. En celular hay que deslizar (unos 115 px en
+  390×844 y 300 px en 360×740).
+- **Voz:** lee el título, los tres títulos de las franjas, los dos textos y los
+  tres puntos de la lista.
+- **Código:** las clases son `ln-*`.
+
+## Descanso de 15 minutos (lámina 63)
 
 A la mitad de la inducción, entre «Cuatro comportamientos clave» (HSE-006) y
 «Identificación de peligros» (HSE-101), hay una lámina de descanso con cuenta
@@ -659,14 +694,14 @@ de bienvenida ni el descanso.
 | 1 · Generalidades | 17 | 2 (video, escenas) | 23 min | 16 min | 12 min |
 | 2 · Planeación estratégica | 10 | 1 | 14 min | 10 min | 7 min |
 | 3 · Control operacional | 16 | 1 | 19 min | 13 min | 10 min |
-| 4 · Controles complementarios | 54 | 0 | 80 min | 57 min | 41 min |
+| 4 · Controles complementarios | 55 | 0 | 82 min | 58 min | 42 min |
 | 5 · Controles críticos | 15 | 0 | 11 min | 8 min | 6 min |
 | 6 · Comunicación y consulta | 9 | 0 | 17 min | 12 min | 9 min |
-| **Total** | | | **2 h 44** | **1 h 57** | **1 h 24** |
+| **Total** | | | **2 h 45** | **1 h 58** | **1 h 25** |
 
-El tramo más largo sin ninguna interacción va de la lámina 63 a la 121: unos
+El tramo más largo sin ninguna interacción va de la lámina 64 a la 122: unos
 58 minutos de solo escuchar (los módulos 4, 5 y 6 no tienen actividades). Le
-siguen 43 a 61 (20 min) y 27 a 41 (12 min). Las láminas más largas son el
+siguen 43 a 62 (21 min) y 27 a 41 (12 min). Las láminas más largas son el
 video de bienvenida (3,4 min), «Objetivo principal» (2,7 min) y «Alcance y
 requisitos» (2,5 min). Por eso el modo automático ahora tiene lo que sigue.
 
@@ -727,7 +762,7 @@ porque no cabe.
 - **Siguiente:** mientras falta explorar, el botón se va llenando
   («Explora todo (2/4)» con la mitad pintada). Si se desbloquea en la misma
   lámina, se enciende con un destello y un pequeño salto.
-- **Cierre de cada módulo** (láminas 17, 27, 43, 97, 112 y 121): el sello
+- **Cierre de cada módulo** (láminas 17, 27, 43, 98, 113 y 122): el sello
   respira con dos ondas, debajo se ven los seis módulos con los terminados de
   su color («2 de 6 módulos») y al llegar sale confeti. Es solo dibujo: la voz
   no lo lee.

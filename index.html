@@ -4666,6 +4666,74 @@
     .fp-t{font-size:16.5px}
   }
 
+  /* ===== INDUCCION: LINEAMIENTOS (lamina 60) =====
+     Tres franjas en zigzag, como en el material original: verde (seguimiento
+     y examen), celeste (gestion del cambio) y azul (formacion, competencia y
+     autorizacion). Cada una lleva su icono en un circulo blanco, del lado
+     redondeado de la franja: izquierda, derecha, izquierda.
+     Sobre el verde y el celeste la letra va en azul oscuro: el blanco no llega
+     al contraste minimo sobre esos colores (igual que en «¡Recuerda!»).
+     El circulo tiene tamano fijo (--ln-ico): se ve aunque la imagen tarde en
+     llegar y la lamina no salta cuando aparece. El portapapeles animado es el
+     GIF de la reinduccion (imagenes/reporta(D35).gif): no se copia.
+     La lista de la franja azul es la de siempre (.lineat), con letra blanca. */
+  .ln{--ln-ico:92px; --ln-pad:12px; --ln-zz:clamp(0px,4vw,56px); display:flex; flex-direction:column; gap:14px;
+    margin-top:16px}
+  .ln-fila{--ln-r:calc(var(--ln-ico) / 2 + var(--ln-pad)); display:flex; align-items:center; gap:clamp(16px,2vw,26px);
+    width:calc(100% - var(--ln-zz)); margin-right:auto;
+    padding:var(--ln-pad) clamp(20px,2.6vw,34px) var(--ln-pad) var(--ln-pad);
+    border-radius:var(--ln-r) 20px 20px var(--ln-r); background:#97d13b; color:#0b2545;
+    box-shadow:0 18px 34px -24px rgba(11,37,69,.7)}
+  .ln-fila.der{flex-direction:row-reverse; margin-left:auto; margin-right:0;
+    padding:var(--ln-pad) var(--ln-pad) var(--ln-pad) clamp(20px,2.6vw,34px); border-radius:20px var(--ln-r) var(--ln-r) 20px}
+  .ln-fila.cian{background:#1bb4e4}
+  .ln-fila.azul{background:#1d3f73; color:#fff}
+  .slide.dark .ln-fila.azul{background:linear-gradient(160deg,#22528f,#173f72); box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+  .ln-ico{flex:none; width:var(--ln-ico); height:var(--ln-ico); border-radius:50%; background:#fff;
+    border:3px solid #0b2545; box-shadow:0 10px 22px -12px rgba(0,0,0,.55); overflow:hidden}
+  .ln-fila.azul .ln-ico{border-color:#1bb4e4}
+  .ln-ico .mediaBox{display:block!important; width:100%; height:100%; padding:0; border-radius:50%; background:#fff;
+    box-shadow:none; overflow:hidden}
+  .slide .ln-ico .mediaBox img{width:100%; height:100%; max-height:none; padding:5%; object-fit:contain; border-radius:0;
+    background:#fff}
+  .ln-txt{flex:1 1 auto; min-width:0}
+  .ln-txt h3{font-size:clamp(18px,1.65vw,22px); font-weight:800; line-height:1.25; color:inherit; margin:0 0 3px}
+  .ln-txt p{font-size:clamp(15px,1.25vw,17px); line-height:1.5; color:inherit; text-wrap:pretty}
+  .ln .lineat{padding-left:24px; margin-top:2px}
+  .slide .ln-fila.azul .lineat li{padding:6px 0 6px 18px; font-size:clamp(15px,1.25vw,17px); line-height:1.5; color:#fff;
+    border-bottom:1px dashed rgba(255,255,255,.32)}
+  .slide .ln-fila.azul .lineat li:last-child{border-bottom:0}
+  .slide .ln-fila.azul .lineat li:before{box-shadow:0 0 0 3px #1d3f73}
+  .slide.dark .ln-fila.azul .lineat li:before{box-shadow:0 0 0 3px #1f4a82}
+  /* El contorno de lo que lee la voz es celeste: sobre el celeste y el verde
+     no se veria, asi que ahi va en azul oscuro. */
+  body.auto-on .slide .ln-fila:not(.azul) .auto-lee{outline-color:rgba(11,37,69,.75)}
+  @media(min-width:1500px) and (min-height:900px){ .ln{--ln-ico:108px; --ln-pad:14px; gap:18px} }
+  @media(max-height:820px){ .ln{--ln-ico:84px; --ln-pad:10px; gap:12px; margin-top:14px} }
+  .slide.apretado .ln{--ln-ico:74px; --ln-pad:8px; gap:10px; margin-top:10px}
+  .slide.apretado .ln-txt h3{font-size:17px}
+  .slide.apretado .ln-txt p,.slide.apretado .ln-fila.azul .lineat li{font-size:15px}
+  .slide.apretado .ln-fila.azul .lineat li{padding:4px 0 4px 18px}
+  .slide.muy-apretado .ln,.slide.ultra .ln{--ln-ico:64px; --ln-pad:7px; gap:8px}
+  .slide.muy-apretado .ln-txt p,.slide.ultra .ln-txt p,
+  .slide.muy-apretado .ln-fila.azul .lineat li,.slide.ultra .ln-fila.azul .lineat li{font-size:14.5px; line-height:1.42}
+  /* En celular el icono va arriba, al lado del titulo, y el texto debajo a
+     todo lo ancho: asi la columna del texto no se queda angosta. */
+  @media(max-width:640px){
+    .ln{--ln-ico:52px; --ln-zz:8px; gap:12px; margin-top:14px}
+    .ln-fila,.ln-fila.der{display:grid; grid-template-columns:var(--ln-ico) minmax(0,1fr); column-gap:12px; row-gap:8px;
+      padding:10px 16px 14px 10px; border-radius:calc(var(--ln-ico) / 2 + 10px) 16px 16px 16px}
+    .ln-fila.der{grid-template-columns:minmax(0,1fr) var(--ln-ico); padding:10px 10px 14px 16px;
+      border-radius:16px calc(var(--ln-ico) / 2 + 10px) 16px 16px}
+    .ln-txt{display:contents}
+    .ln-ico{grid-row:1; border-width:2px}
+    .ln-fila.der .ln-ico{grid-column:2}
+    .ln-txt h3{grid-row:1; margin:0; font-size:17px}
+    .ln-fila.der .ln-txt h3{grid-column:1}
+    .ln-txt p,.ln .lineat{grid-column:1 / -1}
+    .ln-txt p,.slide .ln-fila.azul .lineat li{font-size:15.5px; line-height:1.45}
+  }
+
   /* ===== INDUCCION: SEGURIDAD (lamina 8, los cuatro conceptos en una) =====
      Acto inseguro, condicion insegura, incidente y accidente de trabajo, cada
      uno en su pestana. Usa el motor de pestanas del curso (.tabs3): hay que
@@ -7503,6 +7571,44 @@
     </div>
   </div>
 </section>
+<!-- INDUCCION: Lineamientos (lamina 60), después de «Fases del proyecto de construcción».
+     Tres franjas en zigzag con su ícono: seguimiento y examen (el portapapeles
+     animado es el GIF de la reinducción, imagenes/reporta(D35).gif), gestión
+     del cambio y formación, competencia y autorización. Clases ln-*. -->
+<section class="slide nogate light mint" data-mod="4">
+  <div class="wrap">
+    <div class="eyebrow rv up">HSE-004 · Construcción</div>
+    <h2 class="rv up" style="--d:1">Lineamientos</h2>
+    <div class="gline rv up" style="--d:1"></div>
+    <div class="ln">
+      <div class="ln-fila rv left" style="--d:2">
+        <div class="ln-ico" aria-hidden="true"><figure class="mediaBox" data-media="imagenes/reporta(D35).gif"></figure></div>
+        <div class="ln-txt">
+          <h3>Seguimiento y examen</h3>
+          <p>Se deben asegurar visitas periódicas y auditorías a medida que el proyecto avanza y en la fase de puesta en marcha.</p>
+        </div>
+      </div>
+      <div class="ln-fila der cian rv right" style="--d:3">
+        <div class="ln-ico" aria-hidden="true"><figure class="mediaBox" data-media="imagenes-induccion/lineamientos-cambio.png"></figure></div>
+        <div class="ln-txt">
+          <h3>Gestión del cambio</h3>
+          <p>Se debe asegurar, antes de iniciar el proyecto, que se ejecute el manejo del cambio, que identifica desviaciones y cambios no previstos inicialmente.</p>
+        </div>
+      </div>
+      <div class="ln-fila azul rv left" style="--d:4">
+        <div class="ln-ico" aria-hidden="true"><figure class="mediaBox" data-media="imagenes-induccion/lineamientos-formacion.png"></figure></div>
+        <div class="ln-txt">
+          <h3>Formación, competencia y autorización</h3>
+          <ul class="lineat">
+            <li>Se debe contar con una matriz de competencias.</li>
+            <li>El personal es evaluado y documentado periódicamente.</li>
+            <li>Para proyectos medianos y grandes, los requisitos mínimos de formación se pueden encontrar en el Programa de Construcción.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="slide nogate light" data-mod="4">
   <div class="wrap">
     <div class="eyebrow rv up">HSE-005 · Gestión de seguridad de procesos (PSM)</div>
@@ -9200,7 +9306,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-16-f";
+var VERSION_CURSO = "ind-2026-12-16-g";
 var PIN_ADMIN = "2026";
 /* ====== EXAMEN FINAL ======
    PREGUNTAS_EXAMEN: cuántas preguntas tiene el examen EN TOTAL. Las
