@@ -732,6 +732,50 @@ repetida.
   390×844 y 730 px en 360×740).
 - **Código:** las clases son `pg-*`.
 
+## Procedimiento de trabajo en alturas (módulo 4, lámina 71)
+
+Va después de «Inspecciones y regla del hombre caído» (70, la última de
+HSE-101) y antes de «Jerarquía de controles para trabajo en alturas» (72). Es
+la primera de HSE-102 · Trabajo en alturas: el «Nuevo» lo lleva esta y ya no
+«Jerarquía…», y la voz dice «Trabajo en alturas» aquí. Es clara, como el
+original.
+
+- **Arriba:** la franja gris con lo que se hace antes de empezar (ATS, permiso
+  de trabajo y plan de rescate) y el icono del documento con el escudo; a la
+  derecha, quiénes pueden trabajar en alturas, con los tres cursos en la lista
+  de puntos de siempre. Debajo, la línea de degradado.
+- **Abajo:** el recuadro amarillo con «Riesgos», la flecha doble y
+  «Mitigación», y al lado el azul con «1,8 metros» y el dibujo de la distancia
+  de caída. El azul es tan ancho como el dibujo, así los renglones del
+  amarillo no se parten.
+- **Pantallas bajas:** en un portátil con Windows al 125-150 % (1269×607,
+  1349×625) o en 1280×600, con el recuadro debajo el dibujo quedaba de unos
+  120 px y aun así había que deslizar. Ahí el azul pasa a la derecha, alto
+  como la franja y el amarillo juntos, y «Riesgos» y «Mitigación» van lado a
+  lado, con la flecha apuntando de uno al otro. Mismo contenido y colores.
+- **Texto:** el del original, con estos arreglos: «Procedimiento de trabajo en
+  alturas» (faltaba el «de»); «Las personas que trabajan en alturas deben
+  tener aptitud médica y ser competentes» (decía «debe» y «competente»);
+  «permiso de trabajo», «plan de rescate» y «Trabajadores autorizados» en
+  minúscula, como en el resto del curso, y «1,8 metros» con coma decimal.
+- **Voz:** lee el rótulo (tema nuevo), el título, la franja con los tres
+  cursos, «Riesgos» y «Mitigación» con sus puntos y «1,8 metros». ATS lo
+  deletrea. No describe el dibujo; para lectores de pantalla tiene su
+  descripción (mal y bien, y las medidas: 0,6 m, 1,8 m, 1,75 m, 1,8 m y 1 m de
+  factor de seguridad, 6,95 m en total).
+- **Imágenes:** dos nuevas. `imagenes-induccion/alturas-distancia-caida.jpg`
+  (616×792, 54 KB) llegó como PNG de 310 KB; en el dibujo decía «faccor de
+  seguridad» y se corrigió a «factor». `imagenes-induccion/alturas-permiso.png`
+  (240×240, 3 KB) llegó como WebP de 640×640; se recortó al icono, con fondo
+  transparente y 64 colores. Ninguna está en la reinducción (el icono que más
+  se le parece es otro: un documento con una X roja).
+- **Tamaños:** cabe sin deslizar en 1920×1080, 1536×864, 1440×900, 1366×768,
+  1280×720, 1024×768 y tableta, y en 1349×625, 1269×607 y 1280×600 con el
+  ajuste automático. En celular hay que deslizar (unos 530 px en 390×844 y
+  645 px en 360×740).
+- **Código:** las clases son `al-*`; el cambio de las pantallas bajas está en
+  `@media (max-height:700px) and (min-width:901px)`.
+
 ## Modo automático
 
 En la bienvenida se elige cómo ver la inducción:
@@ -755,7 +799,7 @@ con el texto del curso):
 
 | Ritmo | Velocidad de la voz | Duración | Con el descanso |
 |---|---|---|---|
-| Pausado | 0,95 | unas 3 h | unas 3 h 15 min |
+| Pausado | 0,95 | unas 3 h 05 min | unas 3 h 20 min |
 | Normal | 1,1 | unas 2 h 15 min | unas 2 h 30 min |
 | Ágil | 1,3 | unas 1 h 40 min | unas 1 h 55 min |
 
@@ -840,13 +884,13 @@ de bienvenida ni el descanso.
 | 1 · Generalidades | 17 | 2 (video, escenas) | 23 min | 16 min | 12 min |
 | 2 · Planeación estratégica | 10 | 1 | 14 min | 10 min | 7 min |
 | 3 · Control operacional | 16 | 1 | 19 min | 13 min | 10 min |
-| 4 · Controles complementarios | 58 | 0 | 86 min | 62 min | 44 min |
+| 4 · Controles complementarios | 59 | 0 | 88 min | 63 min | 45 min |
 | 5 · Controles críticos | 15 | 0 | 11 min | 8 min | 6 min |
 | 6 · Comunicación y consulta | 9 | 0 | 17 min | 12 min | 9 min |
-| **Total** | | | **2 h 50** | **2 h 02** | **1 h 27** |
+| **Total** | | | **2 h 51** | **2 h 02** | **1 h 28** |
 
-El tramo más largo sin ninguna interacción va de la lámina 66 a la 125: unos
-59 minutos de solo escuchar (los módulos 4, 5 y 6 no tienen actividades). Le
+El tramo más largo sin ninguna interacción va de la lámina 66 a la 126: unos
+60 minutos de solo escuchar (los módulos 4, 5 y 6 no tienen actividades). Le
 siguen 43 a 64 (23 min) y 27 a 41 (12 min). Las láminas más largas son el
 video de bienvenida (3,4 min), «Objetivo principal» (2,7 min) y «Alcance y
 requisitos» (2,5 min). Por eso el modo automático ahora tiene lo que sigue.
@@ -908,7 +952,7 @@ porque no cabe.
 - **Siguiente:** mientras falta explorar, el botón se va llenando
   («Explora todo (2/4)» con la mitad pintada). Si se desbloquea en la misma
   lámina, se enciende con un destello y un pequeño salto.
-- **Cierre de cada módulo** (láminas 17, 27, 43, 101, 116 y 125): el sello
+- **Cierre de cada módulo** (láminas 17, 27, 43, 102, 117 y 126): el sello
   respira con dos ondas, debajo se ven los seis módulos con los terminados de
   su color («2 de 6 módulos») y al llegar sale confeti. Es solo dibujo: la voz
   no lo lee.
