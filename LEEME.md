@@ -453,11 +453,11 @@ Va después de «Reporte oportuno» y cierra el tema de reporte de eventos
   margen blanco que traían, 8–10 KB).
 - **Código:** las clases son `rc-*`.
 
-## Procedimiento y señalización de los EPP (módulo 4, lámina 54)
+## Procedimiento y señalización de los EPP (módulo 4, lámina 55)
 
-Abre el tema de elementos de protección personal (HSE-003), justo antes de
-«¿Qué son los EPP?». Como cambia el rótulo, sale el distintivo «Nuevo». Es
-oscura, después de dos claras.
+Va después de «¿Qué son los EPP?» (54) y antes de «Generalidades de los EPP»
+(56), con el mismo rótulo (HSE-003), así que no sale «Nuevo» y la voz no
+repite el rótulo. Es clara, después de la 54, que es oscura.
 
 - **Señal y textos:** la señal de uso obligatorio (protección facial,
   tapabocas y guantes) va en un cuadro blanco con marco en degradado, montado
@@ -477,7 +477,7 @@ oscura, después de dos claras.
 - **Voz:** lee el título y los dos textos y dice «E P P». No lee la invitación
   del «Ver más», y abrir el PDF no es obligatorio para avanzar.
 - **Tamaños:** cabe sin deslizar en 1366×768, 1920×1080, 1280×600 (con el
-  primer ajuste) y tableta. En celular hay que deslizar (unos 200 px en
+  primer ajuste) y tableta. En celular hay que deslizar (unos 180 px en
   390×844).
 - **Imagen:** `imagenes-induccion/epp-senal.png` (584×379, 24 colores,
   37 KB). Es la que llegó, con el fondo blanco limpio.
