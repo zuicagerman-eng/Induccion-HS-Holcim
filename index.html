@@ -4734,6 +4734,77 @@
     .ln-txt p,.slide .ln-fila.azul .lineat li{font-size:15.5px; line-height:1.45}
   }
 
+  /* ===== INDUCCION: GESTION DE LA SEGURIDAD DE PROCESOS (lamina 62) =====
+     Cuatro compromisos de los contratistas, cada uno con su ilustracion y una
+     caja con el titulo resaltado, como en el original: azul con titulo
+     celeste y celeste con titulo azul. En computador van de a dos por fila,
+     las fotos hacia afuera y las cajas hacia adentro, montadas sobre el borde
+     de la foto. En tableta, una debajo de otra, alternando el lado de la foto.
+     En celular la foto pequena va al lado del titulo y el texto debajo, a todo
+     lo ancho de la tarjeta.
+     Sobre el celeste la letra va en azul oscuro (el blanco no llega al
+     contraste minimo); por lo mismo, el titulo celeste de las cajas azules
+     lleva letra azul oscuro.
+     Cada foto guarda su cuadro desde el principio (aspect-ratio): la lamina
+     no salta cuando llegan las imagenes. */
+  .gs-sub{margin-top:12px}
+  .gs{--gs-foto:clamp(150px,14vw,200px); display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:18px clamp(18px,2.4vw,34px); margin-top:14px}
+  .gs-it{display:flex; align-items:center; min-width:0}
+  .gs-it.der{flex-direction:row-reverse}
+  .gs-foto{position:relative; z-index:1; flex:none; width:var(--gs-foto); padding:4px; border-radius:16px;
+    background:var(--grad); box-shadow:0 18px 34px -20px rgba(0,0,0,.75)}
+  .gs-foto .mediaBox{display:block!important; width:100%; aspect-ratio:1; padding:0; border-radius:12px;
+    background:#cfdbe8; box-shadow:none; overflow:hidden}
+  .slide .gs-foto .mediaBox img{width:100%; height:100%; max-height:none; object-fit:cover; border-radius:0;
+    background:#cfdbe8}
+  .gs-caja{flex:1 1 auto; min-width:0; margin-left:-16px; padding:16px 18px 16px 34px; border-radius:0 16px 16px 0;
+    background:#1d3f73; color:#fff; text-align:center; box-shadow:var(--shadow)}
+  .gs-it.der .gs-caja{margin-left:0; margin-right:-16px; padding:16px 34px 16px 18px; border-radius:16px 0 0 16px}
+  .gs-it.cian .gs-caja{background:#1bb4e4; color:#0b2545}
+  .slide.dark .gs-it:not(.cian) .gs-caja{background:linear-gradient(160deg,#22528f,#173f72);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+  .gs-caja h3{margin:0 0 8px; font-size:clamp(16px,1.4vw,19px); font-weight:800; line-height:1.55; text-wrap:balance}
+  .gs-caja h3 span{padding:2px 10px; border-radius:6px; background:#1bb4e4; color:#0b2545;
+    -webkit-box-decoration-break:clone; box-decoration-break:clone}
+  .gs-it.cian .gs-caja h3 span{background:#1d3f73; color:#fff}
+  .gs-caja p{font-size:clamp(14px,1.1vw,15.5px); line-height:1.5; text-wrap:pretty}
+  /* El contorno de lo que lee la voz es celeste: sobre las cajas celestes va
+     en azul oscuro. */
+  body.auto-on .slide .gs-it.cian .auto-lee{outline-color:rgba(11,37,69,.75)}
+  @media(min-width:1500px) and (min-height:900px){ .gs{--gs-foto:220px; gap:22px 36px} }
+  @media(max-height:820px){
+    .gs{--gs-foto:clamp(140px,12vw,170px); gap:14px clamp(16px,2vw,28px); margin-top:12px}
+    .gs-caja{padding-top:12px; padding-bottom:12px}
+  }
+  .slide.apretado .gs-sub{margin-top:8px}
+  .slide.apretado .gs{--gs-foto:clamp(120px,11.5vw,150px); gap:10px 18px; margin-top:8px}
+  .slide.apretado .gs-caja h3{font-size:15.5px; margin-bottom:5px}
+  .slide.apretado .gs-caja p{font-size:13.6px; line-height:1.42}
+  .slide.muy-apretado .gs,.slide.ultra .gs{--gs-foto:clamp(104px,10vw,130px); gap:8px 16px}
+  .slide.muy-apretado .gs-caja,.slide.ultra .gs-caja{padding-top:9px; padding-bottom:9px}
+  .slide.muy-apretado .gs-caja p,.slide.ultra .gs-caja p{font-size:13px}
+  @media(max-width:900px){
+    .gs{grid-template-columns:1fr; --gs-foto:150px; gap:14px}
+    .gs-caja p{font-size:15px}
+  }
+  @media(max-width:640px){
+    .gs{--gs-foto:84px; gap:12px; margin-top:12px}
+    .gs-it,.gs-it.der{display:grid; grid-template-columns:var(--gs-foto) minmax(0,1fr); gap:10px 12px; align-items:center;
+      padding:10px 14px 14px 10px; border-radius:16px; background:#1d3f73; color:#fff; box-shadow:var(--shadow)}
+    .gs-it.der{grid-template-columns:minmax(0,1fr) var(--gs-foto); padding:10px 10px 14px 14px}
+    .gs-it.cian{background:#1bb4e4; color:#0b2545}
+    .slide.dark .gs-it:not(.cian){background:linear-gradient(160deg,#22528f,#173f72);
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+    .gs-caja{display:contents}
+    .gs-foto{grid-row:1; padding:3px; border-radius:12px; box-shadow:none}
+    .gs-foto .mediaBox{border-radius:9px}
+    .gs-it.der .gs-foto{grid-column:2}
+    .gs-caja h3{grid-row:1; margin:0; text-align:left; font-size:16px}
+    .gs-it.der .gs-caja h3{grid-column:1}
+    .gs-caja p{grid-column:1 / -1; text-align:left; font-size:15px; line-height:1.45}
+  }
+
   /* ===== INDUCCION: SEGURIDAD (lamina 8, los cuatro conceptos en una) =====
      Acto inseguro, condicion insegura, incidente y accidente de trabajo, cada
      uno en su pestana. Usa el motor de pestanas del curso (.tabs3): hay que
@@ -7630,6 +7701,47 @@
     </div>
   </div>
 </section>
+<!-- INDUCCION: Gestión de la seguridad de procesos (lamina 62), después de «El propósito del PSM».
+     Cuatro compromisos de los contratistas, cada uno con su ilustración
+     (imagenes-induccion/psm-*.jpg) y su caja azul o celeste. Clases gs-*. -->
+<section class="slide nogate dark" data-mod="4">
+  <div class="wrap">
+    <div class="eyebrow rv up">HSE-005 · Gestión de seguridad de procesos (PSM)</div>
+    <h2 class="rv up" style="--d:1">Gestión de la seguridad de procesos</h2>
+    <div class="gline rv up" style="--d:1"></div>
+    <h3 class="subverde gs-sub rv up" style="--d:2">Responsabilidad compartida: integridad y controles críticos</h3>
+    <div class="gs">
+      <div class="gs-it rv left" style="--d:3">
+        <div class="gs-foto"><figure class="mediaBox" data-media="imagenes-induccion/psm-alcance.jpg" role="img" aria-label="Dos trabajadores con su equipo de protección y un visitante de traje en la planta."></figure></div>
+        <div class="gs-caja">
+          <h3><span>Alcance total: sin excepciones</span></h3>
+          <p>El estándar aplica rigurosamente a todos los contratistas, transportistas y proveedores que operan en sitios bajo responsabilidad de Holcim.</p>
+        </div>
+      </div>
+      <div class="gs-it der cian rv right" style="--d:4">
+        <div class="gs-foto"><figure class="mediaBox" data-media="imagenes-induccion/psm-competencia.jpg" role="img" aria-label="Trabajador mostrando su credencial de acceso."></figure></div>
+        <div class="gs-caja">
+          <h3><span>Competencia y autorización mandatoria</span></h3>
+          <p>Solo personal externo calificado como “Persona Competente” puede intervenir en elementos de seguridad de procesos (PSME) y mantenimiento de activos.</p>
+        </div>
+      </div>
+      <div class="gs-it rv left" style="--d:5">
+        <div class="gs-foto"><figure class="mediaBox" data-media="imagenes-induccion/psm-controles.jpg" role="img" aria-label="Trabajador revisando su equipo de protección y sus herramientas sobre una mesa."></figure></div>
+        <div class="gs-caja">
+          <h3><span>Gestión de controles críticos (CC)</span></h3>
+          <p>Los contratistas deben asegurar que los CC sean probados, inspeccionados y mantenidos según los criterios de desempeño establecidos en el sistema CMMS.</p>
+        </div>
+      </div>
+      <div class="gs-it der cian rv right" style="--d:6">
+        <div class="gs-foto"><figure class="mediaBox" data-media="imagenes-induccion/psm-prearranque.jpg" role="img" aria-label="Trabajador completando una lista de verificación en campo."></figure></div>
+        <div class="gs-caja">
+          <h3><span>Verificación de seguridad pre‑arranque</span></h3>
+          <p>Es obligatorio completar listas de verificación (checklists) en campo antes de reiniciar cualquier proceso tras mantenimientos o modificaciones.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="slide dark teal" data-mod="4">
   <div class="wrap">
     <div class="eyebrow rv up">HSE-006 · Bienestar y limpieza</div>
@@ -9306,7 +9418,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-16-g";
+var VERSION_CURSO = "ind-2026-12-16-h";
 var PIN_ADMIN = "2026";
 /* ====== EXAMEN FINAL ======
    PREGUNTAS_EXAMEN: cuántas preguntas tiene el examen EN TOTAL. Las
@@ -15566,7 +15678,7 @@ function siguientePaso(s){
 
 /* ---------- Voz ---------- */
 function deletrear(w){ return w.replace(/[.\-]/g, '').split('').join(' '); }
-var SIGLAS = /\b(HSE|HSS|SST|SSTA|EPP|PUE|ITS|ATS|CCM|IPVR|HS|PSM|KPI|NTC|ARL|IVMS|SVE|SMMLV|DEA|RUC|SGA|DME|OMS|OIT|HSEMS|ACGIH|CHF|PCOS|EPS|SG|IP|FDS|MEWP|HFACS)\b/g;
+var SIGLAS = /\b(HSE|HSS|SST|SSTA|EPP|PUE|ITS|ATS|CCM|IPVR|HS|PSM|KPI|NTC|ARL|IVMS|SVE|SMMLV|DEA|RUC|SGA|DME|OMS|OIT|HSEMS|ACGIH|CHF|PCOS|EPS|SG|IP|FDS|MEWP|HFACS|PSME|CMMS|CC)\b/g;
 function pronunciar(t){
   return t
     .replace(/H\s*&\s*S/g, 'H y S').replace(/&/g, ' y ')
