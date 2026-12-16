@@ -5087,6 +5087,86 @@
     .al-dibujo{height:300px}
   }
 
+  /* ===== INDUCCION: ESPACIOS CONFINADOS · CONCEPTOS BASICOS (lamina 76, primera de HSE-104) =====
+     A la izquierda, que es un espacio confinado (los tres puntos de siempre);
+     a la derecha, el diagrama de flujo del original rehecho en HTML: en la
+     imagen la letra quedaba de unos 6 px en un portatil. Cada figura es un
+     elemento con sus coordenadas en unidades de un lienzo de 1000 x 484
+     (--x, --y, --w, --h) y la letra va en unidades del mismo lienzo (cqw), asi
+     que todo crece y se encoge junto como si fuera una imagen. Las flechas y
+     los «Sí»/«No» son un SVG con el mismo viewBox. En celular el lienzo pasa a
+     ser vertical (400 x 1540, --vx, --vy, --vw, --vh) con su propio SVG.
+     Colores del original; el texto de los rombos verdes y de Inicio/Fin va en
+     azul oscuro porque el blanco no llega al contraste minimo sobre esos
+     fondos. La voz no lee el diagrama (aria-hidden), pero sus palabras si
+     cuentan para el tiempo de lectura del modo automatico.
+     Tamaño: como la planta de la lamina 63, el cuerpo ocupa el alto que queda
+     debajo del titulo y el diagrama se ajusta al menor entre ese alto y el
+     ancho de su columna. */
+  .slide.ec-lam .wrap{flex:1 1 auto; display:flex; flex-direction:column; justify-content:center;
+    container-type:inline-size}
+  .ec-cuerpo{--ec-izq:clamp(236px,22cqw,292px); --ec-gap:clamp(18px,2.3cqw,30px); --ec-r:calc(1000 / 484);
+    --ec-tope:calc((100cqw - var(--ec-izq) - var(--ec-gap) - 8px) / var(--ec-r) + 8px);
+    flex:1 1 0; max-height:var(--ec-tope); display:grid; grid-template-columns:var(--ec-izq) minmax(0,1fr);
+    grid-template-rows:minmax(0,1fr); column-gap:var(--ec-gap); align-items:center; margin-top:16px}
+  .ec-def .subverde{margin-bottom:4px; text-wrap:balance}
+  .ec-def .lineat li{font-size:15px; line-height:1.48; padding:9px 0 9px 18px; text-wrap:pretty}
+  .ec-flujo{align-self:stretch; container-type:size; display:flex; align-items:center; justify-content:center;
+    min-height:min(340px, var(--ec-tope)); margin:0}
+  .ec-marco{width:min(100cqw, calc((100cqh - 8px) * var(--ec-r) + 8px)); padding:4px; border-radius:18px;
+    background:var(--grad); box-shadow:0 20px 44px -24px rgba(0,0,0,.8)}
+  .slide.light .ec-marco{box-shadow:0 20px 44px -24px rgba(11,37,69,.55)}
+  .ec-lienzo{--cw:1000; --ch:484; --u:calc(100cqw / var(--cw)); position:relative; aspect-ratio:1000 / 484;
+    border-radius:14px; background:#fff; container-type:inline-size; overflow:hidden}
+  .ec-lineas{position:absolute; inset:0; width:100%; height:100%; display:block; overflow:visible}
+  .ec-v{display:none}
+  .ec-lineas .ec-fl{fill:none; stroke:#007382; stroke-width:2.4; stroke-linejoin:round}
+  .ec-lineas text{font-family:var(--font); font-size:12.5px; font-weight:800; fill:#1d4370; text-anchor:middle}
+  .ec-n{position:absolute; box-sizing:border-box; margin:0; left:calc(var(--x) / var(--cw) * 100%);
+    top:calc(var(--y) / var(--ch) * 100%); width:calc(var(--w) / var(--cw) * 100%);
+    height:calc(var(--h) / var(--ch) * 100%); display:flex; align-items:center; justify-content:center;
+    padding:0 calc(9 * var(--u)); text-align:center; color:#fff; font-size:calc(13.5 * var(--u));
+    line-height:1.2; letter-spacing:-.005em}
+  .ec-pil{border-radius:999px; background:#04bbf1; color:#0b2545; font-weight:800; font-size:calc(15 * var(--u))}
+  .ec-caja{border-radius:calc(11 * var(--u)); background:#1d4370}
+  .ec-caja.may{text-transform:uppercase; letter-spacing:.02em; font-size:calc(13 * var(--u))}
+  .ec-caja.fuerte{font-weight:800}
+  .ec-rom{padding:0; color:#0b2545; font-weight:700;
+    background:center / 100% 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M50 2.5 97.5 50 50 97.5 2.5 50z' fill='%2394c12e' stroke='%2394c12e' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E")}
+  .ec-rom.azul{color:#fff; font-weight:500;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M50 2.5 97.5 50 50 97.5 2.5 50z' fill='%231d4370' stroke='%231d4370' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E")}
+  .ec-img{display:block!important; padding:0; border:calc(3 * var(--u)) solid #94c12e; border-radius:0;
+    background:#e8f4fb; box-shadow:none; overflow:hidden}
+  .slide .ec-img img{width:100%; height:100%; max-height:none; object-fit:cover; border-radius:0; background:none}
+  .ec-img:not(.ready){visibility:hidden}
+  .slide.apretado .ec-cuerpo{margin-top:12px}
+  .slide.apretado .ec-def .lineat li{font-size:14px; padding:7px 0 7px 18px}
+  .slide.muy-apretado .ec-def .lineat li,.slide.ultra .ec-def .lineat li{font-size:13.4px; line-height:1.42; padding:6px 0 6px 18px}
+  .slide.muy-apretado .ec-cuerpo,.slide.ultra .ec-cuerpo{margin-top:10px}
+  /* Pantallas medianas: no caben las dos columnas con letra legible en el
+     diagrama; la lista va arriba a todo el ancho y el diagrama debajo, tambien
+     a todo el ancho (la lamina se desliza un poco si hace falta). */
+  @media(max-width:1179px){
+    .ec-cuerpo{display:block; flex:none; max-height:none}
+    .ec-def .lineat li{padding:7px 0 7px 18px}
+    .ec-flujo{display:block; container-type:normal; min-height:0; margin-top:14px}
+    .ec-marco{width:auto}
+  }
+  /* Celular y tableta vertical: el diagrama se vuelve vertical. En el
+     celular la tarjeta se sale un poco del margen del texto para ganar ancho. */
+  @media(max-width:900px){
+    .ec-marco{max-width:470px; margin:0 auto; padding:3px; border-radius:15px}
+    .ec-lienzo{--cw:400; --ch:1540; aspect-ratio:400 / 1540; border-radius:12px}
+    .ec-h{display:none}
+    .ec-v{display:block}
+    .ec-n{left:calc(var(--vx) / var(--cw) * 100%); top:calc(var(--vy) / var(--ch) * 100%);
+      width:calc(var(--vw) / var(--cw) * 100%); height:calc(var(--vh) / var(--ch) * 100%); font-size:calc(15 * var(--u))}
+    .ec-pil{font-size:calc(16.5 * var(--u))}
+    .ec-caja.may{font-size:calc(13.5 * var(--u))}
+    .ec-lineas text{font-size:14px}
+  }
+  @media(max-width:640px){ .ec-marco{margin:0 -12px} }
+
   /* ===== INDUCCION: SEGURIDAD (lamina 8, los cuatro conceptos en una) =====
      Acto inseguro, condicion insegura, incidente y accidente de trabajo, cada
      uno en su pestana. Usa el motor de pestanas del curso (.tabs3): hay que
@@ -8424,6 +8504,67 @@
 <div class="infobanner rv up" style="margin-top:16px">Los elementos se guardan en la <b>estación de candados</b> y en la <b>caja de bloqueo</b>, junto con los dispositivos (garras, hasps, portacandados y tarjetas).</div>
 </div>
 </section>
+<section class="slide dark ec-lam" data-mod="4">
+  <div class="wrap wrap-ancho">
+    <div class="eyebrow rv up">HSE-104 · Espacios confinados</div>
+    <h2 class="rv up" style="--d:1">Conceptos básicos</h2>
+    <div class="gline rv up" style="--d:1"></div>
+    <div class="ec-cuerpo">
+      <div class="ec-def rv up" style="--d:2">
+        <h3 class="subverde">¿Qué es un espacio confinado?</h3>
+        <ul class="lineat">
+          <li>No están diseñados para la ocupación continua del trabajador.</li>
+          <li>Tienen medios de entrada y salida restringidos (dimensión y/o forma) o limitados (cantidad).</li>
+          <li>Son lo suficientemente grandes y configurados como para que permitan que el cuerpo de un trabajador pueda entrar.</li>
+        </ul>
+      </div>
+    <figure class="ec-flujo rv up" style="--d:3" role="img" aria-label="Diagrama de flujo para saber si un espacio es confinado. Si está diseñado para la ocupación continua del trabajador, si no tiene medios de entrada y salida restringidos o limitados, o si no es lo suficientemente grande para que entre el cuerpo de un trabajador, no es un espacio confinado: con el permiso para trabajar se establecen las medidas de prevención y control enfocadas en la gestión de peligros del sitio. Si cumple las tres condiciones, es un espacio confinado. Si se puede modificar para eliminar una de las variables que lo hacen confinado, se elimina el espacio confinado y deja de serlo. Si no, se identifica en el inventario y se establecen las medidas de prevención y control enfocadas en la gestión de peligros en el espacio confinado, aplicando la jerarquización de controles.">
+      <div class="ec-marco">
+        <div class="ec-lienzo" aria-hidden="true">
+          <svg class="ec-lineas ec-h" viewBox="0 0 1000 484">
+            <defs><marker id="ecPuntaH" viewBox="0 0 10 10" refX="9.6" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 .6 10 5 0 9.4z" fill="#007382"/></marker></defs>
+            <g class="ec-fl" marker-end="url(#ecPuntaH)">
+              <path d="M78 108H100"/><path d="M286 108H316"/><path d="M502 108H532"/><path d="M772 108H811"/>
+              <path d="M896 136V164"/><path d="M193 186V234"/><path d="M409 186V262"/><path d="M652 206V262"/>
+              <path d="M801 264H776"/><path d="M676 264H263"/><path d="M193 294V365"/><path d="M263 415H292"/>
+              <path d="M472 415H502"/><path d="M598 415H574"/><path d="M896 364V390"/><path d="M826 415H792"/>
+            </g>
+            <text x="301" y="99">No</text><text x="517" y="99">Sí</text><text x="791" y="99">Sí</text>
+            <text x="207" y="215">Sí</text><text x="425" y="230">No</text><text x="636" y="240">No</text>
+            <text x="788" y="255">Sí</text><text x="912" y="382">No</text>
+          </svg>
+          <svg class="ec-lineas ec-v" viewBox="0 0 400 1540">
+            <defs><marker id="ecPuntaV" viewBox="0 0 10 10" refX="9.6" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 .6 10 5 0 9.4z" fill="#007382"/></marker></defs>
+            <g class="ec-fl"><path d="M275 160H394V1060H339"/><path d="M275 360H394"/><path d="M295 584H394"/></g>
+            <g class="ec-fl" marker-end="url(#ecPuntaV)">
+              <path d="M150 50V74"/><path d="M150 246V274"/><path d="M150 446V474"/><path d="M150 694V720"/>
+              <path d="M150 780V806"/><path d="M270 936H289"/><path d="M339 970V1094"/><path d="M339 1166V1196"/>
+              <path d="M338 1276V1306"/><path d="M323 1448V1505H200"/><path d="M150 1066V1094"/><path d="M150 1150V1180"/>
+              <path d="M150 1302V1484"/>
+            </g>
+            <text x="330" y="150">Sí</text><text x="167" y="265">No</text><text x="330" y="350">No</text>
+            <text x="167" y="465">Sí</text><text x="342" y="574">No</text><text x="167" y="712">Sí</text>
+            <text x="279" y="926">Sí</text><text x="167" y="1085">No</text>
+          </svg>
+          <p class="ec-n ec-pil" style="--x:10;--y:85;--w:68;--h:46;--vx:100;--vy:8;--vw:100;--vh:42">Inicio</p>
+          <p class="ec-n ec-rom" style="--x:100;--y:30;--w:186;--h:156;--vx:25;--vy:74;--vw:250;--vh:172">¿Está<br>diseñado para<br>la ocupación<br>continua del<br>trabajador?</p>
+          <p class="ec-n ec-rom" style="--x:316;--y:30;--w:186;--h:156;--vx:25;--vy:274;--vw:250;--vh:172">¿Tiene<br>medios de<br>entrada y salida<br>restringidos o<br>limitados?</p>
+          <p class="ec-n ec-rom" style="--x:532;--y:10;--w:240;--h:196;--vx:5;--vy:474;--vw:290;--vh:220">¿Es lo<br>suficientemente<br>grande y configurado<br>para que permita que<br>el cuerpo de un<br>trabajador pueda<br>entrar?</p>
+          <p class="ec-n ec-caja may fuerte" style="--x:811;--y:80;--w:170;--h:56;--vx:45;--vy:720;--vw:210;--vh:60">Es un espacio confinado</p>
+          <p class="ec-n ec-rom azul" style="--x:801;--y:164;--w:190;--h:200;--vx:30;--vy:806;--vw:240;--vh:260">¿Se puede<br>modificar para<br>eliminar una de las<br>variables que hacen<br>que sea un<br>espacio<br>confinado?</p>
+          <p class="ec-n ec-caja may" style="--x:123;--y:234;--w:140;--h:60;--vx:283;--vy:1094;--vw:112;--vh:72">No es un espacio confinado</p>
+          <p class="ec-n ec-caja" style="--x:676;--y:234;--w:100;--h:60;--vx:289;--vy:902;--vw:100;--vh:68">Eliminar el espacio confinado</p>
+          <figure class="ec-n mediaBox ec-img" data-media="imagenes-induccion/ec-permiso-trabajar.png" style="--x:123;--y:365;--w:140;--h:101;--vx:284;--vy:1196;--vw:110;--vh:80"></figure>
+          <p class="ec-n ec-caja" style="--x:292;--y:365;--w:180;--h:100;--vx:250;--vy:1306;--vw:146;--vh:142">Establecer las medidas de prevención y/o control enfocadas en la gestión de peligros del sitio.</p>
+          <p class="ec-n ec-caja" style="--x:826;--y:390;--w:140;--h:50;--vx:55;--vy:1094;--vw:190;--vh:56">Identificar en inventario</p>
+          <p class="ec-n ec-caja" style="--x:598;--y:359;--w:194;--h:112;--vx:10;--vy:1180;--vw:262;--vh:122">Establecer las medidas de prevención y/o control enfocadas en la gestión de peligros en el espacio confinado aplicando jerarquización de controles.</p>
+          <p class="ec-n ec-pil" style="--x:502;--y:392;--w:72;--h:46;--vx:100;--vy:1484;--vw:100;--vh:42">Fin</p>
+        </div>
+      </div>
+    </figure>
+    </div>
+  </div>
+</section>
 <section class="slide light" data-mod="4">
 <div class="wrap"><div class="eyebrow rv up">HSE-105 · Seguridad eléctrica</div>
 <h2 class="rv up" style="--d:1">Las 5 Reglas de Oro</h2>
@@ -9815,7 +9956,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-16-n";
+var VERSION_CURSO = "ind-2026-12-16-o";
 var PIN_ADMIN = "2026";
 /* ====== EXAMEN FINAL ======
    PREGUNTAS_EXAMEN: cuántas preguntas tiene el examen EN TOTAL. Las

@@ -791,6 +791,63 @@ se titula «Guía visual · Aislamiento de energías». Se abre dentro del curso
 «Abrir aparte ↗» la abre en otra pestaña, que en el celular es lo más cómodo.
 La voz no lee el rótulo, como en las demás guías.
 
+## Espacios confinados: conceptos básicos (módulo 4, lámina 76)
+
+Primera lámina de HSE-104, entre «Elementos usados para el bloqueo y
+etiquetado» (75) y «Las 5 Reglas de Oro», que pasa a la 77. Rótulo «HSE-104 ·
+Espacios confinados» (tema nuevo, así que sale «Nuevo») y título «Conceptos
+básicos», como en el original. Lámina oscura, para separar la 75 y la 77, que
+son claras.
+
+- **Izquierda:** «¿Qué es un espacio confinado?» con los tres puntos de
+  siempre (`.lineat`).
+- **Derecha:** el diagrama de flujo para saber si un espacio es confinado.
+  Llegó como imagen (1000×800), pero puesta en la lámina la letra quedaba de
+  unos 6 px en un portátil, así que se rehízo en HTML con los colores del
+  original: rombos verdes para las preguntas, cajas azules, Inicio y Fin en
+  celeste y flechas verde azulado con «Sí» y «No», sobre una tarjeta blanca con
+  el marco en degradado. De la imagen solo se recortó el dibujo del permiso
+  para trabajar.
+- **Cambios frente al original:** «¿Que es…» → «¿Qué es…»; «Está diseñado…»
+  sin signo de apertura → «¿Está diseñado…?»; «Si» → «Sí»; «Identificar en
+  Inventario» → «inventario»; «las variables que hace» → «que hacen». El «No»
+  de la tercera pregunta (¿es lo suficientemente grande…?) caía sobre
+  «Eliminar el espacio confinado»; ahora llega a la línea de «No es un espacio
+  confinado», como los otros dos «No»: si no cabe el cuerpo de un trabajador,
+  no es un espacio confinado (es el tercer punto de la lista). En los rombos
+  verdes y en Inicio/Fin la letra va en azul oscuro, porque el blanco no llega
+  al contraste mínimo sobre esos colores. Para que quepa a lo ancho, la fila de
+  abajo va de lado: permiso → medidas del sitio → Fin ← medidas del espacio
+  confinado ← identificar en inventario.
+- **Cómo está hecho:** cada figura es un `<p class="ec-n …">` con su posición y
+  su tamaño en unidades de un lienzo de 1000×484 (`--x`, `--y`, `--w`, `--h`).
+  La letra se mide en las mismas unidades (`cqw` del lienzo), así que todo
+  crece y se encoge junto, como una imagen. Las flechas y los «Sí»/«No» son un
+  SVG con el mismo `viewBox`. Para mover una caja se cambian sus cuatro números
+  y la flecha que le llega.
+- **Celular y tableta vertical (hasta 900 px de ancho):** el diagrama se vuelve
+  vertical (lienzo de 400×1540, `--vx`, `--vy`, `--vw`, `--vh` y su propio
+  SVG). Las preguntas bajan por la izquierda y los tres «Sí/No» que llevan a
+  «No es un espacio confinado» van por una línea a la derecha. En el celular la
+  tarjeta se sale 12 px del margen del texto para ganar ancho: la letra del
+  diagrama queda de 12 a 13 px en 390×844.
+- **Pantallas medianas (901 a 1179 px de ancho):** la lista va arriba y el
+  diagrama debajo, a todo el ancho; así la letra del diagrama no baja de
+  12 px, aunque haya que deslizar un poco.
+- **Voz:** lee el rótulo, el título, la pregunta y los tres puntos. El diagrama
+  no lo lee (para lectores de pantalla tiene una descripción en palabras), pero
+  sus palabras sí cuentan para el tiempo de lectura del modo automático.
+- **Imagen:** `imagenes-induccion/ec-permiso-trabajar.png` (206×149, 9 KB, 96
+  colores, sin metadatos), recortada del diagrama sin el marco verde: el marco
+  lo pone el CSS. No está en la reinducción.
+- **Tamaños:** cabe sin deslizar en 1920×1080, 1536×864 y 1366×768, y en
+  1280×600 con el ajuste automático (ahí el diagrama queda más chico). En
+  1024×768 hay que deslizar unos 100 px; en celular, unos 1100 px (390×844 y
+  360×740).
+- **Código:** las clases son `ec-*`. El alto se resuelve como en la planta de
+  la lámina 63: el cuerpo ocupa lo que queda debajo del título y el diagrama
+  toma el menor entre ese alto y el ancho de su columna.
+
 ## Modo automático
 
 En la bienvenida se elige cómo ver la inducción:
@@ -899,13 +956,13 @@ de bienvenida ni el descanso.
 | 1 · Generalidades | 17 | 2 (video, escenas) | 23 min | 16 min | 12 min |
 | 2 · Planeación estratégica | 10 | 1 | 14 min | 10 min | 7 min |
 | 3 · Control operacional | 16 | 1 | 19 min | 13 min | 10 min |
-| 4 · Controles complementarios | 59 | 0 | 88 min | 63 min | 45 min |
+| 4 · Controles complementarios | 60 | 0 | 90 min | 64 min | 46 min |
 | 5 · Controles críticos | 15 | 0 | 11 min | 8 min | 6 min |
 | 6 · Comunicación y consulta | 9 | 0 | 17 min | 12 min | 9 min |
-| **Total** | | | **2 h 51** | **2 h 02** | **1 h 28** |
+| **Total** | | | **2 h 54** | **2 h 04** | **1 h 29** |
 
-El tramo más largo sin ninguna interacción va de la lámina 66 a la 126: unos
-60 minutos de solo escuchar (los módulos 4, 5 y 6 no tienen actividades). Le
+El tramo más largo sin ninguna interacción va de la lámina 66 a la 127: unos
+62 minutos de solo escuchar (los módulos 4, 5 y 6 no tienen actividades). Le
 siguen 43 a 64 (23 min) y 27 a 41 (12 min). Las láminas más largas son el
 video de bienvenida (3,4 min), «Objetivo principal» (2,7 min) y «Alcance y
 requisitos» (2,5 min). Por eso el modo automático ahora tiene lo que sigue.
@@ -967,7 +1024,7 @@ porque no cabe.
 - **Siguiente:** mientras falta explorar, el botón se va llenando
   («Explora todo (2/4)» con la mitad pintada). Si se desbloquea en la misma
   lámina, se enciende con un destello y un pequeño salto.
-- **Cierre de cada módulo** (láminas 17, 27, 43, 102, 117 y 126): el sello
+- **Cierre de cada módulo** (láminas 17, 27, 43, 103, 118 y 127): el sello
   respira con dos ondas, debajo se ven los seis módulos con los terminados de
   su color («2 de 6 módulos») y al llegar sale confeti. Es solo dibujo: la voz
   no lo lee.
