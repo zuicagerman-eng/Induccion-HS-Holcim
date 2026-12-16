@@ -4406,6 +4406,95 @@
     .cb-foto.mediaBox{flex:none; max-width:none}
   }
 
+  /* ===== INDUCCION: EJEMPLO DEL «QUESO SUIZO» (lamina 51) =====
+     Dos columnas. Izquierda: el modelo de Reason (tarjeta azul con la idea en
+     verde, como en el material original) y su dibujo con el marco en
+     degradado. Derecha: las cuatro capas del caso, numeradas en circulos
+     color queso, y el camino causal HFACS. Una linea roja atraviesa los
+     circulos y baja en punta hasta el camino causal: es la flecha del dibujo.
+     Debajo de 900 px de ancho va en una columna. --qs-alto es el alto maximo
+     del dibujo con su marco. */
+  .qs{--qs-alto:420px; display:grid; grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr); gap:16px 28px;
+    align-items:stretch; margin-top:14px}
+  .qs-izq,.qs-der{display:flex; flex-direction:column; gap:14px; min-width:0}
+  .qs-modelo{background:#1d3f73; color:#fff; border-radius:18px; padding:18px 18px 18px; text-align:center;
+    box-shadow:var(--shadow)}
+  .slide.dark .qs-modelo{background:linear-gradient(160deg,#22528f,#173f72); border:1px solid rgba(255,255,255,.14)}
+  .qs-modelo h3{font-size:clamp(16px,1.42vw,19px); line-height:1.3; font-weight:800; text-wrap:balance}
+  .qs-modelo p{margin-top:12px; padding:12px 16px; border-radius:14px; background:#97d13b; color:#0b2545;
+    font-size:clamp(14px,1.18vw,16px); line-height:1.5; font-weight:600; text-wrap:balance}
+  /* En dos columnas el dibujo ocupa todo el alto que deja libre la columna
+     del texto (contain:size: su tamano no estira la fila), con un minimo para
+     que se lea. Asi crece en pantallas altas y nunca es el que obliga a
+     deslizar. */
+  .qs-foto.mediaBox{padding:0; background:none; box-shadow:none; border-radius:0; max-width:100%;
+    flex:1 1 0; min-height:200px; contain:size}
+  .qs-foto.mediaBox.ready{display:flex; align-items:center; justify-content:center}
+  /* El marco comun de las fotos se esconde en celular; este dibujo es el
+     tema de la lamina, asi que se deja ver. */
+  @media(max-height:820px) and (max-width:900px){.qs-foto.mediaBox.ready{display:block!important}}
+  /* .slide .qs delante: el escalon 'ultra' limita todas las fotos por alto
+     (.slide.ultra .mediaBox img) y aqui manda --qs-alto. */
+  .slide .qs .qs-foto.mediaBox img{width:auto; max-width:100%; height:auto; max-height:min(100%,var(--qs-alto)); margin:0 auto; padding:6px;
+    border:4px solid transparent; border-radius:16px; object-fit:contain;
+    background:linear-gradient(#fff,#fff) padding-box,
+      linear-gradient(90deg,#97d13b 0%,#1bb4e4 55%,#1d3f73 100%) border-box;
+    box-shadow:0 18px 34px -22px rgba(11,37,69,.6)}
+  .qs-capas{list-style:none; counter-reset:capa; position:relative; display:flex; flex-direction:column; gap:9px}
+  .qs-capas::before{content:""; position:absolute; left:16px; top:22px; bottom:-6px; width:4px; margin-left:-2px;
+    border-radius:2px; background:#e30613}
+  .qs-capas::after{content:""; position:absolute; left:16px; bottom:-14px; margin-left:-7px;
+    border:7px solid transparent; border-top:9px solid #e30613; border-bottom:0}
+  .qs-capas li{counter-increment:capa; position:relative; display:grid; grid-template-columns:32px minmax(0,1fr);
+    gap:0 12px; align-items:start}
+  .qs-capas li::before{content:counter(capa); position:relative; z-index:1; margin-top:6px; width:32px; height:32px;
+    border-radius:50%; display:grid; place-items:center; font-size:14px; font-weight:800; color:#0b2545;
+    background:#f9d257; box-shadow:inset 0 0 0 3px #e8961e}
+  .qs-c{padding:9px 14px 10px; border-radius:14px; background:#fff; box-shadow:0 10px 24px -18px rgba(11,37,69,.55)}
+  .slide.dark .qs-c{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); box-shadow:none}
+  .qs-capa{display:block; font-size:11.5px; font-weight:800; letter-spacing:1.2px; text-transform:uppercase;
+    color:var(--mcd)}
+  .slide.dark .qs-capa{color:var(--mcl)}
+  .qs-c p{margin-top:2px; font-size:clamp(13.5px,1.12vw,15px); line-height:1.45; color:#334a66}
+  .qs-c p b{color:var(--ink)}
+  .slide.dark .qs-c p{color:#d5e2f1}
+  .slide.dark .qs-c p b{color:#fff}
+  .qs-camino{position:relative; padding:12px 16px 13px 20px; border-radius:14px; background:#1d3f73; color:#eaf1fb;
+    font-size:clamp(13.5px,1.12vw,15px); line-height:1.55; box-shadow:var(--shadow)}
+  .qs-camino::before{content:""; position:absolute; left:0; top:12px; bottom:12px; width:5px; border-radius:0 4px 4px 0;
+    background:#97d13b}
+  .qs-camino b{color:#b6e36a}
+  .slide.dark .qs-camino{background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15); box-shadow:none}
+  @media(max-height:820px){ .qs{margin-top:10px} }
+  .slide.apretado .qs{gap:12px 24px; margin-top:8px}
+  .slide.apretado .qs-izq,.slide.apretado .qs-der{gap:11px}
+  .slide.apretado .qs-modelo{padding:13px 15px}
+  .slide.apretado .qs-modelo p{margin-top:9px; padding:9px 13px}
+  .slide.apretado .qs-capas{gap:6px}
+  .slide.apretado .qs-c{padding:6px 12px 7px}
+  .slide.apretado .qs-c p,.slide.apretado .qs-camino{font-size:14px; line-height:1.42}
+  .slide.apretado .qs-camino{padding:9px 14px 9px 18px}
+  .slide.muy-apretado .qs-modelo h3,.slide.ultra .qs-modelo h3{font-size:15px}
+  .slide.muy-apretado .qs-modelo p,.slide.ultra .qs-modelo p{font-size:13.5px}
+  .slide.muy-apretado .qs-c p,.slide.ultra .qs-c p,
+  .slide.muy-apretado .qs-camino,.slide.ultra .qs-camino{font-size:13px; line-height:1.42}
+  @media(max-width:900px){
+    .qs{--qs-alto:236px; grid-template-columns:minmax(0,1fr)}
+    .qs-izq{flex-direction:row; align-items:center}
+    .qs-modelo{flex:1 1 0; min-width:0}
+    .qs-foto.mediaBox{flex:0 1 auto; max-width:52%; min-height:0; contain:none}
+    .slide .qs .qs-foto.mediaBox img{max-height:var(--qs-alto)}
+  }
+  @media(max-width:640px){
+    .qs{--qs-alto:none}
+    .qs-izq{flex-direction:column; align-items:stretch}
+    .qs-foto.mediaBox{max-width:none}
+    .qs-modelo{padding:16px 14px}
+    .qs-modelo h3{font-size:17px}
+    .qs-c{padding:8px 12px 9px}
+  }
+  @media(prefers-reduced-motion:reduce){ .qs-capas::before,.qs-capas::after{transition:none} }
+
   /* ===== INDUCCION: SEGURIDAD (lamina 8, los cuatro conceptos en una) =====
      Acto inseguro, condicion insegura, incidente y accidente de trabajo, cada
      uno en su pestana. Usa el motor de pestanas del curso (.tabs3): hay que
@@ -7038,6 +7127,37 @@
     <p class="avisogris rv up">Reportar a tiempo, hacer un análisis de causas adecuado y cumplir el plan de acción ayudará a prevenir la ocurrencia de eventos similares.</p>
   </div>
 </section>
+<!-- INDUCCION: Ejemplo del «Queso Suizo» (lamina 51). A la izquierda el
+     modelo de Reason y su dibujo; a la derecha un caso real recorrido capa por
+     capa (clasificacion HFACS) y el camino causal que lo resume. La linea roja
+     que une las capas es la flecha del dibujo: el error que pasa por los
+     huecos de todas las defensas. Clases qs-*. -->
+<section class="slide nogate dark" data-mod="4">
+  <div class="wrap">
+    <div class="eyebrow rv up">HSE-002 · Reporte y gestión de eventos</div>
+    <h2 class="rv up" style="--d:1">Ejemplo del “Queso Suizo”</h2>
+    <div class="gline rv up" style="--d:1"></div>
+    <div class="qs">
+      <div class="qs-izq">
+        <div class="qs-modelo rv up" style="--d:2">
+          <h3>Basado en el modelo de causalidad de accidentes “Queso Suizo” de Reason</h3>
+          <p>Conceptualiza el error humano como el producto de interacciones complejas entre las variables del sistema latente y activo.</p>
+        </div>
+        <figure class="mediaBox qs-foto rv up" style="--d:3" data-media="imagenes-induccion/queso-suizo.png" role="img"
+          aria-label="Modelo del queso suizo: cuatro tajadas con huecos (influencias organizacionales, precondiciones para actos inseguros, factores de supervisión y actos inseguros). Una flecha roja pasa por los huecos de todas y termina en el trabajador accidentado: defensas fallidas o ausentes."></figure>
+      </div>
+      <div class="qs-der">
+        <ol class="qs-capas">
+          <li class="rv up" style="--d:4"><div class="qs-c"><span class="qs-capa">Influencias organizacionales</span><p><b>Proceso operacional.</b> No se tiene procedimentado la forma adecuada de hacer el mantenimiento de la subestación eléctrica ni las competencias requeridas de los ejecutores de la labor.</p></div></li>
+          <li class="rv up" style="--d:5"><div class="qs-c"><span class="qs-capa">Precondiciones para actos inseguros</span><p><b>Limitación mental.</b> El trabajador desconocía la forma adecuada de aplicar LOTOTO.</p></div></li>
+          <li class="rv up" style="--d:6"><div class="qs-c"><span class="qs-capa">Factores de supervisión</span><p><b>No proporcionar orientación adecuada.</b> El trabajador no recibió la capacitación adecuada para la ejecución de la maniobra eléctrica.</p></div></li>
+          <li class="rv up" style="--d:7"><div class="qs-c"><span class="qs-capa">Actos inseguros</span><p><b>Técnica inadecuada.</b> El trabajador no corta la corriente ni usa equipo de protección requerido para la labor.</p></div></li>
+        </ol>
+        <p class="qs-camino rv up" style="--d:8"><b>Camino causal HFACS:</b> en la organización no se ha documentado la forma adecuada de hacer el mantenimiento en la subestación eléctrica; por tanto, el trabajador no conocía cómo ejecutar de manera correcta la maniobra eléctrica. Dicho desconocimiento hace que el trabajador no aplique el procedimiento de LOTOTO y no corte la corriente ni use el EPP requerido para la labor.</p>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="slide nogate light mint" data-mod="4">
   <div class="wrap">
     <div class="eyebrow rv up">HSE-002 · Reporte y gestión de eventos</div>
@@ -8813,7 +8933,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-15-h";
+var VERSION_CURSO = "ind-2026-12-16-a";
 var PIN_ADMIN = "2026";
 /* ====== EXAMEN FINAL ======
    PREGUNTAS_EXAMEN: cuántas preguntas tiene el examen EN TOTAL. Las
@@ -15073,7 +15193,7 @@ function siguientePaso(s){
 
 /* ---------- Voz ---------- */
 function deletrear(w){ return w.replace(/[.\-]/g, '').split('').join(' '); }
-var SIGLAS = /\b(HSE|HSS|SST|SSTA|EPP|PUE|ITS|ATS|CCM|IPVR|HS|PSM|KPI|NTC|ARL|IVMS|SVE|SMMLV|DEA|RUC|SGA|DME|OMS|OIT|HSEMS|ACGIH|CHF|PCOS|EPS|SG|IP|FDS|MEWP)\b/g;
+var SIGLAS = /\b(HSE|HSS|SST|SSTA|EPP|PUE|ITS|ATS|CCM|IPVR|HS|PSM|KPI|NTC|ARL|IVMS|SVE|SMMLV|DEA|RUC|SGA|DME|OMS|OIT|HSEMS|ACGIH|CHF|PCOS|EPS|SG|IP|FDS|MEWP|HFACS)\b/g;
 function pronunciar(t){
   return t
     .replace(/H\s*&\s*S/g, 'H y S').replace(/&/g, ' y ')
@@ -15081,6 +15201,7 @@ function pronunciar(t){
     .replace(/\bC-V\.?P\.?C\.?/g, 'C V P C').replace(/\bV\.P\.C\.?/g, 'V P C').replace(/\bT\.I\.F\.?/g, 'T I F')
     .replace(/\bR\.U\.C\.?/g, 'R U C').replace(/\bA\.T\.?(?=\s|$)/g, 'A T')
     .replace(/\bHAZ-ID\b/g, 'HAZ I D').replace(/\biCare\b/g, 'ai quer')
+    .replace(/\bReason\b/g, 'Rízon')
     .replace(/\b([A-Z]{2,5})-(\d{3})\b/g, function(m, l, d){ return deletrear(l) + ' ' + d.split('').join(' '); })
     .replace(/\b([A-Z]{2,5})-([A-Z]{2,5})\b/g, function(m, a, b){ return a + ' ' + b; })
     .replace(/\bEPP(\d)/g, 'EPP $1').replace(/\b5S\b/g, '5 S')

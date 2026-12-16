@@ -398,7 +398,35 @@ anterior porque no llegaron los archivos originales; a la de la pregunta 2 le
 faltaba el borde de arriba y se completó con el de la 3, que es el mismo
 fondo. Si aparecen los originales, basta con reemplazarlos con el mismo nombre.
 
-## Descanso de 15 minutos (lámina 57)
+## Ejemplo del «Queso Suizo» (módulo 4, lámina 51)
+
+Va después de «Modelo de causas del evento» (HSE-002) y lleva el mismo rótulo,
+así que no sale el distintivo «Nuevo». Por defecto es oscura, entre la 50 (clara)
+y «Reporte oportuno» (clara).
+
+- **Izquierda:** el modelo de Reason. Es la tarjeta azul con la idea en verde
+  («Conceptualiza el error humano…»), como en el material original. Debajo va
+  el dibujo de las cuatro tajadas, con el marco en degradado.
+- **Derecha:** el caso de la subestación eléctrica, capa por capa, con su
+  clasificación HFACS (proceso operacional, limitación mental, no proporcionar
+  orientación adecuada, técnica inadecuada). Cierra el «Camino causal HFACS»,
+  que lo resume.
+- **Línea roja:** las capas van numeradas en círculos color queso, y una línea
+  roja los atraviesa y baja en punta hasta el camino causal. Es la flecha del
+  dibujo: el error que pasa por los huecos de todas las defensas.
+- **Tamaño del dibujo:** ocupa el alto que deja libre la columna del texto. En
+  pantallas grandes se ve más grande, y nunca es lo que obliga a deslizar.
+  - En 1366×768 cabe con el primer ajuste (`apretado`).
+  - En 1280×600 hay que deslizar unos 40 px.
+  - En tableta, la tarjeta y el dibujo van lado a lado, y las capas debajo.
+  - En celular va todo en una columna.
+- **Imagen:** `imagenes-induccion/queso-suizo.png` (1220×1018, 81 KB). Es la que
+  llegó, reducida a 128 colores, sin el borde blanco sobrante y sin un punto
+  rojo suelto que tenía sobre la cuarta tajada.
+- **Voz:** dice «H F A C S» y «Rízon» (Reason, como en inglés).
+- **Código:** las clases son `qs-*`.
+
+## Descanso de 15 minutos (lámina 58)
 
 A la mitad de la inducción, entre «Cuatro comportamientos clave» (HSE-006) y
 «Identificación de peligros» (HSE-101), hay una lámina de descanso con cuenta
@@ -442,7 +470,7 @@ con el texto del curso):
 |---|---|---|---|
 | Pausado | 0,95 | unas 2 h 50 min | unas 3 h 05 min |
 | Normal | 1,1 | unas 2 h 05 min | unas 2 h 20 min |
-| Ágil | 1,3 | unas 1 h 30 min | unas 1 h 45 min |
+| Ágil | 1,3 | unas 1 h 35 min | unas 1 h 50 min |
 
 Cómo lee:
 
@@ -525,14 +553,14 @@ de bienvenida ni el descanso.
 | 1 · Generalidades | 17 | 2 (video, escenas) | 23 min | 16 min | 12 min |
 | 2 · Planeación estratégica | 10 | 1 | 14 min | 10 min | 7 min |
 | 3 · Control operacional | 16 | 1 | 19 min | 13 min | 10 min |
-| 4 · Controles complementarios | 49 | 0 | 74 min | 53 min | 38 min |
+| 4 · Controles complementarios | 50 | 0 | 77 min | 55 min | 40 min |
 | 5 · Controles críticos | 15 | 0 | 11 min | 8 min | 6 min |
 | 6 · Comunicación y consulta | 9 | 0 | 17 min | 12 min | 9 min |
-| **Total** | | | **2 h 38** | **1 h 53** | **1 h 21** |
+| **Total** | | | **2 h 41** | **1 h 55** | **1 h 23** |
 
-El tramo más largo sin ninguna interacción va de la lámina 58 a la 116: unos
+El tramo más largo sin ninguna interacción va de la lámina 59 a la 117: unos
 58 minutos de solo escuchar (los módulos 4, 5 y 6 no tienen actividades). Le
-siguen 43 a 56 (15 min) y 27 a 41 (12 min). Las láminas más largas son el
+siguen 43 a 57 (17 min) y 27 a 41 (12 min). Las láminas más largas son el
 video de bienvenida (3,4 min), «Objetivo principal» (2,7 min) y «Alcance y
 requisitos» (2,5 min). Por eso el modo automático ahora tiene lo que sigue.
 
@@ -593,7 +621,7 @@ porque no cabe.
 - **Siguiente:** mientras falta explorar, el botón se va llenando
   («Explora todo (2/4)» con la mitad pintada). Si se desbloquea en la misma
   lámina, se enciende con un destello y un pequeño salto.
-- **Cierre de cada módulo** (láminas 17, 27, 43, 92, 107 y 116): el sello
+- **Cierre de cada módulo** (láminas 17, 27, 43, 93, 108 y 117): el sello
   respira con dos ondas, debajo se ven los seis módulos con los terminados de
   su color («2 de 6 módulos») y al llegar sale confeti. Es solo dibujo: la voz
   no lo lee.
