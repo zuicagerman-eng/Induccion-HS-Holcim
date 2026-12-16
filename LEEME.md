@@ -698,6 +698,36 @@ oscuro.
   390×844 y 610 px en 360×740).
 - **Código:** las clases son `sl-*`.
 
+## Plan de gestión (módulo 4, lámina 69)
+
+Va después de «Plan de gestión de tránsito» (68) y antes de «Operación de
+equipos móviles» (70), con el mismo rótulo (HSE-101), así que no sale «Nuevo»
+y la voz no lo repite. Es clara, como el original.
+
+- **Medidas:** cuatro, cada una con su dibujo y su texto en un recuadro blanco
+  con el borde del color del título, como en el original: «Avance en
+  retroceso» en verde, «Peatones» en celeste y las dos de «Equipo pesado y
+  vehículos ligeros» en azul. En la última, «Si no es posible separarlos…»
+  va encima del dibujo, que es el que muestra lo que deben llevar los
+  vehículos ligeros.
+- **Distribución:** en computador, las cuatro en una fila; en tableta, de a
+  dos (las del equipo pesado juntas, debajo); en celular, una debajo de otra.
+- **Texto:** el del original, con «gerente de la unidad» en minúscula, como
+  los demás cargos del curso.
+- **Voz:** lee el título, los tres subtítulos y los textos. No describe los
+  dibujos. Los cuatro tienen su descripción para lectores de pantalla; la de
+  los vehículos ligeros dice lo que llevan (baliza, banderín, luces y
+  materiales reflejantes).
+- **Imágenes:** cuatro nuevas, `imagenes-induccion/plan-retroceso.jpg`,
+  `plan-peatones.jpg`, `plan-equipo-pesado.jpg` y
+  `plan-vehiculos-ligeros.jpg` (entre 13 y 17 KB). Llegaron así, pequeñas
+  (unos 220 px de ancho), y se usan sin tocar; por eso se muestran casi a su
+  tamaño, para que no se vean borrosas. La reinducción no las tiene.
+- **Tamaños:** cabe sin deslizar en 1366×768, 1920×1080 y tableta, y en
+  1280×600 con el ajuste automático. En celular hay que deslizar (unos 660 px en
+  390×844 y 730 px en 360×740).
+- **Código:** las clases son `pg-*`.
+
 ## Modo automático
 
 En la bienvenida se elige cómo ver la inducción:
@@ -721,7 +751,7 @@ con el texto del curso):
 
 | Ritmo | Velocidad de la voz | Duración | Con el descanso |
 |---|---|---|---|
-| Pausado | 0,95 | unas 3 h | unas 3 h 15 min |
+| Pausado | 0,95 | unas 3 h 05 min | unas 3 h 20 min |
 | Normal | 1,1 | unas 2 h 15 min | unas 2 h 30 min |
 | Ágil | 1,3 | unas 1 h 40 min | unas 1 h 55 min |
 
@@ -806,13 +836,13 @@ de bienvenida ni el descanso.
 | 1 · Generalidades | 17 | 2 (video, escenas) | 23 min | 16 min | 12 min |
 | 2 · Planeación estratégica | 10 | 1 | 14 min | 10 min | 7 min |
 | 3 · Control operacional | 16 | 1 | 19 min | 13 min | 10 min |
-| 4 · Controles complementarios | 58 | 0 | 86 min | 62 min | 44 min |
+| 4 · Controles complementarios | 59 | 0 | 88 min | 63 min | 45 min |
 | 5 · Controles críticos | 15 | 0 | 11 min | 8 min | 6 min |
 | 6 · Comunicación y consulta | 9 | 0 | 17 min | 12 min | 9 min |
-| **Total** | | | **2 h 50** | **2 h 02** | **1 h 28** |
+| **Total** | | | **2 h 51** | **2 h 02** | **1 h 28** |
 
-El tramo más largo sin ninguna interacción va de la lámina 66 a la 125: unos
-59 minutos de solo escuchar (los módulos 4, 5 y 6 no tienen actividades). Le
+El tramo más largo sin ninguna interacción va de la lámina 66 a la 126: unos
+60 minutos de solo escuchar (los módulos 4, 5 y 6 no tienen actividades). Le
 siguen 43 a 64 (23 min) y 27 a 41 (12 min). Las láminas más largas son el
 video de bienvenida (3,4 min), «Objetivo principal» (2,7 min) y «Alcance y
 requisitos» (2,5 min). Por eso el modo automático ahora tiene lo que sigue.
@@ -874,7 +904,7 @@ porque no cabe.
 - **Siguiente:** mientras falta explorar, el botón se va llenando
   («Explora todo (2/4)» con la mitad pintada). Si se desbloquea en la misma
   lámina, se enciende con un destello y un pequeño salto.
-- **Cierre de cada módulo** (láminas 17, 27, 43, 101, 116 y 125): el sello
+- **Cierre de cada módulo** (láminas 17, 27, 43, 102, 117 y 126): el sello
   respira con dos ondas, debajo se ven los seis módulos con los terminados de
   su color («2 de 6 módulos») y al llegar sale confeti. Es solo dibujo: la voz
   no lo lee.

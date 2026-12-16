@@ -4944,6 +4944,57 @@
     .sl-cierre::before{left:12px}
   }
 
+  /* ===== INDUCCION: PLAN DE GESTION (lamina 69) =====
+     Como en el original: cuatro medidas, cada una con su dibujo y su texto en
+     un recuadro blanco con el borde del color de su titulo (verde, celeste y
+     azul). Las dos ultimas comparten el titulo «Equipo pesado y vehiculos
+     ligeros». En pantalla ancha van las cuatro en una fila; en tableta, de a
+     dos, y en celular, una debajo de otra.
+     Los dibujos llegaron pequenos (unos 220 px de ancho): se muestran casi a
+     su tamano, para que no se vean borrosos. */
+  .pg{--pg-g:clamp(14px,1.8vw,22px); --pg-alto:clamp(118px,21vh,168px);
+    display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--pg-g); align-items:start; margin-top:18px}
+  .pg-bloque{--pg-c:var(--green); --pg-t:var(--green); min-width:0}
+  .pg-bloque.cian{--pg-c:var(--cyan); --pg-t:var(--cyan)}
+  .pg-bloque.azul{--pg-c:#1d3f73; --pg-t:#1d3f73; grid-column:span 2}
+  .slide.dark .pg-bloque.azul{--pg-c:#6fa3e6; --pg-t:#8fbaf0}
+  .pg-tit{font-size:clamp(15px,1.5vw,18px); font-weight:800; line-height:1.25; color:var(--pg-t); margin:0 0 10px}
+  .pg-par{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--pg-g); align-items:start}
+  .pg-it{display:flex; flex-direction:column; min-width:0}
+  .pg-nota{font-size:clamp(13.5px,1.1vw,15px); line-height:1.45; text-align:center; text-wrap:balance; margin:0 0 10px}
+  .pg .pg-img{display:flex!important; align-items:center; justify-content:center; height:var(--pg-alto);
+    padding:0; background:none; box-shadow:none; border-radius:0}
+  .slide .pg .pg-img img{width:auto; height:100%; max-width:100%; max-height:none; object-fit:contain;
+    border-radius:6px; background:#fff; box-shadow:0 12px 26px -18px rgba(11,37,69,.65)}
+  .pg .pg-img:not(.ready){visibility:hidden}
+  .pg-caja{margin-top:12px; padding:11px 14px; border:2px solid var(--pg-c); border-radius:14px; background:#fff;
+    color:var(--ink); font-size:clamp(13.5px,1.1vw,15px); line-height:1.5; text-align:center; text-wrap:pretty;
+    box-shadow:0 12px 26px -20px rgba(11,37,69,.55)}
+  .slide.dark .pg-caja{background:rgba(255,255,255,.05); color:#e6eef9; box-shadow:none}
+  @media(max-height:820px){
+    .pg{--pg-alto:clamp(104px,21vh,150px); margin-top:14px}
+    .pg-tit{margin-bottom:8px}
+    .pg-caja{margin-top:10px; padding:9px 12px}
+  }
+  .slide.apretado .pg{--pg-alto:104px; margin-top:10px}
+  .slide.apretado .pg-tit{font-size:15px; margin-bottom:6px}
+  .slide.apretado .pg-caja,.slide.apretado .pg-nota{font-size:13px; line-height:1.42}
+  .slide.apretado .pg-caja{margin-top:8px; padding:7px 10px}
+  .slide.muy-apretado .pg,.slide.ultra .pg{--pg-alto:88px}
+  .slide.muy-apretado .pg-caja,.slide.ultra .pg-caja,
+  .slide.muy-apretado .pg-nota,.slide.ultra .pg-nota{font-size:12.4px}
+  /* Tableta: de a dos (las dos del equipo pesado juntas, debajo). */
+  @media(max-width:1099px){
+    .pg{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  /* Celular: una debajo de otra. */
+  @media(max-width:640px){
+    .pg{grid-template-columns:1fr; --pg-alto:150px; gap:20px}
+    .pg-bloque.azul{grid-column:auto}
+    .pg-par{grid-template-columns:1fr; gap:20px}
+    .pg-caja,.pg-nota{font-size:15px}
+  }
+
   /* ===== INDUCCION: SEGURIDAD (lamina 8, los cuatro conceptos en una) =====
      Acto inseguro, condicion insegura, incidente y accidente de trabajo, cada
      uno en su pestana. Usa el motor de pestanas del curso (.tabs3): hay que
@@ -8077,6 +8128,43 @@
     </div>
   </div>
 </section>
+<section class="slide nogate light" data-mod="4">
+  <div class="wrap">
+    <div class="eyebrow rv up">HSE-101 · Equipos móviles y tráfico en sitio</div>
+    <h2 class="rv up" style="--d:1">Plan de gestión</h2>
+    <div class="gline rv up" style="--d:1"></div>
+    <div class="pg">
+      <div class="pg-bloque rv up" style="--d:2">
+        <h3 class="pg-tit">Avance en retroceso</h3>
+        <div class="pg-it">
+          <figure class="mediaBox pg-img" data-media="imagenes-induccion/plan-retroceso.jpg" role="img" aria-label="A la izquierda, una volqueta dando reversa; a la derecha, la mejor opción: las volquetas giran por una glorieta y no tienen que retroceder."></figure>
+          <p class="pg-caja">Evite la necesidad de avanzar en retroceso.</p>
+        </div>
+      </div>
+      <div class="pg-bloque cian rv up" style="--d:3">
+        <h3 class="pg-tit">Peatones</h3>
+        <div class="pg-it">
+          <figure class="mediaBox pg-img" data-media="imagenes-induccion/plan-peatones.jpg" role="img" aria-label="Una excavadora trabaja detrás de una barrera que la separa de un peatón; al lado, un trabajador con su autorización junto a una mezcladora de concreto."></figure>
+          <p class="pg-caja">Separe a equipos móviles y peatones. Si no es posible, trabajar cerca de equipos móviles debe ser autorizado por el gerente de la unidad.</p>
+        </div>
+      </div>
+      <div class="pg-bloque azul rv up" style="--d:4">
+        <h3 class="pg-tit">Equipo pesado y vehículos ligeros</h3>
+        <div class="pg-par">
+          <div class="pg-it">
+            <figure class="mediaBox pg-img" data-media="imagenes-induccion/plan-equipo-pesado.jpg" role="img" aria-label="Una excavadora carga una volqueta y una camioneta está muy cerca de ellas: marcado como incorrecto."></figure>
+            <p class="pg-caja">Mantenga los vehículos y equipos pequeños lejos de áreas con equipos móviles pesados.</p>
+          </div>
+          <div class="pg-it">
+            <p class="pg-nota">Si no es posible separarlos, los vehículos ligeros deben contar con lo siguiente:</p>
+            <figure class="mediaBox pg-img" data-media="imagenes-induccion/plan-vehiculos-ligeros.jpg" role="img" aria-label="Un cargador y una camioneta. La camioneta lleva baliza, banderín en pértiga, luces encendidas y materiales reflejantes atrás, a los lados y al frente."></figure>
+            <p class="pg-caja">Los equipos pesados tienen prioridad sobre los vehículos ligeros.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="slide nogate dark" data-mod="4">
   <div class="wrap">
     <div class="eyebrow rv up">HSE-101 · Equipos móviles y tráfico en sitio</div>
@@ -9608,7 +9696,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-16-j";
+var VERSION_CURSO = "ind-2026-12-16-k";
 var PIN_ADMIN = "2026";
 /* ====== EXAMEN FINAL ======
    PREGUNTAS_EXAMEN: cuántas preguntas tiene el examen EN TOTAL. Las
