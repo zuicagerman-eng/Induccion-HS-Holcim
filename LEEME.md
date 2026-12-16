@@ -848,6 +848,69 @@ son claras.
   la lámina 63: el cuerpo ocupa lo que queda debajo del título y el diagrama
   toma el menor entre ese alto y el ancho de su columna.
 
+## Intro de bienvenida (al abrir el curso)
+
+Al abrir el curso se ve, antes de la guía, una pieza animada de unos 12
+segundos, como un video, para dar la bienvenida a Holcim al personal que llega.
+Va con los colores de Holcim y el logo aliado al lado del de Holcim; **el texto
+nunca nombra a la otra empresa**: solo da la bienvenida a Holcim.
+
+- **La secuencia:** sale del negro con las luces y la trama de SIGESST; el
+  símbolo de Holcim se dibuja en trazo, se rellena y destella (con dos ondas y
+  una órbita con los seis puntos de color de los módulos); aparece la palabra
+  HOLCIM; el logo aterriza y una tarjeta blanca entra en barrido con el logo
+  aliado; un brillo la cruza; sube y llega el saludo: «Hoy comienza un nuevo
+  capítulo · ¡Bienvenidos a Holcim! · Empecemos por lo más importante: su salud
+  y su seguridad», con «Inducción H&S» y «Juntos, por cero daños», y confeti.
+  Al final se desvanece y la guía entra desde abajo.
+- **No se puede saltar** (así se pidió): no tiene botón, y mientras corre el
+  teclado no llega al curso de atrás (un Tab y un Enter arrancarían la
+  Inducción por debajo). Termina sola. Con «reducir movimiento» activado en el
+  equipo se ve la composición final quieta, unos 6 segundos.
+- **Cuándo no sale:** con `?intro=0` en la dirección (para revisar el curso
+  sin verla), con el atajo `?ir=examen` y en las pruebas (`window.SIN_INTRO`).
+  Si la pestaña se abre en segundo plano, espera a que la miren.
+- **Verla otra vez:** en la guía, junto a la versión, «Ver la bienvenida».
+- **El logo de Holcim** es el vector oficial (el mismo de SIGESST), dentro de
+  la página: se ve nítido en cualquier pantalla. **El logo aliado** es
+  `imagenes-induccion/logo-cemex.png` (1200×223, fondo transparente, sin
+  metadatos). En la tarjeta va con sus colores sobre blanco: su azul casi no se
+  ve sobre el azul noche, y un logo ajeno no se recolorea.
+- **Para quitar el logo aliado** cuando ya no haga falta: borrar
+  `<img class="bv-ali">` en la intro (la línea que lo separa se va sola) y
+  `<span class="bar-aliado">` en la barra del logo.
+- **Si algo fallara:** el `<head>` decide antes de pintar si se ve, y tiene
+  una red de seguridad: si el script de la intro no llegara a arrancarla, a los
+  25 s se quita sola y queda la guía. Si arrancó y la barra de avance no avisa
+  que terminó, el script la cierra 3 s después de su final.
+- **Código:** marcado y script al comienzo del `<body>` (`#bvIntro`), estilos en
+  el bloque «INTRO DE BIENVENIDA» del `<style>` (clases `bv-*`). Cada pieza
+  tiene como estilo normal su último cuadro y todo el movimiento son
+  animaciones con `both`; la línea de tiempo está en el comentario del bloque.
+
+### El logo aliado en la barra del logo
+
+En la barra oscura de abajo, junto al logo de Holcim: una línea fina y el logo
+aliado con sus colores, sobre una placa blanca pequeña. Se oculta, como el de
+Holcim, mientras se muestra «Desliza para ver más contenido» y en modo
+automático. Si su imagen no cargara, la placa se quita sola.
+
+### Reloj: cuenta atrás según el modo
+
+- **Manual:** 2 horas (`MINUTOS_MANUAL = 120`), lo previsto para la Inducción
+  sin el examen. Marca 2:00:00 hasta que se pulsa «Iniciar» (o «Continuar»): la
+  intro y la guía no le restan. Un F5 no la reinicia; «Iniciar» y «Empezar de
+  nuevo» sí. Al llegar a cero se pone amarilla y no hace nada más.
+- **Automático:** se pone azul y marca lo que le falta al recorrido desde la
+  lámina actual, con el ritmo elegido: cada lámina vale lo que estima el modo
+  automático (`AUTO.estimarLamina`), el video suma su duración y el descanso sus
+  15 minutos (o lo que le quede si está corriendo). Baja mientras el modo lee,
+  se congela en pausa, se recalcula al saltar de lámina o cambiar el ritmo y no
+  cuenta el examen. Al empezar, en ritmo Normal, marca unas 2 h 24 (con video y
+  descanso); en Ágil, menos; en Pausado, más.
+- Si se pasa de lo estimado en una lámina (una actividad que espera a la
+  persona), la cuenta se queda quieta hasta que avance.
+
 ## Modo automático
 
 En la bienvenida se elige cómo ver la inducción:
@@ -1077,8 +1140,9 @@ azul Holcim), cada módulo tiene su color y lo lleva en toda la lámina:
   datos) y el examen avisa "Este resultado NO quedó registrado". Cuando la app
   esté corregida, se pone la URL que está en el comentario junto a `REPORTE_URL`.
 - [ ] El contenido nuevo de la inducción y las preguntas del examen sobre él.
-- [ ] La duración prevista: `MINUTOS_REINDUCCION` (hoy 60) y el texto "1 hora".
-  Con el modo automático en ritmo Pausado y el descanso, son unas 3 horas.
+- [x] La duración prevista: 2 horas en modo manual (`MINUTOS_MANUAL`); en
+  automático el reloj marca lo que le falta al recorrido (ver «Reloj: cuenta
+  atrás según el modo»).
 - [ ] Si se quiere repartir un enlace de Google en vez del de github.io: un
   Apps Script que enmarque esta página, y su `/exec` en `ENLACE_PUBLICO`.
 
