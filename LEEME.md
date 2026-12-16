@@ -487,7 +487,7 @@ repite el rótulo. Es clara, después de la 54, que es oscura.
 
 Va después de «Generalidades de construcción» y lleva el mismo rótulo
 (HSE-004), así que no sale «Nuevo» y la voz no lo repite. Es clara (variante
-menta), entre la 57, que es oscura, y la 59, clara.
+menta), entre la 57 y la 59, que son oscuras.
 
 - **Izquierda:** dos rótulos verdes con su lista de puntos, como en «¿Qué son
   los EPP?». Primero los desafíos en la construcción (falta de competencia,
@@ -508,7 +508,31 @@ menta), entre la 57, que es oscura, y la 59, clara.
   «H y S».
 - **Código:** las clases son `cx-*`.
 
-## Descanso de 15 minutos (lámina 61)
+## Fases del proyecto de construcción (módulo 4, lámina 59)
+
+Va después de «Construcción» (58) y antes de «Gestión de seguridad de procesos
+(PSM)» (60), con el mismo rótulo (HSE-004), así que no sale «Nuevo» y la voz no
+lo repite. Es oscura, entre la 58 y la 60, que son claras.
+
+- **Izquierda:** las portadas de los Standard Design Criteria (StDC) de Holcim,
+  «Electrical Equipment Systems» y «Civil and Structural Works», con el marco
+  en degradado.
+- **Derecha:** las seis fases en orden (definición, planificación, ingeniería,
+  construcción y demolición, puesta en marcha y evaluación), cada una con su
+  número en un círculo de degradado y unidas por una línea vertical, como una
+  línea de tiempo. En tableta y celular la lista va debajo de las portadas.
+- **Texto:** como en el original. Solo «Puesta en Marcha» pasó a «Puesta en
+  marcha», como el resto de las fases.
+- **Voz:** lee el título y las seis fases. Los números no los lee: el orden ya
+  lo da la lista.
+- **Tamaños:** cabe sin deslizar en todos los tamaños probados, también en
+  celular (390×844 y 360×740) y en tema claro.
+- **Imagen:** `imagenes-induccion/stdc-portadas-2.jpg` (1000×508, 107 KB). La
+  que llegó era un WebP de 139 KB; se le recortó el borde, se limpió el fondo
+  blanco y se pasó a JPG.
+- **Código:** las clases son `fp-*`.
+
+## Descanso de 15 minutos (lámina 62)
 
 A la mitad de la inducción, entre «Cuatro comportamientos clave» (HSE-006) y
 «Identificación de peligros» (HSE-101), hay una lámina de descanso con cuenta
@@ -635,14 +659,14 @@ de bienvenida ni el descanso.
 | 1 · Generalidades | 17 | 2 (video, escenas) | 23 min | 16 min | 12 min |
 | 2 · Planeación estratégica | 10 | 1 | 14 min | 10 min | 7 min |
 | 3 · Control operacional | 16 | 1 | 19 min | 13 min | 10 min |
-| 4 · Controles complementarios | 53 | 0 | 80 min | 57 min | 41 min |
+| 4 · Controles complementarios | 54 | 0 | 80 min | 57 min | 41 min |
 | 5 · Controles críticos | 15 | 0 | 11 min | 8 min | 6 min |
 | 6 · Comunicación y consulta | 9 | 0 | 17 min | 12 min | 9 min |
 | **Total** | | | **2 h 44** | **1 h 57** | **1 h 24** |
 
-El tramo más largo sin ninguna interacción va de la lámina 62 a la 120: unos
+El tramo más largo sin ninguna interacción va de la lámina 63 a la 121: unos
 58 minutos de solo escuchar (los módulos 4, 5 y 6 no tienen actividades). Le
-siguen 43 a 60 (20 min) y 27 a 41 (12 min). Las láminas más largas son el
+siguen 43 a 61 (20 min) y 27 a 41 (12 min). Las láminas más largas son el
 video de bienvenida (3,4 min), «Objetivo principal» (2,7 min) y «Alcance y
 requisitos» (2,5 min). Por eso el modo automático ahora tiene lo que sigue.
 
@@ -703,7 +727,7 @@ porque no cabe.
 - **Siguiente:** mientras falta explorar, el botón se va llenando
   («Explora todo (2/4)» con la mitad pintada). Si se desbloquea en la misma
   lámina, se enciende con un destello y un pequeño salto.
-- **Cierre de cada módulo** (láminas 17, 27, 43, 96, 111 y 120): el sello
+- **Cierre de cada módulo** (láminas 17, 27, 43, 97, 112 y 121): el sello
   respira con dos ondas, debajo se ven los seis módulos con los terminados de
   su color («2 de 6 módulos») y al llegar sale confeti. Es solo dibujo: la voz
   no lo lee.

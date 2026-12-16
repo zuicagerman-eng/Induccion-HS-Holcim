@@ -4623,6 +4623,49 @@
     .cx-marco .mediaBox{border-radius:11px}
   }
 
+  /* ===== INDUCCION: FASES DEL PROYECTO DE CONSTRUCCION (lamina 59) =====
+     Las portadas de los otros dos Standard Design Criteria con el marco en
+     degradado y, al lado, las seis fases en orden, unidas por una linea como
+     una ruta. El circulo numerado es el de la lista del PSM (.numit .n) y el
+     aro que lo separa de la linea es el de los puntos de .lineat.
+     El numero va oculto para la voz (aria-hidden): se leen solo las fases.
+     En tableta y celular, las portadas arriba y las fases debajo, como en el
+     original. */
+  .fp{--fp-foto:clamp(320px,46vw,560px); --fp-n:40px; --fp-pad:6px; display:grid;
+    grid-template-columns:var(--fp-foto) minmax(0,1fr); gap:clamp(24px,4vw,56px); align-items:center; margin-top:18px}
+  .fp-marco{padding:4px; border-radius:18px; background:var(--grad); box-shadow:0 20px 44px -24px rgba(0,0,0,.75)}
+  .fp-marco .mediaBox{display:block!important; width:100%; aspect-ratio:1000/508; padding:0; border-radius:14px;
+    background:#fff; box-shadow:none; overflow:hidden}
+  .slide .fp-marco .mediaBox img{width:100%; height:100%; max-height:none; object-fit:contain; border-radius:0;
+    background:#fff}
+  .fp-fases{list-style:none; position:relative; margin:0; padding:0; min-width:0}
+  .fp-fases::before{content:""; position:absolute; left:calc(var(--fp-n) / 2 - 1.5px);
+    top:calc(var(--fp-pad) + var(--fp-n) / 2); bottom:calc(var(--fp-pad) + var(--fp-n) / 2);
+    width:3px; border-radius:3px; background:linear-gradient(180deg,#97d13b,#1bb4e4 55%,#1877c4)}
+  .fp-fases li{position:relative; display:flex; align-items:center; gap:16px; padding:var(--fp-pad) 0}
+  .fp-n{position:relative; z-index:1; flex:none; width:var(--fp-n); height:var(--fp-n); border-radius:50%;
+    background:var(--grad); color:#062038; font-weight:800; font-size:calc(var(--fp-n) * .45); line-height:1;
+    display:grid; place-items:center; box-shadow:0 0 0 4px rgba(7,26,56,.9)}
+  .slide.light .fp-n{box-shadow:0 0 0 4px #fff}
+  .fp-t{font-size:clamp(17px,1.6vw,20px); font-weight:800; line-height:1.25; color:#fff}
+  .slide.light .fp-t{color:#1d3f73}
+  @media(max-height:820px){ .fp{--fp-foto:clamp(300px,42vw,520px); --fp-n:36px; --fp-pad:5px; margin-top:14px} }
+  .slide.apretado .fp{--fp-foto:clamp(280px,38vw,460px); --fp-n:32px; --fp-pad:4px; margin-top:10px}
+  .slide.apretado .fp-t{font-size:16px}
+  .slide.muy-apretado .fp,.slide.ultra .fp{--fp-foto:clamp(260px,34vw,400px); --fp-n:28px; --fp-pad:3px}
+  .slide.muy-apretado .fp-t,.slide.ultra .fp-t{font-size:15px}
+  @media(max-width:900px){
+    .fp{grid-template-columns:1fr; justify-items:center; gap:20px}
+    .fp-marco{width:min(100%,560px)}
+    .fp-fases{width:fit-content; max-width:100%}
+  }
+  @media(max-width:640px){
+    .fp{--fp-n:34px; --fp-pad:4px; gap:16px}
+    .fp-marco{padding:3px; border-radius:14px}
+    .fp-marco .mediaBox{border-radius:11px}
+    .fp-t{font-size:16.5px}
+  }
+
   /* ===== INDUCCION: SEGURIDAD (lamina 8, los cuatro conceptos en una) =====
      Acto inseguro, condicion insegura, incidente y accidente de trabajo, cada
      uno en su pestana. Usa el motor de pestanas del curso (.tabs3): hay que
@@ -7439,6 +7482,27 @@
     </div>
   </div>
 </section>
+<!-- INDUCCION: Fases del proyecto de construcción (lamina 59), después de «Construcción».
+     Las portadas de los StDC de equipos eléctricos y de obras civiles
+     (imagenes-induccion/stdc-portadas-2.jpg) y las seis fases en orden. Clases fp-*. -->
+<section class="slide nogate dark" data-mod="4">
+  <div class="wrap">
+    <div class="eyebrow rv up">HSE-004 · Construcción</div>
+    <h2 class="rv up" style="--d:1">Fases del proyecto de construcción</h2>
+    <div class="gline rv up" style="--d:1"></div>
+    <div class="fp">
+      <div class="fp-marco rv scale" style="--d:2"><figure class="mediaBox" data-media="imagenes-induccion/stdc-portadas-2.jpg" role="img" aria-label="Portadas de los Standard Design Criteria (StDC) de Holcim: Electrical Equipment Systems y Civil and Structural Works."></figure></div>
+      <ol class="fp-fases">
+        <li class="rv left" style="--d:3"><span class="fp-n" aria-hidden="true">1</span><span class="fp-t">Definición</span></li>
+        <li class="rv left" style="--d:4"><span class="fp-n" aria-hidden="true">2</span><span class="fp-t">Planificación</span></li>
+        <li class="rv left" style="--d:5"><span class="fp-n" aria-hidden="true">3</span><span class="fp-t">Ingeniería</span></li>
+        <li class="rv left" style="--d:6"><span class="fp-n" aria-hidden="true">4</span><span class="fp-t">Construcción y demolición</span></li>
+        <li class="rv left" style="--d:7"><span class="fp-n" aria-hidden="true">5</span><span class="fp-t">Puesta en marcha</span></li>
+        <li class="rv left" style="--d:8"><span class="fp-n" aria-hidden="true">6</span><span class="fp-t">Evaluación</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
 <section class="slide nogate light" data-mod="4">
   <div class="wrap">
     <div class="eyebrow rv up">HSE-005 · Gestión de seguridad de procesos (PSM)</div>
@@ -9136,7 +9200,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-16-e";
+var VERSION_CURSO = "ind-2026-12-16-f";
 var PIN_ADMIN = "2026";
 /* ====== EXAMEN FINAL ======
    PREGUNTAS_EXAMEN: cuántas preguntas tiene el examen EN TOTAL. Las
