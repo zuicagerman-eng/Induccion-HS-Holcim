@@ -453,7 +453,37 @@ Va después de «Reporte oportuno» y cierra el tema de reporte de eventos
   margen blanco que traían, 8–10 KB).
 - **Código:** las clases son `rc-*`.
 
-## Descanso de 15 minutos (lámina 59)
+## Procedimiento y señalización de los EPP (módulo 4, lámina 54)
+
+Abre el tema de elementos de protección personal (HSE-003), justo antes de
+«¿Qué son los EPP?». Como cambia el rótulo, sale el distintivo «Nuevo». Es
+oscura, después de dos claras.
+
+- **Señal y textos:** la señal de uso obligatorio (protección facial,
+  tapabocas y guantes) va en un cuadro blanco con marco en degradado, montado
+  sobre la caja azul con los dos textos: la señalización de los EPP en los
+  ingresos a las áreas operativas y el procedimiento de gestión de EPP. En
+  computador la señal va a la izquierda; en tableta y celular, arriba, como en
+  el original.
+- **Resaltado:** «señalización de los EPP requeridos» y «evaluación de
+  necesidades de uso de EPP» van en verde, para que se vean de un vistazo. Se
+  quitó la coma entre el sujeto y el verbo («El procedimiento… contempla»).
+- **Ver más:** la tarjeta gris de la lámina IPVR abre el diagrama de flujo del
+  procedimiento (`documentos-induccion/epp-procedimiento.pdf`) en el visor del
+  curso. El PDF se subió sin los datos internos de Illustrator (rutas de
+  archivos de la computadora y una miniatura): pasó de 108 a 31 KB y se ve
+  igual. El dibujo de la tarjeta (documento, foto, chat y video) está hecho en
+  el propio HTML.
+- **Voz:** lee el título y los dos textos y dice «E P P». No lee la invitación
+  del «Ver más», y abrir el PDF no es obligatorio para avanzar.
+- **Tamaños:** cabe sin deslizar en 1366×768, 1920×1080, 1280×600 (con el
+  primer ajuste) y tableta. En celular hay que deslizar (unos 200 px en
+  390×844).
+- **Imagen:** `imagenes-induccion/epp-senal.png` (584×379, 24 colores,
+  37 KB). Es la que llegó, con el fondo blanco limpio.
+- **Código:** las clases son `ps-*`.
+
+## Descanso de 15 minutos (lámina 60)
 
 A la mitad de la inducción, entre «Cuatro comportamientos clave» (HSE-006) y
 «Identificación de peligros» (HSE-101), hay una lámina de descanso con cuenta
@@ -496,7 +526,7 @@ con el texto del curso):
 | Ritmo | Velocidad de la voz | Duración | Con el descanso |
 |---|---|---|---|
 | Pausado | 0,95 | unas 2 h 55 min | unas 3 h 10 min |
-| Normal | 1,1 | unas 2 h 05 min | unas 2 h 20 min |
+| Normal | 1,1 | unas 2 h 10 min | unas 2 h 25 min |
 | Ágil | 1,3 | unas 1 h 35 min | unas 1 h 50 min |
 
 Cómo lee:
@@ -580,14 +610,14 @@ de bienvenida ni el descanso.
 | 1 · Generalidades | 17 | 2 (video, escenas) | 23 min | 16 min | 12 min |
 | 2 · Planeación estratégica | 10 | 1 | 14 min | 10 min | 7 min |
 | 3 · Control operacional | 16 | 1 | 19 min | 13 min | 10 min |
-| 4 · Controles complementarios | 51 | 0 | 78 min | 56 min | 40 min |
+| 4 · Controles complementarios | 52 | 0 | 79 min | 57 min | 41 min |
 | 5 · Controles críticos | 15 | 0 | 11 min | 8 min | 6 min |
 | 6 · Comunicación y consulta | 9 | 0 | 17 min | 12 min | 9 min |
-| **Total** | | | **2 h 42** | **1 h 56** | **1 h 23** |
+| **Total** | | | **2 h 43** | **1 h 56** | **1 h 24** |
 
-El tramo más largo sin ninguna interacción va de la lámina 60 a la 118: unos
+El tramo más largo sin ninguna interacción va de la lámina 61 a la 119: unos
 58 minutos de solo escuchar (los módulos 4, 5 y 6 no tienen actividades). Le
-siguen 43 a 58 (18 min) y 27 a 41 (12 min). Las láminas más largas son el
+siguen 43 a 59 (19 min) y 27 a 41 (12 min). Las láminas más largas son el
 video de bienvenida (3,4 min), «Objetivo principal» (2,7 min) y «Alcance y
 requisitos» (2,5 min). Por eso el modo automático ahora tiene lo que sigue.
 
@@ -648,7 +678,7 @@ porque no cabe.
 - **Siguiente:** mientras falta explorar, el botón se va llenando
   («Explora todo (2/4)» con la mitad pintada). Si se desbloquea en la misma
   lámina, se enciende con un destello y un pequeño salto.
-- **Cierre de cada módulo** (láminas 17, 27, 43, 94, 109 y 118): el sello
+- **Cierre de cada módulo** (láminas 17, 27, 43, 95, 110 y 119): el sello
   respira con dos ondas, debajo se ven los seis módulos con los terminados de
   su color («2 de 6 módulos») y al llegar sale confeti. Es solo dibujo: la voz
   no lo lee.
