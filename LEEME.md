@@ -776,6 +776,21 @@ original.
 - **Código:** las clases son `al-*`; el cambio de las pantallas bajas está en
   `@media (max-height:700px) and (min-width:901px)`.
 
+## Guía visual de aislamiento de energías (módulo 4, lámina 74)
+
+«Tipos de energía, bloqueo y pruebas» (74, HSE-103) ya tenía abajo un «Ver
+más» con la guía visual de aislamiento de energías (clave `lototo_guia`). La
+que llegó el 16-dic (`HSE-103-guia-visual.pdf`) es el mismo archivo, byte por
+byte, que `documentos/lototo_guia.pdf` de la reinducción, así que no se copió:
+se sigue leyendo de allá.
+
+Lo que cambió es el rótulo, para que se reconozca como la guía: «Consulta la
+guía visual de aislamiento de energías (bloqueo, etiquetado y pruebas).» Antes
+decía «Profundiza en los tipos de bloqueo, etiquetado y pruebas.». La ventana
+se titula «Guía visual · Aislamiento de energías». Se abre dentro del curso, y
+«Abrir aparte ↗» la abre en otra pestaña, que en el celular es lo más cómodo.
+La voz no lee el rótulo, como en las demás guías.
+
 ## Modo automático
 
 En la bienvenida se elige cómo ver la inducción:
