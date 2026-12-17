@@ -1,8 +1,14 @@
 {
   "_leeme": "Lo escribe el panel de administrador del curso (Ctrl+Shift+A). Ver «Ajustes del administrador» en LEEME.md.",
-  "actualizado": "",
-  "pdf": true,
-  "versionAuto": "40",
-  "evaluacionesAuto": "esperar",
-  "bloqueadas": []
+  "actualizado": "2026-12-17T12:53:14.902Z",
+  "pdf": false,
+  "versionAuto": "completa",
+  "evaluacionesAuto": "resolver",
+  "bloqueadas": [
+    {
+      "clave": "1|¿Quiénes somos?",
+      "lamina": 2,
+      "titulo": "¿Quiénes somos?"
+    }
+  ]
 }
