@@ -856,14 +856,14 @@ son claras.
 
 Al abrir el curso se ve, antes de la guía, una pieza animada de unos 12
 segundos, como un video, para dar la bienvenida a Holcim al personal que llega.
-Va con los colores de Holcim y el logo aliado al lado del de Holcim; **el texto
-nunca nombra a la otra empresa**: solo da la bienvenida a Holcim.
+Va con los colores y el logo de Holcim, sin logos de otras empresas: **solo da
+la bienvenida a Holcim**.
 
 - **La secuencia:** sale del negro con las luces y la trama de SIGESST; el
   símbolo de Holcim se dibuja en trazo, se rellena y destella (con dos ondas y
   una órbita con los seis puntos de color de los módulos); aparece la palabra
-  HOLCIM; el logo aterriza y una tarjeta blanca entra en barrido con el logo
-  aliado; un brillo la cruza; sube y llega el saludo: «Hoy comienza un nuevo
+  HOLCIM; el logo aterriza y una tarjeta blanca entra en barrido detrás de él;
+  un brillo la cruza; sube y llega el saludo: «Hoy comienza un nuevo
   capítulo · ¡Bienvenidos a Holcim! · Empecemos por lo más importante: su salud
   y su seguridad», con «Inducción H&S» y «Juntos, por cero daños», y confeti.
   Al final se desvanece y la guía entra desde abajo.
@@ -876,13 +876,8 @@ nunca nombra a la otra empresa**: solo da la bienvenida a Holcim.
   Si la pestaña se abre en segundo plano, espera a que la miren.
 - **Verla otra vez:** en la guía, junto a la versión, «Ver la bienvenida».
 - **El logo de Holcim** es el vector oficial (el mismo de SIGESST), dentro de
-  la página: se ve nítido en cualquier pantalla. **El logo aliado** es
-  `imagenes-induccion/logo-cemex.png` (1200×223, fondo transparente, sin
-  metadatos). En la tarjeta va con sus colores sobre blanco: su azul casi no se
-  ve sobre el azul noche, y un logo ajeno no se recolorea.
-- **Para quitar el logo aliado** cuando ya no haga falta: borrar
-  `<img class="bv-ali">` en la intro (la línea que lo separa se va sola) y
-  `<span class="bar-aliado">` en la barra del logo.
+  la página: se ve nítido en cualquier pantalla. Es el único logo de la intro
+  y de la barra del logo.
 - **Si algo fallara:** el `<head>` decide antes de pintar si se ve, y tiene
   una red de seguridad: si el script de la intro no llegara a arrancarla, a los
   25 s se quita sola y queda la guía. Si arrancó y la barra de avance no avisa
@@ -891,13 +886,6 @@ nunca nombra a la otra empresa**: solo da la bienvenida a Holcim.
   el bloque «INTRO DE BIENVENIDA» del `<style>` (clases `bv-*`). Cada pieza
   tiene como estilo normal su último cuadro y todo el movimiento son
   animaciones con `both`; la línea de tiempo está en el comentario del bloque.
-
-### El logo aliado en la barra del logo
-
-En la barra oscura de abajo, junto al logo de Holcim: una línea fina y el logo
-aliado con sus colores, sobre una placa blanca pequeña. Se oculta, como el de
-Holcim, mientras se muestra «Desliza para ver más contenido» y en modo
-automático. Si su imagen no cargara, la placa se quita sola.
 
 ### Reloj: cuenta atrás según el modo
 

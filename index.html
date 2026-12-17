@@ -6521,9 +6521,8 @@
   /* ===== INTRO DE BIENVENIDA (se ve al abrir el curso, antes de la guia) =====
      Una pieza de unos 12 s que se ve como un video: el simbolo de Holcim se
      dibuja en trazo y se rellena, aparece la palabra HOLCIM, el logo aterriza
-     en una tarjeta blanca junto al logo aliado y llega el saludo. La arma y la
-     controla el script que va justo
-     despues de <div id="bvIntro">. No se puede saltar (asi se pidio); para revisar
+     en una tarjeta blanca y llega el saludo. La arma y la controla el script
+     que va justo despues de <div id="bvIntro">. No se puede saltar (asi se pidio); para revisar
      el curso sin verla, la direccion con ?intro=0.
      Todo el movimiento son animaciones con "both": el estilo normal de cada
      pieza es su ULTIMO cuadro. Asi, con movimiento reducido (.quieto) basta con
@@ -6533,8 +6532,7 @@
        1,2-2,8  se rellena; destello, dos ondas y la orbita con los seis modulos
        2,3-3,4  el simbolo se corre y se revela la palabra HOLCIM
        3,6-4,5  el logo aterriza, todavia sobre el fondo oscuro
-       4,45-5,6 la placa blanca entra en barrido (la palabra se tiñe a la vez),
-                la linea y el logo aliado
+       4,45-5,1 la placa blanca entra en barrido (la palabra se tiñe a la vez)
        5,5-6,3  un brillo cruza la tarjeta
        6,3-8,4  la tarjeta sube y llega el saludo; confeti
        11,7     se desvanece y queda la guia
@@ -6579,10 +6577,10 @@
   .bv-o1 i{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px;border-radius:50%;
     background:var(--c);box-shadow:0 0 14px var(--c);transform:rotate(var(--a)) translateX(28vmin)}
   .bv-confeti i{position:absolute;top:-3vh;left:var(--x);width:var(--w);height:var(--h);border-radius:2px;background:var(--c);opacity:0}
-  /* La escena: tarjeta con los logos y, debajo, el saludo */
+  /* La escena: tarjeta con el logo y, debajo, el saludo */
   .bv-escena{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px 16px 76px}
   .bv-pila{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:min(1040px,100%)}
-  .bv-tarjeta{position:relative;display:flex;align-items:center;gap:calc(var(--bv-hh) * .5);
+  .bv-tarjeta{position:relative;display:flex;align-items:center;
     padding:calc(var(--bv-hh) * .42) calc(var(--bv-hh) * .6) calc(var(--bv-hh) * .48)}
   .bv-halo{position:absolute;inset:-3px;border-radius:25px;background:var(--grad);filter:blur(16px);opacity:.45}
   .bv-tfondo{position:absolute;inset:0;border-radius:22px;background:#fff;overflow:hidden;
@@ -6607,10 +6605,6 @@
     width:calc(var(--bv-hh) * 1460 / 462);height:var(--bv-hh);color:#041738}
   .bv-filo{position:absolute;left:27%;top:-12%;height:124%;width:1.2px;margin-left:-.6px;border-radius:2px;opacity:0;
     background:linear-gradient(180deg,transparent,#e9fbff 30%,#e9fbff 70%,transparent);box-shadow:0 0 6px 1px rgba(27,180,228,.8)}
-  .bv-div{position:relative;z-index:1;flex:none;width:2px;align-self:stretch;border-radius:2px;
-    background:linear-gradient(180deg,transparent,#c6d3e4 18%,#c6d3e4 82%,transparent)}
-  .bv-ali{position:relative;z-index:1;display:block;flex:none;height:calc(var(--bv-hh) * .7);width:auto}
-  #bvIntro.solo .bv-div,#bvIntro.solo .bv-ali{display:none}
   .bv-k{margin:clamp(22px,4.4vh,42px) 0 0;font-size:clamp(11.5px,calc(.4vw + 1.5vh),16px);font-weight:800;
     letter-spacing:.2em;text-transform:uppercase;color:#9fd5f0}
   .bv-t{margin:clamp(6px,1.2vh,12px) 0 0;font-size:clamp(30px,min(6.6vw,10vh),92px);font-weight:800;line-height:1.05;
@@ -6660,8 +6654,6 @@
   #bvIntro.corre .bv-hl{animation:bvAterriza .9s cubic-bezier(.65,0,.35,1) 3.6s both}
   #bvIntro.corre .bv-tfondo,#bvIntro.corre .bv-tinta{animation:bvTarjeta .65s cubic-bezier(.65,0,.35,1) 4.45s both}
   #bvIntro.corre .bv-halo{animation:bvHalo 1.2s ease 4.7s both}
-  #bvIntro.corre .bv-div{animation:bvDiv .35s ease 4.75s both}
-  #bvIntro.corre .bv-ali{animation:bvAliado .7s cubic-bezier(.2,.75,.25,1) 4.85s both}
   #bvIntro.corre .bv-tfondo::before{animation:bvBarrido .8s ease-in-out 5.5s both}
   #bvIntro.corre .bv-pila{animation:bvSube .9s cubic-bezier(.45,0,.2,1) 6.3s both}
   #bvIntro.corre .bv-k{animation:bvSubir .6s cubic-bezier(.2,.7,.3,1) 6.55s both}
@@ -6711,8 +6703,6 @@
   @keyframes bvAterriza{from{transform:translate(var(--bv-dx,0px),var(--bv-dy,0px)) scale(var(--bv-s,1))}}
   @keyframes bvTarjeta{from{clip-path:inset(0 100% 0 0 round 22px)}to{clip-path:inset(0 0 0 0 round 22px)}}
   @keyframes bvHalo{from{opacity:0;transform:scale(.92)}}
-  @keyframes bvDiv{from{transform:scaleY(0)}}
-  @keyframes bvAliado{from{opacity:0;transform:translateX(28px);filter:blur(6px)}}
   @keyframes bvBarrido{from{transform:translateX(-130%) skewX(-18deg)}to{transform:translateX(280%) skewX(-18deg)}}
   @keyframes bvSube{from{transform:translateY(var(--bv-baja,0px))}}
   @keyframes bvSubir{from{opacity:0;transform:translateY(14px)}}
@@ -6731,23 +6721,6 @@
   .wver-intro:hover{color:#0e5ca3}
   html:not(.bv-hay) .wver-intro{display:none}
 
-  /* ===== LOGO ALIADO EN LA BARRA DEL LOGO =====
-     Junto al de Holcim, separado por una linea fina. Va con sus colores sobre
-     una placa blanca: su azul casi no se ve sobre el azul noche de la barra, y
-     un logo ajeno no se recolorea. Para quitarlo, se borra .bar-aliado. */
-  #barLogo{display:flex;align-items:center;min-width:0}
-  .bar-aliado{display:flex;align-items:center;gap:14px;margin-left:14px;flex:none}
-  .bar-aliado::before{content:"";width:1px;height:26px;background:rgba(255,255,255,.3)}
-  .barlogo .bar-aliado img{height:19px;width:auto;max-width:none;box-sizing:content-box;padding:4px 9px;
-    background:#fff;border-radius:7px;box-shadow:0 4px 12px -6px rgba(0,0,0,.6)}
-  @media(max-width:640px){ .barlogo .bar-aliado img{height:15px;padding:3px 7px} }
-  @media(max-height:760px),(max-width:640px){
-    .bar-aliado{gap:10px;margin-left:10px}
-    .bar-aliado::before{height:18px}
-    .barlogo .bar-aliado img{height:13px;padding:3px 7px;border-radius:5px}
-  }
-  @media(max-width:340px){ .bar-aliado{gap:8px;margin-left:8px} }
-
   /* ===== CUENTA ATRAS EN MODO AUTOMATICO =====
      En automatico el contador no marca las 2 horas sino lo que le falta al
      recorrido: cambia a cian para que se note que es otra cuenta. */
@@ -6759,9 +6732,7 @@
      La pieza animada que se ve al abrir el curso, antes de la guia (estilos en
      "INTRO DE BIENVENIDA"). Va aqui arriba para que se pinte antes que el resto
      de la pagina. No se ve con ?intro=0, con el atajo ?ir=examen ni con
-     window.SIN_INTRO (lo usan las pruebas); lo decide el script del <head>.
-     El logo aliado es <img class="bv-ali">: para quitarlo, se borra esa imagen
-     (la linea que lo separa, .bv-div, se va con ella). El texto nunca lo nombra. -->
+     window.SIN_INTRO (lo usan las pruebas); lo decide el script del <head>. -->
 <div id="bvIntro" role="dialog" aria-modal="true" aria-label="Bienvenida a Holcim" tabindex="-1">
   <svg class="bv-sprite" width="0" height="0" aria-hidden="true" focusable="false">
     <defs>
@@ -6797,8 +6768,6 @@
             <span class="bv-filo"></span>
           </span>
         </span>
-        <span class="bv-div" aria-hidden="true"></span>
-        <img class="bv-ali" src="https://zuicagerman-eng.github.io/Induccion-HS-Holcim/imagenes-induccion/logo-cemex.png" width="1200" height="223" alt="" decoding="async">
         <span class="bv-tinta" aria-hidden="true"><svg class="bv-pal2" viewBox="540 0 1460 462"><path fill="currentColor" fill-rule="evenodd" d="M552.5 135L554 134.4L616 134.4L616.9 135L616.9 219L618 220.8L701 220.8L702.2 219L702.2 135L704 134.4L765 134.4L766.6 135L766.2 365L702.6 365L702.2 279L701 277.5L617.2 278L616.5 365L552.9 365ZM938.4 130L950 129.6L963 130.5L987 135.6L1008 144.4L1019 151L1028 157.7L1044.3 174L1052.2 185L1058 195.2L1062.7 206L1066.5 218L1070.3 242L1069.6 265L1064.7 287L1055.1 309L1042.5 327L1027 342.2L1016 350.2L1006 355.9L993 361.6L981 365.5L959 369.4L933 369.4L920 367.5L908 364.6L885 355.3L873 348.1L865 342.1L855.3 333L847.5 324L835.8 306L830.7 295L826.7 283L822.8 262L822.8 238L824.8 225L827.6 214L831.7 203L837.6 191L851.9 171L869 155L889 142.8L901 137.6L914 133.6ZM939 187.9L926 190.9L916 195.7L908 201.8L900 211L894.4 221L890.4 233L888.6 247L889.3 260L891.5 270L895.9 281L902 290.5L910 299L919 305.2L931 310.1L942 312L954 311.8L966 309.2L977 304L987 296L994.3 287L999.2 278L1003.4 265L1004.5 257L1004.3 241L1001.4 228L996.5 217L990.4 208L982 199.7L973 193.8L964 190.1L950 187.6ZM1129.4 135L1130 134.4L1192 134.4L1193.7 135L1194 308.8L1300 309.4L1300 365.1L1129.7 365ZM1447 130L1462 129.7L1480 131.6L1493 134.5L1507 139.4L1523 148L1536 157.8L1546.2 168L1553.6 178L1506 214.8L1491 200.6L1480.7 194L1466 189.1L1451 188.2L1437 191L1425 196.9L1413.7 207L1405.9 219L1401.9 229L1399.9 238L1399.2 253L1400.8 266L1403.9 276L1409.6 287L1418 297.2L1426 303.4L1435.1 308L1447 311.1L1459 311.3L1469 310.1L1480 306.3L1489 301.1L1497 294.4L1507 283.7L1555.3 318L1549.3 326L1538 338.3L1526 348.3L1517 354.1L1506 359.7L1493 364.5L1481 367.4L1466 369.5L1441 369.5L1427 367.4L1416 364.6L1405 360.6L1393.2 355L1381 347.3L1372 340.2L1362.8 331L1354.8 321L1343.7 302L1339.6 292L1335.6 278L1332.8 258L1332.6 246L1333.7 233L1335.7 222L1339.5 209L1343.5 199L1349.9 187L1363 169.3L1371.3 161L1381 153L1401 141.4L1423 133.6L1439 130.6ZM1613.6 135L1616 134.4L1677 134.4L1678.4 135L1678 365.1L1615 365.3L1613.6 364ZM1745 135L1747 134.4L1813 134.5L1872 223.4L1931 135L1932 134.4L1999 134.4L1999 365.3L1935.8 365L1935 231.7L1872 320.7L1869.7 319L1809 232.1L1808.2 234L1808 364.6L1807 365.3L1745.5 365Z"/></svg></span>
       </div>
       <p class="bv-k">Hoy comienza un nuevo capítulo</p>
@@ -6827,16 +6796,9 @@
   if(!caja) return;
   var TOTAL = 11700, QUIETO = 6000;
   var hl = document.getElementById('bvHl'), tarjeta = caja.querySelector('.bv-tarjeta'),
-      barra = caja.querySelector('.bv-barra i'), ali = caja.querySelector('.bv-ali');
+      barra = caja.querySelector('.bv-barra i');
   var activo = false, quieto = false, respaldo = 0;
   var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
-
-  /* Si el logo aliado no llega, la tarjeta queda solo con el de Holcim. */
-  function sinAliado(){ caja.classList.add('solo'); }
-  if(ali){
-    ali.addEventListener('error', sinAliado);
-    if(ali.complete && !ali.naturalWidth) sinAliado();
-  }
 
   /* Posicion de un elemento en la composicion final. Se suman los offset, que
      no cambian con las transformaciones: sirve igual en mitad de la intro. */
@@ -10387,7 +10349,7 @@
 </div>
 <!-- BARRA INTERMEDIA: separa las interacciones · logo Holcim al centro -->
 <div class="brandbar">
-  <span class="barlogo"><span id="barLogo" aria-label="Holcim"></span><span class="bar-aliado" aria-hidden="true"><img src="https://zuicagerman-eng.github.io/Induccion-HS-Holcim/imagenes-induccion/logo-cemex.png" width="1200" height="223" alt="" decoding="async" onerror="this.parentNode.style.display='none'"></span></span>
+  <span class="barlogo" id="barLogo" aria-label="Holcim"></span>
   <!-- AUDITORIA: el aviso vive aqui, en la barra del logo, para no taparle
        texto a la diapositiva (antes flotaba dentro de .deck). -->
   <div id="scrollhint"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg><span>Desliza para ver más contenido</span></div>
@@ -10503,7 +10465,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-17-a";
+var VERSION_CURSO = "ind-2026-12-17-b";
 var PIN_ADMIN = "2026";
 /* Dónde guarda el panel de administrador sus ajustes (láminas bloqueadas,
    PDF y actividades del modo automático): un archivo del mismo repositorio
