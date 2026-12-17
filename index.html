@@ -5366,6 +5366,40 @@
   .slide .ecr-foto .ecr-img.cubre img{object-fit:cover}
   .ecr-foto p{padding:18px 22px 22px; font-size:15.5px; line-height:1.55; font-weight:600; text-wrap:pretty}
   .slide.apretado .ecr-revisa .lineat li,.slide.apretado .ecr-foto p{font-size:14.5px}
+  /* ===== INDUCCION: CONTROLES CRITICOS · ENVOLTURA DE MATERIAL (lamina 78, HSE-104) =====
+     Como en el original: a la izquierda la tabla del riesgo crítico (franja
+     azul con el riesgo, franja gris «Controles críticos» y los cuatro controles
+     en dos columnas, con filas alternas), la regla del silo destacada y las
+     indicaciones; a la derecha la ilustración con marco en degradado. Abajo,
+     la solicitud de autorización en la franja gris del aviso de la lámina 76
+     (.ec-claviso). */
+  .ccr-cuerpo{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(18px,2.6vw,36px);
+    align-items:start; margin-top:18px}
+  .ccr-tabla{border-radius:10px; overflow:hidden; background:#fff; box-shadow:0 16px 30px -18px rgba(0,0,0,.7)}
+  .ccr-riesgo{margin:0; padding:12px 16px; background:#1d3f73; color:#fff; text-align:center; font-size:15.5px;
+    font-weight:800; letter-spacing:.03em; text-transform:uppercase; box-shadow:inset 0 -3px 0 #97d13b}
+  .ccr-sub{padding:9px 16px; background:#e3e9f1; color:#0b2545; text-align:center; font-size:14px; font-weight:700;
+    letter-spacing:.06em; text-transform:uppercase}
+  .ccr-ctrl{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr}
+  .ccr-ctrl li{padding:12px 16px; color:#0b2545; font-size:15px; line-height:1.45; background:#fff;
+    border-top:1px solid #dbe4ee; text-wrap:pretty}
+  .ccr-ctrl li:nth-child(odd){border-right:1px solid #dbe4ee}
+  .ccr-ctrl li:nth-child(n+3){background:#eef2f7}
+  .ccr-regla{margin-top:16px; padding:12px 16px; border-left:4px solid #f39200; border-radius:0 10px 10px 0;
+    background:rgba(243,146,0,.22); color:#fff; font-size:16px; font-weight:800; line-height:1.45; text-wrap:pretty}
+  .slide.light .ccr-regla{color:#0b2545}
+  .ccr-lista{margin-top:10px}
+  .ccr-lista li{font-size:15px; line-height:1.5; text-wrap:pretty}
+  .ccr-img.mediaBox{display:block!important; position:sticky; top:12px}
+  .slide .ccr-img img{max-height:none; background:#fff}
+  .ccr-aviso{margin-top:22px}
+  .slide.apretado .ccr-ctrl li,.slide.apretado .ccr-lista li{font-size:14px}
+  .slide.apretado .ccr-regla{font-size:15px}
+  @media(max-width:860px){
+    .ccr-cuerpo{grid-template-columns:1fr}
+    .ccr-img.mediaBox{position:static; max-width:520px; margin:4px auto 0}
+  }
+  @media(max-width:480px){ .ccr-ctrl li{padding:10px 12px; font-size:14px} }
   @media(max-width:760px){
     .ecr-revisa{grid-template-columns:1fr; gap:6px; margin-top:20px}
     .ecr-revisa .subverde{text-align:left}
@@ -9268,6 +9302,41 @@
     </div>
   </div>
 </section>
+<!-- INDUCCION: Controles críticos · envoltura de material (lamina 78, tercera de
+     HSE-104), después de «Recuerda revisar antes de ingresar». A la izquierda,
+     la tabla del riesgo crítico con sus cuatro controles, la regla del silo y
+     las indicaciones de limpieza; a la derecha, la ilustración del original
+     (cuatro escenas de silos). Abajo, la solicitud de autorización. Clases ccr-*. -->
+<section class="slide dark ccr-lam" data-mod="4">
+  <div class="wrap">
+    <div class="eyebrow rv up">HSE-104 · Espacios confinados</div>
+    <h2 class="rv up" style="--d:1">Controles críticos</h2>
+    <div class="gline rv up" style="--d:1"></div>
+    <div class="ccr-cuerpo">
+      <div class="ccr-izq">
+        <div class="ccr-tabla rv up" style="--d:2">
+          <h3 class="ccr-riesgo">Riesgo crítico: envoltura de material</h3>
+          <p class="ccr-sub">Controles críticos</p>
+          <ul class="ccr-ctrl">
+            <li>Sistema de detección temprana, prevención y mantenimiento</li>
+            <li>Controlar y aislar fuentes de energía</li>
+            <li>Trabajar solo por encima del nivel del material</li>
+            <li>Siempre unido a un salvavidas</li>
+          </ul>
+        </div>
+        <p class="ccr-regla rv up" style="--d:3">No se puede trabajar dentro del silo con material encima de la cabeza.</p>
+        <ul class="lineat ccr-lista rv up" style="--d:4">
+          <li>La limpieza de silos debe gestionarse como un proyecto, con un manejo estricto.</li>
+          <li>Cualquier persona que realice trabajos dentro del silo debe usar protección respiratoria completa.</li>
+          <li>Se debe realizar un plan específico de respuesta a emergencias y rescate antes de comenzar el proyecto.</li>
+          <li>Al realizar la limpieza de un silo o tolva, <b>siempre</b> se debe priorizar hacerla desde el exterior. Solo si no se puede realizar la limpieza completa desde el exterior, se procederá a ingresar al silo o tolva.</li>
+        </ul>
+      </div>
+      <figure class="mediaBox ccr-img rv right" style="--d:3" data-media="imagenes-induccion/ccr-silos.jpg" role="img" aria-label="Cuatro escenas de limpieza de silos: un trabajador marcado con una X trabaja debajo de una pared de material mientras otro trabaja por encima del material, unido a su salvavidas; un tanque con las fuentes de energía aisladas y prohibido el fuego; un silo con el supervisor arriba y el trabajador adentro, los dos capacitados y autorizados, con radio y la entrada bloqueada; y la tarjeta de autorización de ingreso, con nombre, fecha de ingreso, hora y HAC, que no se quita sin autorización."></figure>
+    </div>
+    <div class="ec-claviso ccr-aviso rv up"><p>Las unidades deberán presentar su <b>solicitud de autorización para la limpieza de silos</b> 30 días antes del inicio de los trabajos, y se deberá dejar documentada formalmente.</p></div>
+  </div>
+</section>
 <section class="slide light" data-mod="4">
 <div class="wrap"><div class="eyebrow rv up">HSE-105 · Seguridad eléctrica</div>
 <h2 class="rv up" style="--d:1">Las 5 Reglas de Oro</h2>
@@ -10659,7 +10728,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-17-h";
+var VERSION_CURSO = "ind-2026-12-17-i";
 var PIN_ADMIN = "2026";
 /* Dónde guarda el panel de administrador sus ajustes (láminas bloqueadas,
    PDF y actividades del modo automático): un archivo del mismo repositorio
@@ -16920,7 +16989,7 @@ var ajPanel = (function(){
     omitir: 'Salta las actividades (con su portada) y no hace preguntas relámpago. La pregunta del video se responde sola.'
   };
   var DESC_VER = {
-    completa: 'Lee cada lámina entera, sin resumir nada: alrededor de 1 h 15 min con el ritmo Normal, sin contar el examen. Sin descanso. Es la que va por defecto.',
+    completa: 'Lee cada lámina entera, sin resumir nada: alrededor de 1 h 20 min con el ritmo Normal, sin contar el examen. Sin descanso. Es la que va por defecto.',
     '40': 'Un resumen de unos 40 minutos, sin contar el examen: la voz dice lo esencial de cada lámina (y todo lo que pregunta el examen) y abre las tarjetas mientras habla. Sin descanso.'
   };
   var CERRADO = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
@@ -16968,7 +17037,7 @@ var ajPanel = (function(){
       '<div class="admaj-fila"><div class="admaj-tx"><b>Modo automático: versión</b>' +
         '<small id="ajVerDesc"></small></div>' +
         '<div class="admseg" role="radiogroup" aria-label="Versión del modo automático">' +
-          '<button type="button" role="radio" data-ver="completa">Completa · 1 h 15 min</button>' +
+          '<button type="button" role="radio" data-ver="completa">Completa · 1 h 20 min</button>' +
           '<button type="button" role="radio" data-ver="40">Resumen · 40 min</button></div></div>' +
       '<div class="admaj-fila"><div class="admaj-tx"><b>Modo automático: actividades y preguntas</b>' +
         '<small id="ajEvalDesc"></small></div>' +
@@ -18269,6 +18338,9 @@ var GUION_40 = {
 '4|Recuerda revisar antes de ingresar': [
   'Antes de ingresar a un espacio confinado revisa los controles de acceso, atmosféricos, de incendios y explosiones, y de líquidos y sólidos de flujo libre. Ten el ATS o ITS y el permiso de trabajo, mide la atmósfera, aísla las energías si hace falta, y designa un vigía y un plan de rescate. Se prohíbe ingresar a hacer una tarea de manera individual o aislada.',
   'El oxígeno debe estar entre 19,5 y 22,5 %, el monóxido de carbono por debajo de 25 PPM y el límite inferior de explosividad por debajo del 10 %. El detector de gases se prueba antes de cada uso, con un gas patrón certificado.'],
+'4|Controles críticos': [
+  'Riesgo crítico en silos: la envoltura de material. Sus controles críticos: detección temprana, prevención y mantenimiento; controlar y aislar las fuentes de energía; trabajar solo por encima del nivel del material, y estar siempre unido a un salvavidas. Nunca se trabaja dentro del silo con material encima de la cabeza.',
+  'La limpieza se hace primero desde el exterior; solo si no se puede, se ingresa al silo, con protección respiratoria completa y un plan de rescate. La solicitud de autorización se presenta 30 días antes.'],
 '4|Las 5 Reglas de Oro': [
   'Seguridad eléctrica. Solo un eléctrico autorizado interviene instalaciones y equipos eléctricos, y en Holcim siempre se trabaja sin tensión, cumpliendo las 5 Reglas de Oro.'],
 '4|Protección en maquinaria': [

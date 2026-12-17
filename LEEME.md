@@ -929,6 +929,37 @@ confinados (17-dic-2026). Del original, de arriba abajo:
 - **Corrimiento:** el curso pasa a 129 láminas; el examen es la 129 (índice
   128) y los cierres de módulo, 17, 27, 43, 104, 119 y 128.
 
+## Controles críticos: envoltura de material (módulo 4, lámina 78)
+
+Tercera lámina de HSE-104, después de «Recuerda revisar antes de ingresar»
+(17-dic-2026). Lámina oscura; del original:
+
+- **Izquierda:** la tabla del riesgo crítico «Envoltura de material» (franja
+  azul, franja gris «Controles críticos» y los cuatro controles en dos
+  columnas); la regla «No se puede trabajar dentro del silo con material
+  encima de la cabeza» destacada con borde naranja; y las cuatro indicaciones
+  de limpieza de silos.
+- **Derecha:** la ilustración del original (cuatro escenas) con marco en
+  degradado. Para lectores de pantalla tiene una descripción en palabras.
+- **Abajo:** «Las unidades deberán presentar su solicitud de autorización para
+  la limpieza de silos 30 días antes…», en la franja gris del aviso de la
+  lámina 76 (`.ec-claviso`). En el original la solicitud es un enlace; aquí va
+  en negrita, sin enlace, porque no llegó el documento.
+- **Cambios frente al original:** «sólo» → «solo»; «un manejo estrictos» →
+  «un manejo estricto»; «SIEMPRE» en negrita y minúscula (en mayúsculas la voz
+  podía deletrearlo); «priorizar realizar la limpieza desde el exterior del
+  mismo» → «priorizar hacerla desde el exterior»; «Si o solo si no se puede…»
+  → «Solo si no se puede…»; y una coma antes de «y se deberá dejar
+  documentada».
+- **Imagen:** `imagenes-induccion/ccr-silos.jpg` (948×1003, 116 KB, de un WEBP
+  sin animación). No está en la reinducción.
+- **Tamaño:** cabe sin deslizar en 1920×1080; en 1366×768 se desliza unos
+  200 px. Por debajo de 860 px de ancho, la ilustración va debajo del texto.
+- **Voz y 40 minutos:** lee todo; tiene su guion
+  (`GUION_40['4|Controles críticos']`).
+- **Corrimiento:** el curso pasa a 130 láminas; el examen es la 130 y los
+  cierres de módulo, 17, 27, 43, 105, 120 y 129.
+
 ## Intro de bienvenida (al abrir el curso)
 
 Al abrir el curso se ve, antes de la guía, una pieza animada de unos 12
@@ -976,7 +1007,7 @@ la bienvenida a Holcim**.
   no cuenta, porque en este modo se salta. Baja mientras el modo lee, se
   congela en pausa, se recalcula al saltar de lámina o cambiar el ritmo y no
   cuenta el examen. Al empezar, en ritmo Normal, marca alrededor de 1 h 15 en
-  la versión completa (1:16:20 en la prueba) y unos 37 minutos en la de 40,
+  la versión completa (1:17:13 en la prueba) y unos 38 minutos en la de 40,
   las dos con el video; en Ágil, menos; en Pausado, más.
 - Si se pasa de lo estimado en una lámina (una actividad que espera a la
   persona), la cuenta se queda quieta hasta que avance.
@@ -996,7 +1027,7 @@ la barra de arriba (junto al de tema). La elección se recuerda.
 El modo automático tiene **dos versiones** y la elige el administrador en el
 panel («Modo automático: versión», ver «Ajustes del administrador»):
 
-- **Completa · 1 h 15 min** (la que viene por defecto desde el 17-dic-2026):
+- **Completa · 1 h 20 min** (la que viene por defecto desde el 17-dic-2026):
   lee cada lámina entera, sin resumir nada, en cerca de una hora y cuarto sin
   contar el examen. Es lo que se describe a continuación.
 - **Resumen · 40 min:** una presentación ágil con un guion corto por lámina,
@@ -1030,14 +1061,14 @@ la calcula el menú de ajustes con el texto del curso y la muestra como
 | Ritmo | Velocidad de la voz | Duración |
 |---|---|---|
 | Pausado | 1 | alrededor de 1 h 30 |
-| Normal | 1,15 | alrededor de 1 h 15 |
+| Normal | 1,15 | alrededor de 1 h 20 (1:17 al empezar) |
 | Ágil | 1,3 | alrededor de 1 h 10 |
 
 Los recorridos completos simulados, con las actividades resueltas solas,
 dieron 81,3 min de láminas en Pausado, 69,6 en Normal y 60,7 en Ágil, sin
-errores (antes de agregar la clasificación de la lámina 76 y la lámina 77, que
-suman cerca de dos minutos: por eso el menú ya dice 1 h 30 y 1 h 10 en Pausado
-y Ágil, y el reloj arranca en 1:16:20 en Normal), más el video (que cuenta 5 minutos mientras el reproductor no da su
+errores (antes de agregar la clasificación de la lámina 76 y las láminas 77 y
+78, que suman cerca de tres minutos: por eso el menú ya dice 1 h 30, 1 h 20 y
+1 h 10, y el reloj arranca en 1:17:13 en Normal; la voz no se tocó), más el video (que cuenta 5 minutos mientras el reproductor no da su
 duración; al cargar, usa la real). La estimación (`estimarLaminaCompleta`,
 constantes `EST`) se ajustó con esos tres recorridos y queda a menos de un
 minuto (0,2, 0,5 y 0,8 de más). **El tiempo real depende de la voz del
@@ -1268,7 +1299,7 @@ porque no cabe.
 - **Siguiente:** mientras falta explorar, el botón se va llenando
   («Explora todo (2/4)» con la mitad pintada). Si se desbloquea en la misma
   lámina, se enciende con un destello y un pequeño salto.
-- **Cierre de cada módulo** (láminas 17, 27, 43, 104, 119 y 128): el sello
+- **Cierre de cada módulo** (láminas 17, 27, 43, 105, 120 y 129): el sello
   respira con dos ondas, debajo se ven los seis módulos con los terminados de
   su color («2 de 6 módulos») y al llegar sale confeti. Es solo dibujo: la voz
   no lo lee.
@@ -1320,7 +1351,7 @@ los que abren el curso, con el mismo enlace de siempre.
 | Ajuste | Qué hace |
 |---|---|
 | **Candado de una lámina** | El participante se la salta: con «Siguiente», «Atrás», los puntos de abajo o al retomar el avance. No cuenta en «Paso X / Y», en la barra de módulos ni en los tiempos del modo automático (menú, módulo y reloj). La portada (lámina 1) y el examen no se bloquean. Si la bloqueada es la última antes del examen, el examen se abre igual. |
-| **Modo automático: versión** | *Completa · 1 h 15 min* (por defecto): lee cada lámina entera, sin resumir nada, en cerca de una hora y cuarto (alrededor de 1 h 15 con el ritmo Normal), sin contar el examen y sin descanso (ver «Modo automático»). *Resumen · 40 min*: presenta la Inducción en unos 40 minutos con un guion corto por lámina, también sin examen ni descanso (ver «Versión de 40 minutos»). **Solo cambia el modo automático.** |
+| **Modo automático: versión** | *Completa · 1 h 20 min* (por defecto): lee cada lámina entera, sin resumir nada, en cerca de una hora y cuarto (alrededor de 1 h 15 con el ritmo Normal), sin contar el examen y sin descanso (ver «Modo automático»). *Resumen · 40 min*: presenta la Inducción en unos 40 minutos con un guion corto por lámina, también sin examen ni descanso (ver «Versión de 40 minutos»). **Solo cambia el modo automático.** |
 | **Modo automático: actividades y preguntas** | *Esperan respuesta*: lo de siempre. *Se resuelven solas*: deja unos segundos para pensar, con la cuenta a la vista (3 s con el ritmo Normal, en las dos versiones), y marca la respuesta correcta; las de varios pasos, paso a paso. La pregunta relámpago lee la pregunta, da 8 s y muestra la respuesta sin pausar el curso y sin anotar atención (no la contestó nadie). *Se omiten*: salta las tres actividades con su portada (láminas 15-16, 25-26 y 41-42), no hace preguntas relámpago y la pregunta del video se responde sola. **Solo cambia el modo automático:** a mano todo sigue igual. |
 | **Documentos PDF («Ver más»)** | Desactivados, se ocultan los botones «Ver más» y los recuadros que abren un PDF, y la instrucción de la lámina 20 (sus tres tarjetas quedan como lista de documentos). |
 
