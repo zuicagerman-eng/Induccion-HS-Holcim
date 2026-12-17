@@ -10728,7 +10728,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-17-i";
+var VERSION_CURSO = "ind-2026-12-17-j";
 var PIN_ADMIN = "2026";
 /* Dónde guarda el panel de administrador sus ajustes (láminas bloqueadas,
    PDF y actividades del modo automático): un archivo del mismo repositorio
@@ -11953,7 +11953,7 @@ document.addEventListener('keydown', function(e){ var ap=document.getElementById
    La portada (lámina 1) y el examen no se pueden bloquear. */
 var AJ_LS = 'induccion_ajustes', AJ_LS_PROPIO = 'induccion_ajustes_propio', AJ_TOKEN = 'induccion_gh_token';
 var EVAL_AUTO = ['esperar', 'resolver', 'omitir'];
-/* Versión del modo automático: 'completa' (lee todo, en cerca de una hora y cuarto;
+/* Versión del modo automático: 'completa' (lee todo, en cerca de una hora y veinte;
    es la que va por defecto) o '40' (un resumen de unos 40 minutos, ver «Versión
    de 40 minutos» en el script del modo). */
 function normalizarAjustes(o){
@@ -17314,7 +17314,7 @@ var ajPanel = (function(){
       dura su lectura y un respiro (MS_LAMINA como minimo). La voz de la
       version completa va apenas un poco mas rapida que la natural
       (RATE_COMPLETA), sin que moleste: con el ritmo «Normal» el recorrido
-      entero, video incluido, dura alrededor de 1 h 15 sin contar el examen.
+      entero, video incluido, dura alrededor de 1 h 20 sin contar el examen.
    Donde se detiene:
     · En las actividades y en la pregunta de repaso: lee la consigna, dice que
       es el turno de la persona y espera. Lo que aparece despues (la
@@ -18132,7 +18132,7 @@ function avanzar(forzar){
 /* ---------- Versión de 40 minutos ----------
    Ajuste del administrador «Modo automático: versión» (panel, Ctrl+Shift+A).
    Por defecto el modo automático va en su versión completa, que lee cada
-   lámina entera en cerca de una hora y cuarto. Esta otra dura unos 40 minutos, sin
+   lámina entera en cerca de una hora y veinte. Esta otra dura unos 40 minutos, sin
    contar el examen: un resumen en voz alta. Así presenta cada lámina:
     · La lámina se ve entera, pero la voz dice su guion (GUION_40), no todo el
       texto. Cada frase enmarca la parte de la lámina de la que habla: la busca
@@ -19336,7 +19336,7 @@ if(bAuto){
   bAuto.addEventListener('click', function(){
     if(A.activo){ desactivar(); toast('Modo manual: avanzas tú con «Siguiente».'); }
     else { activar(true); toast(version40() ? 'Modo automático, versión de 40 minutos: el curso presenta y avanza solo. Lo pausas abajo.'
-                                            : 'Modo automático: el curso lee todo en voz alta, en cerca de una hora y cuarto, y avanza solo. Lo pausas abajo.'); }
+                                            : 'Modo automático: el curso lee todo en voz alta, en cerca de una hora y veinte, y avanza solo. Lo pausas abajo.'); }
   });
 }
 
@@ -19347,11 +19347,11 @@ function textosVersion(){
   var corta = version40(), espera = modoEval() === 'esperar';
   var op = $('wModoAutoTx'), guia = $('wtoolAutoTx');
   if(op) op.textContent = corta ? 'Te presenta la Inducción en voz alta, en unos 40 minutos, y avanza solo.'
-                                : 'Te lee toda la Inducción en voz alta, en cerca de una hora y cuarto, y avanza solo.';
+                                : 'Te lee toda la Inducción en voz alta, en cerca de una hora y veinte, y avanza solo.';
   if(guia) guia.innerHTML = '<b>Automático</b> · ' + (corta
     ? 'en unos 40 minutos, el curso presenta en voz alta lo esencial de cada lámina, abre las tarjetas mientras habla y avanza solo. Se detiene en ' +
       (espera ? 'las actividades y en el examen' : 'el examen')
-    : 'en cerca de una hora y cuarto, el curso lee cada lámina completa en voz alta, abre las tarjetas y avanza solo. Se detiene en ' +
+    : 'en cerca de una hora y veinte, el curso lee cada lámina completa en voz alta, abre las tarjetas y avanza solo. Se detiene en ' +
       (espera ? 'las actividades y en el examen' : 'el examen')) +
     '. Lo pausas o lo quitas cuando quieras.';
 }
