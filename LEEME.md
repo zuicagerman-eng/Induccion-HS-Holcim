@@ -1105,6 +1105,34 @@ Lámina clara (`.hc-lam`), título «Sitios»; del original, dos paneles:
 - **Corrimiento:** el curso pasa a 134 láminas; el examen es la 134 y los
   cierres de módulo, 17, 27, 43, 109, 124 y 133.
 
+## Izaje: peligros y consecuencias (módulo 4, lámina 89)
+
+Tercera lámina de HSE-108, después de «Conductas prohibidas» (17-dic-2026).
+Lámina clara (`.iz-lam`), título «Identifiquemos los peligros, riesgos y
+controles para la labor»:
+
+- **Ilustración:** las cinco situaciones de izaje del original (arriba, en
+  rojo, lo que sale mal; abajo, en azul, el control de cada una):
+  `imagenes-induccion/izaje-peligros.jpg` (900×719, 160 KB). No está en la
+  reinducción.
+- **Recuadro gris con borde azul:** «¿Cuáles son los peligros?» (6) y «¿Qué
+  consecuencias genera?» (8), en dos columnas con puntos sobre una línea y
+  separadores punteados.
+- **Acomodo:** en el original el recuadro va debajo de la ilustración; aquí, en
+  pantallas de 1100 px o más, van lado a lado para que quepa sin deslizar
+  (1366×768 y 1920×1080). Más angosto, uno debajo del otro; en celular, las
+  dos listas también.
+- **Cambios frente al original:** «Cuales» y «Que» → «¿Cuáles…?» y «¿Qué…?»;
+  «Perdidas» → «Pérdidas»; «contra la carga o accesorios de izaje» → «contra
+  la carga o los accesorios de izaje»; todos los renglones con punto final.
+- **Voz y 40 minutos:** lee las dos preguntas y los catorce renglones. Guion
+  propio (`GUION_40['4|Identifiquemos los peligros, riesgos y controles para
+  la labor']`).
+- **Duración:** con esta lámina el ritmo Pausado pasa a «1 h 35» en el menú;
+  Normal sigue en «1 h 20» (reloj 1:20:55) y Ágil en «1 h 10».
+- **Corrimiento:** el curso pasa a 135 láminas; el examen es la 135 y los
+  cierres de módulo, 17, 27, 43, 110, 125 y 134.
+
 ## Intro de bienvenida (al abrir el curso)
 
 Al abrir el curso se ve, antes de la guía, una pieza animada de unos 12
@@ -1152,7 +1180,7 @@ la bienvenida a Holcim**.
   no cuenta, porque en este modo se salta. Baja mientras el modo lee, se
   congela en pausa, se recalcula al saltar de lámina o cambiar el ritmo y no
   cuenta el examen. Al empezar, en ritmo Normal, marca alrededor de 1 h 20 en
-  la versión completa (1:20:29 en la prueba) y unos 38 minutos en la de 40,
+  la versión completa (1:20:55 en la prueba) y unos 38 minutos en la de 40,
   las dos con el video; en Ágil, menos; en Pausado, más.
 - Si se pasa de lo estimado en una lámina (una actividad que espera a la
   persona), la cuenta se queda quieta hasta que avance.
@@ -1207,7 +1235,7 @@ la calcula el menú de ajustes con el texto del curso y la muestra como
 
 | Ritmo | Velocidad de la voz | Duración |
 |---|---|---|
-| Pausado | 1 | alrededor de 1 h 30 |
+| Pausado | 1 | alrededor de 1 h 35 (1 h 30 hasta la lámina 89) |
 | Normal | 1,15 | alrededor de 1 h 20 (1:17 al empezar) |
 | Ágil | 1,3 | alrededor de 1 h 10 |
 
@@ -1215,14 +1243,14 @@ Los recorridos completos simulados, con las actividades resueltas solas,
 dieron 81,3 min de láminas en Pausado, 69,6 en Normal y 60,7 en Ágil, sin
 errores (antes de agregar la clasificación de la lámina 76 y las láminas 77 y
 78, que suman cerca de tres minutos: por eso el menú ya dice 1 h 30, 1 h 20 y
-1 h 10, y el reloj arranca en 1:17:13 en Normal, 1:18:39 con la lámina 79, 1:19:37 con la 81, 1:19:53 con la 82 y 1:20:29 con la 86; la voz no
+1 h 10, y el reloj arranca en 1:17:13 en Normal, 1:18:39 con la lámina 79, 1:19:37 con la 81, 1:19:53 con la 82, 1:20:29 con la 86 y 1:20:55 con la 89; la voz no
 se tocó), más el video (que cuenta 5 minutos mientras el reproductor no da su
 duración; al cargar, usa la real). La estimación (`estimarLaminaCompleta`,
 constantes `EST`) se ajustó con esos tres recorridos y queda a menos de un
 minuto (0,2, 0,5 y 0,8 de más). **El tiempo real depende de la voz del
 equipo:** 1,15 es lo que pide el curso, y cada voz lo interpreta a su manera.
 Si aún se oye rápida, el ritmo Pausado deja la voz en 1 (su velocidad natural)
-y dura alrededor de 1 h 30. Una lámina bloqueada por el administrador resta lo
+y dura alrededor de 1 h 35. Una lámina bloqueada por el administrador resta lo
 suyo (la 2, cerca de un minuto).
 
 Cómo lee:
@@ -1447,7 +1475,7 @@ porque no cabe.
 - **Siguiente:** mientras falta explorar, el botón se va llenando
   («Explora todo (2/4)» con la mitad pintada). Si se desbloquea en la misma
   lámina, se enciende con un destello y un pequeño salto.
-- **Cierre de cada módulo** (láminas 17, 27, 43, 109, 124 y 133): el sello
+- **Cierre de cada módulo** (láminas 17, 27, 43, 110, 125 y 134): el sello
   respira con dos ondas, debajo se ven los seis módulos con los terminados de
   su color («2 de 6 módulos») y al llegar sale confeti. Es solo dibujo: la voz
   no lo lee.

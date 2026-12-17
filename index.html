@@ -5404,6 +5404,35 @@
     .fm-img.mediaBox{max-width:460px; margin:0 auto}
   }
   @media(max-width:640px){ .fm-tabla .tbl td{font-size:13px} .fm-nota{padding:14px 16px 18px} }
+  /* ===== INDUCCION: IZAJE · PELIGROS Y CONSECUENCIAS (lamina 89, HSE-108) =====
+     La ilustración del original (cinco situaciones de izaje: arriba en rojo lo
+     que sale mal, abajo en azul su control) y el recuadro gris con borde azul
+     de «¿Cuáles son los peligros?» y «¿Qué consecuencias genera?», en dos
+     columnas con puntos sobre una línea y separadores punteados. En el
+     original van una debajo de otra; en pantallas anchas van lado a lado para
+     que quepan sin deslizar. En celular, todo en una columna. */
+  .iz-lam h2{text-wrap:balance}
+  .iz-cuerpo{display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); gap:clamp(18px,2.4vw,32px);
+    align-items:center; margin-top:18px}
+  .iz-img.mediaBox{display:block!important; margin:0; padding:0; background:transparent; box-shadow:none; border-radius:0}
+  .slide .iz-img img{display:block; width:100%; height:auto; max-height:none; border-radius:0; background:transparent}
+  .iz-caja{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(14px,2vw,28px);
+    padding:18px clamp(16px,2vw,26px) 20px; border:2px solid #1d3f73; border-radius:16px; background:#e9ecef; color:#0b2545}
+  .iz-tit{margin:0 0 10px; font-size:clamp(17px,1.5vw,20px); font-weight:800; color:#1d3f73; text-wrap:balance}
+  .iz-lista{list-style:none; margin:0; padding:0 0 0 20px; position:relative}
+  .iz-lista:before{content:""; position:absolute; left:6px; top:6px; bottom:6px; width:2px; background:#1d3f73}
+  .iz-lista li{position:relative; padding:7px 0 8px 4px; border-bottom:1px dashed #c3ccd6; font-size:14.5px; line-height:1.45;
+    text-wrap:pretty}
+  .iz-lista li:before{content:""; position:absolute; left:-20px; top:11px; width:13px; height:13px; border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, #7ee0ff, #1b9fd6 60%, #0f6aa8); box-shadow:0 0 0 2px #e9ecef}
+  .slide.dark .iz-caja{background:#eef1f4}
+  .slide.apretado .iz-lista li{padding:5px 0 6px 4px; font-size:14px}
+  .slide.apretado .iz-lista li:before{top:9px}
+  @media(max-width:1099px){
+    .iz-cuerpo{grid-template-columns:1fr}
+    .iz-img.mediaBox{max-width:620px; width:100%; margin:0 auto}
+  }
+  @media(max-width:640px){ .iz-caja{grid-template-columns:1fr} }
   /* ===== INDUCCION: TRABAJO EN CALIENTE · SITIOS (lamina 86, HSE-107) =====
      Como en el original: dos paneles lado a lado. El amarillo, con los sitios
      prohibidos ilustrados (dos ilustraciones arriba y la ancha abajo, cada una
@@ -9804,6 +9833,43 @@
 <div class="pdfrow rv up" style="grid-template-columns:1fr"><div class="pdfmini"><span>Consulta la <b>guía visual</b> de elevación de cargas.</span><button class="pdfbtn" data-pdf="cargas_guia" data-title="Guía visual · Elevación y soporte de cargas">Ver más</button></div></div>
 </div>
 </section>
+<section class="slide light iz-lam" data-mod="4">
+  <div class="wrap">
+    <div class="eyebrow rv up">HSE-108 · Elevación y soporte de cargas</div>
+    <h2 class="rv up" style="--d:1">Identifiquemos los peligros, riesgos y controles para la labor</h2>
+    <div class="gline rv up" style="--d:1"></div>
+    <div class="iz-cuerpo">
+      <figure class="mediaBox iz-img rv left" data-media="imagenes-induccion/izaje-peligros.jpg" role="img" aria-label="Cinco situaciones de izaje con grúa: arriba, en rojo, lo que sale mal (tubos que caen al soltarse la eslinga, la pluma que toca una línea eléctrica, la carga que golpea a una persona, una carga mal amarrada y la grúa que se vuelca); abajo, en azul, el control de cada una (revisar el amarre, el detector de proximidad a líneas eléctricas, despejar y delimitar el área, verificar los accesorios y apoyar los estabilizadores sobre terreno firme)."></figure>
+      <div class="iz-caja rv right">
+        <div class="iz-col">
+          <h3 class="iz-tit">¿Cuáles son los peligros?</h3>
+          <ul class="iz-lista">
+            <li>Movimiento de equipos.</li>
+            <li>Carga sobredimensionada.</li>
+            <li>Terrenos inestables o en mal estado.</li>
+            <li>Carga mal asegurada.</li>
+            <li>Condiciones atmosféricas.</li>
+            <li>Contactos indirectos con redes eléctricas.</li>
+          </ul>
+        </div>
+        <div class="iz-col">
+          <h3 class="iz-tit">¿Qué consecuencias genera?</h3>
+          <ul class="iz-lista">
+            <li>Muerte.</li>
+            <li>Lesiones graves.</li>
+            <li>Pérdidas materiales.</li>
+            <li>Desplome de carga.</li>
+            <li>Atrapamiento contra la carga o los accesorios de izaje.</li>
+            <li>Golpe contra objetos móviles.</li>
+            <li>Caídas al mismo o a diferente nivel.</li>
+            <li>Daños a la propiedad.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="slide light mint lamslide" data-mod="4">
 <div class="wrap"><div class="eyebrow rv up">HSE-111 · Seguridad vial</div>
 <h2 class="rv up" style="--d:1">Contexto de seguridad vial Holcim</h2>
@@ -11002,7 +11068,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-17-o";
+var VERSION_CURSO = "ind-2026-12-17-p";
 var PIN_ADMIN = "2026";
 /* Dónde guarda el panel de administrador sus ajustes (láminas bloqueadas,
    PDF y actividades del modo automático): un archivo del mismo repositorio
@@ -18639,6 +18705,9 @@ var GUION_40 = {
   'Elevación y soporte de cargas es levantar, bajar y suspender cargas con máquinas y equipos de levantamiento. Usa equipos certificados e inspeccionados, haz un plan de izaje, señaliza el área de giro y nunca te ubiques debajo de una carga izada.'],
 '4|Conductas prohibidas': [
   'Está prohibido levantar cargas sobre personas, ponerse debajo de ellas, elevar personal en plataformas no autorizadas, superar los límites de carga e izar sin plan de izaje.'],
+'4|Identifiquemos los peligros, riesgos y controles para la labor': [
+  'En el izaje, los peligros son el movimiento de equipos, la carga sobredimensionada o mal asegurada, el terreno inestable, el clima y el contacto con redes eléctricas.',
+  'Sus consecuencias van desde la caída de la carga, atrapamientos, golpes y caídas hasta lesiones graves, muerte y daños materiales.'],
 '4|Contexto de seguridad vial Holcim': [
   'Seguridad vial: abarca todo el transporte terrestre, desde las materias primas hasta la entrega al cliente, incluidos los desplazamientos en misión.'],
 '4|Alcance y requisitos': [
