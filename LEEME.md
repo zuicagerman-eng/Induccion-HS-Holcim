@@ -1054,10 +1054,15 @@ Tercera lámina de HSE-105, después de «Equipo de protección personal (EPP)»
   escenas se recorta solo por la izquierda (`.ev-der`), o en la fila se ve
   entera apoyada abajo (`.ev-ancha`), para no perder al trabajador que recibe
   la descarga.
-- **Sin la guía visual:** el original tiene «Da clic en el botón “Ver más”
-  para conocer la guía visual», pero el PDF de seguridad eléctrica no llegó y
-  no está en la reinducción; se agrega cuando llegue (con los PDF apagados,
-  como hoy, no se vería).
+- **Guía visual:** «Da clic en el botón “Ver más” para conocer la guía visual
+  de seguridad eléctrica», en la franja gris de los PDF (`.pdfgris`), debajo de
+  las tarjetas. Abre `documentos-induccion/hse105-guia-visual.pdf` (16
+  páginas, 1,3 MB). Llegó con el nombre de una persona como autora, el nombre
+  del archivo de diseño y XMP; se guardó solo con el título («Seguridad
+  eléctrica · Guía visual (HSE-105)»). No está en la reinducción. **Como los
+  demás PDF, se oculta cuando el administrador los desactiva** (hoy están
+  desactivados). Con la guía a la vista, en pantallas altas la cuadrícula 2×2
+  se angosta a 860 px para que todo quepa.
 - **Imágenes:** `imagenes-induccion/ev-sin-autorizacion.jpg` (748×428, 69 KB),
   `ev-no-informar.jpg` (760×332, 52 KB), `ev-herramientas.jpg` (760×355, 56
   KB) y `ev-permitir.jpg` (698×462, 72 KB). No están en la reinducción.

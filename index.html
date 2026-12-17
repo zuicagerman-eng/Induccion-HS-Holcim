@@ -5410,7 +5410,8 @@
      franja en degradado entre las dos (en portátiles, las cuatro en una fila).
      Todas las ilustraciones en el mismo marco 2:1 (3:2 en la fila): las anchas se recortan un poco por los lados (la de las dos
      escenas, solo por la izquierda, para que la X quede a la vista) y las más altas se ven enteras sobre el color de la tarjeta
-     (.ajusta), como la cuarta del original. En el celeste la letra va azul
+     (.ajusta), como la cuarta del original. Abajo, la guía visual en PDF
+     (franja gris .pdfgris; se oculta cuando el administrador apaga los PDF). En el celeste la letra va azul
      oscuro (el blanco sobre celeste no llega al contraste mínimo). */
   .ev-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(14px,1.8vw,22px); max-width:980px;
     margin:18px auto 0}
@@ -5426,6 +5427,9 @@
   .slide .ev-img.ajusta img{object-fit:contain}
   .ev-card p{flex:1; display:flex; align-items:center; justify-content:center; margin:0; padding:16px 22px 18px;
     text-align:center; font-size:clamp(15px,1.3vw,17px); line-height:1.45; font-weight:700; text-wrap:balance}
+  .ev-pdf{margin-top:18px}
+  /* Con la guía a la vista, la cuadrícula 2×2 un poco más angosta para que todo quepa. */
+  @media(min-height:821px){ body:not(.sin-pdf) .ev-grid{max-width:860px} }
   /* Pantallas bajas y anchas (portátiles): las cuatro en una fila, para que
      quepan sin deslizar. */
   @media(max-height:820px) and (min-width:1000px){
@@ -9541,6 +9545,9 @@
       <article class="ev-card"><figure class="mediaBox ev-img" data-media="imagenes-induccion/ev-herramientas.jpg" role="img" aria-label="Un trabajador manipula el tablero de un generador; en un globo, un alicate sin aislamiento, una señal de riesgo eléctrico y un signo de interrogación."></figure><p>Utilizar herramientas que no están diseñadas para trabajar en sistemas eléctricos.</p></article>
       <article class="ev-card osc"><figure class="mediaBox ev-img ajusta" data-media="imagenes-induccion/ev-permitir.jpg" role="img" aria-label="Un trabajador sin certificado de autorización mide en un tablero mientras otro lo observa sin detenerlo."></figure><p>Permitir que una persona no autorizada trabaje en sistemas eléctricos.</p></article>
     </div>
+    <div class="pdfrow pdfgris ev-pdf rv up" style="grid-template-columns:1fr">
+<div class="pdfmini"><span>Da clic en el botón “Ver más” para conocer la <b>guía visual</b> de seguridad eléctrica.</span><button class="pdfbtn" data-pdf="documentos-induccion/hse105-guia-visual" data-title="Seguridad eléctrica · Guía visual">Ver más</button><span class="miniico"><svg viewBox="0 0 72 70" aria-hidden="true"><g transform="rotate(-10 17 19)" stroke="#233a5e" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="4.5" width="21" height="29" rx="2.4" fill="#dfe4fb" stroke-width="2.2"/><path d="M11.5 11h11M11.5 16.5h11M11.5 22h11M11.5 27.5h11" stroke="#2ea6dc" stroke-width="2.4"/></g><g transform="rotate(8 48 17)"><rect x="33" y="5.5" width="30" height="22" rx="2.4" fill="#dfe4fb"/><circle cx="54.2" cy="13.6" r="5" fill="#ffcf3f"/><path d="M37.5 26.3L46.3 10.5L55.6 26.3Z" fill="#c8574b"/><path d="M46.3 10.5L55.6 26.3H50Z" fill="#a8443b"/><rect x="33" y="5.5" width="30" height="22" rx="2.4" fill="none" stroke="#233a5e" stroke-width="2.2"/></g><path d="M6 41.5a3 3 0 0 1 3-3h16a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-4.5l-4.8 5.2-1.6-5.2H9a3 3 0 0 1-3-3z" fill="#2f9fd8" stroke="#233a5e" stroke-width="2.2" stroke-linejoin="round"/><path d="M14 39.6h11a1.9 1.9 0 0 1 1.9 1.9v10a1.9 1.9 0 0 1-1.9 1.9h-1.2A16 16 0 0 0 14 39.6z" fill="#62c6c4"/><g fill="#fff"><circle cx="11.8" cy="46.4" r="1.7"/><circle cx="17" cy="46.4" r="1.7"/><circle cx="22.2" cy="46.4" r="1.7"/></g><rect x="34" y="34" width="30" height="30" rx="3" fill="#6656e0"/><path d="M44.5 35.1h16.4a2 2 0 0 1 2 2v19.4A22 22 0 0 1 44.5 35.1z" fill="#a395f5"/><path d="M47 41.5l8.6 5.2-8.6 5.2z" fill="#fff"/><rect x="34" y="34" width="30" height="30" rx="3" fill="none" stroke="#233a5e" stroke-width="2.2"/><path d="M38.5 59h21" stroke="#233a5e" stroke-width="2.4" stroke-linecap="round"/><circle cx="54" cy="59" r="2.4" fill="#233a5e"/></svg></span><img class="marca" data-img="imagenes/logo-esquina.png" alt="" aria-hidden="true"></div>
+    </div>
   </div>
 </section>
 
@@ -10920,7 +10927,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-17-m";
+var VERSION_CURSO = "ind-2026-12-17-n";
 var PIN_ADMIN = "2026";
 /* Dónde guarda el panel de administrador sus ajustes (láminas bloqueadas,
    PDF y actividades del modo automático): un archivo del mismo repositorio
