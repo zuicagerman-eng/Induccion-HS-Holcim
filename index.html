@@ -5404,6 +5404,41 @@
     .fm-img.mediaBox{max-width:460px; margin:0 auto}
   }
   @media(max-width:640px){ .fm-tabla .tbl td{font-size:13px} .fm-nota{padding:14px 16px 18px} }
+  /* ===== INDUCCION: SEGURIDAD ELECTRICA · EVITA (lamina 82, HSE-105) =====
+     Como en el original: cuatro tarjetas en 2×2, la ilustración arriba (con su
+     X roja) y la conducta a evitar abajo, en azul o celeste en diagonal, con la
+     franja en degradado entre las dos (en portátiles, las cuatro en una fila).
+     Todas las ilustraciones en el mismo marco 2:1 (3:2 en la fila): las anchas se recortan un poco por los lados (la de las dos
+     escenas, solo por la izquierda, para que la X quede a la vista) y las más altas se ven enteras sobre el color de la tarjeta
+     (.ajusta), como la cuarta del original. En el celeste la letra va azul
+     oscuro (el blanco sobre celeste no llega al contraste mínimo). */
+  .ev-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(14px,1.8vw,22px); max-width:980px;
+    margin:18px auto 0}
+  .ev-card{display:flex; flex-direction:column; border-radius:4px; overflow:hidden; background:#1bb4e4; color:#0b2545;
+    box-shadow:var(--shadow)}
+  .ev-card.osc{background:#1d3f73; color:#fff}
+  .ev-img.mediaBox{display:block!important; flex:none; margin:0; padding:0; border-radius:0; box-shadow:none;
+    position:relative; aspect-ratio:2/1; min-height:0; overflow:hidden; background:transparent;
+    border-bottom:6px solid transparent; border-image:var(--grad) 1}
+  .slide .ev-img img,.slide .ev-img video{position:absolute; inset:0; width:100%; height:100%; max-height:none;
+    object-fit:cover; border-radius:0; background:transparent}
+  .slide .ev-img.ev-der img{object-position:right center}
+  .slide .ev-img.ajusta img{object-fit:contain}
+  .ev-card p{flex:1; display:flex; align-items:center; justify-content:center; margin:0; padding:16px 22px 18px;
+    text-align:center; font-size:clamp(15px,1.3vw,17px); line-height:1.45; font-weight:700; text-wrap:balance}
+  /* Pantallas bajas y anchas (portátiles): las cuatro en una fila, para que
+     quepan sin deslizar. */
+  @media(max-height:820px) and (min-width:1000px){
+    .ev-grid{grid-template-columns:repeat(4,minmax(0,1fr)); max-width:none; margin-top:20px}
+    .ev-img.mediaBox{aspect-ratio:3/2}
+    /* La de las dos escenas no se puede recortar tanto: entera, apoyada abajo. */
+    .slide .ev-img.ev-ancha img{object-fit:contain; object-position:center bottom}
+    .ev-card p{padding:14px 14px 16px; font-size:15px}
+  }
+  @media(max-width:640px){
+    .ev-grid{grid-template-columns:1fr; gap:12px}
+    .ev-card p{font-size:14.5px; padding:12px 14px 14px}
+  }
   /* ===== INDUCCION: SEGURIDAD ELECTRICA · EPP (lamina 81, HSE-105) =====
      Como en el original: arriba los tres EPP, cada uno en su círculo con el
      nombre en un recuadro de borde azul; abajo, la ilustración (marco del
@@ -9495,6 +9530,20 @@
   </div>
 </section>
 
+<section class="slide light ev-lam" data-mod="4">
+  <div class="wrap">
+    <div class="eyebrow rv up">HSE-105 · Seguridad eléctrica</div>
+    <h2 class="rv up" style="--d:1">Evita</h2>
+    <div class="gline rv up" style="--d:1"></div>
+    <div class="ev-grid rv up" style="--d:2">
+      <article class="ev-card osc"><figure class="mediaBox ev-img ajusta" data-media="imagenes-induccion/ev-sin-autorizacion.jpg" role="img" aria-label="Un trabajador abre un tablero eléctrico; en un globo, un certificado de «entrenado y autorizado» con un signo de interrogación."></figure><p>Trabajar en sistemas eléctricos cuando no esté autorizado.</p></article>
+      <article class="ev-card"><figure class="mediaBox ev-img ev-der ev-ancha" data-media="imagenes-induccion/ev-no-informar.jpg" role="img" aria-label="Un trabajador recibe una descarga en un tablero mojado mientras otro pasa de largo; después, frente al supervisor, lo recuerda y no dice nada."></figure><p>No informar de los incidentes eléctricos a un supervisor.</p></article>
+      <article class="ev-card"><figure class="mediaBox ev-img" data-media="imagenes-induccion/ev-herramientas.jpg" role="img" aria-label="Un trabajador manipula el tablero de un generador; en un globo, un alicate sin aislamiento, una señal de riesgo eléctrico y un signo de interrogación."></figure><p>Utilizar herramientas que no están diseñadas para trabajar en sistemas eléctricos.</p></article>
+      <article class="ev-card osc"><figure class="mediaBox ev-img ajusta" data-media="imagenes-induccion/ev-permitir.jpg" role="img" aria-label="Un trabajador sin certificado de autorización mide en un tablero mientras otro lo observa sin detenerlo."></figure><p>Permitir que una persona no autorizada trabaje en sistemas eléctricos.</p></article>
+    </div>
+  </div>
+</section>
+
 <section class="slide dark" data-mod="4">
 <div class="wrap"><div class="eyebrow rv up">HSE-106 · Protección en maquinaria</div>
 <h2 class="rv up" style="--d:1">Protección en maquinaria</h2>
@@ -10871,7 +10920,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-17-l";
+var VERSION_CURSO = "ind-2026-12-17-m";
 var PIN_ADMIN = "2026";
 /* Dónde guarda el panel de administrador sus ajustes (láminas bloqueadas,
    PDF y actividades del modo automático): un archivo del mismo repositorio
@@ -18492,6 +18541,8 @@ var GUION_40 = {
 '4|Equipo de protección personal (EPP)': [
   'En trabajos eléctricos se usa ropa aislante, calzado con aislamiento eléctrico y EPP dieléctricos, con herramientas aisladas y equipos portátiles de puesta a tierra.',
   'Los tomacorrientes y extensiones van con RCD, los equipos portátiles se inspeccionan cada trimestre, nada de accesorios metálicos cerca de riesgo eléctrico, y en un cuarto de control de motores el contratista siempre va con el técnico eléctrico de Holcim.'],
+'4|Evita': [
+  'En seguridad eléctrica, evite trabajar sin estar autorizado, usar herramientas que no son para trabajo eléctrico, callar un incidente eléctrico y permitir que alguien sin autorización intervenga un sistema eléctrico.'],
 '4|Protección en maquinaria': [
   'Todas las partes móviles de las máquinas llevan guardas y las paradas de emergencia se revisan. Antes de retirar una protección para mantenimiento, el equipo se bloquea; al terminar, se reinstalan las protecciones.'],
 '4|Comportamientos prohibidos': [
