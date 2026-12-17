@@ -5366,6 +5366,44 @@
   .slide .ecr-foto .ecr-img.cubre img{object-fit:cover}
   .ecr-foto p{padding:18px 22px 22px; font-size:15.5px; line-height:1.55; font-weight:600; text-wrap:pretty}
   .slide.apretado .ecr-revisa .lineat li,.slide.apretado .ecr-foto p{font-size:14.5px}
+  /* ===== INDUCCION: FORMACION Y COMPORTAMIENTOS PROHIBIDOS (lamina 79, HSE-104) =====
+     La tabla de formación por rol con el estilo .tbl del curso (texto a la
+     izquierda: son frases, no datos cortos); la nota en una franja gris con
+     «Nota:» en degradado; los comportamientos prohibidos con la ilustración a
+     la izquierda y, al final, el recuadro celeste de la autoridad para detener
+     (letra azul oscuro: el blanco sobre celeste no llega al contraste mínimo).
+     Abajo, la guía visual en PDF (franja gris .pdfgris). En celular la tabla
+     se desliza de lado dentro de su caja (.tblwrap). */
+  .fm-tabla .tbl{min-width:640px}
+  .fm-tabla .tbl th,.fm-tabla .tbl td{text-align:left; vertical-align:middle; line-height:1.45}
+  .fm-tabla .tbl td{font-size:14px}
+  .fm-tabla .tbl td+td{border-left:1px solid #dbe4ee}
+  .fm-tabla .tbl td:first-child{border-right:0; width:34%}
+  .fm-nota{position:relative; margin-top:20px; padding:16px 24px 20px; border-radius:4px; background:#eef1f4; color:#0b2545;
+    overflow:hidden}
+  .fm-nota:after{content:""; position:absolute; left:0; right:0; bottom:0; height:5px; background:var(--grad)}
+  .fm-notat{margin-bottom:6px; font-weight:800; font-size:17px; background:var(--grad); -webkit-background-clip:text;
+    background-clip:text; color:transparent; width:max-content}
+  .fm-nota p:not(.fm-notat){font-size:15px; line-height:1.55; text-wrap:pretty}
+  .fm-prohib{display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:clamp(18px,2.6vw,36px);
+    align-items:start; margin-top:26px}
+  .fm-img.mediaBox{display:block!important}
+  .slide .fm-img img{max-height:none}
+  .fm-tit{margin:0 0 6px; font-size:clamp(20px,2vw,26px); font-weight:800; color:#1d4370; padding-bottom:6px;
+    border-bottom:3px solid transparent; border-image:var(--grad) 1; width:max-content; max-width:100%}
+  .slide.dark .fm-tit{color:#fff}
+  .fm-intro{font-size:15.5px; line-height:1.5; margin-bottom:4px}
+  .fm-texto .lineat li{font-size:15px; line-height:1.5; text-wrap:pretty}
+  .fm-autoridad{margin-top:14px; padding:16px 20px 18px; border-left:4px solid #fff; background:#1bb4e4; color:#0b2545;
+    border-radius:4px; box-shadow:inset 0 -5px 0 #1d3f73}
+  .fm-autoridad p{font-size:15.5px; line-height:1.5; font-weight:700; text-wrap:pretty}
+  .fm-pdf{margin-top:24px}
+  .slide.apretado .fm-texto .lineat li,.slide.apretado .fm-nota p:not(.fm-notat){font-size:14px}
+  @media(max-width:860px){
+    .fm-prohib{grid-template-columns:1fr}
+    .fm-img.mediaBox{max-width:460px; margin:0 auto}
+  }
+  @media(max-width:640px){ .fm-tabla .tbl td{font-size:13px} .fm-nota{padding:14px 16px 18px} }
   /* ===== INDUCCION: CONTROLES CRITICOS · ENVOLTURA DE MATERIAL (lamina 78, HSE-104) =====
      Como en el original: a la izquierda la tabla del riesgo crítico (franja
      azul con el riesgo, franja gris «Controles críticos» y los cuatro controles
@@ -9337,6 +9375,46 @@
     <div class="ec-claviso ccr-aviso rv up"><p>Las unidades deberán presentar su <b>solicitud de autorización para la limpieza de silos</b> 30 días antes del inicio de los trabajos, y se deberá dejar documentada formalmente.</p></div>
   </div>
 </section>
+<!-- INDUCCION: Formación y comportamientos prohibidos (lamina 79, cuarta y última
+     de HSE-104), después de «Controles críticos». La tabla de formación por rol
+     (estilo .tbl), la nota de los equipos de medición, los comportamientos
+     prohibidos con la ilustración y la guía visual en PDF
+     (documentos-induccion/hse104-guia-visual.pdf, 16 páginas), que se oculta
+     como los demás PDF cuando el administrador los desactiva. Clases fm-*. -->
+<section class="slide light fm-lam" data-mod="4">
+  <div class="wrap">
+    <div class="eyebrow rv up">HSE-104 · Espacios confinados</div>
+    <h2 class="rv up" style="--d:1">Formación</h2>
+    <div class="gline rv up" style="--d:1"></div>
+    <div class="tblwrap fm-tabla rv up" style="--d:2"><table class="tbl">
+      <tr><th>Rol</th><th>Clase</th><th>Duración</th><th>Reentrenamiento o actualización</th></tr>
+      <tr><td>Administrador del programa de gestión para trabajo en espacios confinados</td><td>Curso teórico</td><td>8 horas</td><td>Cada 3 años (8 horas)</td></tr>
+      <tr><td>Supervisor o emisor de permisos de espacios confinados (debe contar previamente con el curso de entrante y vigía de espacios confinados)</td><td>Curso teórico-práctico</td><td>20 horas (60 % prácticas y 40 % teóricas)</td><td>Cada 3 años (2 horas teóricas + 1 hora práctica)</td></tr>
+      <tr><td>Vigía del espacio confinado</td><td>Curso teórico-práctico</td><td>8 horas (60 % prácticas y 40 % teóricas)</td><td>Cada 3 años (2 horas teóricas + 1 hora práctica)</td></tr>
+      <tr><td>Entrante</td><td>Curso teórico-práctico</td><td>16 horas (60 % prácticas y 40 % teóricas)</td><td>Cada 3 años (2 horas teóricas + 1 hora práctica)</td></tr>
+      <tr><td>Rescate</td><td>Curso teórico-práctico y clase práctica</td><td>8 horas (60 % prácticas y 40 % teóricas)</td><td>Cada año (4 horas)</td></tr>
+    </table></div>
+    <div class="fm-nota rv up"><p class="fm-notat">Nota:</p><p>Se debe asegurar la capacitación para el uso, prueba funcional y ajuste de sensores de los equipos de medición de atmósferas; dichas capacitaciones deberán ser impartidas por personal calificado.</p></div>
+    <div class="fm-prohib">
+      <figure class="mediaBox fm-img rv left" data-media="imagenes-induccion/fm-entrada.jpg" role="img" aria-label="Un supervisor con su lista de verificación autoriza la entrada de un trabajador con protección respiratoria y arnés a un espacio confinado por una boca de inspección."></figure>
+      <div class="fm-texto rv right">
+        <h3 class="fm-tit">Comportamientos prohibidos</h3>
+        <p class="fm-intro">Al trabajar en espacios confinados se tienen prohibidos los siguientes comportamientos:</p>
+        <ul class="lineat">
+          <li>La entrada a espacios confinados sin autorización.</li>
+          <li>Permitir que una persona entre en un espacio confinado sin la debida autorización.</li>
+          <li>No informar al supervisor de los incidentes de trabajo en espacios confinados.</li>
+          <li>El ingreso a un espacio confinado de cualquier persona que vaya a realizar una tarea de manera individual o aislada.</li>
+          <li>El ingreso sin antes haber realizado el monitoreo de la atmósfera.</li>
+        </ul>
+        <div class="fm-autoridad"><p>Cualquier persona en Holcim Colombia tiene <b>autoridad para detener tareas inseguras</b>. Esta es una responsabilidad que todos los colaboradores comparten por igual.</p></div>
+      </div>
+    </div>
+    <div class="pdfrow pdfgris fm-pdf rv up" style="grid-template-columns:1fr">
+<div class="pdfmini"><span>Da clic en el botón “Ver más” para conocer la <b>guía visual</b> de espacios confinados.</span><button class="pdfbtn" data-pdf="documentos-induccion/hse104-guia-visual" data-title="Espacios confinados · Guía visual">Ver más</button><span class="miniico"><svg viewBox="0 0 72 70" aria-hidden="true"><g transform="rotate(-10 17 19)" stroke="#233a5e" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="4.5" width="21" height="29" rx="2.4" fill="#dfe4fb" stroke-width="2.2"/><path d="M11.5 11h11M11.5 16.5h11M11.5 22h11M11.5 27.5h11" stroke="#2ea6dc" stroke-width="2.4"/></g><g transform="rotate(8 48 17)"><rect x="33" y="5.5" width="30" height="22" rx="2.4" fill="#dfe4fb"/><circle cx="54.2" cy="13.6" r="5" fill="#ffcf3f"/><path d="M37.5 26.3L46.3 10.5L55.6 26.3Z" fill="#c8574b"/><path d="M46.3 10.5L55.6 26.3H50Z" fill="#a8443b"/><rect x="33" y="5.5" width="30" height="22" rx="2.4" fill="none" stroke="#233a5e" stroke-width="2.2"/></g><path d="M6 41.5a3 3 0 0 1 3-3h16a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-4.5l-4.8 5.2-1.6-5.2H9a3 3 0 0 1-3-3z" fill="#2f9fd8" stroke="#233a5e" stroke-width="2.2" stroke-linejoin="round"/><path d="M14 39.6h11a1.9 1.9 0 0 1 1.9 1.9v10a1.9 1.9 0 0 1-1.9 1.9h-1.2A16 16 0 0 0 14 39.6z" fill="#62c6c4"/><g fill="#fff"><circle cx="11.8" cy="46.4" r="1.7"/><circle cx="17" cy="46.4" r="1.7"/><circle cx="22.2" cy="46.4" r="1.7"/></g><rect x="34" y="34" width="30" height="30" rx="3" fill="#6656e0"/><path d="M44.5 35.1h16.4a2 2 0 0 1 2 2v19.4A22 22 0 0 1 44.5 35.1z" fill="#a395f5"/><path d="M47 41.5l8.6 5.2-8.6 5.2z" fill="#fff"/><rect x="34" y="34" width="30" height="30" rx="3" fill="none" stroke="#233a5e" stroke-width="2.2"/><path d="M38.5 59h21" stroke="#233a5e" stroke-width="2.4" stroke-linecap="round"/><circle cx="54" cy="59" r="2.4" fill="#233a5e"/></svg></span><img class="marca" data-img="imagenes/logo-esquina.png" alt="" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
 <section class="slide light" data-mod="4">
 <div class="wrap"><div class="eyebrow rv up">HSE-105 · Seguridad eléctrica</div>
 <h2 class="rv up" style="--d:1">Las 5 Reglas de Oro</h2>
@@ -10728,7 +10806,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-17-j";
+var VERSION_CURSO = "ind-2026-12-17-k";
 var PIN_ADMIN = "2026";
 /* Dónde guarda el panel de administrador sus ajustes (láminas bloqueadas,
    PDF y actividades del modo automático): un archivo del mismo repositorio
@@ -18341,6 +18419,9 @@ var GUION_40 = {
 '4|Controles críticos': [
   'Riesgo crítico en silos: la envoltura de material. Sus controles críticos: detección temprana, prevención y mantenimiento; controlar y aislar las fuentes de energía; trabajar solo por encima del nivel del material, y estar siempre unido a un salvavidas. Nunca se trabaja dentro del silo con material encima de la cabeza.',
   'La limpieza se hace primero desde el exterior; solo si no se puede, se ingresa al silo, con protección respiratoria completa y un plan de rescate. La solicitud de autorización se presenta 30 días antes.'],
+'4|Formación': [
+  'Formación en espacios confinados. El administrador del programa: curso teórico de 8 horas. El supervisor o emisor de permisos: 20 horas, y antes debe tener el curso de entrante y vigía. El vigía, 8 horas; el entrante, 16; y el rescatista, 8, con reentrenamiento cada año. Los demás se actualizan cada 3 años.',
+  'Está prohibido entrar o dejar entrar sin autorización, no informar los incidentes, ingresar solo y entrar sin monitorear la atmósfera. Cualquier persona tiene autoridad para detener una tarea insegura.'],
 '4|Las 5 Reglas de Oro': [
   'Seguridad eléctrica. Solo un eléctrico autorizado interviene instalaciones y equipos eléctricos, y en Holcim siempre se trabaja sin tensión, cumpliendo las 5 Reglas de Oro.'],
 '4|Protección en maquinaria': [

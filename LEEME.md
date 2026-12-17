@@ -960,6 +960,50 @@ Tercera lámina de HSE-104, después de «Recuerda revisar antes de ingresar»
 - **Corrimiento:** el curso pasa a 130 láminas; el examen es la 130 y los
   cierres de módulo, 17, 27, 43, 105, 120 y 129.
 
+## Formación y comportamientos prohibidos (módulo 4, lámina 79)
+
+Cuarta y última lámina de HSE-104, después de «Controles críticos»
+(17-dic-2026). Lámina clara; del original, de arriba abajo:
+
+- **Formación:** tabla por rol (administrador del programa, supervisor o emisor
+  de permisos, vigía, entrante y rescate) con la clase, la duración y el
+  reentrenamiento, con el estilo de tabla del curso (`.tbl`) y el texto a la
+  izquierda. En celular la tabla se desliza de lado.
+- **Nota:** la capacitación en el uso, la prueba funcional y el ajuste de
+  sensores de los equipos de medición de atmósferas, en una franja gris con
+  «Nota:» en degradado.
+- **Comportamientos prohibidos:** la ilustración a la izquierda (supervisor
+  con lista de verificación y trabajador entrando por una boca de inspección) y
+  a la derecha los cinco comportamientos, con el recuadro celeste «Cualquier
+  persona en Holcim Colombia tiene autoridad para detener tareas inseguras…»
+  (letra azul oscuro).
+- **Guía visual:** «Da clic en el botón “Ver más” para conocer la guía visual
+  de espacios confinados», en la franja gris de los PDF (`.pdfgris`). Abre
+  `documentos-induccion/hse104-guia-visual.pdf` (16 páginas, 1,0 MB). Llegó con
+  autor, palabras clave y XMP del programa con que se hizo; se guardó solo con
+  el título («Espacios confinados · Guía visual (HSE-104)»). No está en la
+  reinducción. **Como los demás PDF, se oculta cuando el administrador los
+  desactiva** (hoy están desactivados); al activarlos, aparece.
+- **Cambios frente al original:** «3 años (8 horas)» → «Cada 3 años (8
+  horas)» y «1 Año (4 horas Horas)» → «Cada año (4 horas)», como las demás
+  filas; «Curso Teórico práctico» → «Curso teórico-práctico»; «Horas» y
+  «practica» → «horas» y «práctica»; «vigía de EC» → «vigía de espacios
+  confinados» (la voz no deletrea); «Supervisor / Emisor» → «Supervisor o
+  emisor»; punto y coma antes de «dichas capacitaciones»; y los
+  comportamientos 3 a 5 redactados como los dos primeros («No informar al
+  supervisor de los incidentes…», «El ingreso a un espacio confinado de
+  cualquier persona que vaya a realizar una tarea de manera individual o
+  aislada», «El ingreso sin antes haber realizado el monitoreo de la
+  atmósfera»).
+- **Imagen:** `imagenes-induccion/fm-entrada.jpg` (500×406, 49 KB).
+- **Tamaño:** se desliza en todos los tamaños (unos 430 px en 1366×768 con los
+  PDF apagados, 530 px con ellos).
+- **Voz y 40 minutos:** lee la tabla celda por celda, la nota y los
+  comportamientos; no lee la invitación al PDF. Tiene su guion
+  (`GUION_40['4|Formación']`).
+- **Corrimiento:** el curso pasa a 131 láminas; el examen es la 131 y los
+  cierres de módulo, 17, 27, 43, 106, 121 y 130.
+
 ## Intro de bienvenida (al abrir el curso)
 
 Al abrir el curso se ve, antes de la guía, una pieza animada de unos 12
@@ -1007,7 +1051,7 @@ la bienvenida a Holcim**.
   no cuenta, porque en este modo se salta. Baja mientras el modo lee, se
   congela en pausa, se recalcula al saltar de lámina o cambiar el ritmo y no
   cuenta el examen. Al empezar, en ritmo Normal, marca alrededor de 1 h 20 en
-  la versión completa (1:17:13 en la prueba) y unos 38 minutos en la de 40,
+  la versión completa (1:18:39 en la prueba) y unos 38 minutos en la de 40,
   las dos con el video; en Ágil, menos; en Pausado, más.
 - Si se pasa de lo estimado en una lámina (una actividad que espera a la
   persona), la cuenta se queda quieta hasta que avance.
@@ -1070,7 +1114,8 @@ Los recorridos completos simulados, con las actividades resueltas solas,
 dieron 81,3 min de láminas en Pausado, 69,6 en Normal y 60,7 en Ágil, sin
 errores (antes de agregar la clasificación de la lámina 76 y las láminas 77 y
 78, que suman cerca de tres minutos: por eso el menú ya dice 1 h 30, 1 h 20 y
-1 h 10, y el reloj arranca en 1:17:13 en Normal; la voz no se tocó), más el video (que cuenta 5 minutos mientras el reproductor no da su
+1 h 10, y el reloj arranca en 1:17:13 en Normal, 1:18:39 con la lámina 79; la voz no
+se tocó), más el video (que cuenta 5 minutos mientras el reproductor no da su
 duración; al cargar, usa la real). La estimación (`estimarLaminaCompleta`,
 constantes `EST`) se ajustó con esos tres recorridos y queda a menos de un
 minuto (0,2, 0,5 y 0,8 de más). **El tiempo real depende de la voz del
@@ -1301,7 +1346,7 @@ porque no cabe.
 - **Siguiente:** mientras falta explorar, el botón se va llenando
   («Explora todo (2/4)» con la mitad pintada). Si se desbloquea en la misma
   lámina, se enciende con un destello y un pequeño salto.
-- **Cierre de cada módulo** (láminas 17, 27, 43, 105, 120 y 129): el sello
+- **Cierre de cada módulo** (láminas 17, 27, 43, 106, 121 y 130): el sello
   respira con dos ondas, debajo se ven los seis módulos con los terminados de
   su color («2 de 6 módulos») y al llegar sale confeti. Es solo dibujo: la voz
   no lo lee.
