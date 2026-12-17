@@ -7087,7 +7087,7 @@
         </div>
       </div>
       <div class="narracion rv up" style="--d:13">
-        <audio controls preload="metadata" data-narracion="audio-induccion/quienes-somos.mp3" aria-label="Narración: ¿Quiénes somos?"></audio>
+        <audio controls preload="metadata" data-narracion="audio-induccion/quienes-somos.mp3" data-dur="55" aria-label="Narración: ¿Quiénes somos?"></audio>
       </div>
     </div>
   </section>
@@ -7251,7 +7251,7 @@
         <span class="ca-term">Condición insegura</span><span class="ca-op" aria-label="más">+</span><span class="ca-term">Acto inseguro</span><span class="ca-op" aria-label="igual a">=</span><span class="ca-term ca-res">Incidente o accidente</span>
       </div>
       <div class="narracion rv up" style="--d:5">
-        <audio controls preload="metadata" data-narracion="audio-induccion/caso.mp3" aria-label="Narración: el caso"></audio>
+        <audio controls preload="metadata" data-narracion="audio-induccion/caso.mp3" data-dur="30" aria-label="Narración: el caso"></audio>
       </div>
     </div>
   </section>
@@ -10353,7 +10353,7 @@
       </div>
       <div class="wtool" id="wtoolAuto" hidden>
         <span class="wtool-ic wtool-auto"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18.3 6.3a8 8 0 0 1 0 11.4"/></svg></span>
-        <span class="wtool-tx"><b>Automático</b> · el curso lee cada lámina en voz alta, abre las tarjetas y avanza solo, dejando tiempo para leer. Se detiene en las actividades, en el descanso y en el examen. Lo pausas o lo quitas cuando quieras.</span>
+        <span class="wtool-tx" id="wtoolAutoTx"><b>Automático</b> · en unos 40 minutos, el curso presenta en voz alta lo esencial de cada lámina, abre las tarjetas mientras habla y avanza solo. Se detiene en las actividades y en el examen. Lo pausas o lo quitas cuando quieras.</span>
       </div>
       <div class="wtool">
         <span class="wtool-ic wtool-hora"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
@@ -10372,7 +10372,7 @@
         </button>
         <button type="button" class="wmodo-op" data-modo="auto" role="radio" aria-checked="false">
           <span class="wmodo-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18.3 6.3a8 8 0 0 1 0 11.4"/></svg></span>
-          <span class="wmodo-tx"><b>Modo automático</b><small>Te lee cada lámina en voz alta y avanza solo, con tiempo para leer.</small></span>
+          <span class="wmodo-tx"><b>Modo automático</b><small id="wModoAutoTx">Te presenta la Inducción en voz alta, en unos 40 minutos, y avanza solo.</small></span>
         </button>
       </div>
       <div class="wbtns">
@@ -10503,7 +10503,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-16-q";
+var VERSION_CURSO = "ind-2026-12-17-a";
 var PIN_ADMIN = "2026";
 /* Dónde guarda el panel de administrador sus ajustes (láminas bloqueadas,
    PDF y actividades del modo automático): un archivo del mismo repositorio
@@ -11732,10 +11732,13 @@ document.addEventListener('keydown', function(e){ var ap=document.getElementById
    La portada (lámina 1) y el examen no se pueden bloquear. */
 var AJ_LS = 'induccion_ajustes', AJ_LS_PROPIO = 'induccion_ajustes_propio', AJ_TOKEN = 'induccion_gh_token';
 var EVAL_AUTO = ['esperar', 'resolver', 'omitir'];
+/* Versión del modo automático: '40' (presentación de unos 40 minutos, ver
+   «Versión de 40 minutos» en el script del modo) o 'completa' (lee todo). */
 function normalizarAjustes(o){
   o = (o && typeof o === 'object') ? o : {};
   var n = { bloq:{}, lista:[], pdf: o.pdf !== false,
             evalAuto: EVAL_AUTO.indexOf(o.evaluacionesAuto) >= 0 ? o.evaluacionesAuto : 'esperar',
+            versionAuto: o.versionAuto === 'completa' ? 'completa' : '40',
             actualizado: typeof o.actualizado === 'string' ? o.actualizado : '' };
   (Array.isArray(o.bloqueadas) ? o.bloqueadas : []).forEach(function(b){
     var c = typeof b === 'string' ? b : (b && typeof b.clave === 'string' ? b.clave : '');
@@ -11753,6 +11756,7 @@ function ajustesParaGuardar(a){
     _leeme: 'Lo escribe el panel de administrador del curso (Ctrl+Shift+A). Ver «Ajustes del administrador» en LEEME.md.',
     actualizado: a.actualizado,
     pdf: a.pdf,
+    versionAuto: a.versionAuto,
     evaluacionesAuto: a.evalAuto,
     bloqueadas: a.lista.map(function(b){
       var i = indiceDe(b.clave);
@@ -11766,8 +11770,12 @@ function conActividad(i){ return !!(slides[i] && slides[i].querySelector('.ac, .
 /* La portada de una actividad («Actividad de entrenamiento: …») va con ella:
    si la actividad se omite, la portada sobra. */
 function portadaDeActividad(i){ return conActividad(i + 1) && /^actividad\b/i.test(tituloDe(i)); }
+/* En el modo automático: las actividades, si se omiten, y el descanso en la
+   versión de 40 minutos (no hace falta en una presentación tan corta). */
 function omitidaEnAuto(i){
-  return AJ.evalAuto === 'omitir' && !!(window.AUTO && AUTO.activo) && (conActividad(i) || portadaDeActividad(i));
+  if(!(window.AUTO && AUTO.activo)) return false;
+  if(AJ.versionAuto !== 'completa' && slides[i] && slides[i].getAttribute('data-gate') === 'descanso') return true;
+  return AJ.evalAuto === 'omitir' && (conActividad(i) || portadaDeActividad(i));
 }
 /* Para el participante. El administrador, con su modo activo, lo ve todo. */
 function estaBloqueada(i){
@@ -11858,7 +11866,9 @@ function mensajeCommit(c){
   var n = c.bloqueadas.length;
   var ev = { esperar:'esperan respuesta', resolver:'se resuelven solas', omitir:'se omiten' }[c.evaluacionesAuto];
   return 'Ajustes del curso: ' + (n === 1 ? '1 lámina bloqueada' : n + ' láminas bloqueadas') +
-    ' · PDF ' + (c.pdf ? 'activados' : 'desactivados') + ' · actividades en automático: ' + ev;
+    ' · PDF ' + (c.pdf ? 'activados' : 'desactivados') +
+    ' · modo automático: ' + (c.versionAuto === 'completa' ? 'versión completa' : 'versión de 40 minutos') +
+    ' · actividades en automático: ' + ev;
 }
 function guardarEnGitHub(contenido, token){
   var R = AJUSTES_REPO;
@@ -16649,8 +16659,13 @@ document.addEventListener('DOMContentLoaded', function(){
   function abrir(){
     construir(); marcarActual(); ajPanel.alAbrir();
     panel.classList.add('show');
+    /* Arriba, con los ajustes enteros a la vista; si la lámina actual queda
+       más abajo, centrada en ella. */
     var act = lista.querySelector('.admgo.cur');
-    if(act){ try{ act.scrollIntoView({block:'center'}); }catch(e){} }
+    lista.scrollTop = 0;
+    if(act && act.getBoundingClientRect().bottom > lista.getBoundingClientRect().bottom - 12){
+      try{ act.scrollIntoView({block:'center'}); }catch(e){}
+    }
     setTimeout(function(){ try{ buscar.focus(); }catch(e){} }, 30);
   }
 
@@ -16731,6 +16746,10 @@ var ajPanel = (function(){
     resolver: 'Da unos segundos para pensar, con la cuenta a la vista, y marca solo la respuesta correcta. Para proyectar a un grupo sin detener el ritmo.',
     omitir: 'Salta las actividades (con su portada) y no hace preguntas relámpago. La pregunta del video se responde sola.'
   };
+  var DESC_VER = {
+    '40': 'Presenta la Inducción en unos 40 minutos, sin contar el examen: la voz dice lo esencial de cada lámina (y todo lo que pregunta el examen) y abre las tarjetas mientras habla. Sin descanso.',
+    completa: 'Lee cada lámina entera y deja tiempo para que el grupo la lea, con el descanso de 15 minutos a la mitad. Pasa de las dos horas.'
+  };
   var CERRADO = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
   var ABIERTO = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.7-1.5"/></svg>';
   function $(id){ return document.getElementById(id); }
@@ -16738,11 +16757,11 @@ var ajPanel = (function(){
   function clonar(a){
     return { bloq:Object.keys(a.bloq).reduce(function(o, k){ o[k] = true; return o; }, {}),
              lista:a.lista.map(function(b){ return { clave:b.clave, lamina:b.lamina, titulo:b.titulo }; }),
-             evalAuto:a.evalAuto, pdf:a.pdf, actualizado:a.actualizado };
+             evalAuto:a.evalAuto, versionAuto:a.versionAuto, pdf:a.pdf, actualizado:a.actualizado };
   }
   function base(){ return AJ_PUBLICADO || normalizarAjustes({}); }
   function claves(a){ return Object.keys(a.bloq).sort().join('\n'); }
-  function iguales(a, b){ return a.pdf === b.pdf && a.evalAuto === b.evalAuto && claves(a) === claves(b); }
+  function iguales(a, b){ return a.pdf === b.pdf && a.evalAuto === b.evalAuto && a.versionAuto === b.versionAuto && claves(a) === claves(b); }
   function hayCambios(){ return !!borrador && !iguales(borrador, base()); }
   function leerToken(){ try{ return localStorage.getItem(AJ_TOKEN) || sessionStorage.getItem(AJ_TOKEN) || ''; }catch(e){ return ''; } }
   function guardarToken(t, recordar){
@@ -16773,6 +16792,11 @@ var ajPanel = (function(){
   function html(){
     return '<section class="admaj" aria-label="Ajustes que valen para todos">' +
       '<div class="admaj-cab"><b>Ajustes para todos</b><span id="ajPublicado"></span></div>' +
+      '<div class="admaj-fila"><div class="admaj-tx"><b>Modo automático: versión</b>' +
+        '<small id="ajVerDesc"></small></div>' +
+        '<div class="admseg" role="radiogroup" aria-label="Versión del modo automático">' +
+          '<button type="button" role="radio" data-ver="40">40 minutos</button>' +
+          '<button type="button" role="radio" data-ver="completa">Completa</button></div></div>' +
       '<div class="admaj-fila"><div class="admaj-tx"><b>Modo automático: actividades y preguntas</b>' +
         '<small id="ajEvalDesc"></small></div>' +
         '<div class="admseg" role="radiogroup" aria-label="Actividades y preguntas en modo automático">' +
@@ -16796,7 +16820,10 @@ var ajPanel = (function(){
       b.setAttribute('aria-checked', b.getAttribute('data-eval') === a.evalAuto ? 'true' : 'false'); });
     Array.prototype.forEach.call(lista.querySelectorAll('.admseg [data-pdf]'), function(b){
       b.setAttribute('aria-checked', (b.getAttribute('data-pdf') === '1') === a.pdf ? 'true' : 'false'); });
+    Array.prototype.forEach.call(lista.querySelectorAll('.admseg [data-ver]'), function(b){
+      b.setAttribute('aria-checked', b.getAttribute('data-ver') === a.versionAuto ? 'true' : 'false'); });
     $('ajEvalDesc').textContent = DESC[a.evalAuto];
+    $('ajVerDesc').textContent = DESC_VER[a.versionAuto];
     var n = 0;
     Array.prototype.forEach.call(lista.querySelectorAll('.admit'), function(it){
       var i = +it.getAttribute('data-i'), on = bloqueable(i) && !!a.bloq[claveDe(i)], l = it.querySelector('.admlock');
@@ -16900,6 +16927,7 @@ var ajPanel = (function(){
         if(guardando) return;
         asegurar();
         if(b.hasAttribute('data-eval')) borrador.evalAuto = b.getAttribute('data-eval');
+        else if(b.hasAttribute('data-ver')) borrador.versionAuto = b.getAttribute('data-ver');
         else borrador.pdf = b.getAttribute('data-pdf') === '1';
         cambio();
         return;
@@ -17105,13 +17133,19 @@ var A = window.AUTO = {
   elegido: leerLS(LS.modo, 'manual') === 'auto' ? 'auto' : 'manual',
   ultimoRotulo:'', tReinicio:0, dijoExamen:false, palabrasCurso:0, durVideo:0,
   vistas:[], contacto:Date.now(), relampago:null,
-  escala:1          // solo para pruebas: < 1 acelera todas las esperas
+  escala:1,         // solo para pruebas: < 1 acelera todas las esperas
+  medir:false, virtual:0   // solo para pruebas: suma lo que durarían de verdad las esperas y la voz
 };
 function nuevaVisita(){
   A.leidos = new Map(); A.veces = new Map(); A.dichos = []; A.intentos = new Map();
   A.ignorar = new Set(); A.avisados = new Set(); A.palabras = 0; A.inicio = Date.now();
   A.narrada = false; A.narrando = null; A.retomado = false; A.finDescansoDicho = false;
   A.videoPorAuto = false; A.actual = null; A.pensados = new Set();
+  /* Versión de 40 minutos: su guion ya ubicado en la lámina, las frases ya
+     dichas (al retomar tras una pausa no se repiten), lo que la voz ya nombró
+     y los títulos ya leídos. */
+  A.plan40 = null; A.hechas40 = new Set(); A.dicho40 = Object.create(null); A.frase40 = null;
+  A.narradaOk = false; A.titulos40 = new Set(); A.v0 = A.virtual || 0;
 }
 nuevaVisita();
 
@@ -17121,6 +17155,7 @@ function rnd(a, b){ return a + Math.random() * (b - a); }
 /* fijo: lo que espera a que termine una animacion (una tarjeta que gira, un
    panel que se abre) no se acelera en las pruebas. */
 function esperar(ms, g, fijo){
+  if(A.medir) A.virtual += ms;
   if(!fijo) ms *= A.escala;
   return new Promise(function(res){
     var t0 = Date.now();
@@ -17537,18 +17572,26 @@ function pararK(m, ok){
 }
 
 var fallas = 0;
+/* Lo que tarda de verdad esta voz por letra: la versión de 40 minutos lo usa
+   para abrir cada parte de un grupo justo cuando la voz la nombra. */
+function medirVoz(t, t0){
+  if(!t0 || t.length <= 25) return;
+  var m = (Date.now() - t0) / t.length;
+  A.msLetra = A.msLetra ? A.msLetra * 0.6 + m * 0.4 : m;
+}
 function hablarTrozo(t, g, marca){
   return new Promise(function(res){
     if(g !== A.gen) return res(false);
     if(!A.voz || !tts){ hablando(false); return esperar(msLectura(t), g).then(res); }
+    if(A.medir) A.virtual += msHabla(t);
     var u = new SpeechSynthesisUtterance(t);
     u.voice = A.voz; u.lang = A.voz.lang || 'es-CO';
     u.rate = (RITMOS[A.vel] || RITMOS.normal).rate; u.pitch = 1; u.volume = 1;
-    var fin = false, perro = 0;
+    var fin = false, perro = 0, t0 = 0;
     function cerrar(ok){ if(fin) return; fin = true; clearTimeout(perro); pararK(marca, false); hablando(false); res(ok && g === A.gen); }
-    u.onstart = function(){ if(fin) return; hablando(true); empezarK(marca); };
+    u.onstart = function(){ if(fin) return; t0 = Date.now(); hablando(true); empezarK(marca); };
     u.onboundary = function(e){ if(!fin) limiteK(marca, e); };
-    u.onend = function(){ fallas = 0; pararK(marca, true); cerrar(true); };
+    u.onend = function(){ fallas = 0; medirVoz(t, t0); pararK(marca, true); cerrar(true); };
     u.onerror = function(e){
       var tipo = e && e.error;
       if(tipo === 'interrupted' || tipo === 'canceled') return cerrar(false);
@@ -17739,16 +17782,18 @@ function pasoResolver(s, el){
   }
   return null;
 }
-async function resolverTurno(paso, g){
+/* sinFrase: la versión de 40 minutos ya hizo la pregunta en su guion. */
+async function resolverTurno(paso, g, sinFrase){
   var s = slides[idx], r = pasoResolver(s, paso.el);
   if(!r) return turno(paso, g);          // algo que no sabe resolver: espera, como siempre
   if(r.pensar && modoEval() === 'resolver' && !A.pensados.has(r.clave)){
     A.pensados.add(r.clave);
-    if(!A.avisados.has('pensar')){
+    if(!sinFrase && !A.avisados.has('pensar')){
       A.avisados.add('pensar');
       if(!await decir(frase('pensar'), g)) return;
     }
-    for(var k = Math.max(3, Math.round(SEG_PENSAR * F())); k > 0; k--){
+    var seg = version40() ? Math.max(2, Math.round(SEG_PENSAR_40 * F())) : Math.max(3, Math.round(SEG_PENSAR * F()));
+    for(var k = seg; k > 0; k--){
       estado('turno', 'Piensa la respuesta · ' + k + ' s');
       if(!await esperar(1000, g)) return;
     }
@@ -17782,7 +17827,7 @@ function escucharNarracion(a, g){
     A.narrando = a;
     var fin = false, t = 0;
     function cerrar(ok){ if(fin) return; fin = true; a.removeEventListener('ended', alTerminar); clearInterval(t); res(ok); }
-    function alTerminar(){ A.narrando = null; cerrar(true); }
+    function alTerminar(){ A.narrando = null; if(A.medir) A.virtual += (isFinite(a.duration) ? a.duration : 0) * 1000; cerrar(true); }
     a.addEventListener('ended', alTerminar);
     t = setInterval(function(){ if(g !== A.gen){ try{ a.pause(); }catch(e){} cerrar(false); } }, 250);
     try{ var p = a.play(); if(p && p.catch) p.catch(function(){ cerrar(false); }); }
@@ -17803,7 +17848,7 @@ async function esperarDescanso(g){
   }
 }
 async function cuentaContinuar(g){
-  var total = A.retomado ? 3 : 10;
+  var total = A.retomado ? 3 : (version40() ? SEG_CONTINUAR_40 : 10);
   for(var k = total; k > 0; k--){
     estado('continuar', 'Continuamos en ' + k + ' s · toca la lámina para quedarte');
     if(!await esperar(1000, g)) return false;
@@ -17821,16 +17866,707 @@ async function reposoFinal(s, g){
   if(espera > 3500) estado('mirando');
   await esperar(espera, g);
 }
-function avanzar(){
+/* forzar: la versión de 40 minutos no exige haber abierto todo (lo intenta,
+   pero si algo no responde, sigue). */
+function avanzar(forzar){
   if(idx >= N - 1) return;
   var s = slides[idx], r = reqStats(s);
-  if(r.total > 0 && r.done < r.total) return;
+  if(!forzar && r.total > 0 && r.done < r.total) return;
   if(s.getAttribute('data-gate') === 'video' && EXIGIR_VIDEO_COMPLETO && !videoEnded) return;
   maxUnlocked = Math.max(maxUnlocked, idx + 1);
   var iEx = iExamen();
   if(iEx >= 0 && idx + 1 >= iEx) vioPresentacion = true;
   goTo(idx + 1, 1);
 }
+/* ---------- Versión de 40 minutos ----------
+   Ajuste del administrador «Modo automático: versión» (panel, Ctrl+Shift+A).
+   Por defecto el modo automático va en su versión de 40 minutos, sin contar
+   el examen: una presentación en voz alta, más ágil que la versión completa
+   (que lee cada lámina entera, deja tiempo para que el grupo la lea y pasa de
+   las dos horas). Así presenta cada lámina:
+    · La lámina se ve entera, pero la voz dice su guion (GUION_40), no todo el
+      texto. Cada frase enmarca la parte de la lámina de la que habla: la busca
+      por sus palabras y, si está guardada (otra pestaña, el reverso de una
+      tarjeta, un acordeón cerrado), la abre antes de decirla.
+    · Si la frase habla de un grupo (los niveles de una pirámide, los puntos
+      de un dibujo), los va abriendo a medida que la voz los nombra.
+    · Al terminar cada parte del guion abre lo que quedó por abrir y lee solo
+      los títulos que la voz no dijo (los controles críticos de un PUE).
+    · Sin descanso y sin esperar a que el grupo lea: un respiro y a la
+      siguiente. El video se ve completo y la narración grabada suena entera.
+    · Las actividades van como en la versión completa (y con el ajuste de
+      actividades del panel), con menos segundos para pensar y para seguir.
+   Con «Completa» en el panel, el modo automático es el de siempre. */
+/* ---------- Guion de la versión de 40 minutos ----------
+   Lo que dice la voz en cada lámina cuando el modo automático va en su
+   versión de 40 minutos. La lámina se ve entera; la voz cuenta lo esencial
+   (y todo lo que pregunta el examen) mientras enmarca la parte de la que habla.
+   · La clave es la de la lámina: módulo|título (ver CLAVES). Si una lámina no
+     está aquí (una nueva), dice su título y la primera frase de la entrada.
+   · Cada lámina es una lista de partes. Dentro de una parte, cada frase busca
+     en la lámina el texto que más se le parece y lo enmarca; si está en una
+     pestaña o en el reverso de una tarjeta, la abre. Al terminar cada parte,
+     hace las interacciones que quedaron a la vista (gira tarjetas, abre los
+     números de un PUE...) y lee solo los títulos que la voz no haya dicho.
+   · Una lámina con narración grabada (MP3) suena con su grabación; su guion
+     solo se usa si el audio no carga.
+   · Las actividades no están: van como siempre (ver «Actividades que se
+     resuelven solas»). El descanso y el examen, tampoco. */
+var GUION_40 = {
+/* Módulo 1 · Generalidades */
+'1|Inducción H&S': [
+  'Te damos la bienvenida a la Inducción en Salud y Seguridad de Holcim.',
+  'Módulo 1, Generalidades: cómo actuar ante una emergencia, las conductas que previenen incidentes y los conceptos de peligro, riesgo y condiciones de seguridad.'],
+'1|¿Quiénes somos?': [
+  'Holcim Colombia tiene planta de cemento en Nobsa, planta de agregados en Mosquera, plantas de concreto en ocho ciudades y planta de químicos en Tocancipá, además de retail y filiales.'],
+'1|Emergencias: ¿qué hacer?': [
+  'Todos nuestros sitios de trabajo cuentan con un Plan de Emergencias. Tiene señalización, como las rutas de evacuación y el punto de encuentro. Recursos técnicos, como extintores, botiquines, camillas y alarma. Y recursos humanos: brigadistas y evacuadores.'],
+'1|¿Qué hacer en caso de emergencia?': [
+  'En una emergencia, lo primero es mantener la calma. Atiende la alarma y las indicaciones de tu anfitrión. Identifica las rutas de evacuación y los puntos de encuentro. Y sigue las instrucciones de brigadistas y evacuadores.',
+  'Al informar, di qué ocurrió, dónde, cuántas personas están afectadas, qué ayuda se requiere y si hay algún riesgo importante en el sitio.'],
+'1|Comportamientos para prevenir incidentes': [
+  'Para prevenir incidentes, atiende las instrucciones de seguridad y transita con tu anfitrión por áreas delimitadas. No corras ni hagas bromas en la operación, no hables por celular mientras te desplazas, no uses accesorios en áreas operativas y no ingreses armas.'],
+'1|Inicia el área industrial': [
+  'La línea roja marca dónde inicia el área industrial. Desde ahí es obligatorio usar el EPP que indica la señalética: protección respiratoria y auditiva, casco, gafas, botas de seguridad y ropa de alta visibilidad de manga larga. Y nada de ropa holgada, que puede atraparse en partes móviles.'],
+'1|Conceptos básicos': [
+  'Ahora, los conceptos básicos que debes tener presentes cada día.'],
+'1|Seguridad': [
+  'Acto inseguro: una acción del trabajador que desobedece la forma segura y estandarizada de hacer la tarea, como usar el celular mientras opera un equipo.',
+  'Condición insegura: una situación del lugar de trabajo con condiciones peligrosas no controladas, como barreras físicas inapropiadas.',
+  'Incidente de trabajo: un suceso que pudo ser un accidente, sin lesiones ni daños, como casi caerse de una plataforma elevadora.',
+  'Accidente de trabajo: un suceso repentino, por causa o con ocasión del trabajo, que produce una lesión, una invalidez o la muerte.'],
+'1|¿Cómo se produce un accidente?': [
+  'Una condición insegura más un acto inseguro dan como resultado un incidente o un accidente.'],
+'1|Video de bienvenida': [
+  'Repasemos los conceptos clave: acto inseguro, condición insegura, incidente y accidente de trabajo.',
+  'Peligro es la fuente, situación o acto con potencial de causar daño a las personas, los equipos o las instalaciones. Riesgo es la combinación de la probabilidad de que ocurra un evento peligroso y la severidad del daño que puede causar.',
+  'Ponte a prueba: ¿qué escenario tiene mayor riesgo? ¿Subir dos veces al día con un andamio, o diez veces con una escalera?',
+  'El escenario B: subir más veces, y por escalera, es mayor exposición y mayor daño en una caída.',
+  'Un ejemplo: el peligro es un tiburón en la playa; el riesgo, la probabilidad de ser mordido al nadar; y el accidente, la mordida.'],
+'1|Clasificación de peligros': [
+  'Los peligros se clasifican por su naturaleza: biológicos, físicos, químicos, psicosociales, biomecánicos y fenómenos naturales. Además están las condiciones de seguridad.'],
+'1|Condiciones de seguridad': [
+  'Las condiciones de seguridad son: eléctrico, locativo, tránsito, alturas, público, mecánico, tecnológico y espacios confinados. Trabajo en alturas es todo trabajo a 1,8 metros o más sobre un plano horizontal.'],
+'1|Jerarquía de controles': [
+  'La jerarquía de controles va del más eficaz al menos eficaz: eliminación, que reduce el riesgo un 100 %; sustitución, un 75 %; controles de ingeniería, un 50 %; controles administrativos, un 25 %; y el EPP, un 5 %, siempre como complemento.'],
+'1|Indicadores de liderazgo visible B.o.G': [
+  'Los indicadores de liderazgo visible. T.I.F: el tiempo en campo para supervisar la operación.',
+  'V.P.C: el compromiso personal visible, un abordaje a quienes trabajan en Holcim.',
+  'C-V.P.C: ese mismo abordaje, en labores relacionadas con los controles críticos.',
+  'Y HAZ-ID: la identificación de peligros, las condiciones inseguras de la operación.'],
+'1|Actividad de entrenamiento: Conceptos básicos': [
+  'Actividad de entrenamiento: pongamos a prueba lo aprendido.'],
+'1|¡Bien hecho! La seguridad es de todos.': [
+  '¡Bien hecho! Módulo 1 completado: la seguridad es de todos.'],
+
+/* Módulo 2 · Planeación estratégica H&S */
+'2|Planeación estratégica H&S SG-SST Holcim Colombia': [
+  'Módulo 2: Planeación estratégica H&S. Verás el sistema de gestión SG-SST, las políticas que lo sostienen, las Reglas HSE que no se negocian y la hoja de ruta hacia la ambición Cero.'],
+'2|SG-SST Holcim Colombia': [
+  'El SG-SST de Holcim Colombia tiene seis componentes: la Política HSE, los requisitos legales, las Reglas HSE, la gestión de riesgos críticos, el compromiso y la mejora continua.'],
+'2|Políticas y declaraciones': [
+  'Las políticas y declaraciones reflejan el compromiso con la salud y la seguridad en todos los niveles, y te dan autoridad para detener cualquier trabajo inseguro.',
+  'Son tres: la Política de Salud, Seguridad y Medio Ambiente, la Declaración Local H&S y la Política de Seguridad Vial. Nada de lo que hacemos es tan importante como para ponernos en riesgo o dañar el medio ambiente.'],
+'2|Reglas HSE': [
+  'Las Reglas HSE: cumplirlas es condición de trabajo y empleo.',
+  'Lo que debes hacer: reporta todos los incidentes en un plazo no mayor a 24 horas. Utiliza siempre el EPP básico y específico para cada tarea. Obtén y haz seguimiento de los permisos de trabajo; aísla, bloquea, etiqueta y prueba siempre. Y cumple con todos los permisos ambientales y operacionales.',
+  'Lo que está prohibido: saltarte o deshabilitar un dispositivo de seguridad o un control crítico. Trabajar sin las protecciones de la maquinaria, o ponerte bajo una carga suspendida o en zonas de exclusión. Conducir sin cinturón o usando el celular, o superar los límites de velocidad y las horas de servicio. Y trabajar o conducir bajo la influencia del alcohol o las drogas.'],
+'2|Objetivo principal': [
+  'El objetivo principal: desarrollar nuestros negocios con cero daños.',
+  'Para lograrlo: estilos de vida y entornos saludables, mejora continua y certificación, prevención de incidentes y enfermedades, programas de seguridad vial, controles operacionales en las rutas y mantenimiento de vehículos e infraestructura.'],
+'2|Indicadores de liderazgo visible': [
+  'Desde el liderazgo en campo, estas herramientas previenen incidentes: el tiempo en campo, el compromiso personal visible, su versión para controles críticos y la identificación de peligros.'],
+'2|Hoja de ruta hacia la ambición “Cero”': [
+  'La hoja de ruta hacia la ambición Cero tiene cinco frentes: compromiso, mejora continua, bienestar, seguridad vial y el Programa de Controles Críticos, que busca eliminar fatalidades y lesiones graves.'],
+'2|Actividad de entrenamiento: Planeación estratégica H&S': [
+  'Actividad de entrenamiento: ¿qué recuerdas de la planeación estratégica?'],
+'2|¡Excelente! Módulo 2 completado.': [
+  '¡Excelente! Módulo 2 completado.'],
+
+/* Módulo 3 · Control operacional */
+'3|Control operacional Identificación de peligros y requisitos legales': [
+  'Módulo 3: Control operacional. Cómo se controla el trabajo en el terreno: el ATS, el ITS, la matriz IPVR, la gestión del cambio y las normas que aplican en Holcim.'],
+'3|Principales controles operacionales': [
+  'Estos son los principales controles operacionales.'],
+'3|Actividades que requieren permiso de trabajo': [
+  'Requieren permiso de trabajo: trabajo en alturas, en espacios confinados, en caliente, excavaciones, alta y media tensión, aislamiento de energías peligrosas o LOTOTO, trabajos con harina caliente e izaje de cargas.'],
+'3|ATS · Análisis de Trabajo Seguro': [
+  'El ATS, Análisis de Trabajo Seguro, se usa en tareas no estándar y vale solo por un turno. Divide la tarea en pasos, identifica los peligros y riesgos de cada paso, y formula y cumple los controles. Lo firman todo el equipo y el supervisor.'],
+'3|ITS · Instructivo de Trabajo Seguro': [
+  'El ITS, Instructivo de Trabajo Seguro, es la secuencia de pasos para hacer de forma segura una tarea estándar. Todo el equipo debe conocerlo antes de empezar.',
+  'Y justo antes de ejecutar la tarea, haz tu Análisis de Riesgo Personal: identifica los peligros que no se previeron en la planificación y reporta a tu supervisor cualquier incumplimiento.'],
+'3|IPVR · Identificación de Peligros y Valoración de Riesgos': [
+  'La IPVR es la metodología para identificar peligros, valorar los riesgos y establecer controles. Caracteriza las actividades, identifica peligros y consecuencias, y determina los controles. Se actualiza cada año, o antes si hay un accidente mortal, un evento catastrófico o cambios en procesos e instalaciones.'],
+'3|Gestión del Cambio': [
+  'Gestión del cambio. Es un cambio cualquier ajuste en los lugares de trabajo, la organización del trabajo, las condiciones, los equipos, la fuerza de trabajo o lo que sabemos sobre los peligros.'],
+'3|Así lo hacemos en Holcim': [
+  'El proceso tiene ocho pasos: identificar el cambio, evaluar los riesgos, implementar los controles, actualizar la documentación, comunicar y capacitar, aprobar, ejecutar e inspeccionar.'],
+'3|Requisitos legales H&S': [
+  'Ahora, los requisitos legales en salud y seguridad.'],
+'3|Jerarquía legal': [
+  'En Colombia las normas siguen un orden jerárquico, la pirámide de Kelsen: primero la Constitución Política, luego la ley, el decreto, la resolución y la ordenanza.'],
+'3|Normas que aplican en Holcim': [
+  'Entre las normas que aplican en Holcim están el Decreto 1072 de 2015, que regula el SG-SST; la Resolución 312 de 2019, con sus estándares; la ISO 45001 y la NTC 39001 de seguridad vial.'],
+'3|¡Así lo hacemos en Holcim!': [
+  'Así gestionamos los requisitos legales: investigación y análisis, identificación y revisión de su aplicación. Luego evaluamos el cumplimiento y calificamos cada requisito: sí cumple, no cumple, no aplica o sin evaluar.'],
+'3|Estándares de salud y seguridad': [
+  'Los estándares de salud y seguridad se agrupan en tres familias: gestión, con seis estándares; seguridad, con once; y salud, con cinco.'],
+'3|Actividad de entrenamiento: Control operacional': [
+  'Actividad de entrenamiento: control operacional.'],
+'3|¡Felicitaciones! Módulo 3 completado.': [
+  '¡Felicitaciones! Módulo 3 completado.'],
+
+/* Módulo 4 · Controles operacionales complementarios */
+'4|Controles operacionales complementarios Estándares HSE en detalle': [
+  'Módulo 4: Controles operacionales complementarios. Los estándares HSE en detalle: el sistema de gestión, el reporte de accidentes, los elementos de protección personal, la seguridad de procesos y los trabajos de alto riesgo.'],
+'4|Liderazgo, compromiso y planificación': [
+  'Las normas HSE no se negocian: se aplican en todos los niveles, y cumplirlas es obligatorio para mantener la relación contractual. Ni la prisa ni la presión por producir justifican omitir un control. Se reconocen los comportamientos positivos y se corrigen los incumplimientos.'],
+'4|Personas y capacitación': [
+  'Los contratistas en roles críticos presentan certificaciones válidas, verificadas cada año. Toda persona nueva recibe inducción con evaluación, y el plan anual de capacitación es obligatorio. Trabajar sin inducción ni capacitación está prohibido: son las que permiten trabajar de forma segura.'],
+'4|Gestión de riesgos en el terreno': [
+  'En el terreno, los trabajos rutinarios se controlan con un ITS, y los no planificados o de emergencia, con un ATS. Antes de ejecutar, se revisa el ITS y el LOTOTO, se aprueba el permiso, se verifican los controles críticos y se hace el Análisis de Riesgo Personal.',
+  'Antes de iniciar cualquier tarea: identifica los peligros, valora los riesgos, implementa los controles y asegúrate de estar capacitado. Y recuerda: todo trabajador tiene la autoridad y la obligación de detener cualquier tarea que considere insegura.'],
+'4|Soporte, emergencias y desempeño': [
+  'Cada unidad garantiza planes de preparación y respuesta a emergencias. Los registros de cumplimiento se conservan mínimo cinco años. Cada año hay evaluaciones internas y auditorías. Y un comité HSE multifuncional se reúne cada mes.'],
+'4|Reporte e investigación de accidentes': [
+  'Si te accidentas, repórtalo de inmediato a tu jefe directo. Se prestan los primeros auxilios, se registra el evento en iCare y se reporta a la ARL. Luego se recogen evidencias y se investigan las causas, para que no vuelva a ocurrir.'],
+'4|Modelo de causas del evento': [
+  'El modelo de causas mira cuatro niveles: la organización, la supervisión, las precondiciones y el acto inseguro. Reportar a tiempo, analizar bien las causas y cumplir el plan de acción previene eventos similares.'],
+'4|Ejemplo del “Queso Suizo”': [
+  'En el modelo del queso suizo, un accidente ocurre cuando se alinean fallas de varios niveles. En este ejemplo, no estaba documentado cómo mantener la subestación eléctrica, el trabajador no fue capacitado, no aplicó LOTOTO y no cortó la corriente ni usó el EPP.'],
+'4|Reporte oportuno': [
+  'Reportar a tiempo protege a las personas de inmediato, evita que los eventos se repitan, fortalece la cultura de seguridad, permite una gestión legal adecuada y enfoca los recursos en prevención. No es una carga ni una sanción: es corresponsabilidad.'],
+'4|¡Recuerda!': [
+  'Recuerda: ante un riesgo grave e inminente, puedes detener la actividad hasta que se corrijan las condiciones. Si las condiciones cambian y el riesgo aumenta, detente y reevalúa la tarea. Y si tienes dudas, consulta con tu supervisor o con el área H&S.'],
+'4|¿Qué son los EPP?': [
+  'Los EPP son la barrera que te protege de los riesgos de tu labor. Deben ser gratuitos, estar disponibles, cumplir estándares internacionales, ajustarse bien y ser compatibles entre sí.'],
+'4|Procedimiento y señalización de los EPP': [
+  'Los EPP requeridos se señalizan en el ingreso a cada área operativa, y su uso se define según los peligros de cada actividad.'],
+'4|Generalidades de los EPP': [
+  'Inspecciona tu EPP antes de cada uso, revisando su estado y su vencimiento. No lo compartas, no cubras daños con pintura o pegatinas, reporta y reemplaza el equipo defectuoso, y guárdalo correctamente.'],
+'4|Generalidades de construcción': [
+  'El estándar de construcción fija los requisitos mínimos de salud y seguridad para todos los proyectos de construcción y demolición bajo control de Holcim, desde el diseño hasta el desmantelamiento.'],
+'4|Construcción': [
+  'Sus desafíos son la falta de competencia y de recursos, y que los proyectos pequeños suelen subestimarse. Por eso el estándar define reglas según el tamaño del proyecto, criterios de diseño y revisión de ingeniería.'],
+'4|Fases del proyecto de construcción': [
+  'Un proyecto tiene seis fases: definición, planificación, ingeniería, construcción y demolición, puesta en marcha y evaluación.'],
+'4|Lineamientos': [
+  'Durante el proyecto hay visitas y auditorías periódicas, el cambio se gestiona antes de iniciar y el personal se evalúa con una matriz de competencias.'],
+'4|El propósito del PSM: evitar la severidad catastrófica': [
+  'La gestión de seguridad de procesos, PSM, busca evitar lo catastrófico: fatalidades, daños ambientales de largo plazo, interrupciones de más de un mes y grandes pérdidas. Se apoya en tres preguntas: ¿qué puede salir mal?, ¿qué controles lo previenen? y ¿estás seguro de que funcionan?'],
+'4|Gestión de la seguridad de procesos': [
+  'Aplica a todos los contratistas, transportistas y proveedores. Solo una persona competente interviene los elementos de seguridad de procesos, los controles críticos se prueban y se mantienen, y antes de reiniciar un proceso se completa la verificación de seguridad pre-arranque.'],
+'4|Enfoque de seguridad de procesos': [
+  'El enfoque de seguridad de procesos cubre nueve frentes: combustibles tradicionales, material caliente, integridad estructural, taludes y canteras, combustibles alternos, seguridad eléctrica, gestión de fuego, sistemas de presión y equipos críticos.'],
+'4|Cuatro comportamientos clave': [
+  'Cuatro comportamientos clave. Primero, ojos en el camino: no uses el teléfono mientras caminas.',
+  'Segundo: mantén tres puntos de contacto en escaleras y vehículos, y agárrate del pasamanos.',
+  'Tercero: identifica y alerta. Si ves algo mal, informa a tu supervisor, señaliza y restringe el acceso.',
+  'Y cuarto: mantén limpio tu lugar de trabajo. El orden y la limpieza reducen los riesgos; el desorden genera condiciones inseguras.'],
+'4|Sala de apoyo y lactancia materna': [
+  'Holcim cuenta con salas de apoyo y lactancia materna: permiten a las madres trabajadoras mantener la lactancia sin sacrificar su carrera, y crean entornos más inclusivos para las familias.'],
+'4|Identificación de peligros': [
+  'Equipos móviles y tráfico en sitio. Una persona competente identifica los peligros y evalúa los riesgos, para eliminarlos.'],
+'4|Plan de gestión de tránsito': [
+  'Cada localidad tiene un plan de tránsito visible y comunicado, con su mapa, las restricciones, los peligros y las rutas peatonales. Se revisa al menos una vez al año.'],
+'4|Plan de gestión': [
+  'Evita avanzar en reversa, separa los equipos móviles de los peatones y mantén los vehículos ligeros lejos de los equipos pesados, que siempre tienen prioridad.'],
+'4|Inspecciones y regla del hombre caído': [
+  'Antes de cada turno se hace la inspección pre-operativa del equipo móvil: cinturones, espejos, frenos, luces y alarma de reversa. Y la regla del hombre caído: si un peatón entra al área de operación, el operador se detiene hasta que salga.'],
+'4|Procedimiento de trabajo en alturas': [
+  'Trabajo en alturas: a partir de 1,8 metros. Antes de empezar, diligencia el ATS y el permiso de trabajo con su plan de rescate. Necesitas aptitud médica y el curso: 80 horas el coordinador y 32 los trabajadores, con reentrenamiento cada 18 meses.'],
+'4|Jerarquía de controles para trabajo en alturas': [
+  'Al planear una tarea en alturas, aplica la jerarquía de controles en este orden. ¿La tarea se puede hacer a nivel del suelo? ¿Se puede colocar una barrera física? ¿Se puede hacer desde una plataforma de trabajo o un andamio? ¿Un dispositivo de restricción de caídas? Y por último, ¿un sistema anticaídas como el arnés?'],
+'4|Trabajo en alturas (Andamios)': [
+  'Solo personal competente arma y desarma los andamios. Cada andamio tiene su tarjeta de autorización firmada, y la inspección vale siete días. Los equipos de alturas llevan su precinto de inspección.'],
+'4|Tipos de energía, bloqueo y pruebas': [
+  'Aislamiento de energía. Hay muchos tipos de energía peligrosa: neumática, mecánica, hidráulica, química, gravitacional, eléctrica, explosiva, cinética, radiante y térmica. Todas se aíslan, se bloquean, se etiquetan y se prueban.'],
+'4|Elementos usados para el bloqueo y etiquetado': [
+  'Los candados: amarillo en el punto de bloqueo, verde en la estación de bloqueo y rojo, el de cada ejecutor. Las tarjetas: verde en la estación, amarilla en los puntos de bloqueo y naranja para inspección o prueba.'],
+'4|Conceptos básicos': [
+  'Un espacio confinado no está diseñado para ocupación continua, tiene entradas y salidas restringidas o limitadas, y es lo bastante grande para que entre una persona. Si se puede, se elimina; si no, se controlan sus peligros con la jerarquía de controles.'],
+'4|Las 5 Reglas de Oro': [
+  'Seguridad eléctrica. Solo un eléctrico autorizado interviene instalaciones y equipos eléctricos, y en Holcim siempre se trabaja sin tensión, cumpliendo las 5 Reglas de Oro.'],
+'4|Protección en maquinaria': [
+  'Todas las partes móviles de las máquinas llevan guardas y las paradas de emergencia se revisan. Antes de retirar una protección para mantenimiento, el equipo se bloquea; al terminar, se reinstalan las protecciones.'],
+'4|Comportamientos prohibidos': [
+  'Está prohibido operar equipos sin guardas, retirarlas sin autorización, hacer mantenimiento sin LOTOTO y acercarse a maquinaria móvil con el cabello suelto, ropa holgada o accesorios.'],
+'4|Trabajo en Caliente': [
+  'Trabajo en caliente es todo el que puede generar una fuente de ignición, como esmerilar, cortar, pulir o soldar. Diligencia el ATS y el permiso, designa un centinela que se queda hasta 30 minutos después de terminar, y ten un extintor de 20 libras en el sitio.',
+  'El permiso dura máximo 7 horas e incluye la ubicación, los peligros, los controles y el nombre del vigía de incendios.'],
+'4|Elevación y soporte de cargas': [
+  'Elevación y soporte de cargas es levantar, bajar y suspender cargas con máquinas y equipos de levantamiento. Usa equipos certificados e inspeccionados, haz un plan de izaje, señaliza el área de giro y nunca te ubiques debajo de una carga izada.'],
+'4|Conductas prohibidas': [
+  'Está prohibido levantar cargas sobre personas, ponerse debajo de ellas, elevar personal en plataformas no autorizadas, superar los límites de carga e izar sin plan de izaje.'],
+'4|Contexto de seguridad vial Holcim': [
+  'Seguridad vial: abarca todo el transporte terrestre, desde las materias primas hasta la entrega al cliente, incluidos los desplazamientos en misión.'],
+'4|Alcance y requisitos': [
+  'Aplica al transporte de personas y de materiales. Los conductores deben estar aprobados y capacitados, los vehículos llevan IVMS para medir su desempeño, el conductor recibe retroalimentación y los transportistas se auditan.'],
+'4|Trabajo en excavaciones': [
+  'Una excavación es todo corte o zanja de más de 30 centímetros de profundidad. Requiere permiso de trabajo; si supera 1,8 metros, también el de alturas, y si supera 1,2 metros, el de espacios confinados. Verifica las redes enterradas y apuntala cuando pase de 2 metros.'],
+'4|Trabajo en solitario': [
+  'Trabajo en solitario es el que se hace sin compañía ni vigilancia, sin nadie que pueda responder ante una emergencia, como la exploración geológica o la vigilancia nocturna. Los cargos expuestos se evalúan y se incluyen en la IPVR de cada planta.'],
+'4|Actividades prohibidas para trabajo en solitario': [
+  'Nunca se hacen en solitario: alturas, espacios confinados, trabajos en caliente o cerca del agua, atmósferas explosivas, excavaciones, izajes, LOTOTO múltiple, equipos energizados ni subestaciones. Tampoco las visitas ni el personal en inducción.'],
+'4|Comportamientos prohibidos#2': [
+  'Y está prohibido trabajar solo sin autorización, desconectar la comunicación o el monitoreo, omitir los reportes, seguir en condiciones inseguras o trabajar bajo efectos del alcohol, las drogas o medicamentos.'],
+'4|Asbestos': [
+  'El asbesto es un grupo de seis minerales fibrosos que resisten altas temperaturas. Puede estar en tejas de fibrocemento, aislamiento de tuberías, pastillas de freno y baldosas de vinilo.'],
+'4|Conceptos básicos#2': [
+  'Sustancias peligrosas: químicas, minerales o biológicas, pueden afectar la salud de quien se expone. El riesgo químico viene de la exposición no controlada a ellas. Las fichas de datos de seguridad informan sus propiedades y peligros. El Sistema Globalmente Armonizado unifica su etiquetado. Y el pictograma comunica el peligro con un símbolo.'],
+'4|Pictogramas': [
+  'Toda sustancia peligrosa que ingresa a un sitio debe llevar la etiqueta del Sistema Globalmente Armonizado. Sus pictogramas indican peligros físicos, como explosivos o inflamables; peligros para la salud, como tóxicos; y peligros para el medio ambiente.'],
+'4|Etiqueta de seguridad': [
+  'Una etiqueta SGA tiene seis requisitos: identificación del producto, indicaciones de peligro, consejos de prudencia, datos del fabricante, pictogramas y palabra de advertencia.'],
+'4|La audición y sus señales de alerta': [
+  'Cuida tu audición. Señales de alerta: dificultad para seguir conversaciones, pedir que te repitan, subir mucho el volumen, zumbidos en los oídos o fatiga después de reuniones.'],
+'4|Control de hábitos y comportamientos': [
+  'Controla el volumen, no introduzcas objetos en el oído, no compartas audífonos y modera la exposición a conciertos, bares y otras actividades ruidosas.'],
+'4|Ergonomía': [
+  'La ergonomía adapta el trabajo, las herramientas y el entorno a las personas, para prevenir lesiones y fatiga. Holcim tiene un sistema de vigilancia de desórdenes musculoesqueléticos y un programa de rehabilitación y reincorporación.'],
+'4|Vibración': [
+  'Hay vibraciones de cuerpo completo, que llegan por los asientos o los pies, y vibraciones mano-brazo, que llegan por el agarre de herramientas.'],
+'4|Componentes de la Gestión de Salud en el Trabajo': [
+  'La gestión de salud en el trabajo tiene cuatro componentes: higiene industrial, exámenes médicos ocupacionales, medicina preventiva y el programa de rehabilitación y reincorporación laboral.'],
+'4|Higiene Industrial y Medicina Preventiva': [
+  'La higiene industrial reconoce, evalúa y controla las condiciones peligrosas. En Holcim, los peligros higiénicos incluyen el material particulado, el ruido, las vibraciones, las altas temperaturas y los factores biomecánicos y psicosociales.'],
+'4|Evaluaciones médicas ocupacionales': [
+  'Las evaluaciones médicas ocupacionales son de pre-ingreso, antes de la contratación; periódicas, programadas o por cambio de ocupación; y de egreso, al terminar la relación laboral.'],
+'4|Evaluaciones médicas · retorno y seguimiento': [
+  'También hay evaluaciones de retorno laboral, tras 90 días o más de ausencia; post-incapacidad, tras una incapacidad de 30 días o más; y de seguimiento, para verificar la evolución de una condición de salud.'],
+'4|Wellbeing (Pilares)': [
+  'El bienestar se apoya en cinco pilares: cuerpo, comunidad, finanzas, espacios y mente.'],
+'4|ESCALAR': [
+  'ESCALAR son las Escuelas de Acondicionamiento Lumbar y Articular: buscan mejorar tu condición osteomuscular para el trabajo y para la vida. Fortalecer el abdomen previene el dolor de espalda.'],
+'4|¡Felicitaciones! Terminaste el Módulo 4.': [
+  '¡Felicitaciones! Terminaste el Módulo 4.'],
+
+/* Módulo 5 · Gestión de Controles Críticos. En cada PUE la voz dice cuántos
+   controles tiene y luego abre los números: cada control se lee al aparecer. */
+'5|Gestión de Controles Críticos PUE y CCM': [
+  'Módulo 5: Gestión de Controles Críticos. Los escenarios que pueden causar una fatalidad, y los controles que impiden que ocurran.'],
+'5|PUE y CCM': [
+  'Un PUE es un evento prioritario no deseado. Cerca del 85 % de los incidentes críticos y fatalidades en Holcim están relacionados con los controles críticos. Por eso, para cada uno de los doce PUE se definen controles críticos: cumplirlos controla los riesgos críticos y previene lesiones graves y fatales.'],
+'5|PUE · Caída de Alturas': ['Caída de alturas: cuatro controles críticos.'],
+'5|PUE · Contacto con energías peligrosas': ['Contacto con energías peligrosas: tres controles críticos.'],
+'5|PUE · Sepultamiento por material': ['Sepultamiento por material: cuatro controles críticos.'],
+'5|PUE · Fallo en respuesta de emergencias': ['Fallo en la respuesta a emergencias: tres controles críticos.'],
+'5|PUE · Incendio por Combustible Líquido': ['Incendio por combustible líquido: cinco controles críticos.'],
+'5|PUE · Colapso estructural': ['Colapso estructural: cinco controles críticos.'],
+'5|PUE · Accidente Fatal de Tráfico': ['Accidente fatal de tráfico: cinco controles críticos.'],
+'5|PUE · Incidente con equipo móvil': ['Incidente con equipo móvil: cinco controles críticos.'],
+'5|PUE · Enfermedad respiratoria': ['Enfermedad respiratoria: dos controles críticos.'],
+'5|PUE · Explosión en Molino de Carbón': ['Explosión en el molino de carbón: cuatro controles críticos.'],
+'5|PUE · Contacto con Harina Caliente': ['Contacto con harina caliente: cinco controles críticos.'],
+'5|PUE · Contaminación': ['Contaminación: cinco controles críticos.'],
+'5|¡Excelente! Terminaste los controles críticos.': [
+  '¡Excelente! Terminaste los controles críticos. Recuerda: si falta un control crítico, no asumas el riesgo; detén la tarea y repórtalo a tu supervisor.'],
+
+/* Módulo 6 · Comunicación, participación y consulta */
+'6|Comunicación, participación y consulta en SST': [
+  'Módulo 6, el último: comunicación, participación y consulta en seguridad y salud en el trabajo.'],
+'6|Promoción y mecanismos': [
+  'Holcim tiene mecanismos para comunicar, participar y consultar: medios virtuales, como el correo, la intranet o las reuniones, y medios físicos, como publicaciones y formatos de reporte. Puedes participar en el COPASST, el Comité de Convivencia, la Brigada de Emergencias y las capacitaciones.'],
+'6|COPASST / Vigía SST': [
+  'El COPASST, o Vigía SST, es un canal entre los trabajadores y el empleador para promover y vigilar las normas de seguridad y salud. Tiene igual número de representantes de cada parte.'],
+'6|Comité de Convivencia Laboral': [
+  'El Comité de Convivencia Laboral previene el acoso laboral y protege a los trabajadores de los riesgos psicosociales. Su rol es preventivo, orientador y conciliador.'],
+'6|Brigada de emergencias': [
+  'La Brigada de Emergencias son los trabajadores que previenen y controlan emergencias como primeros respondedores, para salvaguardar la vida, los bienes y el entorno. Puede ser básica, intermedia o especializada.'],
+'6|Responsabilidades legales': [
+  'Como trabajador, debes procurar el cuidado integral de tu salud, informar con veracidad tu estado de salud, conocer y cumplir las normas y procedimientos de seguridad, informar a tiempo los peligros y participar en las actividades de seguridad y salud.',
+  'El empleador define la política, asigna los recursos y gestiona los riesgos. Y la ARL capacita, asesora y presta los servicios por accidentes y enfermedades laborales.'],
+'6|Responsabilidades en un A.T.': [
+  'Un accidente de trabajo trae responsabilidades laborales, civiles, administrativas y penales: desde indemnizaciones y multas de hasta mil salarios mínimos, hasta el cierre de la empresa o la cárcel para quien lo cause.'],
+'6|Mejora continua': [
+  'Cumplir la normativa nos ha permitido certificarnos con ICONTEC en ISO 9001, 14001, 45001 y 39001, ser Organización Saludable y recibir distinciones como Country Gold.'],
+'6|¡Felicitaciones! Terminaste la Inducción.': [
+  '¡Felicitaciones! Terminaste la Inducción. Solo falta el examen final.']
+};
+var SEG_PENSAR_40 = 3;          // segundos para pensar una respuesta (6 en la completa)
+var SEG_CONTINUAR_40 = 5;       // cuenta para seguir tras una actividad (10 en la completa)
+var MS_LAMINA_40 = 4500;        // lo mínimo que se queda una lámina en pantalla
+function version40(){ return !(typeof AJ !== 'undefined' && AJ && AJ.versionAuto === 'completa'); }
+
+/* Palabras que no dicen de qué parte de la lámina habla una frase. */
+var VACIAS = Object.create(null);
+('de la el los las del al lo un una unos unas y e o u a ante con contra en entre hacia hasta para por ' +
+ 'segun sin sobre tras que se su sus es son ser fue esta estan este estos estas ese esa esos esas eso esto ' +
+ 'como mas muy ya no ni si tambien pero cada todo toda todos todas otro otra otros otras tu tus te ti mi mis ' +
+ 'nos nuestro nuestra nuestros nuestras le les cual cuales cuando donde debe deben debes puede pueden ' +
+ 'hay tiene tienen hace hacer sea sean').split(' ').forEach(function(w){ VACIAS[w] = true; });
+/* La raíz de una palabra: sus cinco primeras letras ("controles" y "control"
+   cuentan igual). Los números de dos cifras o más también sirven ("24 horas"). */
+function raiz(w){
+  var x = normal(w);
+  if(!x || VACIAS[x] || (/^\d+$/.test(x) ? x.length < 2 : x.length < 3)) return '';
+  return x.length > 5 ? x.slice(0, 5) : x;
+}
+function raices(t){
+  var out = { m: Object.create(null), n: 0 };
+  /* Letras y números pegados se separan: un botón «EPP» con su número «5»
+     dentro se lee «EPP5» y así sigue siendo «EPP». */
+  normal(t).replace(/([a-z])(\d)/g, '$1 $2').replace(/(\d)([a-z])/g, '$1 $2').split(' ').forEach(function(w){
+    var r = raiz(w);
+    if(r && !out.m[r]){ out.m[r] = true; out.n++; }
+  });
+  return out;
+}
+function parecido(a, b){
+  if(!a.n || !b.n) return { s: 0, c: 0 };
+  var c = 0; for(var w in a.m) if(b.m[w]) c++;
+  return { s: c / Math.sqrt(a.n * b.n), c: c };
+}
+/* La parte de la lámina que más se parece a una frase: la que más cubre de
+   lo que dice la frase sin traer demasiado de más (una frase que resume las
+   cuatro tarjetas enmarca las cuatro; una que dice un párrafo, ese párrafo).
+   Si empatan, la más precisa. Busca también en lo que está guardado (otras
+   pestañas, reversos). */
+function mejorBloque(s, frase, soloVisibles){
+  var R = raices(frase); if(!R.n) return null;
+  var todos = (s.querySelector('.wrap') || s).querySelectorAll('*');
+  var mejor = null, ms = 0, minimo = Math.max(Math.min(2, R.n), Math.ceil(R.n * 0.2)), base = Math.pow(R.n, 0.7);
+  for(var k = 0; k < todos.length; k++){
+    var el = todos[k];
+    if(el.classList.contains('tabbtn') || el.closest(SALTAR)) continue;
+    if(!/[0-9A-Za-zÁÉÍÓÚÑáéíóúñ]/.test(el.textContent)) continue;
+    if(INLINE.test(el.tagName) && getComputedStyle(el).display === 'inline') continue;
+    if(soloVisibles && !visible(el, s)) continue;
+    var B = raices(sinInstrucciones(textoPlano(el, true))), c = 0;     // "Da clic en cada nivel" no cuenta
+    for(var w in R.m) if(B.m[w]) c++;
+    if(c < minimo) continue;
+    var p = c / (base * Math.pow(B.n, 0.3));
+    if(p < 0.12) continue;
+    if(p > ms + 1e-9 || (p > ms - 1e-9 && mejor && mejor.contains(el))){ mejor = el; ms = p; }
+  }
+  return mejor;
+}
+/* Si lo que va a enmarcar está guardado, lo abre antes: la pestaña, el
+   reverso de la tarjeta, el acordeón. */
+async function abrirHasta(s, el, g){
+  var v = el.closest('.vista'), caja = v && v.closest('.tabs2, .tabs3');
+  if(caja && !v.classList.contains('on')){
+    var n = Array.prototype.indexOf.call(caja.querySelectorAll('.vista'), v);
+    var b = caja.querySelectorAll('.tabbtn')[n];
+    if(b){ acercar(s, b); try{ b.click(); }catch(e){} if(!await esperar(420, g, true)) return false; }
+  }
+  var f = el.closest('.flip');
+  if(f && !f.classList.contains('flipped') && el.closest('.back')){
+    acercar(s, f); try{ f.click(); }catch(e){} if(!await esperar(560, g, true)) return false;
+  }
+  var a = el.closest('.acc');
+  if(a && a !== el && !a.classList.contains('open') && !el.closest('.acc-head') &&
+     !(a.parentElement && a.parentElement.classList.contains('acc-auto'))){
+    acercar(s, a); try{ a.click(); }catch(e){} if(!await esperar(420, g, true)) return false;
+  }
+  return true;
+}
+/* Las frases del guion, cada una con la parte de la lámina que le toca. */
+function frases40(t){
+  return t.replace(/([.!?])\s+(?=[¿¡A-ZÁÉÍÓÚÑ])/g, '$1\n').split('\n')
+          .map(function(x){ return x.trim(); }).filter(Boolean);
+}
+function guion40(i){
+  var g = GUION_40[claveDe(i)];
+  if(g && g.length) return g;
+  /* Una lámina nueva, que todavía no tiene guion: su título y, si es corta,
+     la primera frase de su entrada. */
+  var s = slides[i], out = [];
+  var t = s.querySelector('h2, .hero-title'), l = s.querySelector('.lead');
+  var tt = t ? sinObviedades(textoPlano(t, true)) : '';
+  if(tt) out.push(/[.!?:]$/.test(tt) ? tt : tt + '.');
+  var f = l ? frases40(sinObviedades(sinInstrucciones(textoPlano(l, true))))[0] || '' : '';
+  if(f && contar(f) <= 35) out.push(f);
+  return out.length ? [out.join(' ')] : [];
+}
+function plan40(s, i){
+  return guion40(i).map(function(parte){
+    return frases40(parte).map(function(t){ return { t: t, el: mejorBloque(s, t) }; });
+  });
+}
+/* Lo que alguna frase posterior va a enmarcar no se abre antes de tiempo:
+   la tarjeta de la que habla la frase siguiente se gira cuando llegue. */
+function reservas40(plan, p, f){
+  var obj = [];
+  for(var a = p; a < plan.length; a++)
+    for(var b = (a === p ? f + 1 : 0); b < plan[a].length; b++) if(plan[a][b].el) obj.push(plan[a][b].el);
+  return function(x){ return obj.some(function(t){ return t === x || x.contains(t) || t.contains(x); }); };
+}
+function deUnPaso(el){
+  if(el.matches('input[type=range]') || el.querySelector('input[type=range], .puenum')) return false;
+  return !el.closest('.qcarr') && !el.querySelector('.qcarr-flecha');
+}
+/* Mientras la voz habla de un grupo, lo va abriendo: cada parte cuando la
+   frase llega a su nombre o, si no la nombra, repartidas a lo largo de ella.
+   Devuelve con qué cortar lo que no alcanzó a abrir (se abre después). */
+function durante40(s, el, frase, reservado, g){
+  var items = coleccionar(el, s).filter(function(it){
+    return it.tipo === 'req' && !esPregunta(it.el) && !reservado(it.el) && deUnPaso(it.el);
+  }).map(function(it){ return it.el; });
+  if(!items.length) return null;
+  var pal = [], m, re = /[0-9A-Za-zÀ-ÖØ-öø-ÿ]+/g;
+  while((m = re.exec(frase))) pal.push({ r: raiz(m[0]), i: m.index });
+  var R = items.map(function(x){ return raices(textoPlano(x, true)).m; });
+  var plan = items.map(function(x, k){
+    var pos = -1, comun = -1;
+    for(var h = 0; h < pal.length && pos < 0; h++){
+      var r = pal[h].r; if(!r || !R[k][r]) continue;
+      if(comun < 0) comun = pal[h].i;
+      var propia = true;
+      for(var o = 0; o < R.length && propia; o++) if(o !== k && R[o][r]) propia = false;
+      if(propia) pos = pal[h].i;
+    }
+    return { el: x, pos: pos >= 0 ? pos : comun };
+  });
+  /* Los que la frase no nombra se abren entre sus vecinos que sí nombra (en el
+     orden de la lámina), para no adelantarse; si no nombra ninguno, repartidos
+     a lo largo de la frase. */
+  for(var k = 0; k < plan.length; k++){
+    if(plan[k].pos >= 0) continue;
+    var a = k; while(a < plan.length && plan[a].pos < 0) a++;
+    var desde = k > 0 ? plan[k - 1].pos : 0, hasta = a < plan.length ? plan[a].pos : frase.length;
+    if(hasta < desde) hasta = desde;
+    for(var j = k; j < a; j++) plan[j].pos = Math.round(desde + (hasta - desde) * (j - k + 1) / (a - k + 1));
+    k = a - 1;
+  }
+  var porLetra = A.msLetra || msHabla(frase) / Math.max(1, frase.length), tims = [];
+  plan.forEach(function(p){
+    tims.push(setTimeout(function(){
+      if(g === A.gen && esPendiente(p.el)){ try{ accionar(s, p.el); }catch(e){} }
+    }, Math.max(0, p.pos * porLetra - 150)));
+  });
+  return function(){ tims.forEach(clearTimeout); };
+}
+/* Si la frase no encontró su parte cuando se ubicó el guion, se busca otra
+   vez (la lámina pudo cambiar) y, si sigue sin aparecer, se abre lo
+   siguiente: en las láminas que se descubren paso a paso (números en orden,
+   deslizadores), lo que dice la voz aparece al abrir. */
+async function abrirSiguiente40(s, reservado, g){
+  var it = coleccionar(s, s).filter(function(x){ return x.tipo === 'req' && !esPregunta(x.el) && !reservado(x.el); })[0];
+  if(!it) return false;
+  var n = (A.intentos.get(it.el) || 0) + 1; A.intentos.set(it.el, n);
+  if(n > 10){ A.ignorar.add(it.el); return false; }
+  acercar(s, it.el);
+  try{ accionar(s, it.el); }catch(e){}
+  return await esperar(560, g, true);
+}
+async function decirFrase40(s, plan, p, f, g){
+  var fr = plan[p][f], el = fr.el;
+  if(!el || !el.isConnected){
+    el = mejorBloque(s, fr.t);
+    if(!el && await abrirSiguiente40(s, reservas40(plan, p, f), g)) el = mejorBloque(s, fr.t, true);
+    if(g !== A.gen) return false;
+    fr.el = el;
+  }
+  if(el && !visible(el, s)){
+    if(!await abrirHasta(s, el, g)) return false;
+    if(!visible(el, s)) el = mejorBloque(s, fr.t, true);
+  }
+  A.frase40 = p + '.' + f;
+  A.actual = el;
+  if(el){ el.classList.add('auto-lee'); acercar(s, el); }
+  estado(A.voz ? 'leyendo' : 'silencio');
+  var parar = el ? durante40(s, el, fr.t, reservas40(plan, p, f), g) : null;
+  /* El karaoke, solo si la frase dice casi lo mismo que el texto enmarcado. */
+  var kar = el && esHoja(el) && parecido(raices(fr.t), raices(textoPlano(el, true))).s >= 0.5 ? el : null;
+  var ok = await hablar(fr.t, g, kar);
+  if(parar) parar();
+  if(el) el.classList.remove('auto-lee');
+  if(A.actual === el) A.actual = null;
+  if(!ok) return false;
+  A.hechas40.add(A.frase40); A.frase40 = null;
+  anotarDicho40(fr.t);
+  return await esperar(rnd(260, 460) * F(), g);
+}
+function anotarDicho40(t){
+  var R = raices(t).m; for(var w in R) A.dicho40[w] = true;
+  A.palabras += contar(t);
+}
+function cubierto40(t){
+  var R = raices(t); if(!R.n) return true;
+  var c = 0; for(var w in R.m) if(A.dicho40[w]) c++;
+  return c / R.n >= 0.6;
+}
+/* De lo que apareció al abrir algo, su título: un encabezado o, si no hay, un
+   primer texto corto. Solo si la voz todavía no lo dijo (los controles de un
+   PUE siempre: son lo esencial de esa lámina). */
+function titular40(nuevos, siempre){
+  var t = null;
+  for(var k = 0; k < nuevos.length && !t; k++) if(/^(H[2-6]|DT)$/.test(nuevos[k].tagName)) t = nuevos[k];
+  if(!t && nuevos[0] && contar(textoDe(nuevos[0])) <= 12) t = nuevos[0];
+  if(!t) return null;
+  var txt = sinObviedades(sinInstrucciones(textoDe(t)));
+  return txt && (siempre || !cubierto40(txt)) ? t : null;
+}
+async function leerTitulo40(el, g){
+  var s = slides[idx], txt = sinObviedades(sinInstrucciones(textoDe(el)));
+  A.titulos40.add(el.textContent);
+  A.actual = el; el.classList.add('auto-lee'); acercar(s, el);
+  estado(A.voz ? 'leyendo' : 'silencio');
+  var ok = await hablar(txt, g, esHoja(el) ? el : null);
+  el.classList.remove('auto-lee'); if(A.actual === el) A.actual = null;
+  if(!ok) return false;
+  anotarDicho40(txt);
+  return await esperar(rnd(260, 460) * F(), g);
+}
+/* Los textos a la vista, también los de dentro del elemento que se acciona
+   aunque siga pendiente (el panel de un PUE cambia de control en cada paso). */
+function bloques40(s, el){
+  var l = [];
+  coleccionar(s, s).forEach(function(it){ if(it.tipo === 'bloque') l.push(it.el); });
+  if(el && esPendiente(el)) coleccionar(el, s).forEach(function(it){ if(it.tipo === 'bloque' && l.indexOf(it.el) < 0) l.push(it.el); });
+  return l;
+}
+async function accion40(paso, g){
+  var s = slides[idx], el = paso.el, pestana = paso.tipo === 'pestana';
+  var n = (A.intentos.get(el) || 0) + 1; A.intentos.set(el, n);
+  if(n > 10){ A.ignorar.add(el); return; }
+  var antes = new Map();
+  bloques40(s, el).forEach(function(b){ antes.set(b, normal(textoDe(b))); });
+  acercar(s, el);
+  try{ if(pestana) el.click(); else accionar(s, el); }catch(e){}
+  if(!await esperar(pestana ? 420 : 560, g, true)) return;
+  var nuevos = bloques40(s, el).filter(function(b){
+    return antes.get(b) !== normal(textoDe(b)) || (!pestana && el.contains(b));
+  });
+  var tit = titular40(nuevos, !pestana && !!el.querySelector('.puenum'));
+  if(tit){ await leerTitulo40(tit, g); return; }
+  /* Sin título nuevo que decir: un vistazo a lo que se abrió. */
+  var marco = pestana ? nuevos[0] : (visible(el, s) ? el : nuevos[0]);
+  if(!marco) return;
+  marco.classList.add('auto-lee');
+  await esperar(rnd(380, 620) * F(), g);
+  marco.classList.remove('auto-lee');
+}
+async function turno40(paso, g){
+  if(modoEval() !== 'esperar') return resolverTurno(paso, g, true);
+  var s = slides[idx], el = paso.el, clave = el || s;
+  var txt = esPregunta(el) ? 'Tu turno: responde la pregunta' : 'Tu turno: realiza la actividad';
+  estado('turno', txt);
+  if(!A.avisados.has(clave)){
+    A.avisados.add(clave);
+    if(!await decir(frase(el ? 'turnoPregunta' : 'turno'), g)) return;
+    estado('turno', txt);
+  }
+  while(g === A.gen){
+    var hecho = el ? el.classList.contains('done') : (function(){ var r = reqStats(s); return !(r.total > 0 && r.done < r.total); })();
+    if(hecho){ await esperar(750, g, true); return; }
+    await esperar(450, g);
+  }
+}
+/* Lo que quedó a la vista por abrir al terminar una parte del guion. El
+   primer control de un PUE ya está abierto al llegar: su título se dice antes. */
+async function interacciones40(s, plan, p, g){
+  var reservado = reservas40(plan, p, plan[p].length - 1);
+  var pues = s.querySelectorAll('.pueBox .puepanel h3');
+  for(var k = 0; k < pues.length; k++){
+    var h = pues[k];
+    if(!A.titulos40.has(h.textContent) && visible(h, s) && !reservado(h)){ if(!await leerTitulo40(h, g)) return false; }
+  }
+  for(var n = 0; n < 60; n++){
+    if(g !== A.gen) return false;
+    var it = coleccionar(s, s).filter(function(x){ return x.tipo === 'req' && !reservado(x.el); })[0];
+    if(!it) return true;
+    if(esPregunta(it.el)) await turno40({ tipo: 'turno', el: it.el }, g);
+    else await accion40({ tipo: 'accion', el: it.el }, g);
+  }
+  return g === A.gen;
+}
+function marcarVisto40(s){ coleccionar(s, s).forEach(function(it){ if(it.tipo === 'bloque') marcarLeido(it.el); }); }
+/* Al final, lo que falte: pestañas sin abrir, tarjetas o pasos que no estaban
+   a la vista, la pregunta, el video. Sin leer: lo esencial ya se dijo. */
+async function resto40(s, g){
+  marcarVisto40(s);
+  for(var n = 0; n < 80; n++){
+    if(g !== A.gen) return false;
+    var paso = siguientePaso(s);
+    if(!paso) return true;
+    if(paso.tipo === 'bloque'){ marcarVisto40(s); if(noLeido(paso.el)) marcarLeido(paso.el); continue; }
+    if(paso.tipo === 'turno') await turno40(paso, g);
+    else if(paso.tipo === 'video') await verVideo(g);
+    else await accion40(paso, g);
+  }
+  return g === A.gen;
+}
+/* Lo que lleva la lámina en pantalla (en las pruebas que miden, el tiempo
+   simulado). */
+function transcurrido(){ return A.medir ? A.virtual - A.v0 : (Date.now() - A.inicio) / A.escala; }
+async function reposo40(g){
+  var t = Math.max(rnd(500, 800) * F(), MS_LAMINA_40 * F() - transcurrido());
+  if(t > 2500) estado('mirando');
+  return await esperar(t, g);
+}
+async function recorrer40(g, i0, s, vivo){
+  estado(A.voz ? 'leyendo' : 'silencio');
+  if(!await esperar(rnd(400, 600) * F(), g, true)) return false;   // que la lámina termine de entrar
+  /* El video primero, y completo: es la bienvenida. */
+  if(s.getAttribute('data-gate') === 'video' && !videoEnded){
+    var vid = s.querySelector('iframe');
+    if(vid && !visible(vid, s) && !await abrirHasta(s, vid, g)) return false;
+    if(vid && visible(vid, s)){ await verVideo(g); if(!vivo()) return false; }
+  }
+  /* La narración grabada, si hay, en vez del guion (el guion, si no carga). */
+  var aud = A.vozPref === 'silencio' ? null : narracionLista(s);
+  if(aud && !A.narrada){
+    var tit = s.querySelector('h2, .hero-title');
+    if(tit && noLeido(tit)) await leerBloque(tit, g);
+    if(!vivo()) return false;
+    var ok = await escucharNarracion(aud, g);
+    if(!vivo()) return false;
+    A.narrada = true; A.narradaOk = ok;
+  }
+  if(!A.narradaOk){
+    var plan = A.plan40 || (A.plan40 = plan40(s, i0));
+    for(var p = 0; p < plan.length; p++){
+      for(var f = 0; f < plan[p].length; f++){
+        if(A.hechas40.has(p + '.' + f)) continue;
+        if(!await decirFrase40(s, plan, p, f, g) || !vivo()) return false;
+      }
+      if(!await interacciones40(s, plan, p, g) || !vivo()) return false;
+    }
+  }
+  if(!await resto40(s, g) || !vivo()) return false;
+  return await reposo40(g);
+}
+
+/* Cuánto dura una lámina en la versión de 40 minutos (sin el video, que se
+   suma aparte). Lo que se cuenta de cada lámina se calcula una vez. */
+function datos40(s){
+  if(s.__d40) return s.__d40;
+  var i = Array.prototype.indexOf.call(slides, s);
+  var d = { pal: 0, frs: 0, acc: 0, pue: 0, puePal: 0, tabs: 0, rango: 0, aud: 0, act: esActividad(s), palAct: 0 };
+  guion40(i).forEach(function(p){ frases40(p).forEach(function(f){ d.frs++; d.pal += contar(f); }); });
+  Array.prototype.forEach.call(s.querySelectorAll('.req'), function(x){
+    if(!x.classList.contains('tabbtn') && !x.querySelector('.puenum')) d.acc++;
+  });
+  d.tabs = Math.max(0, s.querySelectorAll('.tabbtn').length - 1);
+  Array.prototype.forEach.call(s.querySelectorAll('.pueBox[data-pue]'), function(b){
+    var l = (typeof PUES !== 'undefined' && PUES[b.getAttribute('data-pue')]) ? PUES[b.getAttribute('data-pue')].c : [];
+    d.pue += l.length;
+    l.forEach(function(c){ d.puePal += contar(c[0]); });
+  });
+  var rg = s.querySelector('input[type=range]');
+  if(rg) d.rango = Math.max(0, (+rg.max || 0) - (+rg.min || 0));
+  var a = s.querySelector('.narracion audio');
+  if(a) d.aud = +a.getAttribute('data-dur') || 0;
+  if(d.act) d.palAct = contar(textoPlano(s, true));
+  return (s.__d40 = d);
+}
+A.plan40de = function(i){ return plan40(slides[i], i); };      // para las pruebas: dónde enmarca cada frase
+function estimarLamina40(s, r){
+  var d = datos40(s), voz = 60000 / (PPM_VOZ * r.rate);
+  if(d.act) return d.palAct * voz * EST40.act + d.acc * EST40.pasoAct * r.f + SEG_CONTINUAR_40 * 1000;
+  var a = s.querySelector('.narracion audio');
+  var dur = a && isFinite(a.duration) && a.duration > 0 ? a.duration : d.aud;
+  var ms = EST40.entrada * r.f;
+  ms += dur ? dur * 1000 + EST40.titulo * r.f : d.pal * voz + d.frs * EST40.pausa * r.f;
+  ms += d.acc * EST40.accion * r.f + d.tabs * EST40.pestana * r.f + d.rango * EST40.accion * r.f;
+  if(d.pue) ms += d.puePal * voz + d.pue * (EST40.pausa * r.f + 560);
+  return Math.max(ms + EST40.salida * r.f, MS_LAMINA_40 * r.f);
+}
+/* Constantes de la estimación, ajustadas midiendo el recorrido completo. */
+var EST40 = { entrada: 500, pausa: 360, titulo: 1500, accion: 600, pestana: 450, salida: 650, act: 2.2, pasoAct: 4000 };
+
 async function recorrer(g){
   var i0 = idx, s = slides[i0];
   var vivo = function(){ return g === A.gen && idx === i0 && A.activo && !A.pausado; };
@@ -17845,6 +18581,14 @@ async function recorrer(g){
   if(window.estaBloqueada && estaBloqueada(i0)){
     var j = destinoLibre(i0, 1);          // desbloquea la que sigue (y, si es el examen, lo habilita)
     if(j !== i0) goTo(j, 1);
+    return;
+  }
+  /* Versión de 40 minutos: el guion resumido. Las actividades, como siempre. */
+  if(version40() && !esActividad(s)){
+    if(!await recorrer40(g, i0, s, vivo) || !vivo()) return;
+    A.vistas.push(i0); if(A.vistas.length > 40) A.vistas.shift();
+    if(debePreguntar(s)){ await relampago(g); if(!vivo()) return; }
+    avanzar(true);
     return;
   }
   estado(A.voz ? 'leyendo' : 'silencio');
@@ -17876,7 +18620,7 @@ async function recorrer(g){
   if(!vivo()) return;
   A.vistas.push(i0); if(A.vistas.length > 40) A.vistas.shift();
   if(debePreguntar(s)){ await relampago(g); if(!vivo()) return; }
-  avanzar();
+  avanzar(version40());
 }
 
 /* ---------- Preguntas relampago ----------
@@ -18080,7 +18824,7 @@ function activar(conGesto){
   A.activo = true; A.pausado = false; A.elegido = 'auto';
   guardarLS(LS.modo, 'auto');
   document.body.classList.add('auto-on');
-  if(modoEval() === 'omitir') chrome();      // sin las actividades: «Paso X / Y» y la barra cambian
+  if(modoEval() === 'omitir' || version40()) chrome();      // sin las actividades o el descanso: «Paso X / Y» y la barra cambian
   estado('inicio');
   pintar();
   prepararVoz().then(function(){
@@ -18099,7 +18843,7 @@ function desactivar(){
   cancelarVoz(); quitarResaltado();
   if(A.narrando){ try{ A.narrando.pause(); }catch(e){} }
   document.body.classList.remove('auto-on');
-  if(modoEval() === 'omitir') chrome();
+  if(modoEval() === 'omitir' || version40()) chrome();
   cerrarMenu();
   pintar();
 }
@@ -18124,6 +18868,7 @@ function reanudar(){
 window.alNavegarManual = function(dir){
   if(!A.activo) return;
   if(dir > 0 && A.actual) marcarLeido(A.actual);
+  if(dir > 0 && A.frase40){ A.hechas40.add(A.frase40); A.frase40 = null; }   // la frase cortada no se repite
   A.gen++; cancelarVoz(); quitarResaltado(); A.retomado = true;
   if(!A.pausado) programar(500);
 };
@@ -18134,8 +18879,15 @@ document.addEventListener('lamina', function(){
   if(!A.pausado){ estado(A.voz ? 'leyendo' : 'silencio'); programar(380); }
 });
 /* Si cambian los ajustes del administrador, las cuentas de tiempo se rehacen
-   sin las láminas bloqueadas. */
-document.addEventListener('ajustes', function(){ A.palabrasCurso = 0; pintarFalta(); });
+   sin las láminas bloqueadas. Si cambia la versión con el modo encendido, la
+   lámina se retoma con la nueva. */
+var versionVista = version40();
+document.addEventListener('ajustes', function(){
+  A.palabrasCurso = 0; textosVersion(); pintarFalta();
+  if(versionVista === version40()) return;
+  versionVista = version40();
+  if(A.activo && !A.pausado){ A.gen++; cancelarVoz(); quitarResaltado(); nuevaVisita(); programar(300); }
+});
 /* Al terminar una actividad, tocar la lamina la deja quieta (por ejemplo,
    para corregir las que fallo). */
 document.getElementById('deck').addEventListener('pointerdown', function(){
@@ -18201,7 +18953,9 @@ function nombreVoz(v){
 function lamLibre(i){
   if(!window.estaBloqueada) return true;
   if(estaBloqueada(i)) return false;
-  return !(modoEval() === 'omitir' && !window.ADMIN && bloqueable(i) && (conActividad(i) || portadaDeActividad(i)));
+  if(window.ADMIN || !bloqueable(i)) return true;
+  if(version40() && slides[i].getAttribute('data-gate') === 'descanso') return false;
+  return !(modoEval() === 'omitir' && (conActividad(i) || portadaDeActividad(i)));
 }
 function contarCurso(){
   var n = 0, l = 0, video = false;
@@ -18216,6 +18970,15 @@ function contarCurso(){
 }
 /* Cuanto dura, mas o menos, la Induccion entera en modo automatico. */
 function estimar(vel){
+  if(version40()){
+    var ms = 0, video = false;
+    slides.forEach(function(s, i){
+      if(!lamLibre(i)) return;
+      if(s.getAttribute('data-gate') === 'video') video = true;
+      ms += estimarLamina(s, vel);
+    });
+    return ms + (video ? (A.durVideo || 300) * 1000 : 0);
+  }
   if(!A.palabrasCurso) contarCurso();
   var r = RITMOS[vel];
   var habla = A.palabrasCurso * 60000 / (PPM_VOZ * r.rate) * 1.25;
@@ -18229,6 +18992,7 @@ function estimar(vel){
 function estimarLamina(s, vel){
   if(!s || s.getAttribute('data-mod') === 'EX' || s.getAttribute('data-gate') === 'descanso') return 0;
   var r = RITMOS[vel || A.vel] || RITMOS.normal;
+  if(version40()) return estimarLamina40(s, r);
   if(s.__palabras === undefined) s.__palabras = contar(textoPlano(s, true));
   var p = s.__palabras;
   return Math.max(p * 60000 / (PPM_VOZ * r.rate) * 1.25, p * 60000 / PPM_GRUPO * r.f) + 2500 * r.f;
@@ -18270,8 +19034,9 @@ function pintarMenu(){
     if(sel.value !== (A.vozPref || '')) sel.value = '';
   }
   var dur = $('abDur');
-  if(dur) dur.textContent = 'Duración aproximada con este ritmo: ' + fmtDur(estimar(A.vel)) +
-    ', sin contar el descanso ni el examen.';
+  if(dur) dur.textContent = version40()
+    ? 'Versión de 40 minutos: con este ritmo dura unos ' + fmtDur(estimar(A.vel)) + ', sin contar el examen.'
+    : 'Duración aproximada con este ritmo: ' + fmtDur(estimar(A.vel)) + ', sin contar el descanso ni el examen.';
   var nota = $('abNota');
   if(nota) nota.textContent = !tts ? 'Este navegador no lee en voz alta: el curso resalta cada parte y avanza solo.'
     : (!A.voces.length ? 'Este equipo no tiene voces en español instaladas: el curso resalta cada parte y avanza solo.' : '');
@@ -18300,6 +19065,7 @@ $('abVoz').addEventListener('change', function(){
   if(A.activo && !A.pausado){ desbloquearVoz(); A.gen++; cancelarVoz(); quitarResaltado(); programar(200); }
 });
 document.addEventListener('click', function(e){
+  if(!e.isTrusted) return;      // lo que abre el propio modo (tarjetas, números) no cierra el menú
   var m = $('abMenu');
   if(m && !m.hidden && !(e.target.closest && e.target.closest('#abMenu, #abAjustes'))) cerrarMenu();
 });
@@ -18310,11 +19076,27 @@ if(bAuto){
   bAuto.hidden = false;
   bAuto.addEventListener('click', function(){
     if(A.activo){ desactivar(); toast('Modo manual: avanzas tú con «Siguiente».'); }
-    else { activar(true); toast('Modo automático: el curso lee y avanza solo. Lo pausas abajo.'); }
+    else { activar(true); toast(version40() ? 'Modo automático, versión de 40 minutos: el curso presenta y avanza solo. Lo pausas abajo.'
+                                            : 'Modo automático: el curso lee y avanza solo. Lo pausas abajo.'); }
   });
 }
 
 /* ---------- Bienvenida: como ver la Induccion ---------- */
+/* Lo que dice la bienvenida del modo automático depende de los ajustes del
+   administrador (versión y actividades), que pueden llegar después. */
+function textosVersion(){
+  var corta = version40(), espera = modoEval() === 'esperar';
+  var op = $('wModoAutoTx'), guia = $('wtoolAutoTx');
+  if(op) op.textContent = corta ? 'Te presenta la Inducción en voz alta, en unos 40 minutos, y avanza solo.'
+                                : 'Te lee cada lámina en voz alta y avanza solo, con tiempo para leer.';
+  if(guia) guia.innerHTML = '<b>Automático</b> · ' + (corta
+    ? 'en unos 40 minutos, el curso presenta en voz alta lo esencial de cada lámina, abre las tarjetas mientras habla y avanza solo. Se detiene en ' +
+      (espera ? 'las actividades y en el examen' : 'el examen')
+    : 'el curso lee cada lámina en voz alta, abre las tarjetas y avanza solo, dejando tiempo para leer. Se detiene en ' +
+      (espera ? 'las actividades, en el descanso y en el examen' : 'el descanso y en el examen')) +
+    '. Lo pausas o lo quitas cuando quieras.';
+}
+textosVersion();
 (function(){
   var caja = $('wModo'); if(!caja) return;
   caja.hidden = false;
