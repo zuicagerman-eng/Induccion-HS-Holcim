@@ -5404,6 +5404,31 @@
     .fm-img.mediaBox{max-width:460px; margin:0 auto}
   }
   @media(max-width:640px){ .fm-tabla .tbl td{font-size:13px} .fm-nota{padding:14px 16px 18px} }
+  /* ===== INDUCCION: TRABAJO CERCA AL AGUA (lamina 90, HSE-110) =====
+     Como en el original: un panel azul con el semicírculo gris a la
+     izquierda (el icono del puente) y a la derecha la definición en verde y
+     las cuatro medidas, con puntos sobre una línea celeste y separadores
+     punteados. En celular, el semicírculo pasa arriba. */
+  .ag-panel{display:grid; grid-template-columns:clamp(190px,22vw,280px) minmax(0,1fr); margin-top:20px; border-radius:12px;
+    overflow:hidden; background:#1d3f73; color:#fff; box-shadow:var(--shadow)}
+  .ag-disco{display:flex; align-items:center; justify-content:center; padding:30px 34px 30px 22px; background:#eef0f2;
+    border-radius:0 50% 50% 0 / 0 50% 50% 0}
+  .ag-ico.mediaBox{display:block!important; margin:0; padding:0; width:min(150px,100%); background:transparent; box-shadow:none}
+  .slide .ag-ico img{display:block; width:100%; height:auto; max-height:none; background:transparent; border-radius:0}
+  .ag-texto{padding:clamp(20px,2.4vw,32px) clamp(20px,3vw,44px) clamp(22px,2.4vw,32px)}
+  .ag-def{margin:0 0 14px; color:#97d13b; font-size:clamp(17px,1.5vw,20px); line-height:1.4; font-weight:800; text-wrap:pretty}
+  .ag-lista{list-style:none; margin:0; padding:0 0 0 22px; position:relative}
+  .ag-lista:before{content:""; position:absolute; left:6px; top:4px; bottom:4px; width:2px; background:#35c6f4}
+  .ag-lista li{position:relative; padding:10px 0 11px 4px; border-bottom:1px dashed rgba(255,255,255,.7); font-size:15.5px;
+    line-height:1.5; font-weight:600; text-wrap:pretty}
+  .ag-lista li:before{content:""; position:absolute; left:-22px; top:14px; width:14px; height:14px; border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, #7ee0ff, #1b9fd6 60%, #0f6aa8); box-shadow:0 0 0 2px #1d3f73}
+  @media(max-width:640px){
+    .ag-panel{grid-template-columns:1fr}
+    .ag-disco{padding:18px 18px 26px; border-radius:0 0 50% 50% / 0 0 40% 40%}
+    .ag-ico.mediaBox{width:110px}
+    .ag-lista li{font-size:14.5px}
+  }
   /* ===== INDUCCION: IZAJE · PELIGROS Y CONSECUENCIAS (lamina 88, HSE-108) =====
      La ilustración del original (cinco situaciones de izaje: arriba en rojo lo
      que sale mal, abajo en azul su control) y el recuadro gris con borde azul
@@ -9870,6 +9895,26 @@
 <div class="pdfrow rv up" style="grid-template-columns:1fr"><div class="pdfmini"><span>Consulta la <b>guía visual</b> de elevación de cargas.</span><button class="pdfbtn" data-pdf="cargas_guia" data-title="Guía visual · Elevación y soporte de cargas">Ver más</button></div></div>
 </div>
 </section>
+<section class="slide light ag-lam" data-mod="4">
+  <div class="wrap">
+    <div class="eyebrow rv up">HSE-110 · Trabajo cerca al agua</div>
+    <h2 class="rv up" style="--d:1">Trabajo cerca al agua</h2>
+    <div class="gline rv up" style="--d:1"></div>
+    <div class="ag-panel rv up" style="--d:2">
+      <div class="ag-disco"><figure class="mediaBox ag-ico" data-media="imagenes-induccion/agua-puente.png" aria-hidden="true"></figure></div>
+      <div class="ag-texto">
+        <p class="ag-def">Trabajo llevado a cabo en, o junto a, cualquier represa, tanque u otro lugar donde el agua pueda estar fluyendo.</p>
+        <ul class="ag-lista">
+          <li>Inspeccionar todas las pasarelas, plataformas, estructuras de trabajo y escaleras antes de utilizarlas.</li>
+          <li>Utilizar protección apropiada para la cabeza.</li>
+          <li>Contar con un centinela en el sitio que tenga un medio para mantener la comunicación.</li>
+          <li>Contar con un plan de rescate para trabajos cerca al agua, incluidos los dispositivos de flotación.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="slide light mint lamslide" data-mod="4">
 <div class="wrap"><div class="eyebrow rv up">HSE-111 · Seguridad vial</div>
 <h2 class="rv up" style="--d:1">Contexto de seguridad vial Holcim</h2>
@@ -11068,7 +11113,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-17-q";
+var VERSION_CURSO = "ind-2026-12-17-r";
 var PIN_ADMIN = "2026";
 /* Dónde guarda el panel de administrador sus ajustes (láminas bloqueadas,
    PDF y actividades del modo automático): un archivo del mismo repositorio
@@ -18708,6 +18753,8 @@ var GUION_40 = {
 '4|Identifiquemos los peligros, riesgos y controles para la labor': [
   'En el izaje, los peligros son el movimiento de equipos, la carga sobredimensionada o mal asegurada, el terreno inestable, el clima y el contacto con redes eléctricas.',
   'Sus consecuencias van desde la caída de la carga, atrapamientos, golpes y caídas hasta lesiones graves, muerte y daños materiales.'],
+'4|Trabajo cerca al agua': [
+  'Cerca al agua, como represas o tanques, inspeccione pasarelas, plataformas y escaleras antes de usarlas, use protección para la cabeza, tenga un centinela con comunicación y un plan de rescate con dispositivos de flotación.'],
 '4|Contexto de seguridad vial Holcim': [
   'Seguridad vial: abarca todo el transporte terrestre, desde las materias primas hasta la entrega al cliente, incluidos los desplazamientos en misión.'],
 '4|Alcance y requisitos': [

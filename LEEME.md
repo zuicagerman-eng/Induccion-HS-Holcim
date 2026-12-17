@@ -1137,6 +1137,39 @@ controles para la labor»:
 - **Corrimiento:** el curso pasa a 135 láminas; el examen es la 135 y los
   cierres de módulo, 17, 27, 43, 110, 125 y 134.
 
+## Trabajo cerca al agua (módulo 4, lámina 90)
+
+Lámina de HSE-110, después de «Conductas prohibidas» de HSE-108 y antes de
+seguridad vial (HSE-111) (17-dic-2026). El participante la ve como «Paso 88»
+(las láminas 2 y 20 están bloqueadas). Lámina clara (`.ag-lam`):
+
+- **Panel azul** con el semicírculo gris a la izquierda y el icono del puente
+  sobre el agua; a la derecha, la definición en verde y las cuatro medidas
+  (inspeccionar pasarelas, plataformas, estructuras y escaleras; protección
+  para la cabeza; centinela con comunicación; plan de rescate con
+  dispositivos de flotación), con puntos sobre una línea celeste y
+  separadores punteados. En celular el semicírculo pasa arriba.
+- **Imagen:** `imagenes-induccion/agua-puente.png` (300×300, 8 KB, fondo
+  transparente afuera). No es el `cercaagua(D62).png` de la reinducción (ese
+  es un río con árboles).
+- **Cambios frente al original:** el título «HSE - 110 Trabajo cerca al agua»
+  quedó como rótulo «HSE-110 · Trabajo cerca al agua» y título «Trabajo cerca
+  al agua», como las demás; «Trabajo llevado a cabo en, o adyacente a
+  cualquier represa, tanque, etc la cual puede estar fluyendo» → «Trabajo
+  llevado a cabo en, o junto a, cualquier represa, tanque u otro lugar donde
+  el agua pueda estar fluyendo»; «un centinela en sitio que cuente con un
+  medio para mantener comunicación» → «…en el sitio que tenga un medio para
+  mantener la comunicación»; «incluyendo los dispositivo de flotación» →
+  «incluidos los dispositivos de flotación».
+- **Tamaño:** cabe en 1366×768 y 1920×1080.
+- **Voz y 40 minutos:** lee la definición y las cuatro medidas. Guion propio
+  (`GUION_40['4|Trabajo cerca al agua']`).
+- **Duración:** el reloj del automático arranca en 1:21:23 en Normal; el menú
+  sigue en «1 h 20» (Pausado 1 h 35, Ágil 1 h 10).
+- **Corrimiento:** el curso pasa a 136 láminas (134 pasos con las dos
+  bloqueadas); el examen es la 136 y los cierres de módulo, 17, 27, 43, 111,
+  126 y 135.
+
 ## Intro de bienvenida (al abrir el curso)
 
 Al abrir el curso se ve, antes de la guía, una pieza animada de unos 12
@@ -1184,7 +1217,7 @@ la bienvenida a Holcim**.
   no cuenta, porque en este modo se salta. Baja mientras el modo lee, se
   congela en pausa, se recalcula al saltar de lámina o cambiar el ritmo y no
   cuenta el examen. Al empezar, en ritmo Normal, marca alrededor de 1 h 20 en
-  la versión completa (1:20:55 en la prueba) y unos 38 minutos en la de 40,
+  la versión completa (1:21:23 en la prueba) y unos 38 minutos en la de 40,
   las dos con el video; en Ágil, menos; en Pausado, más.
 - Si se pasa de lo estimado en una lámina (una actividad que espera a la
   persona), la cuenta se queda quieta hasta que avance.
@@ -1247,7 +1280,7 @@ Los recorridos completos simulados, con las actividades resueltas solas,
 dieron 81,3 min de láminas en Pausado, 69,6 en Normal y 60,7 en Ágil, sin
 errores (antes de agregar la clasificación de la lámina 76 y las láminas 77 y
 78, que suman cerca de tres minutos: por eso el menú ya dice 1 h 30, 1 h 20 y
-1 h 10, y el reloj arranca en 1:17:13 en Normal, 1:18:39 con la lámina 79, 1:19:37 con la 81, 1:19:53 con la 82, 1:20:29 con la 86 y 1:20:55 con la de izaje (88); la voz no
+1 h 10, y el reloj arranca en 1:17:13 en Normal, 1:18:39 con la lámina 79, 1:19:37 con la 81, 1:19:53 con la 82, 1:20:29 con la 86 y 1:20:55 con la de izaje (88) y 1:21:23 con la de trabajo cerca al agua (90); la voz no
 se tocó), más el video (que cuenta 5 minutos mientras el reproductor no da su
 duración; al cargar, usa la real). La estimación (`estimarLaminaCompleta`,
 constantes `EST`) se ajustó con esos tres recorridos y queda a menos de un
@@ -1479,7 +1512,7 @@ porque no cabe.
 - **Siguiente:** mientras falta explorar, el botón se va llenando
   («Explora todo (2/4)» con la mitad pintada). Si se desbloquea en la misma
   lámina, se enciende con un destello y un pequeño salto.
-- **Cierre de cada módulo** (láminas 17, 27, 43, 110, 125 y 134): el sello
+- **Cierre de cada módulo** (láminas 17, 27, 43, 111, 126 y 135): el sello
   respira con dos ondas, debajo se ven los seis módulos con los terminados de
   su color («2 de 6 módulos») y al llegar sale confeti. Es solo dibujo: la voz
   no lo lee.
