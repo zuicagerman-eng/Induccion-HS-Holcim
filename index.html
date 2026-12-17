@@ -5326,6 +5326,54 @@
   .ec-clgrado h4{margin:0 0 10px; padding-bottom:6px; font-size:18px; font-weight:800; color:#1d4370;
     border-bottom:2px solid transparent; border-image:var(--grad) 1}
   .ec-clgrado p{font-size:15px; line-height:1.55; text-wrap:pretty}
+  /* ===== INDUCCION: RECUERDA REVISAR ANTES DE INGRESAR (lamina 77, HSE-104) =====
+     Como en el original, de arriba abajo: las cuatro tarjetas de controles
+     (las .cc4 de la lámina 64, aquí sin clic: .fijo), «Antes de ingresar…» en
+     verde a la izquierda con la lista a la derecha, la prohibición en una
+     franja azul, la tabla de niveles (estilo .tbl del curso) y las dos fotos
+     del detector de gases con su texto: azul con letra blanca y celeste con
+     letra azul oscuro (el blanco sobre celeste no llega al contraste mínimo).
+     No cabe en una pantalla: se desliza. */
+  .cc4.fijo .cc4-c{cursor:default}
+  .cc4.fijo .cc4-c:hover{transform:none}
+  .cc4 p.cc4-t{margin:0}
+  .ecr-lam .cc4{margin-top:18px}
+  .ecr-revisa{display:grid; grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr); gap:clamp(16px,2.6vw,34px);
+    align-items:center; margin-top:26px}
+  .ecr-revisa .subverde{margin:0; text-align:right; font-size:clamp(19px,1.9vw,24px); line-height:1.25; text-wrap:balance}
+  .ecr-revisa .lineat li{font-size:15.5px; line-height:1.5; text-wrap:pretty}
+  .ecr-prohibe{position:relative; margin-top:22px; padding:16px 26px 20px; border-radius:4px; background:#1d3f73; color:#fff;
+    text-align:center; overflow:hidden; box-shadow:var(--shadow)}
+  .ecr-prohibe:before{content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:#fff; opacity:.85}
+  .ecr-prohibe:after{content:""; position:absolute; left:0; right:0; bottom:0; height:5px; background:var(--grad)}
+  .ecr-prohibe p{font-size:clamp(15px,1.35vw,17.5px); line-height:1.5; font-weight:700; text-wrap:pretty}
+  .ecr-tit{margin-top:28px; text-align:center}
+  .ecr-tabla{max-width:720px; margin:0 auto}
+  .ecr-tabla .tbl{margin-top:10px}
+  .ecr-tabla .tbl td:first-child,.ecr-tabla .tbl th:first-child{text-align:left}
+  .ecr-tabla .tbl td+td{border-right:1px solid #dbe4ee}
+  .ecr-tabla .tbl td:last-child{border-right:0}
+  .slide.dark .ecr-tabla .tbl td+td{border-right-color:rgba(255,255,255,.16)}
+  .ecr-nota{max-width:720px; margin:10px auto 0; padding-left:10px; border-left:3px solid #97d13b; font-size:13px;
+    line-height:1.35; color:var(--muted)}
+  .ecr-fotos{display:grid; grid-template-columns:1fr 1fr; gap:clamp(16px,2.4vw,30px); margin-top:26px; align-items:stretch}
+  .ecr-foto{display:flex; flex-direction:column; border-radius:4px; overflow:hidden; background:#1d3f73; color:#fff;
+    box-shadow:var(--shadow)}
+  .ecr-foto.cian{background:#1bb4e4; color:#0b2545}
+  .ecr-foto .ecr-img{display:block!important; flex:none; margin:0; padding:0; border-radius:0; background:#fff;
+    box-shadow:none; height:clamp(150px,17vw,220px); border-bottom:5px solid transparent; border-image:var(--grad) 1}
+  .slide .ecr-foto .ecr-img img{width:100%; height:100%; max-height:none; object-fit:contain; border-radius:0; background:#fff}
+  .slide .ecr-foto .ecr-img.cubre img{object-fit:cover}
+  .ecr-foto p{padding:18px 22px 22px; font-size:15.5px; line-height:1.55; font-weight:600; text-wrap:pretty}
+  .slide.apretado .ecr-revisa .lineat li,.slide.apretado .ecr-foto p{font-size:14.5px}
+  @media(max-width:760px){
+    .ecr-revisa{grid-template-columns:1fr; gap:6px; margin-top:20px}
+    .ecr-revisa .subverde{text-align:left}
+    .ecr-prohibe{padding:14px 16px 18px}
+    .ecr-fotos{grid-template-columns:1fr; gap:14px}
+    .ecr-foto p{padding:14px 16px 18px; font-size:14.5px}
+    .ecr-tabla .tbl th,.ecr-tabla .tbl td{padding:9px 10px; font-size:12.5px}
+  }
   @media(max-width:760px){
     .ec-clfila{grid-template-columns:1fr; gap:14px}
     .ec-claviso{padding:14px 16px 18px}
@@ -9170,6 +9218,56 @@
     </div>
   </div>
 </section>
+<!-- INDUCCION: Recuerda revisar antes de ingresar (lamina 77, segunda de HSE-104),
+     después de «Conceptos básicos» de espacios confinados. Los cuatro tipos de
+     control en tarjetas como las de la lámina 64 (cc4, aquí quietas: .fijo),
+     qué revisar antes de ingresar, la prohibición de entrar solo, la tabla de
+     niveles de seguridad y las dos fotos de la prueba funcional del detector
+     de gases. Clases ecr-*. -->
+<section class="slide light ecr-lam" data-mod="4">
+  <div class="wrap">
+    <div class="eyebrow rv up">HSE-104 · Espacios confinados</div>
+    <h2 class="rv up" style="--d:1">Recuerda revisar antes de ingresar</h2>
+    <div class="gline rv up" style="--d:1"></div>
+    <div class="cc4 fijo rv up" style="--d:2">
+      <div class="cc4-c"><span class="cc4-ico" aria-hidden="true"><figure class="mediaBox" data-media="imagenes-induccion/ecr-acceso.png"></figure></span><p class="cc4-t">Controles de acceso</p></div>
+      <div class="cc4-c osc"><span class="cc4-ico" aria-hidden="true"><figure class="mediaBox" data-media="imagenes-induccion/ecr-atmosfera.png"></figure></span><p class="cc4-t">Controles atmosféricos</p></div>
+      <div class="cc4-c"><span class="cc4-ico" aria-hidden="true"><figure class="mediaBox" data-media="imagenes-induccion/ecr-incendio.png"></figure></span><p class="cc4-t">Controles de incendios y explosiones</p></div>
+      <div class="cc4-c osc"><span class="cc4-ico" aria-hidden="true"><figure class="mediaBox" data-media="imagenes-induccion/ecr-liquidos.png"></figure></span><p class="cc4-t">Controles de líquidos y sólidos de flujo libre</p></div>
+    </div>
+    <div class="ecr-revisa rv up" style="--d:3">
+      <h3 class="subverde">Antes de ingresar a un espacio confinado, revisa:</h3>
+      <ul class="lineat">
+        <li>ATS o ITS y el permiso de trabajo.</li>
+        <li>Medición de atmósferas (nivel aceptable de oxígeno: 19,5 % a 22,5 %).</li>
+        <li>Identifique si se requiere aislamiento de energías (LOTOTO).</li>
+        <li>Garantice buena iluminación.</li>
+        <li>Designe un vigía de espacios confinados.</li>
+        <li>Establezca un plan de rescate.</li>
+      </ul>
+    </div>
+    <div class="ecr-prohibe rv up"><p>Se prohíbe el ingreso a espacio confinado de cualquier persona que vaya a realizar una tarea de manera <b>individual o aislada</b>.</p></div>
+    <h3 class="subverde ecr-tit rv up">Niveles de seguridad para el ingreso</h3>
+    <div class="tblwrap ecr-tabla rv up"><table class="tbl">
+      <tr><th>Parámetro</th><th>Máximo</th><th>Mínimo</th></tr>
+      <tr><td>% O<sub>2</sub> (oxígeno)</td><td>22,5 %</td><td>19,5 %</td></tr>
+      <tr><td>H<sub>2</sub>S (ácido sulfhídrico)</td><td>0 PPM</td><td>No aplica</td></tr>
+      <tr><td>CO (monóxido de carbono)</td><td>25 PPM</td><td>No aplica</td></tr>
+      <tr><td>% LEL (límite inferior de explosividad)</td><td>Menor al 10 %</td><td>Menor al 10 %</td></tr>
+    </table></div>
+    <p class="ecr-nota rv up"><b>PPM:</b> partes por millón.</p>
+    <div class="ecr-fotos">
+      <div class="ecr-foto rv left">
+        <figure class="mediaBox ecr-img cubre" data-media="imagenes-induccion/ecr-bump.jpg"></figure>
+        <p>La prueba funcional del equipo de monitoreo de gases debe realizarse antes de cada uso: indicará si es necesario realizar un procedimiento de ajuste de sensores.</p>
+      </div>
+      <div class="ecr-foto cian rv right">
+        <figure class="mediaBox ecr-img" data-media="imagenes-induccion/ecr-calibracion.jpg"></figure>
+        <p>La prueba funcional de los equipos detectores de gases se realiza con un gas patrón con certificado vigente del fabricante del gas.</p>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="slide light" data-mod="4">
 <div class="wrap"><div class="eyebrow rv up">HSE-105 · Seguridad eléctrica</div>
 <h2 class="rv up" style="--d:1">Las 5 Reglas de Oro</h2>
@@ -10561,7 +10659,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-17-g";
+var VERSION_CURSO = "ind-2026-12-17-h";
 var PIN_ADMIN = "2026";
 /* Dónde guarda el panel de administrador sus ajustes (láminas bloqueadas,
    PDF y actividades del modo automático): un archivo del mismo repositorio
@@ -18167,7 +18265,10 @@ var GUION_40 = {
 '4|Elementos usados para el bloqueo y etiquetado': [
   'Los candados: amarillo en el punto de bloqueo, verde en la estación de bloqueo y rojo, el de cada ejecutor. Las tarjetas: verde en la estación, amarilla en los puntos de bloqueo y naranja para inspección o prueba.'],
 '4|Conceptos básicos': [
-  'Un espacio confinado no está diseñado para ocupación continua, tiene entradas y salidas restringidas o limitadas, y es lo bastante grande para que entre una persona. Si se puede, se elimina; si no, se controlan sus peligros con la jerarquía de controles.'],
+  'Un espacio confinado no está diseñado para ocupación continua, tiene entradas y salidas restringidas o limitadas, y es lo bastante grande para que entre una persona. Si se puede, se elimina; si no, se controlan sus peligros con la jerarquía de controles. Sea del tipo o del grado que sea, todo espacio confinado requiere permiso de trabajo.'],
+'4|Recuerda revisar antes de ingresar': [
+  'Antes de ingresar a un espacio confinado revisa los controles de acceso, atmosféricos, de incendios y explosiones, y de líquidos y sólidos de flujo libre. Ten el ATS o ITS y el permiso de trabajo, mide la atmósfera, aísla las energías si hace falta, y designa un vigía y un plan de rescate. Se prohíbe ingresar a hacer una tarea de manera individual o aislada.',
+  'El oxígeno debe estar entre 19,5 y 22,5 %, el monóxido de carbono por debajo de 25 PPM y el límite inferior de explosividad por debajo del 10 %. El detector de gases se prueba antes de cada uso, con un gas patrón certificado.'],
 '4|Las 5 Reglas de Oro': [
   'Seguridad eléctrica. Solo un eléctrico autorizado interviene instalaciones y equipos eléctricos, y en Holcim siempre se trabaja sin tensión, cumpliendo las 5 Reglas de Oro.'],
 '4|Protección en maquinaria': [

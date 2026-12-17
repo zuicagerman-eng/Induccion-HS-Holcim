@@ -892,6 +892,43 @@ son claras.
   1920×1080 y 694×340 en 1280×600, igual que antes. La voz lee el aviso, los
   tipos y los grados: la versión completa del modo automático sube unos 34 s.
 
+## Recuerda revisar antes de ingresar (módulo 4, lámina 77)
+
+Segunda lámina de HSE-104, después de «Conceptos básicos» de espacios
+confinados (17-dic-2026). Del original, de arriba abajo:
+
+- **Controles:** cuatro tarjetas como las de la lámina 64 (clases `cc4`, aquí
+  sin clic: `.fijo`): controles de acceso, atmosféricos, de incendios y
+  explosiones, y de líquidos y sólidos de flujo libre. La voz sí las lee.
+- **Antes de ingresar a un espacio confinado, revisa:** en verde a la
+  izquierda, con la lista de seis puntos a la derecha (ATS o ITS y permiso,
+  medición de atmósferas, LOTOTO, iluminación, vigía y plan de rescate).
+- **Prohibición:** «Se prohíbe el ingreso… de manera individual o aislada», en
+  una franja azul con la línea en degradado.
+- **Niveles de seguridad para el ingreso:** la tabla de O₂, H₂S, CO y LEL con
+  el estilo de tabla del curso (`.tbl`) y la nota «PPM: partes por millón».
+- **Prueba funcional del detector:** dos tarjetas con foto, azul con letra
+  blanca y celeste con letra azul oscuro (el blanco sobre celeste no llega al
+  contraste mínimo).
+- **Cambios frente al original:** decimales con coma y espacio antes del %
+  («19,5 % a 22,5 %»), como en el resto del curso; «Identificar si se
+  requiere…» → «Identifique si se requiere…», como los demás puntos; los
+  nombres de la tabla con minúscula («(oxígeno)»); O₂ y H₂S con subíndice; y en
+  la segunda foto «se realizará, garantizando que sean hechas con un gas
+  patrón…» → «se realiza con un gas patrón…».
+- **Imágenes:** `imagenes-induccion/ecr-acceso.png`, `ecr-atmosfera.png`,
+  `ecr-incendio.png` y `ecr-liquidos.png` (256×256, 7-8 KB, de WEBP de 640×640
+  sin animación), `ecr-bump.jpg` (503×255, 12 KB) y `ecr-calibracion.jpg`
+  (739×486, 32 KB), sin metadatos. El termómetro se parece al
+  `temperaturas(D73).gif` de la reinducción, pero es otro dibujo (rojo y de
+  176 px); ninguna está en la reinducción.
+- **Tamaño:** no cabe en una pantalla; se desliza (unos 600 px en 1366×768).
+  En celular las tarjetas van de a dos y las fotos una debajo de la otra.
+- **Voz:** lee todo, también la tabla celda por celda. En la versión de 40
+  minutos tiene su guion (`GUION_40['4|Recuerda revisar antes de ingresar']`).
+- **Corrimiento:** el curso pasa a 129 láminas; el examen es la 129 (índice
+  128) y los cierres de módulo, 17, 27, 43, 104, 119 y 128.
+
 ## Intro de bienvenida (al abrir el curso)
 
 Al abrir el curso se ve, antes de la guía, una pieza animada de unos 12
@@ -939,7 +976,7 @@ la bienvenida a Holcim**.
   no cuenta, porque en este modo se salta. Baja mientras el modo lee, se
   congela en pausa, se recalcula al saltar de lámina o cambiar el ritmo y no
   cuenta el examen. Al empezar, en ritmo Normal, marca alrededor de 1 h 15 en
-  la versión completa (1:15:16 en la prueba) y unos 37 minutos en la de 40,
+  la versión completa (1:16:20 en la prueba) y unos 37 minutos en la de 40,
   las dos con el video; en Ágil, menos; en Pausado, más.
 - Si se pasa de lo estimado en una lámina (una actividad que espera a la
   persona), la cuenta se queda quieta hasta que avance.
@@ -992,19 +1029,21 @@ la calcula el menú de ajustes con el texto del curso y la muestra como
 
 | Ritmo | Velocidad de la voz | Duración |
 |---|---|---|
-| Pausado | 1 | alrededor de 1 h 25 |
+| Pausado | 1 | alrededor de 1 h 30 |
 | Normal | 1,15 | alrededor de 1 h 15 |
-| Ágil | 1,3 | alrededor de 1 h 05 |
+| Ágil | 1,3 | alrededor de 1 h 10 |
 
 Los recorridos completos simulados, con las actividades resueltas solas,
 dieron 81,3 min de láminas en Pausado, 69,6 en Normal y 60,7 en Ágil, sin
-errores, más el video (que cuenta 5 minutos mientras el reproductor no da su
+errores (antes de agregar la clasificación de la lámina 76 y la lámina 77, que
+suman cerca de dos minutos: por eso el menú ya dice 1 h 30 y 1 h 10 en Pausado
+y Ágil, y el reloj arranca en 1:16:20 en Normal), más el video (que cuenta 5 minutos mientras el reproductor no da su
 duración; al cargar, usa la real). La estimación (`estimarLaminaCompleta`,
 constantes `EST`) se ajustó con esos tres recorridos y queda a menos de un
 minuto (0,2, 0,5 y 0,8 de más). **El tiempo real depende de la voz del
 equipo:** 1,15 es lo que pide el curso, y cada voz lo interpreta a su manera.
 Si aún se oye rápida, el ritmo Pausado deja la voz en 1 (su velocidad natural)
-y dura alrededor de 1 h 25. Una lámina bloqueada por el administrador resta lo
+y dura alrededor de 1 h 30. Una lámina bloqueada por el administrador resta lo
 suyo (la 2, cerca de un minuto).
 
 Cómo lee:
@@ -1229,7 +1268,7 @@ porque no cabe.
 - **Siguiente:** mientras falta explorar, el botón se va llenando
   («Explora todo (2/4)» con la mitad pintada). Si se desbloquea en la misma
   lámina, se enciende con un destello y un pequeño salto.
-- **Cierre de cada módulo** (láminas 17, 27, 43, 103, 118 y 127): el sello
+- **Cierre de cada módulo** (láminas 17, 27, 43, 104, 119 y 128): el sello
   respira con dos ondas, debajo se ven los seis módulos con los terminados de
   su color («2 de 6 módulos») y al llegar sale confeti. Es solo dibujo: la voz
   no lo lee.
