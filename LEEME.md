@@ -642,6 +642,30 @@ comportamientos clave» (64), con el mismo rótulo (HSE-005), así que no sale
 - **Código:** las clases son `pl-*`; la posición de cada punto va en `--x` y
   `--y`, en porcentaje del dibujo.
 
+## Cuatro comportamientos clave: tarjetas con iconos (módulo 4, lámina 64)
+
+- **Qué es:** debajo de las cuatro pestañas van cuatro tarjetas, como en el
+  material original: «Ojos en el camino», «Mantener 3 puntos de contacto»,
+  «Identificar y alertar» y «Mantener un lugar de trabajo limpio y seguro».
+  Van en celeste y azul alternados, con el icono en un cuadro blanco de borde
+  verde y la franja en degradado abajo (17-dic-2026).
+- **Uso:** tocar una tarjeta abre su pestaña, y cuenta como vista igual que
+  tocar la pestaña. La tarjeta de la pestaña abierta sube un poco y lleva un
+  anillo verde, también cuando la abre el modo automático.
+- **Contraste:** en las celestes la letra va azul oscuro, porque el blanco no
+  llega al mínimo.
+- **Voz:** las tarjetas no se leen (`data-no-leer`), porque repiten los
+  nombres de las pestañas. La duración del modo automático no cambia.
+- **Imágenes:** `imagenes-induccion/comportamiento-ojos.png`,
+  `comportamiento-contacto.png` y `comportamiento-limpio.png` (256×256, unos
+  7 KB cada una). Llegaron en WEBP de 640×640 y quietas; se redujeron y se les
+  quitó el perfil de color. El triángulo no se duplicó: es el mismo aviso
+  animado de «¡Recuerda!» (`recuerda-alerta`, MP4 con respaldo en PNG).
+- **Tamaño:** cuatro en fila; en celular, dos por fila. Cabe sin deslizar en
+  1366×768, 1920×1080 y 1024×768.
+- **Código:** las clases son `cc4-*`. El enlace con las pestañas está justo
+  después del motor de pestañas («MENÚ LATERAL DE VISTAS»).
+
 ## Descanso de 15 minutos (lámina 65)
 
 A la mitad de la inducción, entre «Cuatro comportamientos clave» (64) y «Sala

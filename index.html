@@ -4981,6 +4981,40 @@
     .pl-et{padding:6px 10px; font-size:13px}
   }
 
+  /* ===== INDUCCION: CUATRO COMPORTAMIENTOS CLAVE (lamina 64) =====
+     Debajo de las pestañas, las cuatro tarjetas del material original:
+     celeste y azul alternadas, el icono en un cuadro blanco con borde verde
+     y la franja en degradado abajo. Tocar una abre su pestaña; la que está
+     abierta sube un poco y lleva un anillo. En el celeste la letra va azul
+     oscuro (el blanco sobre celeste no llega al contraste mínimo). */
+  .cc4{--cc4-ico:84px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-top:22px}
+  .cc4-c{position:relative; display:flex; flex-direction:column; align-items:center; gap:12px; padding:18px 12px 22px;
+    border:0; border-radius:4px; overflow:hidden; cursor:pointer; font:inherit; text-align:center;
+    background:#1bb4e4; color:#0b2545; box-shadow:0 14px 26px -18px rgba(0,0,0,.7);
+    transition:transform .2s ease, box-shadow .2s ease}
+  .cc4-c.osc{background:#1d3f73; color:#fff}
+  .cc4-c:after{content:""; position:absolute; left:0; right:0; bottom:0; height:7px; background:var(--grad)}
+  .cc4-c:hover{transform:translateY(-3px)}
+  .cc4-c:focus-visible{outline:3px solid #fff; outline-offset:3px}
+  .cc4-c.on{transform:translateY(-5px); box-shadow:0 0 0 3px #97d13b, 0 18px 30px -16px rgba(0,0,0,.75)}
+  .cc4-ico{flex:none; width:var(--cc4-ico); height:var(--cc4-ico); padding:3px; border-radius:16px; background:#97d13b}
+  .cc4-ico .mediaBox{display:block!important; width:100%; height:100%; padding:0; border-radius:13px; background:#fff;
+    box-shadow:none; overflow:hidden}
+  .slide .cc4-ico .mediaBox img,.slide .cc4-ico .mediaBox video{width:100%; height:100%; max-height:none;
+    padding:2%; object-fit:contain; border-radius:0; background:#fff}
+  .cc4-t{font-weight:800; font-size:clamp(13px,1.15vw,15.5px);
+    line-height:1.35; letter-spacing:.02em; text-transform:uppercase; text-wrap:balance}
+  @media(max-height:820px){ .cc4{--cc4-ico:68px; gap:12px; margin-top:16px} .cc4-c{gap:9px; padding:14px 10px 18px} }
+  .slide.apretado .cc4,.slide.muy-apretado .cc4,.slide.ultra .cc4{--cc4-ico:58px; margin-top:12px}
+  .slide.apretado .cc4-c,.slide.muy-apretado .cc4-c,.slide.ultra .cc4-c{gap:7px; padding:11px 8px 16px}
+  .slide.apretado .cc4-t,.slide.muy-apretado .cc4-t,.slide.ultra .cc4-t{font-size:12.5px}
+  @media(max-width:640px){
+    .cc4{--cc4-ico:58px; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px}
+    .cc4-c{gap:8px; padding:12px 8px 17px}
+    .cc4-t{font-size:12px}
+  }
+  @media(prefers-reduced-motion:reduce){ .cc4-c,.cc4-c:hover,.cc4-c.on{transition:none; transform:none} }
+
   /* ===== INDUCCION: SALA DE APOYO Y LACTANCIA MATERNA (lamina 66) =====
      Como en el original: arriba, la ilustracion y el texto de entrada en una
      tarjeta gris clara con la marca de Holcim apenas visible; abajo, por que
@@ -8710,6 +8744,17 @@
         </div>
       </div>
     </div>
+    <!-- Los cuatro comportamientos en tarjetas con su icono (clases cc4-*).
+         Cada tarjeta abre su pestaña de arriba y queda resaltada la que se
+         está viendo. Repiten los nombres de las pestañas, así que no se leen
+         en voz alta (data-no-leer). El triángulo es el mismo aviso animado de
+         «¡Recuerda!» (imagenes-induccion/recuerda-alerta). -->
+    <div class="cc4 rv up" style="--d:3" data-no-leer>
+      <button type="button" class="cc4-c on" data-ir="0"><span class="cc4-ico" aria-hidden="true"><figure class="mediaBox" data-media="imagenes-induccion/comportamiento-ojos.png"></figure></span><span class="cc4-t">Ojos en el camino</span></button>
+      <button type="button" class="cc4-c osc" data-ir="1"><span class="cc4-ico" aria-hidden="true"><figure class="mediaBox" data-media="imagenes-induccion/comportamiento-contacto.png"></figure></span><span class="cc4-t">Mantener 3 puntos de contacto</span></button>
+      <button type="button" class="cc4-c" data-ir="2"><span class="cc4-ico" aria-hidden="true"><figure class="mediaBox" data-media="imagenes-induccion/recuerda-alerta"></figure></span><span class="cc4-t">Identificar y alertar</span></button>
+      <button type="button" class="cc4-c osc" data-ir="3"><span class="cc4-ico" aria-hidden="true"><figure class="mediaBox" data-media="imagenes-induccion/comportamiento-limpio.png"></figure></span><span class="cc4-t">Mantener un lugar de trabajo limpio y seguro</span></button>
+    </div>
   </div>
 </section>
 <!-- DESCANSO DE 15 MINUTOS: a la mitad de la Induccion, entre los estandares
@@ -10465,7 +10510,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-17-e";
+var VERSION_CURSO = "ind-2026-12-17-f";
 var PIN_ADMIN = "2026";
 /* Dónde guarda el panel de administrador sus ajustes (láminas bloqueadas,
    PDF y actividades del modo automático): un archivo del mismo repositorio
@@ -16562,6 +16607,26 @@ document.querySelectorAll('.tabs2, .tabs3').forEach(function(caja){
   });
   // la primera vista ya está a la vista al llegar: cuenta como leída
   if(botones[0]) markDone(botones[0]);
+});
+/* Tarjetas de la lámina 64 (.cc4): cada una abre su pestaña (con el mismo
+   clic, así cuenta como vista) y se resalta la de la pestaña abierta, también
+   cuando la abre el modo automático. */
+document.querySelectorAll('.cc4').forEach(function(fila){
+  var slide = fila.closest('.slide'), caja = slide && slide.querySelector('.tabs3');
+  if(!caja) return;
+  var botones = caja.querySelectorAll('.tabbtn'), tarjetas = fila.querySelectorAll('.cc4-c');
+  function marcar(){
+    tarjetas.forEach(function(t){
+      var b = botones[+t.getAttribute('data-ir')];
+      var on = !!b && b.classList.contains('on');
+      t.classList.toggle('on', on); t.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  tarjetas.forEach(function(t){
+    t.addEventListener('click', function(){ var b = botones[+t.getAttribute('data-ir')]; if(b) b.click(); });
+  });
+  botones.forEach(function(b){ b.addEventListener('click', function(){ setTimeout(marcar, 0); }); });
+  marcar();
 });
 
 /* ====== MODO ADMINISTRADOR ======
