@@ -1170,6 +1170,46 @@ seguridad vial (HSE-111) (17-dic-2026). El participante la ve como «Paso 88»
   bloqueadas); el examen es la 136 y los cierres de módulo, 17, 27, 43, 111,
   126 y 135.
 
+## Identificación de peligros cerca al agua (módulo 4, lámina 91)
+
+Lámina de HSE-110, justo después de «Trabajo cerca al agua» (17-dic-2026).
+El participante la ve como «Paso 89» (las láminas 2 y 20 están bloqueadas).
+Lámina clara (`.ip-lam`):
+
+- **Arriba:** «Antes de desarrollar actividades cerca al agua se debe
+  realizar:» y las tres condiciones (ATS o ITS; el trabajo en altura alineado
+  con el procedimiento de alturas; todo el personal protegido) en la línea de
+  puntos de siempre (`.lineat`).
+- **Abajo:** cinco tarjetas que giran al pasar el cursor (las mismas
+  `.flips4` de las otras láminas: con ratón basta pasar por encima; en
+  celular, tocarlas), azul y verde alternadas, con el ícono al frente y la
+  medida atrás: dispositivo de flotación aprobado, pruebas previas de los
+  dispositivos, inspeccionar pasarelas y escaleras, vigía con comunicación
+  permanente (nunca trabajar solos) y medidas según la condición del agua. En
+  pantallas anchas van las cinco en fila; hasta 1000 px, 3 + 2 centradas; en
+  celular, una debajo de otra.
+- **Íconos:** `imagenes-induccion/ag-chaleco.png`, `ag-salvavidas.png`,
+  `ag-lupa.png`, `ag-vigia.png` y `ag-ola.png` (100–120 px, fondo
+  transparente: se les quitó el fondo de dibujos del original). No están en
+  la reinducción.
+- **Textos que no se veían completos en las capturas:** la tercera condición
+  estaba cortada a la derecha («…por lo tanto, de…») y quedó «…por lo tanto,
+  debe cumplir las siguientes medidas:»; la tarjeta de la condición del agua
+  terminaba en dos puntos y quedó con punto final. Si el original sigue con
+  otra cosa, se cambia ahí.
+- **Tamaño:** cabe en 1366×768, 1920×1080, 1280×600 y 1024×768.
+- **Voz y 40 minutos:** lee la introducción, las tres condiciones y el reverso
+  de las cinco tarjetas (las abre una por una); la instrucción «Pasa el
+  cursor…» no se lee. Guion propio
+  (`GUION_40['4|Identificación de peligros#2']`: ya había una «Identificación
+  de peligros» en el módulo 4, la de equipos móviles, por eso el `#2`).
+- **Duración:** el reloj del automático arranca en 1:22:25 en Normal; el menú
+  ya redondea Normal a «1 h 25» (Pausado 1 h 35, Ágil 1 h 15). Los rótulos
+  fijos «Completa · 1 h 20 min» siguen igual (la voz no se tocó).
+- **Corrimiento:** el curso pasa a 137 láminas (135 pasos con las dos
+  bloqueadas); el examen es la 137 y los cierres de módulo, 17, 27, 43, 112,
+  127 y 136.
+
 ## Intro de bienvenida (al abrir el curso)
 
 Al abrir el curso se ve, antes de la guía, una pieza animada de unos 12
@@ -1217,7 +1257,7 @@ la bienvenida a Holcim**.
   no cuenta, porque en este modo se salta. Baja mientras el modo lee, se
   congela en pausa, se recalcula al saltar de lámina o cambiar el ritmo y no
   cuenta el examen. Al empezar, en ritmo Normal, marca alrededor de 1 h 20 en
-  la versión completa (1:21:23 en la prueba) y unos 38 minutos en la de 40,
+  la versión completa (1:22:25 en la prueba) y unos 38 minutos en la de 40,
   las dos con el video; en Ágil, menos; en Pausado, más.
 - Si se pasa de lo estimado en una lámina (una actividad que espera a la
   persona), la cuenta se queda quieta hasta que avance.
@@ -1273,14 +1313,14 @@ la calcula el menú de ajustes con el texto del curso y la muestra como
 | Ritmo | Velocidad de la voz | Duración |
 |---|---|---|
 | Pausado | 1 | alrededor de 1 h 35 (1 h 30 hasta la lámina de izaje, la 88) |
-| Normal | 1,15 | alrededor de 1 h 20 (1:17 al empezar) |
-| Ágil | 1,3 | alrededor de 1 h 10 |
+| Normal | 1,15 | alrededor de 1 h 20; desde la lámina 91 el menú redondea a 1 h 25 (reloj 1:22:25) |
+| Ágil | 1,3 | alrededor de 1 h 10 (1 h 15 desde la lámina 91) |
 
 Los recorridos completos simulados, con las actividades resueltas solas,
 dieron 81,3 min de láminas en Pausado, 69,6 en Normal y 60,7 en Ágil, sin
 errores (antes de agregar la clasificación de la lámina 76 y las láminas 77 y
 78, que suman cerca de tres minutos: por eso el menú ya dice 1 h 30, 1 h 20 y
-1 h 10, y el reloj arranca en 1:17:13 en Normal, 1:18:39 con la lámina 79, 1:19:37 con la 81, 1:19:53 con la 82, 1:20:29 con la 86 y 1:20:55 con la de izaje (88) y 1:21:23 con la de trabajo cerca al agua (90); la voz no
+1 h 10, y el reloj arranca en 1:17:13 en Normal, 1:18:39 con la lámina 79, 1:19:37 con la 81, 1:19:53 con la 82, 1:20:29 con la 86 y 1:20:55 con la de izaje (88) 1:21:23 con la de trabajo cerca al agua (90) y 1:22:25 con la de identificación de peligros (91); la voz no
 se tocó), más el video (que cuenta 5 minutos mientras el reproductor no da su
 duración; al cargar, usa la real). La estimación (`estimarLaminaCompleta`,
 constantes `EST`) se ajustó con esos tres recorridos y queda a menos de un
@@ -1512,7 +1552,7 @@ porque no cabe.
 - **Siguiente:** mientras falta explorar, el botón se va llenando
   («Explora todo (2/4)» con la mitad pintada). Si se desbloquea en la misma
   lámina, se enciende con un destello y un pequeño salto.
-- **Cierre de cada módulo** (láminas 17, 27, 43, 111, 126 y 135): el sello
+- **Cierre de cada módulo** (láminas 17, 27, 43, 112, 127 y 136): el sello
   respira con dos ondas, debajo se ven los seis módulos con los terminados de
   su color («2 de 6 módulos») y al llegar sale confeti. Es solo dibujo: la voz
   no lo lee.

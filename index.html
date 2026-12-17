@@ -5404,6 +5404,34 @@
     .fm-img.mediaBox{max-width:460px; margin:0 auto}
   }
   @media(max-width:640px){ .fm-tabla .tbl td{font-size:13px} .fm-nota{padding:14px 16px 18px} }
+  /* ===== INDUCCION: IDENTIFICACION DE PELIGROS CERCA AL AGUA (lamina 91, HSE-110) =====
+     Como en el original: la introducción con las tres condiciones previas en
+     la línea de puntos y abajo cinco tarjetas que giran al pasar el cursor
+     (azul y verde alternadas), con el ícono al frente y la medida atrás. Las
+     cinco van en fila en pantallas anchas; si no caben, 3 + 2 centradas. */
+  .ip-intro{margin-top:14px; font-size:15.5px; line-height:1.5; font-weight:600}
+  .ip-lista{margin-top:2px}
+  .ip-lista li{font-size:15px; line-height:1.5; text-wrap:pretty}
+  .ip-pista{margin-top:14px; max-width:none}
+  .flips4.ip-flips{display:flex; flex-wrap:wrap; justify-content:center; margin-top:12px}
+  .ip-flips .flip{flex:1 1 0; min-width:0; max-width:250px; height:220px}
+  .ip-flips .front{padding:16px}
+  .ip-ico.mediaBox{display:block!important; margin:0 auto; padding:0; width:min(104px,80%); background:transparent; box-shadow:none}
+  .slide .ip-ico img{display:block; width:100%; height:auto; max-height:none; background:transparent; border-radius:0}
+  .flips4.ip-flips .back{background:#dbe8f8; align-items:center}
+  .flips4.ip-flips .flip:nth-child(even) .back{background:#dcedb4}
+  .flips4.ip-flips .back p{font-size:13.4px; line-height:1.45; color:var(--ink); text-align:center; text-wrap:pretty}
+  .flips4.ip-flips .flip:nth-child(4) .back p{font-size:12.6px; line-height:1.4}
+  @media(max-height:820px){
+    .ip-flips .flip{height:190px}
+    .ip-ico.mediaBox{width:min(84px,70%)}
+    .ip-lista li{font-size:14.2px; padding-top:8px; padding-bottom:8px}
+  }
+  .apretado .ip-flips .flip{height:172px}
+  .apretado .ip-ico.mediaBox{width:min(70px,60%)}
+  .apretado .ip-lista li{font-size:13.6px; padding-top:6px; padding-bottom:6px}
+  @media(max-width:1000px){ .ip-flips .flip{flex:0 1 calc((100% - 30px) / 3); max-width:none; height:210px} }
+  @media(max-width:600px){ .ip-flips .flip{flex:0 1 100%} }
   /* ===== INDUCCION: TRABAJO CERCA AL AGUA (lamina 90, HSE-110) =====
      Como en el original: un panel azul con el semicírculo gris a la
      izquierda (el icono del puente) y a la derecha la definición en verde y
@@ -9915,6 +9943,53 @@
   </div>
 </section>
 
+<section class="slide light ip-lam" data-mod="4">
+  <div class="wrap">
+    <div class="eyebrow rv up">HSE-110 · Trabajo cerca al agua</div>
+    <h2 class="rv up" style="--d:1">Identificación de peligros</h2>
+    <div class="gline rv up" style="--d:1"></div>
+    <p class="ip-intro rv up" style="--d:2">Antes de desarrollar actividades cerca al agua se debe realizar:</p>
+    <ul class="lineat ip-lista rv up" style="--d:2">
+      <li>El ATS (análisis de tarea segura) o ITS (instructivo de trabajo seguro) que permita identificar y mitigar los riesgos existentes.</li>
+      <li>El trabajo en altura cerca al agua debe estar alineado con el programa y procedimiento de trabajo en alturas (por ejemplo, protección contra caídas que eviten caer en el agua).</li>
+      <li>Todo el personal que trabaja cerca al agua debe estar protegido durante su trabajo; por lo tanto, debe cumplir las siguientes medidas:</li>
+    </ul>
+    <p class="lead ip-pista rv up" style="--d:3">Pasa el cursor sobre las tarjetas para conocer la información. En celular, tócalas. 👆</p>
+    <div class="flips flips4 ip-flips">
+      <div class="flip rv up" tabindex="0" role="button" aria-label="Chaleco salvavidas">
+        <div class="flip-in">
+          <div class="face front"><span class="mediaBox ip-ico" data-media="imagenes-induccion/ag-chaleco.png" aria-hidden="true"></span></div>
+          <div class="face back"><p>Utilizar un dispositivo de flotación aprobado, que soporte su peso.</p></div>
+        </div>
+      </div>
+      <div class="flip rv up" tabindex="0" role="button" aria-label="Aro salvavidas">
+        <div class="flip-in">
+          <div class="face front"><span class="mediaBox ip-ico" data-media="imagenes-induccion/ag-salvavidas.png" aria-hidden="true"></span></div>
+          <div class="face back"><p>Llevar a cabo pruebas previas de uso de los dispositivos de flotación.</p></div>
+        </div>
+      </div>
+      <div class="flip rv up" tabindex="0" role="button" aria-label="Inspección">
+        <div class="flip-in">
+          <div class="face front"><span class="mediaBox ip-ico" data-media="imagenes-induccion/ag-lupa.png" aria-hidden="true"></span></div>
+          <div class="face back"><p>Inspeccionar todas las pasarelas, plataformas, estructuras de trabajo y escaleras antes de utilizarlas.</p></div>
+        </div>
+      </div>
+      <div class="flip rv up" tabindex="0" role="button" aria-label="Vigía">
+        <div class="flip-in">
+          <div class="face front"><span class="mediaBox ip-ico" data-media="imagenes-induccion/ag-vigia.png" aria-hidden="true"></span></div>
+          <div class="face back"><p>Contar con un vigía en el sitio, que cuente con un medio para mantener comunicación permanentemente (en ningún momento, cuando se realicen trabajos cerca al agua, los empleados o contratistas pueden trabajar solos).</p></div>
+        </div>
+      </div>
+      <div class="flip rv up" tabindex="0" role="button" aria-label="Condición del agua">
+        <div class="flip-in">
+          <div class="face front"><span class="mediaBox ip-ico" data-media="imagenes-induccion/ag-ola.png" aria-hidden="true"></span></div>
+          <div class="face back"><p>Tomar las medidas de seguridad específicas según la condición del agua.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="slide light mint lamslide" data-mod="4">
 <div class="wrap"><div class="eyebrow rv up">HSE-111 · Seguridad vial</div>
 <h2 class="rv up" style="--d:1">Contexto de seguridad vial Holcim</h2>
@@ -11113,7 +11188,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-17-r";
+var VERSION_CURSO = "ind-2026-12-17-s";
 var PIN_ADMIN = "2026";
 /* Dónde guarda el panel de administrador sus ajustes (láminas bloqueadas,
    PDF y actividades del modo automático): un archivo del mismo repositorio
@@ -18755,6 +18830,9 @@ var GUION_40 = {
   'Sus consecuencias van desde la caída de la carga, atrapamientos, golpes y caídas hasta lesiones graves, muerte y daños materiales.'],
 '4|Trabajo cerca al agua': [
   'Cerca al agua, como represas o tanques, inspeccione pasarelas, plataformas y escaleras antes de usarlas, use protección para la cabeza, tenga un centinela con comunicación y un plan de rescate con dispositivos de flotación.'],
+'4|Identificación de peligros#2': [
+  'Antes de trabajar cerca al agua, haga el análisis de tarea segura, alinee el trabajo en altura con el procedimiento de alturas y proteja a todo el personal.',
+  'Use un dispositivo de flotación aprobado y pruébelo antes, inspeccione pasarelas y escaleras, tenga un vigía con comunicación permanente, nunca trabaje solo y tome medidas según la condición del agua.'],
 '4|Contexto de seguridad vial Holcim': [
   'Seguridad vial: abarca todo el transporte terrestre, desde las materias primas hasta la entrega al cliente, incluidos los desplazamientos en misión.'],
 '4|Alcance y requisitos': [
