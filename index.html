@@ -5301,6 +5301,36 @@
     .ec-lineas text{font-size:14px}
   }
   @media(max-width:640px){ .ec-marco{margin:0 -12px} }
+  /* Debajo del diagrama (17-dic-2026): fuente, aviso del permiso de trabajo y
+     la clasificación por tipo y por grado, como en el original: el aviso en
+     una franja gris clara con la línea en degradado abajo; a la izquierda los
+     dos tipos y a la derecha los tres grados en tarjetas gris claro con el
+     título azul subrayado. Ya no cabe todo en una pantalla: el diagrama deja
+     de estirarse hasta el pie (flex:none) y guarda el tamaño de antes (el
+     menor entre el ancho de su columna y el alto de la ventana), y lo nuevo
+     queda debajo, para deslizar. */
+  @media(min-width:1180px){ .slide.ec-lam .ec-cuerpo{flex:none; height:max(300px, min(var(--ec-tope), calc(100svh - 300px)))} }
+  .ec-cl{margin-top:22px}
+  .ec-clfuente{margin:0 0 10px; padding-left:10px; border-left:3px solid #97d13b; font-size:13px; line-height:1.35;
+    color:#cfdcec}
+  .ec-clfuente b{color:#fff}
+  .ec-claviso{position:relative; padding:18px 26px 22px; border-radius:4px; background:#eef1f4; color:#0b2545;
+    text-align:center; overflow:hidden}
+  .ec-claviso:after{content:""; position:absolute; left:0; right:0; bottom:0; height:5px; background:var(--grad)}
+  .ec-claviso p{font-size:clamp(15px,1.35vw,17.5px); line-height:1.55; text-wrap:pretty}
+  .ec-clfila{display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:clamp(18px,2.6vw,36px);
+    align-items:center; margin-top:22px}
+  .ec-cltipo .lineat li{font-size:15.5px; line-height:1.5; text-wrap:pretty}
+  .ec-clgrados{display:flex; flex-direction:column; gap:14px}
+  .ec-clgrado{padding:16px 22px 18px; border-radius:4px; background:#eef1f4; color:#0b2545}
+  .ec-clgrado h4{margin:0 0 10px; padding-bottom:6px; font-size:18px; font-weight:800; color:#1d4370;
+    border-bottom:2px solid transparent; border-image:var(--grad) 1}
+  .ec-clgrado p{font-size:15px; line-height:1.55; text-wrap:pretty}
+  @media(max-width:760px){
+    .ec-clfila{grid-template-columns:1fr; gap:14px}
+    .ec-claviso{padding:14px 16px 18px}
+    .ec-clgrado{padding:13px 16px 15px}
+  }
 
   /* ===== INDUCCION: SEGURIDAD (lamina 8, los cuatro conceptos en una) =====
      Acto inseguro, condicion insegura, incidente y accidente de trabajo, cada
@@ -9117,6 +9147,27 @@
       </div>
     </figure>
     </div>
+    <!-- Debajo del diagrama: fuente, aviso del permiso de trabajo y la
+         clasificación por tipo (1 y 2) y por grado (A, B y C). Clases ec-cl*.
+         La fuente no se lee en voz alta (data-no-leer). -->
+    <div class="ec-cl">
+      <p class="ec-clfuente rv up" data-no-leer><b>Fuente:</b> MinTrabajo, Guía de espacios confinados</p>
+      <div class="ec-claviso rv up"><p>En todo espacio definido como confinado, independientemente del tipo y el grado, se debe diligenciar el <b>permiso de trabajo</b> y cumplir con los requerimientos establecidos en nuestro procedimiento.</p></div>
+      <div class="ec-clfila">
+        <div class="ec-cltipo rv left">
+          <h3 class="subverde">Clasificación por tipo</h3>
+          <ul class="lineat">
+            <li><b>Tipo 1:</b> espacios abiertos por su parte superior.</li>
+            <li><b>Tipo 2:</b> espacios cerrados con una pequeña abertura de entrada y salida.</li>
+          </ul>
+        </div>
+        <div class="ec-clgrados">
+          <article class="ec-clgrado rv right" style="--d:1"><h4>Grado A</h4><p>Espacios que contienen o pueden llegar a contener peligros inminentes que comprometan la vida o la salud de las personas.</p></article>
+          <article class="ec-clgrado rv right" style="--d:2"><h4>Grado B</h4><p>La criticidad de estos espacios es media, no se compromete la vida.</p></article>
+          <article class="ec-clgrado rv right" style="--d:3"><h4>Grado C</h4><p>La criticidad de estos espacios es baja, no se requiere uso de elementos de protección.</p></article>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 <section class="slide light" data-mod="4">
@@ -10510,7 +10561,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-17-f";
+var VERSION_CURSO = "ind-2026-12-17-g";
 var PIN_ADMIN = "2026";
 /* Dónde guarda el panel de administrador sus ajustes (láminas bloqueadas,
    PDF y actividades del modo automático): un archivo del mismo repositorio

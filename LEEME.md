@@ -875,6 +875,22 @@ son claras.
 - **Código:** las clases son `ec-*`. El alto se resuelve como en la planta de
   la lámina 63: el cuerpo ocupa lo que queda debajo del título y el diagrama
   toma el menor entre ese alto y el ancho de su columna.
+- **Debajo del diagrama (17-dic-2026):** la fuente («MinTrabajo, Guía de
+  espacios confinados», no se lee en voz alta), el aviso «En todo espacio
+  definido como confinado… se debe diligenciar el permiso de trabajo…» en una
+  franja gris clara con la línea en degradado, y la clasificación: a la
+  izquierda «Clasificación por tipo» (tipo 1 y tipo 2) y a la derecha los grados
+  A, B y C en tarjetas gris claro con el título azul subrayado. Cambios frente
+  al original: el punto y coma de «confinado; independientemente» pasó a coma,
+  y los tipos empiezan con minúscula y terminan en punto, como las demás listas.
+  Clases `ec-cl*`.
+- **Tamaños desde que tiene la clasificación:** ya no cabe en una pantalla y
+  se desliza en todos los tamaños. Para que el diagrama no se encoja, en
+  pantallas de 1180 px o más deja de estirarse hasta el pie y guarda su tamaño
+  de antes (el menor entre el ancho de su columna y el alto de la ventana menos
+  300 px, con mínimo de 300 px). Medido: 913×446 en 1366×768, 939×458 en
+  1920×1080 y 694×340 en 1280×600, igual que antes. La voz lee el aviso, los
+  tipos y los grados: la versión completa del modo automático sube unos 34 s.
 
 ## Intro de bienvenida (al abrir el curso)
 
@@ -923,7 +939,7 @@ la bienvenida a Holcim**.
   no cuenta, porque en este modo se salta. Baja mientras el modo lee, se
   congela en pausa, se recalcula al saltar de lámina o cambiar el ritmo y no
   cuenta el examen. Al empezar, en ritmo Normal, marca alrededor de 1 h 15 en
-  la versión completa (1:14:42 en la prueba) y unos 37 minutos en la de 40,
+  la versión completa (1:15:16 en la prueba) y unos 37 minutos en la de 40,
   las dos con el video; en Ágil, menos; en Pausado, más.
 - Si se pasa de lo estimado en una lámina (una actividad que espera a la
   persona), la cuenta se queda quieta hasta que avance.
