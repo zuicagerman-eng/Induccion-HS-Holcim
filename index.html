@@ -10465,7 +10465,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-17-c";
+var VERSION_CURSO = "ind-2026-12-17-d";
 var PIN_ADMIN = "2026";
 /* Dónde guarda el panel de administrador sus ajustes (láminas bloqueadas,
    PDF y actividades del modo automático): un archivo del mismo repositorio
@@ -11690,8 +11690,8 @@ document.addEventListener('keydown', function(e){ var ap=document.getElementById
    La portada (lámina 1) y el examen no se pueden bloquear. */
 var AJ_LS = 'induccion_ajustes', AJ_LS_PROPIO = 'induccion_ajustes_propio', AJ_TOKEN = 'induccion_gh_token';
 var EVAL_AUTO = ['esperar', 'resolver', 'omitir'];
-/* Versión del modo automático: 'completa' (lee todo, en cerca de una hora; es
-   la que va por defecto) o '40' (un resumen de unos 40 minutos, ver «Versión
+/* Versión del modo automático: 'completa' (lee todo, en poco más de una hora;
+   es la que va por defecto) o '40' (un resumen de unos 40 minutos, ver «Versión
    de 40 minutos» en el script del modo). */
 function normalizarAjustes(o){
   o = (o && typeof o === 'object') ? o : {};
@@ -11729,8 +11729,8 @@ function conActividad(i){ return !!(slides[i] && slides[i].querySelector('.ac, .
 /* La portada de una actividad («Actividad de entrenamiento: …») va con ella:
    si la actividad se omite, la portada sobra. */
 function portadaDeActividad(i){ return conActividad(i + 1) && /^actividad\b/i.test(tituloDe(i)); }
-/* En el modo automático: las actividades, si se omiten, y el descanso (las
-   dos versiones duran una hora o menos: no hace falta). */
+/* En el modo automático: las actividades, si se omiten, y el descanso (en
+   este modo no se toma: ninguna de las dos versiones es tan larga). */
 function omitidaEnAuto(i){
   if(!(window.AUTO && AUTO.activo)) return false;
   if(slides[i] && slides[i].getAttribute('data-gate') === 'descanso') return true;
@@ -11826,7 +11826,7 @@ function mensajeCommit(c){
   var ev = { esperar:'esperan respuesta', resolver:'se resuelven solas', omitir:'se omiten' }[c.evaluacionesAuto];
   return 'Ajustes del curso: ' + (n === 1 ? '1 lámina bloqueada' : n + ' láminas bloqueadas') +
     ' · PDF ' + (c.pdf ? 'activados' : 'desactivados') +
-    ' · modo automático: ' + (c.versionAuto === '40' ? 'versión de 40 minutos' : 'versión completa (1 hora)') +
+    ' · modo automático: ' + (c.versionAuto === '40' ? 'versión de 40 minutos' : 'versión completa') +
     ' · actividades en automático: ' + ev;
 }
 function guardarEnGitHub(contenido, token){
@@ -16706,7 +16706,7 @@ var ajPanel = (function(){
     omitir: 'Salta las actividades (con su portada) y no hace preguntas relámpago. La pregunta del video se responde sola.'
   };
   var DESC_VER = {
-    completa: 'Lee cada lámina entera, sin resumir nada, en cerca de una hora sin contar el examen. Sin descanso. Es la que va por defecto.',
+    completa: 'Lee cada lámina entera, sin resumir nada: alrededor de 1 h 10 min con el ritmo Normal, sin contar el examen. Sin descanso. Es la que va por defecto.',
     '40': 'Un resumen de unos 40 minutos, sin contar el examen: la voz dice lo esencial de cada lámina (y todo lo que pregunta el examen) y abre las tarjetas mientras habla. Sin descanso.'
   };
   var CERRADO = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
@@ -16754,7 +16754,7 @@ var ajPanel = (function(){
       '<div class="admaj-fila"><div class="admaj-tx"><b>Modo automático: versión</b>' +
         '<small id="ajVerDesc"></small></div>' +
         '<div class="admseg" role="radiogroup" aria-label="Versión del modo automático">' +
-          '<button type="button" role="radio" data-ver="completa">Completa · 1 hora</button>' +
+          '<button type="button" role="radio" data-ver="completa">Completa · 1 h 10 min</button>' +
           '<button type="button" role="radio" data-ver="40">Resumen · 40 min</button></div></div>' +
       '<div class="admaj-fila"><div class="admaj-tx"><b>Modo automático: actividades y preguntas</b>' +
         '<small id="ajEvalDesc"></small></div>' +
@@ -17026,12 +17026,13 @@ var ajPanel = (function(){
       sinObviedades y SALTAR).
     · Hace pausas variadas: mas largas tras un parrafo largo, cortas tras un
       titulo, y nunca exactamente iguales, para que no suene a maquina.
-    · EN CERCA DE UNA HORA: lee todo, sin resumir, pero sin quedarse a
+    · EN POCO MAS DE UNA HORA: lee todo, sin resumir, pero sin quedarse a
       esperar a que el grupo lea: cada lamina se queda en pantalla lo que
       dura su lectura y un respiro (MS_LAMINA como minimo). La voz de la
-      version completa va mas rapida que la de 40 minutos (RATE_COMPLETA):
-      con el ritmo «Normal» el recorrido entero, video incluido, dura
-      alrededor de una hora sin contar el examen.
+      version completa va algo mas rapida que la de 40 minutos
+      (RATE_COMPLETA), sin dejar de entenderse: con el ritmo «Normal» el
+      recorrido entero, video incluido, dura alrededor de 1 h 10 sin contar
+      el examen.
    Donde se detiene:
     · En las actividades y en la pregunta de repaso: lee la consigna, dice que
       es el turno de la persona y espera. Lo que aparece despues (la
@@ -17062,10 +17063,12 @@ var RITMOS = {
   normal:  { rate:1.1, f:1,    nombre:'Normal'  },
   agil:    { rate:1.3, f:.72,  nombre:'Ágil'    }
 };
-/* La versión completa lee TODO (unas 11 500 palabras) en cerca de una hora:
-   su voz va más rápida que la de la versión de 40 minutos. Ajustado midiendo
-   el recorrido entero (ver LEEME, «Modo automático» › «Cómo cabe en una hora»). */
-var RATE_COMPLETA = { pausada:1.35, normal:1.55, agil:1.7 };
+/* La versión completa lee TODO (unas 11 500 palabras) en poco más de una
+   hora: su voz va algo más rápida que la de la versión de 40 minutos, sin
+   dejar de entenderse (a 1,55 ya no se entendía). Pausado la deja en 1,1, la
+   misma de la versión de 40 con el ritmo Normal. Ver LEEME, «Modo
+   automático» › «Velocidad de la voz y pausas». */
+var RATE_COMPLETA = { pausada:1.1, normal:1.25, agil:1.4 };
 function rateDe(vel){
   var v = RITMOS[vel || A.vel] ? (vel || A.vel) : 'normal';
   return version40() ? RITMOS[v].rate : RATE_COMPLETA[v];
@@ -17847,7 +17850,7 @@ function avanzar(forzar){
 /* ---------- Versión de 40 minutos ----------
    Ajuste del administrador «Modo automático: versión» (panel, Ctrl+Shift+A).
    Por defecto el modo automático va en su versión completa, que lee cada
-   lámina entera en cerca de una hora. Esta otra dura unos 40 minutos, sin
+   lámina entera en poco más de una hora. Esta otra dura unos 40 minutos, sin
    contar el examen: un resumen en voz alta. Así presenta cada lámina:
     · La lámina se ve entera, pero la voz dice su guion (GUION_40), no todo el
       texto. Cada frase enmarca la parte de la lámina de la que habla: la busca
@@ -17861,7 +17864,7 @@ function avanzar(forzar){
       siguiente. El video se ve completo y la narración grabada suena entera.
     · Las actividades van como en la versión completa (y con el ajuste de
       actividades del panel).
-   Con «Completa · 1 hora» en el panel, el modo automático lee todo. */
+   Con la versión completa (la del panel), el modo automático lee todo. */
 /* ---------- Guion de la versión de 40 minutos ----------
    Lo que dice la voz en cada lámina cuando el modo automático va en su
    versión de 40 minutos. La lámina se ve entera; la voz cuenta lo esencial
@@ -18941,10 +18944,11 @@ function estimarActividad(s, r){
 /* Lo que se queda, mas o menos, UNA lamina en la version completa: su texto
    en voz alta con las pausas, lo que tarda en abrir cada tarjeta, pestaña o
    control, y la entrada y el respiro del final; o la narracion grabada, si
-   la tiene. Las constantes (EST) salen de medir el recorrido entero con el
-   ritmo Normal (ver LEEME, «Cómo cabe en una hora»): base, por lamina; pausa, lo que
-   suman las pausas sobre la voz; accion, por cada cosa que abre. */
-var EST = { base: 1580, pausa: 0.04, accion: 360 };
+   la tiene. Las constantes (EST) salen de medir el recorrido entero con los
+   tres ritmos (ver LEEME, «Velocidad de la voz y pausas»): base, por lamina;
+   pausa, lo que suman las pausas sobre la voz; accion, por cada cosa que
+   abre. */
+var EST = { base: 1540, pausa: 0.02, accion: 350 };
 function estimarLaminaCompleta(s, r){
   if(esActividad(s)) return estimarActividad(s, r);
   if(s.__palabras === undefined) s.__palabras = contar(textoPlano(s, true));
@@ -19044,7 +19048,7 @@ if(bAuto){
   bAuto.addEventListener('click', function(){
     if(A.activo){ desactivar(); toast('Modo manual: avanzas tú con «Siguiente».'); }
     else { activar(true); toast(version40() ? 'Modo automático, versión de 40 minutos: el curso presenta y avanza solo. Lo pausas abajo.'
-                                            : 'Modo automático: el curso lee todo en voz alta, en cerca de una hora, y avanza solo. Lo pausas abajo.'); }
+                                            : 'Modo automático: el curso lee todo en voz alta, en poco más de una hora, y avanza solo. Lo pausas abajo.'); }
   });
 }
 
@@ -19055,11 +19059,11 @@ function textosVersion(){
   var corta = version40(), espera = modoEval() === 'esperar';
   var op = $('wModoAutoTx'), guia = $('wtoolAutoTx');
   if(op) op.textContent = corta ? 'Te presenta la Inducción en voz alta, en unos 40 minutos, y avanza solo.'
-                                : 'Te lee toda la Inducción en voz alta, en cerca de una hora, y avanza solo.';
+                                : 'Te lee toda la Inducción en voz alta, en poco más de una hora, y avanza solo.';
   if(guia) guia.innerHTML = '<b>Automático</b> · ' + (corta
     ? 'en unos 40 minutos, el curso presenta en voz alta lo esencial de cada lámina, abre las tarjetas mientras habla y avanza solo. Se detiene en ' +
       (espera ? 'las actividades y en el examen' : 'el examen')
-    : 'en cerca de una hora, el curso lee cada lámina completa en voz alta, abre las tarjetas y avanza solo. Se detiene en ' +
+    : 'en poco más de una hora, el curso lee cada lámina completa en voz alta, abre las tarjetas y avanza solo. Se detiene en ' +
       (espera ? 'las actividades y en el examen' : 'el examen')) +
     '. Lo pausas o lo quitas cuando quieras.';
 }
