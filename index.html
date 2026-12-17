@@ -5404,6 +5404,29 @@
     .fm-img.mediaBox{max-width:460px; margin:0 auto}
   }
   @media(max-width:640px){ .fm-tabla .tbl td{font-size:13px} .fm-nota{padding:14px 16px 18px} }
+  /* ===== INDUCCION: PERMISO DE TRABAJO CERCA AL AGUA (lamina 92, HSE-110) =====
+     Como en el original: la ilustración del muelle a la izquierda, con marco
+     verde arriba y a la izquierda y azul marino abajo y a la derecha, y a la
+     derecha las tres reglas en la línea de puntos y, debajo, la lista de
+     trabajos que piden permiso. En pantallas angostas la foto pasa arriba. */
+  .pa-cuerpo{display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,1fr); gap:clamp(18px,2.4vw,34px); align-items:start; margin-top:18px}
+  .pa-foto.mediaBox{display:block!important; margin:0; padding:5px; background:#fff; border:3px solid; border-color:#8bbf3a #1d3f73 #1d3f73 #8bbf3a;
+    border-radius:4px; box-shadow:var(--shadow); width:100%; max-width:460px; justify-self:end}
+  .slide .pa-foto img{display:block; width:100%; height:auto; max-height:none; border-radius:0}
+  .pa-lista li{font-size:15.5px; line-height:1.5; text-wrap:pretty}
+  .pa-sub{margin:12px 0 0 48px; padding:0; list-style:disc}
+  .pa-sub li{font-size:15.5px; line-height:1.5; font-weight:600; text-wrap:pretty; padding-left:4px}
+  .pa-sub li::marker{color:var(--blue)}
+  @media(max-height:820px){
+    .pa-foto.mediaBox{max-width:min(400px,calc(100vh - 300px))}
+    .pa-lista li,.pa-sub li{font-size:14.6px}
+  }
+  .apretado .pa-foto.mediaBox{max-width:min(330px,calc(100vh - 290px))}
+  .apretado .pa-lista li,.apretado .pa-sub li{font-size:13.8px}
+  @media(max-width:860px){
+    .pa-cuerpo{grid-template-columns:1fr}
+    .pa-foto.mediaBox{justify-self:center; max-width:380px}
+  }
   /* ===== INDUCCION: IDENTIFICACION DE PELIGROS CERCA AL AGUA (lamina 91, HSE-110) =====
      Como en el original: la introducción con las tres condiciones previas en
      la línea de puntos y abajo cinco tarjetas que giran al pasar el cursor
@@ -9990,6 +10013,27 @@
   </div>
 </section>
 
+<section class="slide light pa-lam" data-mod="4">
+  <div class="wrap">
+    <div class="eyebrow rv up">HSE-110 · Trabajo cerca al agua</div>
+    <h2 class="rv up" style="--d:1">Permiso de trabajo cerca al agua</h2>
+    <div class="gline rv up" style="--d:1"></div>
+    <div class="pa-cuerpo rv up" style="--d:2">
+      <figure class="mediaBox pa-foto" data-media="imagenes-induccion/agua-muelle.jpg"></figure>
+      <div class="pa-texto">
+        <ul class="lineat pa-lista">
+          <li>Las actividades rutinarias de trabajo cerca al agua que tengan documentados el ITS y el plan de rescate no requieren permiso de trabajo.</li>
+          <li>Para las actividades no rutinarias se debe diligenciar el ATS y el permiso de trabajo.</li>
+          <li>Las siguientes actividades de trabajo cerca al agua, o las que se realicen en los siguientes lugares, requieren permiso de trabajo:</li>
+        </ul>
+        <ul class="pa-sub">
+          <li>Trabajo sobre un muelle o debajo de un muelle donde exista peligro de caída al agua.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="slide light mint lamslide" data-mod="4">
 <div class="wrap"><div class="eyebrow rv up">HSE-111 · Seguridad vial</div>
 <h2 class="rv up" style="--d:1">Contexto de seguridad vial Holcim</h2>
@@ -11188,7 +11232,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-17-s";
+var VERSION_CURSO = "ind-2026-12-17-t";
 var PIN_ADMIN = "2026";
 /* Dónde guarda el panel de administrador sus ajustes (láminas bloqueadas,
    PDF y actividades del modo automático): un archivo del mismo repositorio
@@ -18833,6 +18877,8 @@ var GUION_40 = {
 '4|Identificación de peligros#2': [
   'Antes de trabajar cerca al agua, haga el análisis de tarea segura, alinee el trabajo en altura con el procedimiento de alturas y proteja a todo el personal.',
   'Use un dispositivo de flotación aprobado y pruébelo antes, inspeccione pasarelas y escaleras, tenga un vigía con comunicación permanente, nunca trabaje solo y tome medidas según la condición del agua.'],
+'4|Permiso de trabajo cerca al agua': [
+  'Las actividades rutinarias cerca al agua con ITS y plan de rescate no requieren permiso de trabajo; las no rutinarias, sí: ATS y permiso de trabajo. También lo requiere trabajar sobre o debajo de un muelle con peligro de caída al agua.'],
 '4|Contexto de seguridad vial Holcim': [
   'Seguridad vial: abarca todo el transporte terrestre, desde las materias primas hasta la entrega al cliente, incluidos los desplazamientos en misión.'],
 '4|Alcance y requisitos': [
