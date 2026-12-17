@@ -665,9 +665,9 @@ mitad del tiempo.
   después de saltarlo ve «Tomar el descanso ahora». Volver atrás no la detiene.
 - Los minutos están en `MINUTOS_DESCANSO` (hoy 15). «Empezar de nuevo» y
   `?nuevo=1` borran el descanso guardado.
-- En la **versión de 40 minutos** del modo automático no hay descanso: la
-  lámina se salta (de la 64 pasa a la 66) y no cuenta en «Paso X / Y». A mano y
-  en la versión completa sigue igual.
+- En el **modo automático** (las dos versiones) no hay descanso: las dos duran
+  una hora o menos. La lámina se salta (de la 64 pasa a la 66) y no cuenta en
+  «Paso X / Y». Solo se toma a mano.
 
 ## Sala de apoyo y lactancia materna (módulo 4, lámina 66)
 
@@ -895,12 +895,12 @@ la bienvenida a Holcim**.
   nuevo» sí. Al llegar a cero se pone amarilla y no hace nada más.
 - **Automático:** se pone azul y marca lo que le falta al recorrido desde la
   lámina actual, con el ritmo elegido: cada lámina vale lo que estima el modo
-  automático (`AUTO.estimarLamina`), el video suma su duración y el descanso sus
-  15 minutos (o lo que le quede si está corriendo). Baja mientras el modo lee,
-  se congela en pausa, se recalcula al saltar de lámina o cambiar el ritmo y no
-  cuenta el examen. Al empezar, en ritmo Normal, marca unos 37 minutos en la
-  versión de 40 minutos (con el video) y unas 2 h 24 en la completa (con video y
-  descanso); en Ágil, menos; en Pausado, más.
+  automático (`AUTO.estimarLamina`) y el video suma su duración; el descanso
+  no cuenta, porque en este modo se salta. Baja mientras el modo lee, se
+  congela en pausa, se recalcula al saltar de lámina o cambiar el ritmo y no
+  cuenta el examen. Al empezar, en ritmo Normal, marca cerca de una hora en la
+  versión completa (0:59:31 en la prueba) y unos 37 minutos en la de 40, las
+  dos con el video; en Ágil, menos; en Pausado, más.
 - Si se pasa de lo estimado en una lámina (una actividad que espera a la
   persona), la cuenta se queda quieta hasta que avance.
 
@@ -919,27 +919,47 @@ la barra de arriba (junto al de tema). La elección se recuerda.
 El modo automático tiene **dos versiones** y la elige el administrador en el
 panel («Modo automático: versión», ver «Ajustes del administrador»):
 
-- **40 minutos** (la que viene por defecto desde el 17-dic-2026): una
-  presentación ágil, sin contar el examen. Ver «Versión de 40 minutos» más
-  abajo.
-- **Completa:** lee cada lámina entera y deja tiempo para que el grupo la lea,
-  con el descanso de 15 minutos a la mitad. Pasa de las dos horas. Es lo que
-  se describe a continuación.
+- **Completa · 1 hora** (la que viene por defecto desde el 17-dic-2026): lee
+  cada lámina entera, sin resumir nada, en cerca de una hora sin contar el
+  examen. Es lo que se describe a continuación.
+- **Resumen · 40 min:** una presentación ágil con un guion corto por lámina,
+  sin contar el examen. Ver «Versión de 40 minutos» más abajo.
 
-**Tiempo para leer en grupo.** La voz no marca el ritmo. Cada lámina se queda
-en pantalla, como mínimo, lo que tarda en leerla alguien que lee despacio:
-`PPM_GRUPO` = 100 palabras por minuto, más 1,5 s por imagen (hasta 8). Si la
-voz termina antes, la lámina se queda quieta un rato («Tiempo para leer y
-mirar»), con un tope de 45 s de más por lámina.
+**Cómo cabe en una hora.** Son 11.521 palabras en 1.440 frases: a la velocidad
+de siempre no caben. Por eso, solo en esta versión:
 
-**Duración aproximada de la versión completa** (sin descanso ni examen; la
-calcula el menú de ajustes con el texto del curso):
+- la voz va más rápida (`RATE_COMPLETA`: 1,35 en Pausado, 1,55 en Normal y
+  1,7 en Ágil; la versión de 40 sigue con 0,95 / 1,1 / 1,3);
+- las pausas son cortas: después de un título, un respiro; después de un
+  párrafo, un poco más según lo largo que sea (`pausaTras`);
+- no hay tiempo de lectura para el grupo ni descanso: la lámina se queda lo
+  que dura su lectura y un respiro (al menos 4,5 s, `MS_LAMINA`);
+- en las actividades, 3 s para pensar y 5 s antes de seguir (`SEG_PENSAR` y
+  `SEG_CONTINUAR`, iguales en las dos versiones);
+- **descuenta lo que la voz tarda en arrancar.** Algunas voces (las naturales
+  de Edge, por ejemplo) tardan un poco en empezar cada frase. El modo lo mide
+  (`medirLatencia`: el promedio de lo que pasa entre pedir la frase y oírla,
+  hasta 0,8 s) y lo resta de la pausa siguiente, para que una voz lenta en
+  arrancar no alargue el recorrido.
 
-| Ritmo | Velocidad de la voz | Duración | Con el descanso |
-|---|---|---|---|
-| Pausado | 0,95 | unas 3 h 05 min | unas 3 h 20 min |
-| Normal | 1,1 | unas 2 h 15 min | unas 2 h 30 min |
-| Ágil | 1,3 | unas 1 h 40 min | unas 1 h 55 min |
+**Duración aproximada de la versión completa** (con el video y sin el examen;
+la calcula el menú de ajustes con el texto del curso y la muestra como
+«Versión completa: con este ritmo dura alrededor de …»):
+
+| Ritmo | Velocidad de la voz | Duración |
+|---|---|---|
+| Pausado | 1,35 | alrededor de 1 h 10 |
+| Normal | 1,55 | alrededor de 1 h |
+| Ágil | 1,7 | alrededor de 55 min |
+
+Un recorrido completo simulado, con ritmo Normal y las actividades resueltas
+solas, dio 54,4 min de láminas, sin errores, más el video (que cuenta 5
+minutos mientras el reproductor no da su duración; al cargar, usa la real).
+La estimación (`estimarLaminaCompleta`, constantes `EST`) se ajustó con ese
+recorrido. **El tiempo real depende de la voz del equipo:** 1,55 es lo que pide
+el curso, y cada voz lo interpreta a su manera. Si se oye muy rápida, el ritmo
+Pausado deja la voz en 1,35 y dura alrededor de 1 h 10. Una lámina bloqueada
+por el administrador resta lo suyo (la 2, cerca de un minuto).
 
 Cómo lee:
 
@@ -981,14 +1001,12 @@ Dónde se detiene:
 
 - **Actividades y pregunta de repaso:** lee la consigna, avisa que es el turno
   de la persona (con frases que cambian) y espera. Lo que sale al responder
-  también lo lee. Al terminar una actividad cuenta 10 s antes de seguir (5 s en
-  la versión de 40 minutos); tocar la lámina en ese momento lo deja en pausa
-  (para repetirla, por ejemplo).
+  también lo lee. Al terminar una actividad cuenta 5 s antes de seguir; tocar
+  la lámina en ese momento lo deja en pausa (para repetirla, por ejemplo).
 - **Video:** lo reproduce y espera a que termine.
-- **Descanso:** espera la cuenta atrás, o a que lo salten, y avisa al terminar.
+- **Descanso:** no se toma: el modo salta esa lámina.
 - **Examen:** ahí se acaba. El examen se responde a su ritmo.
-- Si la persona se va a otra pestaña o ventana, se pone en pausa (menos en el
-  descanso, que sigue corriendo).
+- Si la persona se va a otra pestaña o ventana, se pone en pausa.
 
 La barra del modo ocupa el lugar del logo, abajo: pausar y continuar (también
 con la tecla **P**), lo que está haciendo («Leyendo en voz alta», «Tu
@@ -1015,9 +1033,11 @@ este modo: lo decide el administrador (ver «Ajustes del administrador»).
 
 ### Versión de 40 minutos
 
-Es la versión por defecto del modo automático. La lámina se ve entera, pero la
-voz no lee todo el texto: dice un **guion** corto de cada lámina (`GUION_40`),
-con lo esencial y con todo lo que pregunta el examen.
+Es la otra versión del modo automático («Resumen · 40 min» en el panel). La
+lámina se ve entera, pero la voz no lee todo el texto: dice un **guion** corto
+de cada lámina (`GUION_40`), con lo esencial y con todo lo que pregunta el
+examen. La voz va a la velocidad de siempre (0,95 / 1,1 / 1,3 según el ritmo):
+el guion es corto y no necesita correr.
 
 - **Cada frase enmarca la parte de la lámina de la que habla** (el recuadro
   celeste). La busca por sus palabras y, si está guardada (en otra pestaña, en
@@ -1028,15 +1048,15 @@ con lo esencial y con todo lo que pregunta el examen.
 - Al terminar cada parte del guion abre lo que haya quedado por abrir y lee
   solo los títulos que la voz no dijo: por ejemplo, los controles críticos de
   un PUE, uno por uno.
-- **Sin descanso y sin tiempo de lectura:** un respiro corto y a la siguiente
-  (cada lámina se queda al menos 4,5 s, `MS_LAMINA_40`).
+- **Sin descanso:** un respiro corto y a la siguiente (cada lámina se queda al
+  menos 4,5 s, `MS_LAMINA`, igual que en la completa).
 - El video de bienvenida se ve completo. Las láminas con narración grabada
   (MP3) suenan con su grabación, entera; su guion solo se usa si el audio no
   carga.
-- **Actividades:** van como en la versión completa y con el ajuste del panel
-  («Esperan respuesta», «Se resuelven solas» o «Se omiten»), pero con 3 s para
-  pensar (`SEG_PENSAR_40`) y 5 s antes de seguir (`SEG_CONTINUAR_40`). La
-  pregunta del video la hace el guion.
+- **Actividades:** igual que en la versión completa, con el ajuste del panel
+  («Esperan respuesta», «Se resuelven solas» o «Se omiten»), 3 s para pensar
+  (`SEG_PENSAR`) y 5 s antes de seguir (`SEG_CONTINUAR`). La pregunta del
+  video la hace el guion.
 - **Pausa:** al continuar, retoma la frase que cortó; lo ya dicho no se repite.
 - **«Siguiente» con el modo encendido** corta la frase. Si la lámina aún tiene
   tarjetas por abrir, sigue con la frase siguiente; si no, pasa a la próxima
@@ -1045,7 +1065,7 @@ con lo esencial y con todo lo que pregunta el examen.
   empieza de nuevo con la otra versión.
 
 **Duración** (sin el examen; la calcula el menú de ajustes y la muestra como
-«Versión de 40 minutos: con este ritmo dura unos …»):
+«Versión de 40 minutos: con este ritmo dura alrededor de …»):
 
 | Ritmo | Duración |
 |---|---|
@@ -1086,7 +1106,9 @@ del avance guardado) y una lista de partes; cada parte, una o varias frases:
 
 Medido con el texto del curso y la función `estimarLamina()` (voz a ritmo
 Normal, o el tiempo de lectura del grupo si es mayor). No incluye el video
-de bienvenida ni el descanso.
+de bienvenida ni el descanso. *Es la medición del 15-dic-2026, con la voz a
+1,1 y el tiempo de lectura del grupo, que ya no existe: hoy la versión
+completa dura cerca de una hora (ver «Modo automático»).*
 
 | Módulo | Láminas | Actividades | Pausado | Normal | Ágil |
 |---|---|---|---|---|---|
@@ -1134,8 +1156,8 @@ y las opciones, y un anillo cuenta 45 s (`RELAMPAGO_SEG`).
   sigue solo.
 - No responde en 45 s: el curso se pausa con «¿Sigues ahí?» y espera.
 - Nunca sale en una actividad (ya pide respuesta), en el descanso ni en el
-  examen. Con el ritmo Normal salen unas 12 en todo el curso; menos si la
-  persona interactúa.
+  examen. En la versión completa (una hora) salen unas 7; menos si la persona
+  interactúa.
 
 Todo queda en el navegador (`induccion_atencion`: preguntas, correctas,
 incorrectas, sin respuesta y el detalle de cada una con lámina, segundos y
@@ -1213,8 +1235,8 @@ los que abren el curso, con el mismo enlace de siempre.
 | Ajuste | Qué hace |
 |---|---|
 | **Candado de una lámina** | El participante se la salta: con «Siguiente», «Atrás», los puntos de abajo o al retomar el avance. No cuenta en «Paso X / Y», en la barra de módulos ni en los tiempos del modo automático (menú, módulo y reloj). La portada (lámina 1) y el examen no se bloquean. Si la bloqueada es la última antes del examen, el examen se abre igual. |
-| **Modo automático: versión** | *40 minutos* (por defecto): presenta la Inducción en unos 40 minutos, sin contar el examen y sin descanso (ver «Versión de 40 minutos»). *Completa*: lee cada lámina entera, deja tiempo para leer y hace el descanso de 15 minutos; pasa de las dos horas. **Solo cambia el modo automático.** |
-| **Modo automático: actividades y preguntas** | *Esperan respuesta*: lo de siempre. *Se resuelven solas*: deja unos segundos para pensar, con la cuenta a la vista (6 s con el ritmo normal; 3 s en la versión de 40 minutos), y marca la respuesta correcta; las de varios pasos, paso a paso. La pregunta relámpago lee la pregunta, da 8 s y muestra la respuesta sin pausar el curso y sin anotar atención (no la contestó nadie). *Se omiten*: salta las tres actividades con su portada (láminas 15-16, 25-26 y 41-42), no hace preguntas relámpago y la pregunta del video se responde sola. **Solo cambia el modo automático:** a mano todo sigue igual. |
+| **Modo automático: versión** | *Completa · 1 hora* (por defecto): lee cada lámina entera, sin resumir nada, en cerca de una hora sin contar el examen y sin descanso (ver «Modo automático»). *Resumen · 40 min*: presenta la Inducción en unos 40 minutos con un guion corto por lámina, también sin examen ni descanso (ver «Versión de 40 minutos»). **Solo cambia el modo automático.** |
+| **Modo automático: actividades y preguntas** | *Esperan respuesta*: lo de siempre. *Se resuelven solas*: deja unos segundos para pensar, con la cuenta a la vista (3 s con el ritmo Normal, en las dos versiones), y marca la respuesta correcta; las de varios pasos, paso a paso. La pregunta relámpago lee la pregunta, da 8 s y muestra la respuesta sin pausar el curso y sin anotar atención (no la contestó nadie). *Se omiten*: salta las tres actividades con su portada (láminas 15-16, 25-26 y 41-42), no hace preguntas relámpago y la pregunta del video se responde sola. **Solo cambia el modo automático:** a mano todo sigue igual. |
 | **Documentos PDF («Ver más»)** | Desactivados, se ocultan los botones «Ver más» y los recuadros que abren un PDF, y la instrucción de la lámina 20 (sus tres tarjetas quedan como lista de documentos). |
 
 El examen final no cambia con ninguno de los cuatro.
@@ -1225,7 +1247,7 @@ El examen final no cambia con ninguno de los cuatro.
   borrador («Cambios sin guardar»). «Descartar» vuelve a lo guardado.
 - **«Guardar para todos»** escribe el archivo en GitHub: un commit en `main`
   con un mensaje como «Ajustes del curso: 2 láminas bloqueadas · PDF activados
-  · modo automático: versión de 40 minutos · actividades en automático: se
+  · modo automático: versión completa (1 hora) · actividades en automático: se
   omiten». GitHub Pages lo publica en uno o dos
   minutos y el panel avisa «✓ Publicado» cuando ya lo sirve.
 - Cada persona lee el archivo al abrir el curso (con un sufijo que cambia cada
@@ -1325,10 +1347,13 @@ El navegador de pruebas no trae voces: para el modo automático se reemplaza
 `speechSynthesis` por una voz simulada que anota lo que dice, y con
 `AUTO.escala = 0.05` todas las esperas van veinte veces más rápido.
 
-Para medir cuánto dura la versión de 40 minutos sin esperarla: con
-`AUTO.medir = true`, `AUTO.virtual` suma lo que habría durado cada espera, cada
-frase (a la velocidad de la voz) y cada audio, aunque la prueba corra a toda
-velocidad.
+Para medir cuánto dura cada versión sin esperarla: con `AUTO.medir = true`,
+`AUTO.virtual` suma lo que habría durado cada espera, cada frase (a la
+velocidad de la voz) y cada audio, aunque la prueba corra a toda velocidad.
+Así se calibró la versión completa: con ritmo Normal, 54,4 min de láminas
+(casi todo es voz: 45 min) más el video. Si se agrega o se quita mucho texto,
+hay que volver a medir y, si hace falta, ajustar `EST` (la estimación) o
+`RATE_COMPLETA` (la velocidad).
 
 Los ajustes del administrador se prueban sirviendo un `ajustes.json` inventado
 y simulando `api.github.com` (lectura del `sha`, guardado, y los errores 401,

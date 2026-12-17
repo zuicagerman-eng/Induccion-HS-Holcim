@@ -10465,7 +10465,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-17-b";
+var VERSION_CURSO = "ind-2026-12-17-c";
 var PIN_ADMIN = "2026";
 /* Dónde guarda el panel de administrador sus ajustes (láminas bloqueadas,
    PDF y actividades del modo automático): un archivo del mismo repositorio
@@ -10782,9 +10782,9 @@ try{
   if(bSeguir) bSeguir.addEventListener('click', function(){ arrancar(false); });
 
   /* MODO AUTOMATICO: lo que le falta al recorrido. Cada lamina vale lo que
-     estima el propio modo (AUTO.estimarLamina, con el ritmo elegido); el video
-     suma su duracion y el descanso sus 15 minutos, o lo que le quede si esta
-     corriendo. A la lamina actual se le descuenta el tiempo que el modo lleva
+     estima el propio modo (AUTO.estimarLamina, con el ritmo elegido) y el
+     video suma su duracion; el descanso no cuenta: en este modo no se toma.
+     A la lamina actual se le descuenta el tiempo que el modo lleva
      en ella sin pausa; si tarda mas de lo estimado (una actividad que espera
      a la persona), la cuenta se queda quieta hasta que avance. En pausa no
      baja. El examen no cuenta: se responde a su ritmo. */
@@ -10796,11 +10796,7 @@ try{
       var s = slides[i];
       if(s.getAttribute('data-mod') === 'EX') break;
       if(window.estaBloqueada && estaBloqueada(i)) continue;     // bloqueada u omitida: no se ve
-      if(s.getAttribute('data-gate') === 'descanso'){
-        var e = window.descansoEstado ? descansoEstado() : 'nuevo';
-        ms += e === 'corriendo' ? descansoQueda() : (e === 'nuevo' ? MINUTOS_DESCANSO * 60000 : 0);
-        continue;
-      }
+      if(s.getAttribute('data-gate') === 'descanso') continue;
       var t = A.estimarLamina(s);
       if(s.getAttribute('data-gate') === 'video') t += (A.durVideo || 300) * 1000;
       if(i === idx) t = Math.max(0, t - gastado);
@@ -10832,7 +10828,7 @@ try{
     elCuenta.classList.toggle('auto', auto);
     elCuenta.classList.toggle('fin', !auto && queda === 0);
     var titulo = auto
-      ? 'Modo automático: tiempo aproximado que le falta a la Inducción con este ritmo, con el video y el descanso, sin el examen. En pausa se detiene.'
+      ? 'Modo automático: tiempo aproximado que le falta a la Inducción con este ritmo, con el video y sin el examen. En pausa se detiene.'
       : queda === 0 ? 'Las 2 horas previstas ya pasaron. El curso sigue igual: esto es solo informativo.'
       : 'Tiempo previsto para la Inducción, sin contar el examen: 2 horas' + (inicio ? '' : '. Arranca al pulsar «Iniciar».');
     if(elCuenta.title !== titulo) elCuenta.title = titulo;
@@ -11694,13 +11690,14 @@ document.addEventListener('keydown', function(e){ var ap=document.getElementById
    La portada (lámina 1) y el examen no se pueden bloquear. */
 var AJ_LS = 'induccion_ajustes', AJ_LS_PROPIO = 'induccion_ajustes_propio', AJ_TOKEN = 'induccion_gh_token';
 var EVAL_AUTO = ['esperar', 'resolver', 'omitir'];
-/* Versión del modo automático: '40' (presentación de unos 40 minutos, ver
-   «Versión de 40 minutos» en el script del modo) o 'completa' (lee todo). */
+/* Versión del modo automático: 'completa' (lee todo, en cerca de una hora; es
+   la que va por defecto) o '40' (un resumen de unos 40 minutos, ver «Versión
+   de 40 minutos» en el script del modo). */
 function normalizarAjustes(o){
   o = (o && typeof o === 'object') ? o : {};
   var n = { bloq:{}, lista:[], pdf: o.pdf !== false,
             evalAuto: EVAL_AUTO.indexOf(o.evaluacionesAuto) >= 0 ? o.evaluacionesAuto : 'esperar',
-            versionAuto: o.versionAuto === 'completa' ? 'completa' : '40',
+            versionAuto: o.versionAuto === '40' ? '40' : 'completa',
             actualizado: typeof o.actualizado === 'string' ? o.actualizado : '' };
   (Array.isArray(o.bloqueadas) ? o.bloqueadas : []).forEach(function(b){
     var c = typeof b === 'string' ? b : (b && typeof b.clave === 'string' ? b.clave : '');
@@ -11732,11 +11729,11 @@ function conActividad(i){ return !!(slides[i] && slides[i].querySelector('.ac, .
 /* La portada de una actividad («Actividad de entrenamiento: …») va con ella:
    si la actividad se omite, la portada sobra. */
 function portadaDeActividad(i){ return conActividad(i + 1) && /^actividad\b/i.test(tituloDe(i)); }
-/* En el modo automático: las actividades, si se omiten, y el descanso en la
-   versión de 40 minutos (no hace falta en una presentación tan corta). */
+/* En el modo automático: las actividades, si se omiten, y el descanso (las
+   dos versiones duran una hora o menos: no hace falta). */
 function omitidaEnAuto(i){
   if(!(window.AUTO && AUTO.activo)) return false;
-  if(AJ.versionAuto !== 'completa' && slides[i] && slides[i].getAttribute('data-gate') === 'descanso') return true;
+  if(slides[i] && slides[i].getAttribute('data-gate') === 'descanso') return true;
   return AJ.evalAuto === 'omitir' && (conActividad(i) || portadaDeActividad(i));
 }
 /* Para el participante. El administrador, con su modo activo, lo ve todo. */
@@ -11829,7 +11826,7 @@ function mensajeCommit(c){
   var ev = { esperar:'esperan respuesta', resolver:'se resuelven solas', omitir:'se omiten' }[c.evaluacionesAuto];
   return 'Ajustes del curso: ' + (n === 1 ? '1 lámina bloqueada' : n + ' láminas bloqueadas') +
     ' · PDF ' + (c.pdf ? 'activados' : 'desactivados') +
-    ' · modo automático: ' + (c.versionAuto === 'completa' ? 'versión completa' : 'versión de 40 minutos') +
+    ' · modo automático: ' + (c.versionAuto === '40' ? 'versión de 40 minutos' : 'versión completa (1 hora)') +
     ' · actividades en automático: ' + ev;
 }
 function guardarEnGitHub(contenido, token){
@@ -16709,8 +16706,8 @@ var ajPanel = (function(){
     omitir: 'Salta las actividades (con su portada) y no hace preguntas relámpago. La pregunta del video se responde sola.'
   };
   var DESC_VER = {
-    '40': 'Presenta la Inducción en unos 40 minutos, sin contar el examen: la voz dice lo esencial de cada lámina (y todo lo que pregunta el examen) y abre las tarjetas mientras habla. Sin descanso.',
-    completa: 'Lee cada lámina entera y deja tiempo para que el grupo la lea, con el descanso de 15 minutos a la mitad. Pasa de las dos horas.'
+    completa: 'Lee cada lámina entera, sin resumir nada, en cerca de una hora sin contar el examen. Sin descanso. Es la que va por defecto.',
+    '40': 'Un resumen de unos 40 minutos, sin contar el examen: la voz dice lo esencial de cada lámina (y todo lo que pregunta el examen) y abre las tarjetas mientras habla. Sin descanso.'
   };
   var CERRADO = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
   var ABIERTO = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.7-1.5"/></svg>';
@@ -16757,8 +16754,8 @@ var ajPanel = (function(){
       '<div class="admaj-fila"><div class="admaj-tx"><b>Modo automático: versión</b>' +
         '<small id="ajVerDesc"></small></div>' +
         '<div class="admseg" role="radiogroup" aria-label="Versión del modo automático">' +
-          '<button type="button" role="radio" data-ver="40">40 minutos</button>' +
-          '<button type="button" role="radio" data-ver="completa">Completa</button></div></div>' +
+          '<button type="button" role="radio" data-ver="completa">Completa · 1 hora</button>' +
+          '<button type="button" role="radio" data-ver="40">Resumen · 40 min</button></div></div>' +
       '<div class="admaj-fila"><div class="admaj-tx"><b>Modo automático: actividades y preguntas</b>' +
         '<small id="ajEvalDesc"></small></div>' +
         '<div class="admseg" role="radiogroup" aria-label="Actividades y preguntas en modo automático">' +
@@ -17029,17 +17026,19 @@ var ajPanel = (function(){
       sinObviedades y SALTAR).
     · Hace pausas variadas: mas largas tras un parrafo largo, cortas tras un
       titulo, y nunca exactamente iguales, para que no suene a maquina.
-    · TIEMPO PARA LEER EN GRUPO: cada lamina se queda en pantalla, como
-      minimo, lo que tarda en leerla alguien que lee despacio (PPM_GRUPO
-      palabras por minuto) y un poco mas si tiene imagenes. No se calcula
-      para una sola persona que lee rapido.
+    · EN CERCA DE UNA HORA: lee todo, sin resumir, pero sin quedarse a
+      esperar a que el grupo lea: cada lamina se queda en pantalla lo que
+      dura su lectura y un respiro (MS_LAMINA como minimo). La voz de la
+      version completa va mas rapida que la de 40 minutos (RATE_COMPLETA):
+      con el ritmo «Normal» el recorrido entero, video incluido, dura
+      alrededor de una hora sin contar el examen.
    Donde se detiene:
     · En las actividades y en la pregunta de repaso: lee la consigna, dice que
       es el turno de la persona y espera. Lo que aparece despues (la
       respuesta, la siguiente pregunta, el resultado) tambien lo lee.
     · En el video: lo reproduce y espera a que termine.
-    · En el descanso: espera a que acabe la cuenta atras (o a que lo salten).
     · En el examen: ahi se acaba, el examen se responde a su ritmo.
+   El descanso de 15 minutos no se toma en este modo: esa lamina se salta.
    La narracion grabada (MP3) de una lamina, si existe, se escucha en vez de
    leer su texto con la voz del navegador.
 
@@ -17054,7 +17053,7 @@ var ajPanel = (function(){
 if(typeof slides === 'undefined' || !document.getElementById('autoBar')) return;
 
 /* ---------- Ajustes ---------- */
-var PPM_GRUPO = 100;        // palabras por minuto de quien lee despacio
+var PPM_GRUPO = 100;        // con «Sin voz»: palabras por minuto de quien lee despacio
 var PPM_VOZ   = 165;        // lo que dice por minuto una voz a velocidad 1
 var RITMOS = {
   /* rate: velocidad de la voz (1 = la normal de esa voz). Se subio a pedido:
@@ -17063,12 +17062,19 @@ var RITMOS = {
   normal:  { rate:1.1, f:1,    nombre:'Normal'  },
   agil:    { rate:1.3, f:.72,  nombre:'Ágil'    }
 };
+/* La versión completa lee TODO (unas 11 500 palabras) en cerca de una hora:
+   su voz va más rápida que la de la versión de 40 minutos. Ajustado midiendo
+   el recorrido entero (ver LEEME, «Modo automático» › «Cómo cabe en una hora»). */
+var RATE_COMPLETA = { pausada:1.35, normal:1.55, agil:1.7 };
+function rateDe(vel){
+  var v = RITMOS[vel || A.vel] ? (vel || A.vel) : 'normal';
+  return version40() ? RITMOS[v].rate : RATE_COMPLETA[v];
+}
 var LS = { modo:'induccion_modo', vel:'induccion_auto_vel', voz:'induccion_auto_voz' };
 var FRASES = {
   turno:         ['Ahora es tu turno.', 'Te toca a ti.', 'Es tu momento de practicar.', 'Ahora, ponlo en práctica.'],
   turnoPregunta: ['Ahora es tu turno: elige una respuesta.', 'Te toca responder.', 'Piensa tu respuesta y elige una opción.'],
   pensar:        ['¿Cuál es la respuesta? Piénsalo unos segundos.', 'Tómate unos segundos para pensarlo.', 'Piensa tu respuesta; en unos segundos la vemos.'],
-  finDescanso:   ['Se terminó el descanso. Continuamos.', 'Listo, el descanso terminó. Retomemos la Inducción.', 'Tiempo cumplido. Seguimos con la Inducción.'],
   examen:        ['Llegaste al examen final. Respóndelo a tu ritmo. ¡Éxitos!'],
   relampago:     ['¿De cuál de estos temas acabamos de hablar?', '¿Qué tema estuvimos viendo hace un momento?', '¿Cuál de estos temas acaba de explicar el curso?'],
   relampagoBien: ['¡Correcto!', '¡Muy bien!', '¡Exacto!', '¡Así es!'],
@@ -17077,7 +17083,7 @@ var FRASES = {
 var TEXTOS = {
   leyendo:'Leyendo en voz alta', silencio:'Resaltando el texto', pausa:'En pausa',
   turno:'Tu turno', video:'Reproduciendo el video', narracion:'Escuchando la narración',
-  descanso:'Descanso', continuar:'Continuamos en un momento', mirando:'Tiempo para leer y mirar',
+  continuar:'Continuamos en un momento', mirando:'Tiempo para leer y mirar',
   examen:'Examen final: respóndelo a tu ritmo', inicio:'Modo automático',
   relampago:'Pregunta relámpago · responde para seguir',
   relampagoSola:'Pregunta relámpago · la respuesta sale en unos segundos'
@@ -17093,7 +17099,7 @@ var A = window.AUTO = {
   vel: RITMOS[leerLS(LS.vel, 'normal')] ? leerLS(LS.vel, 'normal') : 'normal',
   vozPref: leerLS(LS.voz, ''), voz:null, voces:[], utter:null,
   elegido: leerLS(LS.modo, 'manual') === 'auto' ? 'auto' : 'manual',
-  ultimoRotulo:'', tReinicio:0, dijoExamen:false, palabrasCurso:0, durVideo:0,
+  ultimoRotulo:'', tReinicio:0, dijoExamen:false, durVideo:0,
   vistas:[], contacto:Date.now(), relampago:null,
   escala:1,         // solo para pruebas: < 1 acelera todas las esperas
   medir:false, virtual:0   // solo para pruebas: suma lo que durarían de verdad las esperas y la voz
@@ -17101,7 +17107,7 @@ var A = window.AUTO = {
 function nuevaVisita(){
   A.leidos = new Map(); A.veces = new Map(); A.dichos = []; A.intentos = new Map();
   A.ignorar = new Set(); A.avisados = new Set(); A.palabras = 0; A.inicio = Date.now();
-  A.narrada = false; A.narrando = null; A.retomado = false; A.finDescansoDicho = false;
+  A.narrada = false; A.narrando = null; A.retomado = false;
   A.videoPorAuto = false; A.actual = null; A.pensados = new Set();
   /* Versión de 40 minutos: su guion ya ubicado en la lámina, las frases ya
      dichas (al retomar tras una pausa no se repiten), lo que la voz ya nombró
@@ -17140,7 +17146,6 @@ function normal(t){
     .replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
 }
 function contar(t){ return limpio(t).split(' ').filter(Boolean).length; }
-function mmss(ms){ var t = Math.ceil(ms / 1000), s = t % 60; return Math.floor(t / 60) + ':' + (s < 10 ? '0' : '') + s; }
 function frase(k){
   var l = FRASES[k]; A.ultFrase = A.ultFrase || {};
   var i = Math.floor(Math.random() * l.length);
@@ -17377,7 +17382,7 @@ function trocear(t){
   });
   return out;
 }
-function msHabla(t){ return contar(t) / (PPM_VOZ * (RITMOS[A.vel] || RITMOS.normal).rate) * 60000; }
+function msHabla(t){ return contar(t) / (PPM_VOZ * rateDe()) * 60000; }
 function msLectura(t){ return Math.max(900, contar(t) * 60000 / PPM_GRUPO) * F(); }
 
 function puntaje(v){
@@ -17485,7 +17490,7 @@ function alinearK(plan, dichas){
   }
   plan.p = p;
 }
-function claveVozK(){ return (A.voz ? A.voz.voiceURI : '') + '|' + (RITMOS[A.vel] || RITMOS.normal).rate; }
+function claveVozK(){ return (A.voz ? A.voz.voiceURI : '') + '|' + rateDe(); }
 function buscarK(dichas, ci){ var h = 0; while(h + 1 < dichas.length && dichas[h + 1].i <= ci) h++; return h; }
 function marcarK(m, h){
   if(h === m.ult) return;
@@ -17534,6 +17539,16 @@ function pararK(m, ok){
 }
 
 var fallas = 0;
+/* Lo que tarda la voz en empezar a sonar desde que se le pide una frase:
+   casi nada en las voces del equipo, medio segundo o más en las de internet.
+   Ese silencio ya es pausa: se descuenta de la que se hace entre un bloque y
+   el siguiente (pausaTras), para que la versión completa no se alargue según
+   la voz. */
+function medirLatencia(ms){
+  if(!(ms >= 0)) return;
+  ms = Math.min(ms, 800);
+  A.latencia = A.latencia == null ? ms : A.latencia * 0.7 + ms * 0.3;
+}
 /* Lo que tarda de verdad esta voz por letra: la versión de 40 minutos lo usa
    para abrir cada parte de un grupo justo cuando la voz la nombra. */
 function medirVoz(t, t0){
@@ -17548,10 +17563,10 @@ function hablarTrozo(t, g, marca){
     if(A.medir) A.virtual += msHabla(t);
     var u = new SpeechSynthesisUtterance(t);
     u.voice = A.voz; u.lang = A.voz.lang || 'es-CO';
-    u.rate = (RITMOS[A.vel] || RITMOS.normal).rate; u.pitch = 1; u.volume = 1;
+    u.rate = rateDe(); u.pitch = 1; u.volume = 1;
     var fin = false, perro = 0, t0 = 0;
     function cerrar(ok){ if(fin) return; fin = true; clearTimeout(perro); pararK(marca, false); hablando(false); res(ok && g === A.gen); }
-    u.onstart = function(){ if(fin) return; t0 = Date.now(); hablando(true); empezarK(marca); };
+    u.onstart = function(){ if(fin) return; t0 = Date.now(); medirLatencia(t0 - pedido); hablando(true); empezarK(marca); };
     u.onboundary = function(e){ if(!fin) limiteK(marca, e); };
     u.onend = function(){ fallas = 0; medirVoz(t, t0); pararK(marca, true); cerrar(true); };
     u.onerror = function(e){
@@ -17569,6 +17584,7 @@ function hablarTrozo(t, g, marca){
     };
     A.utter = u;     // Chrome pierde la frase si nadie la guarda, y nunca avisa que termino
     perro = setTimeout(function(){ cerrar(true); try{ tts.cancel(); }catch(e){} }, (msHabla(t) * 2.5 + 5000) * A.escala);
+    var pedido = Date.now();
     try{ if(tts.paused) tts.resume(); tts.speak(u); }
     catch(e){ esperar(msLectura(t), g).then(function(){ cerrar(true); }); }
   });
@@ -17590,7 +17606,7 @@ async function hablar(texto, g, el){
 async function decir(texto, g){
   estado(A.voz ? 'leyendo' : 'silencio');
   var ok = await hablar(texto, g);
-  if(ok) await esperar(rnd(500, 800) * F(), g);
+  if(ok) await esperar(rnd(350, 600) * F(), g);
   return ok;
 }
 
@@ -17601,8 +17617,8 @@ function quitarResaltado(){
 }
 function pausaTras(el, txt){
   var f = F();
-  if(/^H[1-3]$/.test(el.tagName) || el.matches('.eyebrow, .tabbtn, .hero-title')) return rnd(450, 800) * f;
-  return (Math.min(1900, Math.max(350, contar(txt) * 80)) + rnd(0, 300)) * f;
+  if(/^H[1-3]$/.test(el.tagName) || el.matches('.eyebrow, .tabbtn, .hero-title')) return rnd(150, 280) * f;
+  return (Math.min(450, Math.max(100, contar(txt) * 12)) + rnd(0, 120)) * f;
 }
 /* Dentro de un parrafo se callan solo las frases que son instrucciones de
    manejo: "Cuatro controles criticos. Presiona los numeros..." queda en
@@ -17673,7 +17689,7 @@ async function leerBloque(el, g){
   A.dichos.push(nd); if(A.dichos.length > 8) A.dichos.shift();
   if(el.matches('.eyebrow')) A.ultimoRotulo = n;
   A.palabras += contar(txt);
-  await esperar(pausaTras(el, txt), g);
+  await esperar(Math.max(0, pausaTras(el, txt) - (A.voz ? A.latencia || 0 : 0)), g);
 }
 async function accion(paso, g){
   var s = slides[idx], el = paso.el;
@@ -17729,7 +17745,8 @@ async function turno(paso, g){
        pregunta del video se responde sin esperar.
    Cada actividad sabe cuál es su paso siguiente (__resolver, en su bloque);
    la pregunta del video es de un solo clic. */
-var SEG_PENSAR = 6;
+var SEG_PENSAR = 3;            // segundos para pensar una respuesta
+var SEG_CONTINUAR = 5;         // cuenta para seguir tras una actividad
 function modoEval(){ return (typeof AJ !== 'undefined' && AJ && AJ.evalAuto) || 'esperar'; }
 function pasoResolver(s, el){
   if(el && el.matches('#quiz, .quiz')){
@@ -17754,7 +17771,7 @@ async function resolverTurno(paso, g, sinFrase){
       A.avisados.add('pensar');
       if(!await decir(frase('pensar'), g)) return;
     }
-    var seg = version40() ? Math.max(2, Math.round(SEG_PENSAR_40 * F())) : Math.max(3, Math.round(SEG_PENSAR * F()));
+    var seg = Math.max(2, Math.round(SEG_PENSAR * F()));
     for(var k = seg; k > 0; k--){
       estado('turno', 'Piensa la respuesta · ' + k + ' s');
       if(!await esperar(1000, g)) return;
@@ -17796,40 +17813,27 @@ function escucharNarracion(a, g){
     catch(e){ cerrar(false); }
   });
 }
-async function esperarDescanso(g){
-  var espero = false;
-  while(g === A.gen && window.descansoCorriendo && descansoCorriendo()){
-    espero = true;
-    estado('descanso', 'Descanso · faltan ' + mmss(descansoQueda()));
-    await esperar(1000, g);
-  }
-  /* El aviso solo si el descanso termino mientras se esperaba aqui. */
-  if(espero && g === A.gen && window.descansoEstado && descansoEstado() === 'terminado' && !A.finDescansoDicho){
-    A.finDescansoDicho = true;
-    await decir(frase('finDescanso'), g);
-  }
-}
 async function cuentaContinuar(g){
-  var total = A.retomado ? 3 : (version40() ? SEG_CONTINUAR_40 : 10);
+  var total = A.retomado ? 3 : SEG_CONTINUAR;
   for(var k = total; k > 0; k--){
     estado('continuar', 'Continuamos en ' + k + ' s · toca la lámina para quedarte');
     if(!await esperar(1000, g)) return false;
   }
   return true;
 }
-function imagenesVisibles(s){
-  return Array.prototype.filter.call(s.querySelectorAll('img'), function(im){
-    var r = im.getBoundingClientRect(); return r.width > 60 && r.height > 60 && visible(im, s); }).length;
+/* Lo que lleva la lámina en pantalla (en las pruebas que miden, el tiempo
+   simulado). */
+function transcurrido(){ return A.medir ? A.virtual - A.v0 : (Date.now() - A.inicio) / A.escala; }
+/* Al terminar, un respiro; y si la lámina casi no tiene texto, se queda lo
+   mínimo para que se alcance a ver (MS_LAMINA). */
+var MS_LAMINA = 4500;
+async function reposo(g){
+  var t = Math.max(rnd(400, 650) * F(), MS_LAMINA * F() - transcurrido());
+  if(t > 2500) estado('mirando');
+  return await esperar(t, g);
 }
-/* Lo que la lamina se queda, como minimo, para que el grupo alcance a leer. */
-async function reposoFinal(s, g){
-  var minimo = (A.palabras * 60000 / PPM_GRUPO + Math.min(imagenesVisibles(s), 8) * 1500) * F();
-  var espera = Math.max(rnd(1300, 2100) * F(), Math.min(minimo - (Date.now() - A.inicio), 45000));
-  if(espera > 3500) estado('mirando');
-  await esperar(espera, g);
-}
-/* forzar: la versión de 40 minutos no exige haber abierto todo (lo intenta,
-   pero si algo no responde, sigue). */
+/* forzar: no exige haber abierto todo (lo intenta, pero si algo no responde,
+   sigue: el modo no se queda dando vueltas en una lámina). */
 function avanzar(forzar){
   if(idx >= N - 1) return;
   var s = slides[idx], r = reqStats(s);
@@ -17842,10 +17846,9 @@ function avanzar(forzar){
 }
 /* ---------- Versión de 40 minutos ----------
    Ajuste del administrador «Modo automático: versión» (panel, Ctrl+Shift+A).
-   Por defecto el modo automático va en su versión de 40 minutos, sin contar
-   el examen: una presentación en voz alta, más ágil que la versión completa
-   (que lee cada lámina entera, deja tiempo para que el grupo la lea y pasa de
-   las dos horas). Así presenta cada lámina:
+   Por defecto el modo automático va en su versión completa, que lee cada
+   lámina entera en cerca de una hora. Esta otra dura unos 40 minutos, sin
+   contar el examen: un resumen en voz alta. Así presenta cada lámina:
     · La lámina se ve entera, pero la voz dice su guion (GUION_40), no todo el
       texto. Cada frase enmarca la parte de la lámina de la que habla: la busca
       por sus palabras y, si está guardada (otra pestaña, el reverso de una
@@ -17857,8 +17860,8 @@ function avanzar(forzar){
     · Sin descanso y sin esperar a que el grupo lea: un respiro y a la
       siguiente. El video se ve completo y la narración grabada suena entera.
     · Las actividades van como en la versión completa (y con el ajuste de
-      actividades del panel), con menos segundos para pensar y para seguir.
-   Con «Completa» en el panel, el modo automático es el de siempre. */
+      actividades del panel).
+   Con «Completa · 1 hora» en el panel, el modo automático lee todo. */
 /* ---------- Guion de la versión de 40 minutos ----------
    Lo que dice la voz en cada lámina cuando el modo automático va en su
    versión de 40 minutos. La lámina se ve entera; la voz cuenta lo esencial
@@ -18145,10 +18148,7 @@ var GUION_40 = {
 '6|¡Felicitaciones! Terminaste la Inducción.': [
   '¡Felicitaciones! Terminaste la Inducción. Solo falta el examen final.']
 };
-var SEG_PENSAR_40 = 3;          // segundos para pensar una respuesta (6 en la completa)
-var SEG_CONTINUAR_40 = 5;       // cuenta para seguir tras una actividad (10 en la completa)
-var MS_LAMINA_40 = 4500;        // lo mínimo que se queda una lámina en pantalla
-function version40(){ return !(typeof AJ !== 'undefined' && AJ && AJ.versionAuto === 'completa'); }
+function version40(){ return typeof AJ !== 'undefined' && !!AJ && AJ.versionAuto === '40'; }
 
 /* Palabras que no dicen de qué parte de la lámina habla una frase. */
 var VACIAS = Object.create(null);
@@ -18450,14 +18450,6 @@ async function resto40(s, g){
   }
   return g === A.gen;
 }
-/* Lo que lleva la lámina en pantalla (en las pruebas que miden, el tiempo
-   simulado). */
-function transcurrido(){ return A.medir ? A.virtual - A.v0 : (Date.now() - A.inicio) / A.escala; }
-async function reposo40(g){
-  var t = Math.max(rnd(500, 800) * F(), MS_LAMINA_40 * F() - transcurrido());
-  if(t > 2500) estado('mirando');
-  return await esperar(t, g);
-}
 async function recorrer40(g, i0, s, vivo){
   estado(A.voz ? 'leyendo' : 'silencio');
   if(!await esperar(rnd(400, 600) * F(), g, true)) return false;   // que la lámina termine de entrar
@@ -18488,7 +18480,7 @@ async function recorrer40(g, i0, s, vivo){
     }
   }
   if(!await resto40(s, g) || !vivo()) return false;
-  return await reposo40(g);
+  return await reposo(g);
 }
 
 /* Cuánto dura una lámina en la versión de 40 minutos (sin el video, que se
@@ -18517,14 +18509,14 @@ function datos40(s){
 A.plan40de = function(i){ return plan40(slides[i], i); };      // para las pruebas: dónde enmarca cada frase
 function estimarLamina40(s, r){
   var d = datos40(s), voz = 60000 / (PPM_VOZ * r.rate);
-  if(d.act) return d.palAct * voz * EST40.act + d.acc * EST40.pasoAct * r.f + SEG_CONTINUAR_40 * 1000;
+  if(d.act) return estimarActividad(s, r);
   var a = s.querySelector('.narracion audio');
   var dur = a && isFinite(a.duration) && a.duration > 0 ? a.duration : d.aud;
   var ms = EST40.entrada * r.f;
   ms += dur ? dur * 1000 + EST40.titulo * r.f : d.pal * voz + d.frs * EST40.pausa * r.f;
   ms += d.acc * EST40.accion * r.f + d.tabs * EST40.pestana * r.f + d.rango * EST40.accion * r.f;
   if(d.pue) ms += d.puePal * voz + d.pue * (EST40.pausa * r.f + 560);
-  return Math.max(ms + EST40.salida * r.f, MS_LAMINA_40 * r.f);
+  return Math.max(ms + EST40.salida * r.f, MS_LAMINA * r.f);
 }
 /* Constantes de la estimación, ajustadas midiendo el recorrido completo. */
 var EST40 = { entrada: 500, pausa: 360, titulo: 1500, accion: 600, pestana: 450, salida: 650, act: 2.2, pasoAct: 4000 };
@@ -18545,6 +18537,13 @@ async function recorrer(g){
     if(j !== i0) goTo(j, 1);
     return;
   }
+  /* El descanso no se toma en modo automático (a los participantes ni se les
+     muestra; el administrador sí lo ve, y aquí se salta). */
+  if(s.getAttribute('data-gate') === 'descanso'){
+    if(window.saltarDescanso) saltarDescanso();
+    avanzar(true);
+    return;
+  }
   /* Versión de 40 minutos: el guion resumido. Las actividades, como siempre. */
   if(version40() && !esActividad(s)){
     if(!await recorrer40(g, i0, s, vivo) || !vivo()) return;
@@ -18554,7 +18553,7 @@ async function recorrer(g){
     return;
   }
   estado(A.voz ? 'leyendo' : 'silencio');
-  if(!await esperar(rnd(600, 900) * F(), g, true)) return;      // que la lamina termine de entrar
+  if(!await esperar(rnd(200, 350) * F(), g, true)) return;      // que la lamina termine de entrar
 
   /* Con «Sin voz» elegido a proposito tampoco suena la narracion grabada. */
   var aud = A.vozPref === 'silencio' ? null : narracionLista(s);
@@ -18576,13 +18575,12 @@ async function recorrer(g){
     else await accion(paso, g);
   }
   if(!vivo()) return;
-  if(s.getAttribute('data-gate') === 'descanso'){ await esperarDescanso(g); if(!vivo()) return; }
   if(esActividad(s)){ if(!await cuentaContinuar(g)) return; }
-  else await reposoFinal(s, g);
+  else await reposo(g);
   if(!vivo()) return;
   A.vistas.push(i0); if(A.vistas.length > 40) A.vistas.shift();
   if(debePreguntar(s)){ await relampago(g); if(!vivo()) return; }
-  avanzar(version40());
+  avanzar(true);
 }
 
 /* ---------- Preguntas relampago ----------
@@ -18781,12 +18779,17 @@ function arrancar(){
   if(!A.activo || A.pausado) return;
   recorrer(g).catch(function(e){ try{ console.error('Modo automático:', e); }catch(x){} });
 }
+function pedirDurVideo(alLlegar){
+  if(!window.vplayer || A.durVideo) return;
+  try{ vplayer.getDuration().then(function(d){ if(d > 0){ A.durVideo = d; if(alLlegar) alLlegar(); } }).catch(function(){}); }catch(e){}
+}
 function activar(conGesto){
   if(conGesto) desbloquearVoz();
+  pedirDurVideo();                  // el reloj cuenta el video con su duración real
   A.activo = true; A.pausado = false; A.elegido = 'auto';
   guardarLS(LS.modo, 'auto');
   document.body.classList.add('auto-on');
-  if(modoEval() === 'omitir' || version40()) chrome();      // sin las actividades o el descanso: «Paso X / Y» y la barra cambian
+  chrome();      // sin el descanso (y sin las actividades, si se omiten): «Paso X / Y» y la barra cambian
   estado('inicio');
   pintar();
   prepararVoz().then(function(){
@@ -18805,7 +18808,7 @@ function desactivar(){
   cancelarVoz(); quitarResaltado();
   if(A.narrando){ try{ A.narrando.pause(); }catch(e){} }
   document.body.classList.remove('auto-on');
-  if(modoEval() === 'omitir' || version40()) chrome();
+  chrome();
   cerrarMenu();
   pintar();
 }
@@ -18845,7 +18848,7 @@ document.addEventListener('lamina', function(){
    lámina se retoma con la nueva. */
 var versionVista = version40();
 document.addEventListener('ajustes', function(){
-  A.palabrasCurso = 0; textosVersion(); pintarFalta();
+  textosVersion(); pintarFalta();
   if(versionVista === version40()) return;
   versionVista = version40();
   if(A.activo && !A.pausado){ A.gen++; cancelarVoz(); quitarResaltado(); nuevaVisita(); programar(300); }
@@ -18855,10 +18858,9 @@ document.addEventListener('ajustes', function(){
 document.getElementById('deck').addEventListener('pointerdown', function(){
   if(A.activo && !A.pausado && A.estado === 'continuar') pausar('En pausa · pulsa ▶ para continuar');
 }, true);
-/* Si la persona se va a otra pestaña o ventana, el curso la espera. En el
-   descanso no: la cuenta atras sigue y al volver todo sigue su curso. */
+/* Si la persona se va a otra pestaña o ventana, el curso la espera. */
 document.addEventListener('visibilitychange', function(){
-  if(document.hidden && A.activo && !A.pausado && A.estado !== 'descanso') pausar('En pausa · pulsa ▶ para continuar');
+  if(document.hidden && A.activo && !A.pausado) pausar('En pausa · pulsa ▶ para continuar');
 });
 document.addEventListener('keydown', function(e){
   if(!A.activo || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -18878,7 +18880,7 @@ function estado(e, txt){
   var el = $('abTxt');
   if(el){
     /* Las cuentas que cambian cada segundo no se anuncian al lector de pantalla. */
-    el.parentNode.setAttribute('aria-live', (e === 'continuar' || e === 'descanso') ? 'off' : 'polite');
+    el.parentNode.setAttribute('aria-live', e === 'continuar' ? 'off' : 'polite');
     if(el.textContent !== t) el.textContent = t;
   }
   var bar = $('autoBar');
@@ -18916,50 +18918,53 @@ function lamLibre(i){
   if(!window.estaBloqueada) return true;
   if(estaBloqueada(i)) return false;
   if(window.ADMIN || !bloqueable(i)) return true;
-  if(version40() && slides[i].getAttribute('data-gate') === 'descanso') return false;
+  if(slides[i].getAttribute('data-gate') === 'descanso') return false;
   return !(modoEval() === 'omitir' && (conActividad(i) || portadaDeActividad(i)));
 }
-function contarCurso(){
-  var n = 0, l = 0, video = false;
+/* Cuanto dura, mas o menos, la Induccion entera en modo automatico: la suma
+   de sus laminas, mas el video. */
+function estimar(vel){
+  var ms = 0, video = false;
   slides.forEach(function(s, i){
     if(!lamLibre(i)) return;
-    l++;
     if(s.getAttribute('data-gate') === 'video') video = true;
-    if(s.getAttribute('data-mod') === 'EX' || s.getAttribute('data-gate') === 'descanso') return;
-    n += contar(textoPlano(s, true));
+    ms += estimarLamina(s, vel);
   });
-  A.palabrasCurso = n; A.laminasCurso = l; A.hayVideo = video;
+  return ms + (video ? (A.durVideo || 300) * 1000 : 0);
 }
-/* Cuanto dura, mas o menos, la Induccion entera en modo automatico. */
-function estimar(vel){
-  if(version40()){
-    var ms = 0, video = false;
-    slides.forEach(function(s, i){
-      if(!lamLibre(i)) return;
-      if(s.getAttribute('data-gate') === 'video') video = true;
-      ms += estimarLamina(s, vel);
-    });
-    return ms + (video ? (A.durVideo || 300) * 1000 : 0);
-  }
-  if(!A.palabrasCurso) contarCurso();
-  var r = RITMOS[vel];
-  var habla = A.palabrasCurso * 60000 / (PPM_VOZ * r.rate) * 1.25;
-  var grupo = A.palabrasCurso * 60000 / PPM_GRUPO * r.f;
-  return Math.max(habla, grupo) + A.laminasCurso * 2500 * r.f + (A.hayVideo ? (A.durVideo || 300) * 1000 : 0) + 6 * 60000;
+/* Una actividad, en las dos versiones: la consigna y lo que aparece al
+   responder, en voz alta, cada paso con su respiro, y la cuenta para seguir. */
+function estimarActividad(s, r){
+  var d = datos40(s), voz = 60000 / (PPM_VOZ * r.rate);
+  return d.palAct * voz * EST40.act + d.acc * EST40.pasoAct * r.f + SEG_CONTINUAR * 1000;
 }
-/* Lo que se queda, mas o menos, UNA lamina en modo automatico: lo que tarda
-   la voz o, si es mas, lo que tarda en leerla el grupo, mas su entrada. Con
-   esto la barra dice cuanto le falta al modulo. Las palabras se cuentan una
-   vez por lamina. */
+/* Lo que se queda, mas o menos, UNA lamina en la version completa: su texto
+   en voz alta con las pausas, lo que tarda en abrir cada tarjeta, pestaña o
+   control, y la entrada y el respiro del final; o la narracion grabada, si
+   la tiene. Las constantes (EST) salen de medir el recorrido entero con el
+   ritmo Normal (ver LEEME, «Cómo cabe en una hora»): base, por lamina; pausa, lo que
+   suman las pausas sobre la voz; accion, por cada cosa que abre. */
+var EST = { base: 1580, pausa: 0.04, accion: 360 };
+function estimarLaminaCompleta(s, r){
+  if(esActividad(s)) return estimarActividad(s, r);
+  if(s.__palabras === undefined) s.__palabras = contar(textoPlano(s, true));
+  var d = datos40(s), voz = 60000 / (PPM_VOZ * r.rate);
+  var a = s.querySelector('.narracion audio');
+  var dur = a && isFinite(a.duration) && a.duration > 0 ? a.duration : d.aud;
+  var ms = EST.base * r.f + (dur ? dur * 1000 : s.__palabras * voz * (1 + EST.pausa * r.f));
+  ms += (d.acc + d.tabs + d.pue) * EST.accion;
+  return Math.max(ms, MS_LAMINA * r.f);
+}
+/* Lo que se queda, mas o menos, UNA lamina en modo automatico (con esto la
+   barra dice cuanto le falta al modulo, y el reloj a la Induccion). */
 function estimarLamina(s, vel){
   if(!s || s.getAttribute('data-mod') === 'EX' || s.getAttribute('data-gate') === 'descanso') return 0;
-  var r = RITMOS[vel || A.vel] || RITMOS.normal;
-  if(version40()) return estimarLamina40(s, r);
-  if(s.__palabras === undefined) s.__palabras = contar(textoPlano(s, true));
-  var p = s.__palabras;
-  return Math.max(p * 60000 / (PPM_VOZ * r.rate) * 1.25, p * 60000 / PPM_GRUPO * r.f) + 2500 * r.f;
+  var v = RITMOS[vel || A.vel] ? (vel || A.vel) : 'normal';
+  var r = { rate: rateDe(v), f: RITMOS[v].f };
+  return version40() ? estimarLamina40(s, r) : estimarLaminaCompleta(s, r);
 }
 A.estimarLamina = estimarLamina;
+A.textoPlano = textoPlano;      // para las pruebas: el texto que cuenta la estimación
 /* Lo que le falta al modulo en curso, para la barra: "Módulo 4 · faltan ~40 min". */
 function faltaModulo(){
   var m = modDe(idx), ms = 0;
@@ -18977,9 +18982,10 @@ function pintarFalta(){
   el.textContent = 'Módulo ' + m + ' · ' + (min < 1 ? 'menos de 1 min' : 'faltan ~' + min + ' min');
   el.title = 'Tiempo aproximado que le queda al módulo ' + m + ' (' + infoMod(m).t + ') en el modo automático';
 }
+/* Con espacios que no se cortan: «1 h 10 min» no se parte en dos renglones. */
 function fmtDur(ms){
-  var m = Math.round(ms / 60000 / 5) * 5, h = Math.floor(m / 60); m = m % 60;
-  return h ? h + ' h' + (m ? ' ' + (m < 10 ? '0' : '') + m + ' min' : '') : m + ' min';
+  var m = Math.round(ms / 60000 / 5) * 5, h = Math.floor(m / 60), e = '\u00a0'; m = m % 60;
+  return h ? h + e + 'h' + (m ? e + (m < 10 ? '0' : '') + m + e + 'min' : '') : m + e + 'min';
 }
 function pintarMenu(){
   Array.prototype.forEach.call(document.querySelectorAll('#abMenu .ab-seg button'), function(b){
@@ -18996,15 +19002,14 @@ function pintarMenu(){
     if(sel.value !== (A.vozPref || '')) sel.value = '';
   }
   var dur = $('abDur');
-  if(dur) dur.textContent = version40()
-    ? 'Versión de 40 minutos: con este ritmo dura unos ' + fmtDur(estimar(A.vel)) + ', sin contar el examen.'
-    : 'Duración aproximada con este ritmo: ' + fmtDur(estimar(A.vel)) + ', sin contar el descanso ni el examen.';
+  if(dur) dur.textContent = (version40() ? 'Versión de 40 minutos' : 'Versión completa') +
+    ': con este ritmo dura alrededor de ' + fmtDur(estimar(A.vel)) + ', sin contar el examen.';
   var nota = $('abNota');
   if(nota) nota.textContent = !tts ? 'Este navegador no lee en voz alta: el curso resalta cada parte y avanza solo.'
     : (!A.voces.length ? 'Este equipo no tiene voces en español instaladas: el curso resalta cada parte y avanza solo.' : '');
 }
 function abrirMenu(){
-  if(window.vplayer && !A.durVideo){ try{ vplayer.getDuration().then(function(d){ A.durVideo = d; pintarMenu(); }).catch(function(){}); }catch(e){} }
+  pedirDurVideo(pintarMenu);
   pintarMenu();
   $('abMenu').hidden = false; $('abAjustes').setAttribute('aria-expanded', 'true');
 }
@@ -19039,7 +19044,7 @@ if(bAuto){
   bAuto.addEventListener('click', function(){
     if(A.activo){ desactivar(); toast('Modo manual: avanzas tú con «Siguiente».'); }
     else { activar(true); toast(version40() ? 'Modo automático, versión de 40 minutos: el curso presenta y avanza solo. Lo pausas abajo.'
-                                            : 'Modo automático: el curso lee y avanza solo. Lo pausas abajo.'); }
+                                            : 'Modo automático: el curso lee todo en voz alta, en cerca de una hora, y avanza solo. Lo pausas abajo.'); }
   });
 }
 
@@ -19050,12 +19055,12 @@ function textosVersion(){
   var corta = version40(), espera = modoEval() === 'esperar';
   var op = $('wModoAutoTx'), guia = $('wtoolAutoTx');
   if(op) op.textContent = corta ? 'Te presenta la Inducción en voz alta, en unos 40 minutos, y avanza solo.'
-                                : 'Te lee cada lámina en voz alta y avanza solo, con tiempo para leer.';
+                                : 'Te lee toda la Inducción en voz alta, en cerca de una hora, y avanza solo.';
   if(guia) guia.innerHTML = '<b>Automático</b> · ' + (corta
     ? 'en unos 40 minutos, el curso presenta en voz alta lo esencial de cada lámina, abre las tarjetas mientras habla y avanza solo. Se detiene en ' +
       (espera ? 'las actividades y en el examen' : 'el examen')
-    : 'el curso lee cada lámina en voz alta, abre las tarjetas y avanza solo, dejando tiempo para leer. Se detiene en ' +
-      (espera ? 'las actividades, en el descanso y en el examen' : 'el descanso y en el examen')) +
+    : 'en cerca de una hora, el curso lee cada lámina completa en voz alta, abre las tarjetas y avanza solo. Se detiene en ' +
+      (espera ? 'las actividades y en el examen' : 'el examen')) +
     '. Lo pausas o lo quitas cuando quieras.';
 }
 textosVersion();
