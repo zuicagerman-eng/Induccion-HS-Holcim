@@ -1105,9 +1105,13 @@ Lámina clara (`.hc-lam`), título «Sitios»; del original, dos paneles:
 - **Corrimiento:** el curso pasa a 134 láminas; el examen es la 134 y los
   cierres de módulo, 17, 27, 43, 109, 124 y 133.
 
-## Izaje: peligros y consecuencias (módulo 4, lámina 89)
+## Izaje: peligros y consecuencias (módulo 4, lámina 88)
 
-Tercera lámina de HSE-108, después de «Conductas prohibidas» (17-dic-2026).
+Segunda lámina de HSE-108, entre «Elevación y soporte de cargas» y «Conductas
+prohibidas» (17-dic-2026). Primero quedó después de «Conductas prohibidas»; se
+movió a pedido. **Ojo con los números:** el participante ve «Paso X / Y» sin
+las láminas bloqueadas (hoy la 2 y la 20), así que desde la 21 el Paso es 2
+menos que la lámina: esta es la lámina 88 y se ve como «Paso 86 / 133».
 Lámina clara (`.iz-lam`), título «Identifiquemos los peligros, riesgos y
 controles para la labor»:
 
@@ -1235,7 +1239,7 @@ la calcula el menú de ajustes con el texto del curso y la muestra como
 
 | Ritmo | Velocidad de la voz | Duración |
 |---|---|---|
-| Pausado | 1 | alrededor de 1 h 35 (1 h 30 hasta la lámina 89) |
+| Pausado | 1 | alrededor de 1 h 35 (1 h 30 hasta la lámina de izaje, la 88) |
 | Normal | 1,15 | alrededor de 1 h 20 (1:17 al empezar) |
 | Ágil | 1,3 | alrededor de 1 h 10 |
 
@@ -1243,7 +1247,7 @@ Los recorridos completos simulados, con las actividades resueltas solas,
 dieron 81,3 min de láminas en Pausado, 69,6 en Normal y 60,7 en Ágil, sin
 errores (antes de agregar la clasificación de la lámina 76 y las láminas 77 y
 78, que suman cerca de tres minutos: por eso el menú ya dice 1 h 30, 1 h 20 y
-1 h 10, y el reloj arranca en 1:17:13 en Normal, 1:18:39 con la lámina 79, 1:19:37 con la 81, 1:19:53 con la 82, 1:20:29 con la 86 y 1:20:55 con la 89; la voz no
+1 h 10, y el reloj arranca en 1:17:13 en Normal, 1:18:39 con la lámina 79, 1:19:37 con la 81, 1:19:53 con la 82, 1:20:29 con la 86 y 1:20:55 con la de izaje (88); la voz no
 se tocó), más el video (que cuenta 5 minutos mientras el reproductor no da su
 duración; al cargar, usa la real). La estimación (`estimarLaminaCompleta`,
 constantes `EST`) se ajustó con esos tres recorridos y queda a menos de un
