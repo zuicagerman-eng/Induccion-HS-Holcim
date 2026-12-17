@@ -5404,6 +5404,48 @@
     .fm-img.mediaBox{max-width:460px; margin:0 auto}
   }
   @media(max-width:640px){ .fm-tabla .tbl td{font-size:13px} .fm-nota{padding:14px 16px 18px} }
+  /* ===== INDUCCION: SEGURIDAD ELECTRICA · EPP (lamina 81, HSE-105) =====
+     Como en el original: arriba los tres EPP, cada uno en su círculo con el
+     nombre en un recuadro de borde azul; abajo, la ilustración (marco del
+     curso, fija arriba mientras se desliza) a la izquierda y las cinco indicaciones en franjas azul y celeste
+     alternadas, con la raya blanca vertical y la franja de abajo (degradado en
+     las azules, azul en las celestes). En el celeste la letra va azul oscuro
+     (el blanco sobre celeste no llega al contraste mínimo). */
+  .ee-epp{--ee-ico:clamp(112px,10vw,140px); display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(14px,2.4vw,30px);
+    max-width:820px; margin:18px auto 0}
+  .ee-item{display:flex; flex-direction:column; align-items:center; gap:12px}
+  .ee-ico.mediaBox{display:block!important; flex:none; width:var(--ee-ico); height:var(--ee-ico); margin:0; padding:0;
+    border-radius:50%; background:transparent; box-shadow:0 12px 22px -14px rgba(11,37,69,.55); overflow:visible}
+  .slide .ee-ico img{width:100%; height:100%; max-height:none; object-fit:contain; border-radius:50%; background:transparent; padding:0}
+  .ee-et{align-self:stretch; display:flex; align-items:center; justify-content:center; min-height:58px; padding:8px 14px;
+    border:2px solid #1d3f73; border-radius:12px; background:#fff; color:#0b2545; text-align:center; font-weight:700;
+    font-size:clamp(13.5px,1.2vw,15.5px); line-height:1.35; text-wrap:balance}
+  .ee-cuerpo{display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:clamp(18px,2.6vw,36px);
+    align-items:start; margin-top:26px}
+  .ee-img.mediaBox{display:block!important; position:sticky; top:12px}
+  .slide .ee-img img{max-height:none; background:#fff}
+  .ee-cajas{display:grid; gap:12px}
+  .ee-caja{position:relative; margin:0; padding:15px 22px 19px 34px; border-radius:4px; background:#1d3f73; color:#fff;
+    font-size:15.5px; line-height:1.55; font-weight:600; text-wrap:pretty; overflow:hidden; box-shadow:var(--shadow)}
+  .ee-caja:before{content:""; position:absolute; left:15px; top:14px; bottom:18px; width:2px; background:#fff; opacity:.75}
+  .ee-caja:after{content:""; position:absolute; left:0; right:0; bottom:0; height:5px; background:var(--grad)}
+  .ee-caja.cian{background:#1bb4e4; color:#0b2545}
+  .ee-caja.cian:after{background:#1d3f73}
+  .ee-caja b{font-weight:800}
+  .slide.apretado .ee-epp,.slide.muy-apretado .ee-epp,.slide.ultra .ee-epp{--ee-ico:112px; margin-top:12px}
+  .slide.apretado .ee-caja,.slide.muy-apretado .ee-caja,.slide.ultra .ee-caja{font-size:14.5px; padding:12px 18px 16px 30px}
+  .slide.apretado .ee-caja:before,.slide.muy-apretado .ee-caja:before,.slide.ultra .ee-caja:before{left:13px}
+  @media(max-width:860px){
+    .ee-cuerpo{grid-template-columns:1fr}
+    .ee-img.mediaBox{position:static; max-width:420px; width:100%; margin:0 auto}
+  }
+  @media(max-width:640px){
+    .slide .ee-epp{--ee-ico:80px; gap:10px}
+    .ee-item{gap:8px}
+    .ee-et{min-height:0; flex:1; padding:7px 6px; font-size:12px; border-radius:10px}
+    .ee-caja{font-size:14.5px; padding:13px 16px 17px 28px}
+    .ee-caja:before{left:12px}
+  }
   /* ===== INDUCCION: CONTROLES CRITICOS · ENVOLTURA DE MATERIAL (lamina 78, HSE-104) =====
      Como en el original: a la izquierda la tabla del riesgo crítico (franja
      azul con el riesgo, franja gris «Controles críticos» y los cuatro controles
@@ -9430,6 +9472,29 @@
 </div>
 </div>
 </section>
+<section class="slide light ee-lam" data-mod="4">
+  <div class="wrap">
+    <div class="eyebrow rv up">HSE-105 · Seguridad eléctrica</div>
+    <h2 class="rv up" style="--d:1">Equipo de protección personal (EPP)</h2>
+    <div class="gline rv up" style="--d:1"></div>
+    <div class="ee-epp rv up" style="--d:2">
+      <div class="ee-item"><figure class="mediaBox ee-ico" data-media="imagenes-induccion/ee-ropa.png" aria-hidden="true"></figure><p class="ee-et">Ropa de protección aislante de la electricidad</p></div>
+      <div class="ee-item"><figure class="mediaBox ee-ico" data-media="imagenes-induccion/ee-botas.png" aria-hidden="true"></figure><p class="ee-et">Protección de los pies con aislamiento eléctrico</p></div>
+      <div class="ee-item"><figure class="mediaBox ee-ico" data-media="imagenes-induccion/ee-auditiva.png" aria-hidden="true"></figure><p class="ee-et">EPP dieléctricos</p></div>
+    </div>
+    <div class="ee-cuerpo">
+      <figure class="mediaBox ee-img rv left" data-media="imagenes-induccion/ee-herramientas.jpg" role="img" aria-label="Un electricista con casco, careta y guantes dieléctricos maniobra con una pértiga aislada; a un lado, un maletín de herramientas aisladas (destornillador y alicate) y, en el recuadro, la verificación de ausencia de tensión con un multímetro en un tablero."></figure>
+      <div class="ee-cajas rv right">
+        <p class="ee-caja">En instalaciones de bajo y alto voltaje se deben emplear herramientas manuales aisladas y <b>equipos portátiles para conexión a tierra y cortocircuito</b>.</p>
+        <p class="ee-caja cian">Todo tomacorriente de uso general y las extensiones deben estar protegidos con RCD (dispositivo de corriente residual); si el circuito no lo tiene, se debe usar un RCD portátil.</p>
+        <p class="ee-caja">Todos los equipos eléctricos portátiles deben inspeccionarse trimestralmente, identificarse con el precinto del color del periodo y, si son rechazados, marcarse y retirarse de la planta inmediatamente.</p>
+        <p class="ee-caja cian">El personal que trabaje cerca de equipos con riesgo de choque o arco eléctrico debe usar ropa retardante a la llama <span data-no-leer>(Riesgo 2 HRC, NFPA 70E)</span> y elementos de protección personal <b>dieléctricos</b>. No se permite el uso de accesorios metálicos conductores como chapas de correas, relojes, cadenas, piercings, anillos u otros elementos similares.</p>
+        <p class="ee-caja">El personal contratista que ejecute actividades dentro de un cuarto de control de motores (<b>MCC</b>) <b>debe</b> estar en compañía del técnico eléctrico competente de <b>Holcim</b>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="slide dark" data-mod="4">
 <div class="wrap"><div class="eyebrow rv up">HSE-106 · Protección en maquinaria</div>
 <h2 class="rv up" style="--d:1">Protección en maquinaria</h2>
@@ -10806,7 +10871,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-17-k";
+var VERSION_CURSO = "ind-2026-12-17-l";
 var PIN_ADMIN = "2026";
 /* Dónde guarda el panel de administrador sus ajustes (láminas bloqueadas,
    PDF y actividades del modo automático): un archivo del mismo repositorio
@@ -18424,6 +18489,9 @@ var GUION_40 = {
   'Está prohibido entrar o dejar entrar sin autorización, no informar los incidentes, ingresar solo y entrar sin monitorear la atmósfera. Cualquier persona tiene autoridad para detener una tarea insegura.'],
 '4|Las 5 Reglas de Oro': [
   'Seguridad eléctrica. Solo un eléctrico autorizado interviene instalaciones y equipos eléctricos, y en Holcim siempre se trabaja sin tensión, cumpliendo las 5 Reglas de Oro.'],
+'4|Equipo de protección personal (EPP)': [
+  'En trabajos eléctricos se usa ropa aislante, calzado con aislamiento eléctrico y EPP dieléctricos, con herramientas aisladas y equipos portátiles de puesta a tierra.',
+  'Los tomacorrientes y extensiones van con RCD, los equipos portátiles se inspeccionan cada trimestre, nada de accesorios metálicos cerca de riesgo eléctrico, y en un cuarto de control de motores el contratista siempre va con el técnico eléctrico de Holcim.'],
 '4|Protección en maquinaria': [
   'Todas las partes móviles de las máquinas llevan guardas y las paradas de emergencia se revisan. Antes de retirar una protección para mantenimiento, el equipo se bloquea; al terminar, se reinstalan las protecciones.'],
 '4|Comportamientos prohibidos': [

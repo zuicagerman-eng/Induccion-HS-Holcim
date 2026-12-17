@@ -1004,6 +1004,37 @@ Cuarta y última lámina de HSE-104, después de «Controles críticos»
 - **Corrimiento:** el curso pasa a 131 láminas; el examen es la 131 y los
   cierres de módulo, 17, 27, 43, 106, 121 y 130.
 
+## Seguridad eléctrica: equipo de protección personal (módulo 4, lámina 81)
+
+Segunda lámina de HSE-105, después de «Las 5 Reglas de Oro» (17-dic-2026).
+Lámina clara (`.ee-lam`); del original, de arriba abajo:
+
+- **Los tres EPP:** cada uno en su círculo de borde azul, con el nombre en un
+  recuadro de borde azul oscuro: «Ropa de protección aislante de la
+  electricidad», «Protección de los pies con aislamiento eléctrico» y «EPP
+  dieléctricos». En celular siguen en tres columnas, más pequeños.
+- **Cinco indicaciones:** a la derecha, en franjas azul y celeste alternadas,
+  con la raya blanca vertical del original y la franja de abajo (degradado en
+  las azules, azul en las celestes; en el celeste la letra va azul oscuro por
+  contraste). A la izquierda, la ilustración (electricista con pértiga,
+  herramientas aisladas y multímetro) con el marco del curso; queda fija arriba
+  mientras se desliza.
+- **Cambios frente al original:** «EPPS dieléctricos» → «EPP dieléctricos» (la
+  sigla no lleva plural); «DIELECTRICOS» → «**dieléctricos**»; «Personal que
+  trabaje…» → «El personal que trabaje…»; «cuarto de control de motores MCC,
+  DEBE estar» → «cuarto de control de motores (**MCC**) **debe** estar»; y
+  «técnico eléctrico competente Holcim» → «…competente de **Holcim**».
+- **Imágenes:** `imagenes-induccion/ee-ropa.png`, `ee-botas.png` y
+  `ee-auditiva.png` (256×256, recortadas al círculo con el fondo transparente
+  afuera, 10 a 16 KB) y `ee-herramientas.jpg` (720×720, 77 KB). No están en la
+  reinducción.
+- **Tamaño:** cabe en 1920×1080; en 1366×768 se desliza unos 290 px.
+- **Voz y 40 minutos:** lee los tres nombres y las cinco franjas; no lee
+  «(Riesgo 2 HRC, NFPA 70E)» (`data-no-leer`), que sigue a la vista. Tiene su
+  guion (`GUION_40['4|Equipo de protección personal (EPP)']`).
+- **Corrimiento:** el curso pasa a 132 láminas; el examen es la 132 y los
+  cierres de módulo, 17, 27, 43, 107, 122 y 131.
+
 ## Intro de bienvenida (al abrir el curso)
 
 Al abrir el curso se ve, antes de la guía, una pieza animada de unos 12
@@ -1051,7 +1082,7 @@ la bienvenida a Holcim**.
   no cuenta, porque en este modo se salta. Baja mientras el modo lee, se
   congela en pausa, se recalcula al saltar de lámina o cambiar el ritmo y no
   cuenta el examen. Al empezar, en ritmo Normal, marca alrededor de 1 h 20 en
-  la versión completa (1:18:39 en la prueba) y unos 38 minutos en la de 40,
+  la versión completa (1:19:37 en la prueba) y unos 38 minutos en la de 40,
   las dos con el video; en Ágil, menos; en Pausado, más.
 - Si se pasa de lo estimado en una lámina (una actividad que espera a la
   persona), la cuenta se queda quieta hasta que avance.
@@ -1114,7 +1145,7 @@ Los recorridos completos simulados, con las actividades resueltas solas,
 dieron 81,3 min de láminas en Pausado, 69,6 en Normal y 60,7 en Ágil, sin
 errores (antes de agregar la clasificación de la lámina 76 y las láminas 77 y
 78, que suman cerca de tres minutos: por eso el menú ya dice 1 h 30, 1 h 20 y
-1 h 10, y el reloj arranca en 1:17:13 en Normal, 1:18:39 con la lámina 79; la voz no
+1 h 10, y el reloj arranca en 1:17:13 en Normal, 1:18:39 con la lámina 79 y 1:19:37 con la 81; la voz no
 se tocó), más el video (que cuenta 5 minutos mientras el reproductor no da su
 duración; al cargar, usa la real). La estimación (`estimarLaminaCompleta`,
 constantes `EST`) se ajustó con esos tres recorridos y queda a menos de un
@@ -1346,7 +1377,7 @@ porque no cabe.
 - **Siguiente:** mientras falta explorar, el botón se va llenando
   («Explora todo (2/4)» con la mitad pintada). Si se desbloquea en la misma
   lámina, se enciende con un destello y un pequeño salto.
-- **Cierre de cada módulo** (láminas 17, 27, 43, 106, 121 y 130): el sello
+- **Cierre de cada módulo** (láminas 17, 27, 43, 107, 122 y 131): el sello
   respira con dos ondas, debajo se ven los seis módulos con los terminados de
   su color («2 de 6 módulos») y al llegar sale confeti. Es solo dibujo: la voz
   no lo lee.
