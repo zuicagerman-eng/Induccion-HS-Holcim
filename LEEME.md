@@ -1071,6 +1071,40 @@ Tercera lámina de HSE-105, después de «Equipo de protección personal (EPP)»
 - **Corrimiento:** el curso pasa a 133 láminas; el examen es la 133 y los
   cierres de módulo, 17, 27, 43, 108, 123 y 132.
 
+## Trabajo en caliente: sitios (módulo 4, lámina 86)
+
+Segunda lámina de HSE-107, después de «Trabajo en Caliente» (17-dic-2026).
+Lámina clara (`.hc-lam`), título «Sitios»; del original, dos paneles:
+
+- **Panel amarillo «Sitios prohibidos»:** tres ilustraciones con marco blanco
+  y su texto: en un espacio confinado, en alturas usando cilindros de gas
+  (las dos arriba) y cerca de contenedores o estructuras con material
+  combustible o inflamable (la ancha abajo).
+- **Panel verde azulado «Sitios prohibidos»:** «Está prohibido realizar
+  trabajo en caliente en cualquiera de las siguientes áreas sin la aprobación
+  del jefe o director de planta (además del permiso de trabajo)», con los
+  cinco sitios en una lista de puntos sobre una línea y separadores
+  punteados; abajo, la señal «Prohibido trabajos en caliente» con marco en
+  degradado.
+- **Imágenes:** no llegaron por separado; se recortaron de la captura del
+  original, sin sus marcos: `imagenes-induccion/hc-confinado.jpg` (163×161),
+  `hc-alturas.jpg` (157×167), `hc-contenedores.jpg` (357×131) y
+  `hc-prohibido.png` (150×201), de 11 a 21 KB. Son pequeñas: se muestran como
+  mucho a unas 1,4 veces (180 y 400 px en pantallas bajas). Si llegan las
+  originales, basta reemplazar los archivos con el mismo nombre.
+- **Cambios frente al original:** «jefe/director» → «jefe o director»;
+  «(Además del permiso…)» → «(además del permiso…)»; «contenedores/estructuras
+  que contengan o han contenido» → «contenedores o estructuras que contengan
+  o hayan contenido»; «(p.ej. … áreas que contienen atmósferas…)» → «(por
+  ejemplo, … áreas con atmósferas…)».
+- **Tamaño:** cabe en 1920×1080; en 1366×768 se desliza unos 100 px; en
+  celular, un panel debajo del otro.
+- **Voz y 40 minutos:** lee los textos de las ilustraciones, la frase de la
+  aprobación y los cinco sitios (el segundo «Sitios prohibidos» no se repite).
+  Guion propio (`GUION_40['4|Sitios']`).
+- **Corrimiento:** el curso pasa a 134 láminas; el examen es la 134 y los
+  cierres de módulo, 17, 27, 43, 109, 124 y 133.
+
 ## Intro de bienvenida (al abrir el curso)
 
 Al abrir el curso se ve, antes de la guía, una pieza animada de unos 12
@@ -1118,7 +1152,7 @@ la bienvenida a Holcim**.
   no cuenta, porque en este modo se salta. Baja mientras el modo lee, se
   congela en pausa, se recalcula al saltar de lámina o cambiar el ritmo y no
   cuenta el examen. Al empezar, en ritmo Normal, marca alrededor de 1 h 20 en
-  la versión completa (1:19:53 en la prueba) y unos 38 minutos en la de 40,
+  la versión completa (1:20:29 en la prueba) y unos 38 minutos en la de 40,
   las dos con el video; en Ágil, menos; en Pausado, más.
 - Si se pasa de lo estimado en una lámina (una actividad que espera a la
   persona), la cuenta se queda quieta hasta que avance.
@@ -1181,7 +1215,7 @@ Los recorridos completos simulados, con las actividades resueltas solas,
 dieron 81,3 min de láminas en Pausado, 69,6 en Normal y 60,7 en Ágil, sin
 errores (antes de agregar la clasificación de la lámina 76 y las láminas 77 y
 78, que suman cerca de tres minutos: por eso el menú ya dice 1 h 30, 1 h 20 y
-1 h 10, y el reloj arranca en 1:17:13 en Normal, 1:18:39 con la lámina 79, 1:19:37 con la 81 y 1:19:53 con la 82; la voz no
+1 h 10, y el reloj arranca en 1:17:13 en Normal, 1:18:39 con la lámina 79, 1:19:37 con la 81, 1:19:53 con la 82 y 1:20:29 con la 86; la voz no
 se tocó), más el video (que cuenta 5 minutos mientras el reproductor no da su
 duración; al cargar, usa la real). La estimación (`estimarLaminaCompleta`,
 constantes `EST`) se ajustó con esos tres recorridos y queda a menos de un
@@ -1413,7 +1447,7 @@ porque no cabe.
 - **Siguiente:** mientras falta explorar, el botón se va llenando
   («Explora todo (2/4)» con la mitad pintada). Si se desbloquea en la misma
   lámina, se enciende con un destello y un pequeño salto.
-- **Cierre de cada módulo** (láminas 17, 27, 43, 108, 123 y 132): el sello
+- **Cierre de cada módulo** (láminas 17, 27, 43, 109, 124 y 133): el sello
   respira con dos ondas, debajo se ven los seis módulos con los terminados de
   su color («2 de 6 módulos») y al llegar sale confeti. Es solo dibujo: la voz
   no lo lee.
