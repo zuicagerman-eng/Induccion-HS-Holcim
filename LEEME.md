@@ -898,8 +898,8 @@ la bienvenida a Holcim**.
   automático (`AUTO.estimarLamina`) y el video suma su duración; el descanso
   no cuenta, porque en este modo se salta. Baja mientras el modo lee, se
   congela en pausa, se recalcula al saltar de lámina o cambiar el ritmo y no
-  cuenta el examen. Al empezar, en ritmo Normal, marca alrededor de 1 h 10 en
-  la versión completa (1:09:59 en la prueba) y unos 37 minutos en la de 40,
+  cuenta el examen. Al empezar, en ritmo Normal, marca alrededor de 1 h 15 en
+  la versión completa (1:14:42 en la prueba) y unos 37 minutos en la de 40,
   las dos con el video; en Ágil, menos; en Pausado, más.
 - Si se pasa de lo estimado en una lámina (una actividad que espera a la
   persona), la cuenta se queda quieta hasta que avance.
@@ -919,20 +919,21 @@ la barra de arriba (junto al de tema). La elección se recuerda.
 El modo automático tiene **dos versiones** y la elige el administrador en el
 panel («Modo automático: versión», ver «Ajustes del administrador»):
 
-- **Completa · 1 h 10 min** (la que viene por defecto desde el 17-dic-2026):
-  lee cada lámina entera, sin resumir nada, en poco más de una hora sin contar
-  el examen. Es lo que se describe a continuación.
+- **Completa · 1 h 15 min** (la que viene por defecto desde el 17-dic-2026):
+  lee cada lámina entera, sin resumir nada, en cerca de una hora y cuarto sin
+  contar el examen. Es lo que se describe a continuación.
 - **Resumen · 40 min:** una presentación ágil con un guion corto por lámina,
   sin contar el examen. Ver «Versión de 40 minutos» más abajo.
 
 **Velocidad de la voz y pausas.** Son 11.521 palabras en 1.440 frases. Para
 que no se alargue de más, en esta versión:
 
-- la voz va algo más rápida que en la de 40, sin dejar de entenderse
-  (`RATE_COMPLETA`: 1,1 en Pausado, 1,25 en Normal y 1,4 en Ágil; la de 40
-  sigue con 0,95 / 1,1 / 1,3). Primero se puso 1,55 en Normal para que todo
-  cupiera en una hora, pero **no se entendía**: es mejor pasar un poco de la
-  hora. No conviene volver a subirla;
+- la voz va apenas un poco más rápida que la natural (`RATE_COMPLETA`: 1 en
+  Pausado, 1,15 en Normal y 1,3 en Ágil; la de 40 sigue con 0,95 / 1,1 / 1,3).
+  Primero se puso 1,55 en Normal para que todo cupiera en una hora, pero **no
+  se entendía**. Luego 1,25: mejoró, pero **seguía molestando**. Con 1,15 dura
+  alrededor de 1 h 15, que es lo que se pidió (17-dic-2026): es mejor pasar de
+  la hora. No conviene volver a subirla;
 - las pausas son cortas: después de un título, un respiro; después de un
   párrafo, un poco más según lo largo que sea (`pausaTras`);
 - no hay tiempo de lectura para el grupo ni descanso: la lámina se queda lo
@@ -951,19 +952,19 @@ la calcula el menú de ajustes con el texto del curso y la muestra como
 
 | Ritmo | Velocidad de la voz | Duración |
 |---|---|---|
-| Pausado | 1,1 | alrededor de 1 h 20 |
-| Normal | 1,25 | alrededor de 1 h 10 |
-| Ágil | 1,4 | alrededor de 1 h 05 |
+| Pausado | 1 | alrededor de 1 h 25 |
+| Normal | 1,15 | alrededor de 1 h 15 |
+| Ágil | 1,3 | alrededor de 1 h 05 |
 
 Los recorridos completos simulados, con las actividades resueltas solas,
-dieron 75,2 min de láminas en Pausado, 65,0 en Normal y 57,0 en Ágil, sin
+dieron 81,3 min de láminas en Pausado, 69,6 en Normal y 60,7 en Ágil, sin
 errores, más el video (que cuenta 5 minutos mientras el reproductor no da su
 duración; al cargar, usa la real). La estimación (`estimarLaminaCompleta`,
 constantes `EST`) se ajustó con esos tres recorridos y queda a menos de un
-minuto. **El tiempo real depende de la voz del equipo:** 1,25 es lo que pide el
-curso, y cada voz lo interpreta a su manera. Si aún se oye rápida, el ritmo
-Pausado deja la voz en 1,1 (la misma de la versión de 40 con el ritmo Normal)
-y dura alrededor de 1 h 20. Una lámina bloqueada por el administrador resta lo
+minuto (0,2, 0,5 y 0,8 de más). **El tiempo real depende de la voz del
+equipo:** 1,15 es lo que pide el curso, y cada voz lo interpreta a su manera.
+Si aún se oye rápida, el ritmo Pausado deja la voz en 1 (su velocidad natural)
+y dura alrededor de 1 h 25. Una lámina bloqueada por el administrador resta lo
 suyo (la 2, cerca de un minuto).
 
 Cómo lee:
@@ -1113,7 +1114,7 @@ Medido con el texto del curso y la función `estimarLamina()` (voz a ritmo
 Normal, o el tiempo de lectura del grupo si es mayor). No incluye el video
 de bienvenida ni el descanso. *Es la medición del 15-dic-2026, con la voz a
 1,1 y el tiempo de lectura del grupo, que ya no existe: hoy la versión
-completa dura alrededor de 1 h 10 con el ritmo Normal (ver «Modo automático»).*
+completa dura alrededor de 1 h 15 con el ritmo Normal (ver «Modo automático»).*
 
 | Módulo | Láminas | Actividades | Pausado | Normal | Ágil |
 |---|---|---|---|---|---|
@@ -1161,7 +1162,7 @@ y las opciones, y un anillo cuenta 45 s (`RELAMPAGO_SEG`).
   sigue solo.
 - No responde en 45 s: el curso se pausa con «¿Sigues ahí?» y espera.
 - Nunca sale en una actividad (ya pide respuesta), en el descanso ni en el
-  examen. En la versión completa (poco más de una hora) salen unas 8; menos
+  examen. En la versión completa (cerca de una hora y cuarto) salen unas 8 o 9; menos
   si la persona interactúa.
 
 Todo queda en el navegador (`induccion_atencion`: preguntas, correctas,
@@ -1240,7 +1241,7 @@ los que abren el curso, con el mismo enlace de siempre.
 | Ajuste | Qué hace |
 |---|---|
 | **Candado de una lámina** | El participante se la salta: con «Siguiente», «Atrás», los puntos de abajo o al retomar el avance. No cuenta en «Paso X / Y», en la barra de módulos ni en los tiempos del modo automático (menú, módulo y reloj). La portada (lámina 1) y el examen no se bloquean. Si la bloqueada es la última antes del examen, el examen se abre igual. |
-| **Modo automático: versión** | *Completa · 1 h 10 min* (por defecto): lee cada lámina entera, sin resumir nada, en poco más de una hora (alrededor de 1 h 10 con el ritmo Normal), sin contar el examen y sin descanso (ver «Modo automático»). *Resumen · 40 min*: presenta la Inducción en unos 40 minutos con un guion corto por lámina, también sin examen ni descanso (ver «Versión de 40 minutos»). **Solo cambia el modo automático.** |
+| **Modo automático: versión** | *Completa · 1 h 15 min* (por defecto): lee cada lámina entera, sin resumir nada, en cerca de una hora y cuarto (alrededor de 1 h 15 con el ritmo Normal), sin contar el examen y sin descanso (ver «Modo automático»). *Resumen · 40 min*: presenta la Inducción en unos 40 minutos con un guion corto por lámina, también sin examen ni descanso (ver «Versión de 40 minutos»). **Solo cambia el modo automático.** |
 | **Modo automático: actividades y preguntas** | *Esperan respuesta*: lo de siempre. *Se resuelven solas*: deja unos segundos para pensar, con la cuenta a la vista (3 s con el ritmo Normal, en las dos versiones), y marca la respuesta correcta; las de varios pasos, paso a paso. La pregunta relámpago lee la pregunta, da 8 s y muestra la respuesta sin pausar el curso y sin anotar atención (no la contestó nadie). *Se omiten*: salta las tres actividades con su portada (láminas 15-16, 25-26 y 41-42), no hace preguntas relámpago y la pregunta del video se responde sola. **Solo cambia el modo automático:** a mano todo sigue igual. |
 | **Documentos PDF («Ver más»)** | Desactivados, se ocultan los botones «Ver más» y los recuadros que abren un PDF, y la instrucción de la lámina 20 (sus tres tarjetas quedan como lista de documentos). |
 
@@ -1355,10 +1356,11 @@ El navegador de pruebas no trae voces: para el modo automático se reemplaza
 Para medir cuánto dura cada versión sin esperarla: con `AUTO.medir = true`,
 `AUTO.virtual` suma lo que habría durado cada espera, cada frase (a la
 velocidad de la voz) y cada audio, aunque la prueba corra a toda velocidad.
-Así se calibró la versión completa, con los tres ritmos (en Normal, 65 min de
+Así se calibró la versión completa, con los tres ritmos (en Normal, 70 min de
 láminas, casi todo voz, más el video). Si se agrega o se quita mucho texto, hay
 que volver a medir y, si hace falta, ajustar `EST` (la estimación). La
-velocidad (`RATE_COMPLETA`) no conviene subirla: a 1,55 no se entendía.
+velocidad (`RATE_COMPLETA`) no conviene subirla: a 1,55 no se entendía y a 1,25
+todavía molestaba.
 
 Los ajustes del administrador se prueban sirviendo un `ajustes.json` inventado
 y simulando `api.github.com` (lectura del `sha`, guardado, y los errores 401,
