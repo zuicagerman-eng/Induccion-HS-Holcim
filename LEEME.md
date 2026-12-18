@@ -1272,6 +1272,49 @@ antes de «Alcance y requisitos» (17-dic-2026). El participante la ve como
   bloqueadas); el examen es la 139 y los cierres de módulo, 17, 27, 43, 114,
   129 y 138.
 
+## Cámaras ADAS (módulo 4, lámina 95)
+
+Lámina de HSE-111, después de «Nuestras tecnologías en seguridad vial» (la
+94) y antes de «Alcance y requisitos» (18-dic-2026). El participante la ve
+como «Paso 93» (las láminas 2 y 20 están bloqueadas). Lámina clara
+(`.ad-lam`):
+
+- **Arriba:** «Objetivo» y «Solución propuesta» en cajas grises con el filo
+  degradado verde-azul y el rótulo en degradado, como en el original.
+- **Al medio:** a la izquierda, el mensaje «¡Más seguridad, más confianza,
+  más apoyo para ti en cada viaje!…»; a la derecha, «Alertas en cabina y
+  plataforma» y la cámara Surfsight AI-12 con marco azul y verde
+  (`imagenes-induccion/adas-dashcam.jpg`, 900×292, 19 KB; el rótulo de la
+  cámara va como texto, no dentro de la imagen, y la voz no lo lee).
+- **Abajo:** las seis alertas con su ícono redondo y el rótulo en caja de
+  borde azul: no uso de celular, distractores, fatiga (bostezo), peligro
+  ¡atención!, no uso de cinturón y tapar la cámara del vehículo. Seis en
+  fila; tres por fila hasta 900 px y dos en celular. Íconos
+  `imagenes-induccion/adas-celular.png`, `adas-distractores.png`,
+  `adas-fatiga.png`, `adas-peligro.png`, `adas-cinturon.png` y
+  `adas-camara.png` (200×200, gris con transparencia y disco blanco adentro,
+  13–21 KB). Nada de esto está en la reinducción.
+- **Título:** «Cámaras ADAS - IA seguridad vial» → «Cámaras ADAS: IA para la
+  seguridad vial».
+- **Cambios frente al original:** «Mejorar la gestión de flota y seguridad de
+  la flota de HOLCIM mediante la implementación de tecnología de Cámaras con
+  IA – ADAS» → «Mejorar la gestión y la seguridad de la flota de Holcim
+  mediante la implementación de tecnología de cámaras con IA (ADAS)»; «para
+  monitoreo de conductores, identificación de eventos relacionados con los
+  hábitos de Conducción» → «para el monitoreo de los conductores y la
+  identificación de eventos relacionados con los hábitos de conducción»;
+  «Alertas en Cabina y Plataforma» → «Alertas en cabina y plataforma»;
+  «TAPAR CAMARA DE VEHIÚCLO» → «Tapar la cámara del vehículo».
+- **Tamaño:** cabe en 1366×768, 1920×1080, 1280×600 y 1024×768.
+- **Voz y 40 minutos:** lee las dos cajas, el mensaje, el subtítulo y los
+  seis rótulos. Guion propio
+  (`GUION_40['4|Cámaras ADAS: IA para la seguridad vial']`).
+- **Duración:** el reloj del automático arranca en 1:23:42 en Normal; el menú
+  sigue en «1 h 25» (Ágil 1 h 15).
+- **Corrimiento:** el curso pasa a 140 láminas (138 pasos con las dos
+  bloqueadas); el examen es la 140 y los cierres de módulo, 17, 27, 43, 115,
+  130 y 139.
+
 ## Intro de bienvenida (al abrir el curso)
 
 Al abrir el curso se ve, antes de la guía, una pieza animada de unos 12
@@ -1319,7 +1362,7 @@ la bienvenida a Holcim**.
   no cuenta, porque en este modo se salta. Baja mientras el modo lee, se
   congela en pausa, se recalcula al saltar de lámina o cambiar el ritmo y no
   cuenta el examen. Al empezar, en ritmo Normal, marca alrededor de 1 h 20 en
-  la versión completa (1:23:03 en la prueba) y unos 38 minutos en la de 40,
+  la versión completa (1:23:42 en la prueba) y unos 38 minutos en la de 40,
   las dos con el video; en Ágil, menos; en Pausado, más.
 - Si se pasa de lo estimado en una lámina (una actividad que espera a la
   persona), la cuenta se queda quieta hasta que avance.
@@ -1375,14 +1418,14 @@ la calcula el menú de ajustes con el texto del curso y la muestra como
 | Ritmo | Velocidad de la voz | Duración |
 |---|---|---|
 | Pausado | 1 | alrededor de 1 h 35 (1 h 30 hasta la lámina de izaje, la 88) |
-| Normal | 1,15 | alrededor de 1 h 20; desde la lámina 91 el menú redondea a 1 h 25 (reloj 1:23:03) |
+| Normal | 1,15 | alrededor de 1 h 20; desde la lámina 91 el menú redondea a 1 h 25 (reloj 1:23:42) |
 | Ágil | 1,3 | alrededor de 1 h 10 (1 h 15 desde la lámina 91) |
 
 Los recorridos completos simulados, con las actividades resueltas solas,
 dieron 81,3 min de láminas en Pausado, 69,6 en Normal y 60,7 en Ágil, sin
 errores (antes de agregar la clasificación de la lámina 76 y las láminas 77 y
 78, que suman cerca de tres minutos: por eso el menú ya dice 1 h 30, 1 h 20 y
-1 h 10, y el reloj arranca en 1:17:13 en Normal, 1:18:39 con la lámina 79, 1:19:37 con la 81, 1:19:53 con la 82, 1:20:29 con la 86 y 1:20:55 con la de izaje (88) 1:21:23 con la de trabajo cerca al agua (90) , 1:22:25 con la de identificación de peligros (91) , 1:22:54 con la del permiso (92) y 1:23:03 con la de tecnologías viales (94); la voz no
+1 h 10, y el reloj arranca en 1:17:13 en Normal, 1:18:39 con la lámina 79, 1:19:37 con la 81, 1:19:53 con la 82, 1:20:29 con la 86 y 1:20:55 con la de izaje (88) 1:21:23 con la de trabajo cerca al agua (90) , 1:22:25 con la de identificación de peligros (91) , 1:22:54 con la del permiso (92) , 1:23:03 con la de tecnologías viales (94) y 1:23:42 con la de cámaras ADAS (95); la voz no
 se tocó), más el video (que cuenta 5 minutos mientras el reproductor no da su
 duración; al cargar, usa la real). La estimación (`estimarLaminaCompleta`,
 constantes `EST`) se ajustó con esos tres recorridos y queda a menos de un
@@ -1614,7 +1657,7 @@ porque no cabe.
 - **Siguiente:** mientras falta explorar, el botón se va llenando
   («Explora todo (2/4)» con la mitad pintada). Si se desbloquea en la misma
   lámina, se enciende con un destello y un pequeño salto.
-- **Cierre de cada módulo** (láminas 17, 27, 43, 114, 129 y 138): el sello
+- **Cierre de cada módulo** (láminas 17, 27, 43, 115, 130 y 139): el sello
   respira con dos ondas, debajo se ven los seis módulos con los terminados de
   su color («2 de 6 módulos») y al llegar sale confeti. Es solo dibujo: la voz
   no lo lee.
