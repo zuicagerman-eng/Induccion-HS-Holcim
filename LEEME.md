@@ -1395,6 +1395,29 @@ así que se pasó después del protocolo. Lámina clara (`.ce-lam`):
   bloqueadas); el examen es la 142 y los cierres de módulo, 17, 27, 43, 117,
   132 y 141.
 
+## Asbestos con fotos (módulo 4, lámina 103)
+
+La lámina «Asbestos» (HSE-201) ya existía sin imágenes; el 18-dic-2026 se le
+pusieron las cinco fotos del original. El participante la ve como «Paso 101»
+en modo manual y «Paso 100» en automático.
+
+- **Arriba:** el texto (definición, usos) a la izquierda y, a la derecha, la
+  foto de las fibras con el rótulo «Asbesto» en la franja azul marino con
+  filo degradado (la voz no lee ese rótulo).
+- **Abajo:** los cuatro ejemplos (aislamiento de tuberías, tejas onduladas
+  de fibrocemento, pastillas de freno y baldosas de vinilo) ahora son
+  tarjetas con su foto arriba y el rótulo en la franja de color, como en el
+  original.
+- **Fotos:** `imagenes-induccion/asbesto-fibras.jpg`, `asbesto-tuberias.jpg`,
+  `asbesto-tejas.jpg`, `asbesto-frenos.jpg` y `asbesto-baldosas.jpg` (600 px
+  de ancho, 30–57 KB; se recortaron sin la franja de texto de las capturas).
+  No están en la reinducción.
+- **Tamaño:** el alto de las fotos de los ejemplos sale del alto de la
+  pantalla (`clamp(64px, 100vh − 640px, 170px)`); en pantallas de 640 px de
+  alto o menos la foto de las fibras se achica. Cabe en 1366×768, 1920×1080,
+  1280×600 y 1024×768; en celular va todo en una columna.
+- **Voz:** igual que antes (no cambió el texto).
+
 ## Intro de bienvenida (al abrir el curso)
 
 Al abrir el curso se ve, antes de la guía, una pieza animada de unos 12

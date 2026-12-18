@@ -1910,23 +1910,42 @@
     .spcard:nth-child(4){grid-column:auto}
   }
   @media(max-width:560px){ .solpro{grid-template-columns:1fr} }
-  /* ===== Asbestos: usos y ejemplos, sin imagenes ===== */
+  /* ===== Asbestos: usos y ejemplos, con fotos (18-dic-2026) =====
+     Arriba, el texto y a la derecha la foto de las fibras con su rótulo; abajo,
+     los cuatro ejemplos con su foto y el rótulo en la franja de color (filo
+     degradado), como en el original. El alto de las fotos sale del alto de la
+     pantalla para que todo quepa sin achicar la letra. */
+  .asbtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,.42fr);gap:clamp(14px,2vw,26px);align-items:start}
   .asbintro{font-size:13px;margin-top:8px;opacity:.92}
   .asbusos{margin-top:8px}
   .asbusos li{font-size:13.2px;padding:8px 0 8px 18px}
   .asbusos li:before{width:15px;height:15px;top:calc(50% - 7px)}
+  .asbfibras{margin:0;border-radius:11px;overflow:hidden;box-shadow:var(--shadow);background:#0e2c56;align-self:center}
+  .asbfibras figcaption{padding:9px 12px;text-align:center;color:#fff;font-size:13px;font-weight:800;letter-spacing:.04em;
+    text-transform:uppercase;border-top:4px solid;border-image:var(--grad) 1}
+  .slide .asbimg.mediaBox{display:block!important;margin:0;padding:0;background:#dfe5ec;box-shadow:none;border-radius:0;
+    height:clamp(64px,calc(100vh - 640px),170px);overflow:hidden}
+  .asbfibras .asbimg.mediaBox{height:auto;aspect-ratio:600/391}
+  .slide .asbimg img{display:block;width:100%;height:100%;max-height:none!important;object-fit:cover;border-radius:0}
   .asbej{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:8px}
-  .asbcard{border-radius:11px;padding:13px 15px;font-size:12.9px;font-weight:800;
-    line-height:1.3;text-align:center;box-shadow:var(--shadow);
-    border-top:4px solid;border-image:var(--grad) 1;display:flex;align-items:center;
-    justify-content:center;min-height:62px}
+  .asbcard{border-radius:11px;overflow:hidden;font-size:12.9px;font-weight:800;line-height:1.3;text-align:center;box-shadow:var(--shadow);
+    display:flex;flex-direction:column}
+  .asbcard b{flex:1;display:flex;align-items:center;justify-content:center;padding:10px 12px;min-height:46px;
+    text-transform:uppercase;letter-spacing:.02em;border-top:4px solid;border-image:var(--grad) 1}
   .apretado .asbusos li{font-size:12.4px;padding:6px 0 6px 18px}
-  .apretado .asbcard{padding:11px 13px;font-size:12.2px;min-height:54px}
+  .apretado .asbcard{font-size:12.2px} .apretado .asbcard b{min-height:40px;padding:8px 10px}
   .muy-apretado .asbintro{display:none}
   .muy-apretado .asbusos li{font-size:11.8px;padding:5px 0 5px 18px;line-height:1.34}
-  .muy-apretado .asbcard{font-size:11.5px;min-height:48px}
-  .ultra .asbusos li{font-size:11.2px} .ultra .asbcard{font-size:10.9px;min-height:42px}
-  @media(max-width:820px){ .asbej{grid-template-columns:1fr 1fr} }
+  .muy-apretado .asbcard{font-size:11.5px}
+  .ultra .asbusos li{font-size:11.2px} .ultra .asbcard{font-size:10.9px}
+  @media(max-height:640px) and (min-width:821px){
+    .asbtop{grid-template-columns:minmax(0,1fr) minmax(170px,.3fr)}
+    .asbfibras .asbimg.mediaBox{aspect-ratio:auto;height:170px}
+    .slide .asbej .asbimg.mediaBox{height:78px}
+    .asbcard b{min-height:34px;padding:6px 8px}
+  }
+  @media(max-width:820px){ .asbej{grid-template-columns:1fr 1fr} .asbtop{grid-template-columns:1fr} .asbfibras{max-width:420px;justify-self:center}
+    .slide .asbimg.mediaBox{height:140px} }
   @media(max-width:460px){ .asbej{grid-template-columns:1fr} }
   /* ===== Pictogramas SGA =====
      Cada grupo es una banda: a la izquierda el rotulo de color con su icono
@@ -10466,6 +10485,8 @@
 <section class="slide light" data-mod="4">
 <div class="wrap"><div class="eyebrow rv up">HSE-201 · Asbestos</div>
 <h2 class="rv up" style="--d:1">Asbestos</h2>
+<div class="asbtop">
+<div class="asbtexto">
 <div class="infobanner rv up" style="--d:2">Es el nombre asignado a un grupo de <b>seis materiales fibrosos</b> (amosita, crisotila, crocidolita y las formas fibrosas de tremolita, actinolita y antofilita) que ocurren de forma natural. Sus fibras son <b>largas, resistentes y flexibles</b>, y resisten altas temperaturas.</div>
 <p class="asbintro">El asbesto se ha usado en una gran variedad de productos manufacturados, principalmente:</p>
 <ul class="lineat asbusos rv up" style="--d:3">
@@ -10474,12 +10495,15 @@
   <li><b>Materias textiles termorresistentes</b>, envases, empaquetaduras y revestimientos.</li>
   <li>Algunos productos de <b>vermiculita o de talco</b> pueden contener asbesto.</li>
 </ul>
+</div>
+<figure class="asbfibras rv up" style="--d:3"><span class="mediaBox asbimg" data-media="imagenes-induccion/asbesto-fibras.jpg" aria-hidden="true"></span><figcaption data-no-leer>Asbesto</figcaption></figure>
+</div>
 <h3 class="subverde chico" style="margin-top:12px">Ejemplos frecuentes</h3>
 <div class="asbej rv up" style="--d:4">
-  <div class="asbcard" style="background:#0e2c56;color:#fff">Aislamiento de tuberías</div>
-  <div class="asbcard" style="background:#1bb4e4;color:#06304a">Tejas onduladas de fibrocemento</div>
-  <div class="asbcard" style="background:#0e2c56;color:#fff">Pastillas de freno</div>
-  <div class="asbcard" style="background:#1bb4e4;color:#06304a">Baldosas de vinilo para suelos</div>
+  <div class="asbcard" style="background:#0e2c56;color:#fff"><span class="mediaBox asbimg" data-media="imagenes-induccion/asbesto-tuberias.jpg" aria-hidden="true"></span><b>Aislamiento de tuberías</b></div>
+  <div class="asbcard" style="background:#1bb4e4;color:#06304a"><span class="mediaBox asbimg" data-media="imagenes-induccion/asbesto-tejas.jpg" aria-hidden="true"></span><b>Tejas onduladas de fibrocemento</b></div>
+  <div class="asbcard" style="background:#0e2c56;color:#fff"><span class="mediaBox asbimg" data-media="imagenes-induccion/asbesto-frenos.jpg" aria-hidden="true"></span><b>Pastillas de freno</b></div>
+  <div class="asbcard" style="background:#1bb4e4;color:#06304a"><span class="mediaBox asbimg" data-media="imagenes-induccion/asbesto-baldosas.jpg" aria-hidden="true"></span><b>Baldosas de vinilo para suelos</b></div>
 </div>
 </div></section>
 <section class="slide dark teal" data-mod="4">
@@ -11441,7 +11465,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-18-d";
+var VERSION_CURSO = "ind-2026-12-18-e";
 var PIN_ADMIN = "2026";
 /* Dónde guarda el panel de administrador sus ajustes (láminas bloqueadas,
    PDF y actividades del modo automático): un archivo del mismo repositorio
