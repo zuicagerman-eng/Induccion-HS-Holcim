@@ -5404,6 +5404,31 @@
     .fm-img.mediaBox{max-width:460px; margin:0 auto}
   }
   @media(max-width:640px){ .fm-tabla .tbl td{font-size:13px} .fm-nota{padding:14px 16px 18px} }
+  /* ===== INDUCCION: PROTOCOLO PARA PERSONAL CON RADIOS (lamina 101, trabajo en solitario) =====
+     Como en el original: a la izquierda los cinco pasos con el número en un
+     círculo degradado verde-azul y a la derecha la ilustración del operario
+     con el radio, con marco verde abajo y a la izquierda y azul marino arriba
+     y a la derecha. En pantallas angostas la foto pasa abajo. */
+  .rd-cuerpo{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:clamp(20px,3vw,48px); align-items:center; margin-top:18px}
+  .rd-lista{list-style:none; margin:0; padding:0; counter-reset:rd; display:grid; gap:14px}
+  .rd-lista li{counter-increment:rd; position:relative; padding-left:56px; min-height:38px; display:flex; align-items:center;
+    font-size:15.5px; line-height:1.5; text-wrap:pretty}
+  .rd-lista li:before{content:counter(rd); position:absolute; left:0; top:50%; transform:translateY(-50%); width:38px; height:38px;
+    border-radius:50%; display:grid; place-items:center; color:#fff; font-size:20px; font-weight:800;
+    background:radial-gradient(circle at 30% 25%, #8fdc4a, #1bb4e4 55%, #1d3f73); box-shadow:0 0 0 2px #fff, 0 3px 8px rgba(11,37,69,.25)}
+  .rd-foto.mediaBox{display:block!important; margin:0; padding:6px; background:#fff; border:3px solid;
+    border-color:#1d3f73 #1d3f73 #8bbf3a #8bbf3a; border-radius:4px; box-shadow:var(--shadow); width:auto; max-width:100%; justify-self:start}
+  .slide .rd-foto img{display:block; width:min(400px, calc(100vh - 340px)); min-width:200px; max-width:100%; height:auto; max-height:none!important; border-radius:0}
+  @media(max-height:820px){
+    .rd-lista{gap:10px} .rd-lista li{font-size:14.6px}
+  }
+  .apretado .rd-lista{gap:7px} .apretado .rd-lista li{font-size:13.8px; padding-left:48px}
+  .apretado .rd-lista li:before{width:32px; height:32px; font-size:17px}
+  @media(max-width:860px){
+    .rd-cuerpo{grid-template-columns:1fr}
+    .rd-foto.mediaBox{justify-self:center}
+    .slide .rd-foto img{width:min(360px,100%)}
+  }
   /* ===== INDUCCION: CAMARAS ADAS (lamina 95, HSE-111) =====
      Como en el original: arriba «Objetivo» y «Solución propuesta» en cajas
      grises con el filo degradado verde-azul; al medio, el mensaje para el
@@ -10371,6 +10396,23 @@
 </div>
 </div>
 </section>
+<section class="slide light rd-lam" data-mod="4">
+  <div class="wrap">
+    <div class="eyebrow rv up">Otros controles de seguridad · Trabajo en solitario</div>
+    <h2 class="rv up" style="--d:1">Protocolo para personal con radios</h2>
+    <div class="gline rv up" style="--d:1"></div>
+    <div class="rd-cuerpo rv up" style="--d:2">
+      <ol class="rd-lista">
+        <li><span>Garantice la disponibilidad y el funcionamiento del radio o del mecanismo de monitoreo.</span></li>
+        <li><span>Verifique que su aptitud médica y técnica esté vigente.</span></li>
+        <li><span>Realice su ATS (análisis de tarea segura) o revise su ITS (instructivo de trabajo seguro), donde esté consignado claramente el mecanismo de <b>comunicación</b>, <b>monitoreo</b> o <b>reporte</b>.</span></li>
+        <li><span>Cumpla con el mecanismo de <b>comunicación</b>, <b>monitoreo</b> o <b>reporte</b> establecido.</span></li>
+        <li><span>Reporte cualquier cambio en su área o equipo de trabajo, en el equipo de monitoreo o en su estado de salud.</span></li>
+      </ol>
+      <figure class="mediaBox rd-foto" data-media="imagenes-induccion/radio-protocolo.jpg" aria-hidden="true"></figure>
+    </div>
+  </div>
+</section>
 <section class="slide light" data-mod="4">
 <div class="wrap"><div class="eyebrow rv up">HSE-201 · Asbestos</div>
 <h2 class="rv up" style="--d:1">Asbestos</h2>
@@ -11349,7 +11391,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-18-a";
+var VERSION_CURSO = "ind-2026-12-18-b";
 var PIN_ADMIN = "2026";
 /* Dónde guarda el panel de administrador sus ajustes (láminas bloqueadas,
    PDF y actividades del modo automático): un archivo del mismo repositorio
@@ -19013,6 +19055,8 @@ var GUION_40 = {
   'Nunca se hacen en solitario: alturas, espacios confinados, trabajos en caliente o cerca del agua, atmósferas explosivas, excavaciones, izajes, LOTOTO múltiple, equipos energizados ni subestaciones. Tampoco las visitas ni el personal en inducción.'],
 '4|Comportamientos prohibidos#2': [
   'Y está prohibido trabajar solo sin autorización, desconectar la comunicación o el monitoreo, omitir los reportes, seguir en condiciones inseguras o trabajar bajo efectos del alcohol, las drogas o medicamentos.'],
+'4|Protocolo para personal con radios': [
+  'Si trabaja con radio: garantice que funcione, tenga vigente su aptitud médica y técnica, deje el mecanismo de comunicación o reporte en su ATS o ITS, cúmplalo y reporte cualquier cambio en el área, el equipo o su salud.'],
 '4|Asbestos': [
   'El asbesto es un grupo de seis minerales fibrosos que resisten altas temperaturas. Puede estar en tejas de fibrocemento, aislamiento de tuberías, pastillas de freno y baldosas de vinilo.'],
 '4|Conceptos básicos#2': [
