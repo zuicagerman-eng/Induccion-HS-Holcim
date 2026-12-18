@@ -5423,6 +5423,40 @@
     .fm-img.mediaBox{max-width:460px; margin:0 auto}
   }
   @media(max-width:640px){ .fm-tabla .tbl td{font-size:13px} .fm-nota{padding:14px 16px 18px} }
+  /* ===== INDUCCION: MANIPULACION DE CARGAS (lamina 116, HSE-204) =====
+     Manual y mecánica en dos columnas, cada una con su título verde, el texto
+     y la ilustración con el filo degradado abajo; las dos ilustraciones se
+     alinean abajo (margin-top:auto) y se miden por el alto de la pantalla.
+     Debajo, a todo lo ancho, la banda azul marino «Con las piernas sí, con la
+     espalda no.» (línea blanca a la izquierda y filo degradado). En celular,
+     una columna. */
+  .mc-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(18px,3vw,44px); margin-top:8px}
+  .mc-col{display:flex; flex-direction:column}
+  .mc-col p{margin:0 0 6px; font-size:16.5px; line-height:1.5; text-wrap:pretty}
+  .mc-tit{margin:0 0 6px; text-align:center; color:#7cb82f; font-size:clamp(20px,1.9vw,26px); font-weight:800}
+  .mc-peso{font-weight:600}
+  .mc-lista{list-style:none; display:flex; flex-wrap:wrap; gap:8px 14px; margin:0 0 10px; padding:0}
+  .mc-lista li{display:flex; align-items:center; gap:9px; margin:0; padding:6px 16px 6px 8px; border-radius:22px; background:#eef4fb;
+    border:1.5px solid #c9d8ec; font-size:16.5px; color:#10233f}
+  .mc-lista li:before{content:""; display:block!important; position:static; flex:none; width:16px; height:16px; margin:0; border-radius:50%;
+    background:linear-gradient(135deg,#8bbf3a,#1bb4e4 60%,#1d3f73); border:0; box-shadow:none}
+  .mc-foto.mediaBox{display:block!important; position:relative; align-self:center; margin:auto 0 0; padding:0 0 6px; border-radius:0; box-shadow:var(--shadow);
+    background:linear-gradient(90deg,#8bbf3a,#1bb4e4 55%,#1d3f73)}
+  .slide .mc-foto img{display:block; height:clamp(120px, calc(100vh - 560px), 340px); width:auto; max-width:100%; max-height:none!important;
+    object-fit:cover; border-radius:0; box-shadow:none}
+  .mc-banda{position:relative; margin:16px 0 0; padding:14px 30px 18px 46px; background:#1d3f73; color:#fff; text-align:center; font-size:19px;
+    font-weight:800; box-shadow:var(--shadow)}
+  .mc-banda:before{content:""; position:absolute; left:22px; top:10px; bottom:14px; width:2px; background:#fff}
+  .mc-banda:after{content:""; position:absolute; left:0; right:0; bottom:0; height:5px; background:linear-gradient(90deg,#8bbf3a,#1bb4e4 55%,#1d3f73)}
+  @media(max-height:820px){ .mc-col p,.mc-lista li{font-size:15.2px} .mc-tit{font-size:20px; margin-bottom:4px} .mc-banda{margin-top:12px; padding:10px 26px 14px 42px; font-size:17px} }
+  @media(max-height:640px){ .mc-grid{margin-top:4px} .mc-col p,.mc-lista li{font-size:14px; line-height:1.4} .mc-lista li{padding-top:3px; padding-bottom:3px} .mc-lista{margin-bottom:6px}
+    .slide .mc-foto img{height:calc(100vh - 470px); min-height:96px} .mc-banda{margin-top:8px; padding:7px 22px 11px 38px; font-size:15.5px} }
+  .apretado .mc-col p,.apretado .mc-lista li{font-size:14.2px}
+  @media(max-width:760px){
+    .mc-grid{grid-template-columns:1fr; gap:22px}
+    .slide .mc-foto img{height:auto; width:min(460px,100%)}
+    .mc-foto.mediaBox{margin-top:8px}
+  }
   /* ===== INDUCCION: FACTORES DE RIESGO DME (lamina 115, HSE-204) =====
      Los cuatro factores del original, cada uno en una fila: el nombre en la
      caja azul marino (mayúsculas), la flecha verde y la descripción en la
@@ -10938,6 +10972,32 @@
   </div>
 </section>
 
+<section class="slide light mc-lam" data-mod="4">
+  <div class="wrap">
+    <div class="eyebrow rv up">HSE-204 · Ergonomía</div>
+    <h2 class="rv up" style="--d:1">Manipulación de cargas</h2>
+    <div class="gline rv up" style="--d:1"></div>
+    <div class="mc-grid">
+      <div class="mc-col rv up" style="--d:2">
+        <h3 class="mc-tit">Manual</h3>
+        <p>Verificar el tipo de carga, el volumen, el trayecto, la distancia, los agarres y el peso.</p>
+        <p class="mc-peso">Peso máximo recomendable:</p>
+        <ul class="mc-lista">
+          <li><b>Hombres:</b> 25 kg</li>
+          <li><b>Mujeres:</b> 12,5 kg</li>
+        </ul>
+        <figure class="mediaBox mc-foto" data-media="imagenes-induccion/cargas-manual.jpg" role="img" aria-label="Un trabajador con casco, gafas y chaleco levanta una caja agachado, con la espalda recta y la fuerza en las piernas."></figure>
+      </div>
+      <div class="mc-col rv up" style="--d:3">
+        <h3 class="mc-tit">Mecánica</h3>
+        <p>Evalúa la tarea y define qué tipo de <b>ayuda mecánica</b> necesitas.</p>
+        <figure class="mediaBox mc-foto" data-media="imagenes-induccion/cargas-mecanica.jpg" role="img" aria-label="Un trabajador mueve un pallet con cajas en un montacargas, dentro de una bodega."></figure>
+      </div>
+    </div>
+    <p class="mc-banda rv up" style="--d:4">Con las piernas sí, con la espalda no.</p>
+  </div>
+</section>
+
 <section class="slide dark" data-mod="4">
 <div class="wrap"><div class="eyebrow rv up">HSE-205 · Vibración</div>
 <h2 class="rv up" style="--d:1">Vibración</h2>
@@ -11779,7 +11839,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-18-l";
+var VERSION_CURSO = "ind-2026-12-18-m";
 var PIN_ADMIN = "2026";
 /* Dónde guarda el panel de administrador sus ajustes (láminas bloqueadas,
    PDF y actividades del modo automático): un archivo del mismo repositorio
@@ -18689,7 +18749,7 @@ function pronunciar(t){
     .replace(/\bmillones\s+CHF\b/g, 'millones de francos suizos').replace(/\bCHF\b/g, 'francos suizos')
     .replace(/\bSMMLV\b/g, 'salarios mínimos').replace(/\bISO, EN, ANSI, AS\b/g, 'ISO, E N, ANSI, A S')
     .replace(/\bvs\.?(?=\s)/gi, 'versus').replace(/\bm[aá]x\.(?=\s)/gi, 'máximo').replace(/\bm[ií]n\.(?=\s)/gi, 'mínimo')
-    .replace(/(\d)\s?dB\b/g, '$1 decibeles').replace(/(\d)\s?lbs?\b/g, '$1 libras').replace(/(\d)\s?m\b/g, '$1 metros')
+    .replace(/(\d)\s?dB\b/g, '$1 decibeles').replace(/(\d)\s?kg\b/g, '$1 kilos').replace(/(\d)\s?lbs?\b/g, '$1 libras').replace(/(\d)\s?m\b/g, '$1 metros')
     .replace(SIGLAS, function(m){ return deletrear(m); })
     .replace(/\s[·•|]\s/g, '. ').replace(/[·•]/g, ', ').replace(/\s[–—]\s/g, ', ').replace(/\s\/\s/g, ', ')
     .replace(/[«»"“”]/g, '').replace(/\s+/g, ' ').trim();
@@ -19424,11 +19484,11 @@ var GUION_40 = {
 '4|Identificación de peligros#2': [
   'Cerca al agua: use un dispositivo de flotación aprobado, tenga un vigía con comunicación permanente y nunca trabaje solo.'],
 '4|Permiso de trabajo cerca al agua': [
-  'Las actividades rutinarias cerca al agua con ITS y plan de rescate no requieren permiso de trabajo; las no rutinarias, sí: ATS y permiso de trabajo. También lo requiere trabajar sobre o debajo de un muelle con peligro de caída al agua.'],
+  'Cerca al agua, las tareas no rutinarias y las de sobre o debajo de un muelle requieren ATS y permiso de trabajo.'],
 '4|Contexto de seguridad vial Holcim': [
   'Seguridad vial: abarca todo el transporte terrestre, desde las materias primas hasta la entrega al cliente, incluidos los desplazamientos en misión.'],
 '4|Nuestras tecnologías en seguridad vial': [
-  'El IVMS controla los vehículos por satélite las 24 horas y registra aceleraciones y frenadas bruscas, excesos de velocidad y horas de fatiga. Con el Scorecard, rojo y naranja penalizan y verde recompensa.'],
+  'El IVMS controla los vehículos las 24 horas; con el Scorecard, rojo y naranja penalizan y verde recompensa.'],
 '4|Cámaras ADAS: IA para la seguridad vial': [
   'Las cámaras ADAS con inteligencia artificial alertan al conductor por celular, distracción, fatiga, peligros o no usar el cinturón.'],
 '4|Alcance y requisitos': [
@@ -19442,7 +19502,7 @@ var GUION_40 = {
 '4|Comportamientos prohibidos#2': [
   'Y está prohibido trabajar solo sin autorización, desconectar la comunicación o el monitoreo, omitir los reportes, seguir en condiciones inseguras o trabajar bajo efectos del alcohol, las drogas o medicamentos.'],
 '4|Protocolo para personal con radios': [
-  'Si trabaja con radio: garantice que funcione, tenga vigente su aptitud médica y técnica, deje el mecanismo de comunicación o reporte en su ATS o ITS, cúmplalo y reporte cualquier cambio en el área, el equipo o su salud.'],
+  'Con radio: verifique que funcione, deje el mecanismo de comunicación en su ATS y reporte cualquier cambio.'],
 '4|Controles de emergencia': [
   'En trabajo en solitario, la comunicación, el monitoreo o el reporte no deben pasar de una hora. Si fallan, el seguimiento empieza a los 10 minutos, y si no se logra contacto, se activa el plan de emergencia.'],
 '4|Asbestos': [
@@ -19471,6 +19531,8 @@ var GUION_40 = {
   'El sistema de vigilancia identifica la postura, el esfuerzo, el movimiento y la manipulación de cargas.'],
 '4|Factores de riesgo de desórdenes musculoesqueléticos': [
   'Los factores de riesgo son físicos, individuales, organizativos y psicosociales, y biomecánicos.'],
+'4|Manipulación de cargas': [
+  'Peso máximo recomendable: 25 kilos para hombres y 12,5 para mujeres. Con las piernas sí, con la espalda no.'],
 '4|Vibración': [
   'Hay vibraciones de cuerpo completo, que llegan por los asientos o los pies, y vibraciones mano-brazo, que llegan por el agarre de herramientas.'],
 '4|Componentes de la Gestión de Salud en el Trabajo': [
