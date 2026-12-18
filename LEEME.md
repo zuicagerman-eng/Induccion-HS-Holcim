@@ -1112,6 +1112,10 @@ prohibidas» (17-dic-2026). Primero quedó después de «Conductas prohibidas»;
 movió a pedido. **Ojo con los números:** el participante ve «Paso X / Y» sin
 las láminas bloqueadas (hoy la 2 y la 20), así que desde la 21 el Paso es 2
 menos que la lámina: esta es la lámina 88 y se ve como «Paso 86 / 133».
+**Y en modo automático, uno menos todavía** después del descanso (la lámina
+65, que ese modo se salta): desde la 66 el Paso automático es 3 menos que la
+lámina. Al recibir un número, confirmar si viene del modo manual o del
+automático (la voz y el resaltado de palabras delatan el automático).
 Lámina clara (`.iz-lam`), título «Identifiquemos los peligros, riesgos y
 controles para la labor»:
 
@@ -1315,12 +1319,12 @@ como «Paso 93» (las láminas 2 y 20 están bloqueadas). Lámina clara
   bloqueadas); el examen es la 140 y los cierres de módulo, 17, 27, 43, 115,
   130 y 139.
 
-## Protocolo para personal con radios (módulo 4, lámina 102)
+## Protocolo para personal con radios (módulo 4, lámina 101)
 
 Lámina de trabajo en solitario («Otros controles de seguridad»), después de
 «Comportamientos prohibidos» (la 100) y antes de asbestos (HSE-201)
-(18-dic-2026). Desde que se agregó «Controles de emergencia» antes de ella,
-es la 102 y el participante la ve como «Paso 100». Lámina clara (`.rd-lam`):
+(18-dic-2026). El participante la ve como «Paso 99» en modo manual y «Paso
+98» en automático. Lámina clara (`.rd-lam`):
 
 - **Izquierda:** los cinco pasos, cada uno con su número en un círculo
   degradado verde-azul (contador CSS; el texto va en un `span` para que las
@@ -1350,13 +1354,15 @@ es la 102 y el participante la ve como «Paso 100». Lámina clara (`.rd-lam`):
   bloqueadas); el examen es la 141 y los cierres de módulo, 17, 27, 43, 116,
   131 y 140.
 
-## Controles de emergencia (módulo 4, lámina 101)
+## Controles de emergencia (módulo 4, lámina 102)
 
 Lámina de trabajo en solitario («Otros controles de seguridad»), después de
-«Comportamientos prohibidos» (la 100) y antes de «Protocolo para personal
-con radios», que pasa a ser la 102 (18-dic-2026). El participante la ve como
-«Paso 99» (las láminas 2 y 20 están bloqueadas); el protocolo de radios
-queda en el «Paso 100». Lámina clara (`.ce-lam`):
+«Protocolo para personal con radios» (la 101) y antes de asbestos
+(18-dic-2026). El participante la ve como «Paso 100» en modo manual y «Paso
+99» en automático. Primero quedó antes del protocolo de radios porque el
+pedido decía «después del 98, o sea el nuevo 99» y se leyó con la numeración
+manual; el número venía del modo automático (en él, el descanso no cuenta),
+así que se pasó después del protocolo. Lámina clara (`.ce-lam`):
 
 - **Tres controles en columnas:** cada uno con su ilustración enmarcada
   (azul marino arriba y a la derecha, verde abajo y a la izquierda) montada
@@ -1499,7 +1505,7 @@ Los recorridos completos simulados, con las actividades resueltas solas,
 dieron 81,3 min de láminas en Pausado, 69,6 en Normal y 60,7 en Ágil, sin
 errores (antes de agregar la clasificación de la lámina 76 y las láminas 77 y
 78, que suman cerca de tres minutos: por eso el menú ya dice 1 h 30, 1 h 20 y
-1 h 10, y el reloj arranca en 1:17:13 en Normal, 1:18:39 con la lámina 79, 1:19:37 con la 81, 1:19:53 con la 82, 1:20:29 con la 86 y 1:20:55 con la de izaje (88) 1:21:23 con la de trabajo cerca al agua (90) , 1:22:25 con la de identificación de peligros (91) , 1:22:54 con la del permiso (92) , 1:23:03 con la de tecnologías viales (94) , 1:23:42 con la de cámaras ADAS (95) , 1:24:13 con la del protocolo de radios y 1:24:43 con la de controles de emergencia (101); la voz no
+1 h 10, y el reloj arranca en 1:17:13 en Normal, 1:18:39 con la lámina 79, 1:19:37 con la 81, 1:19:53 con la 82, 1:20:29 con la 86 y 1:20:55 con la de izaje (88) 1:21:23 con la de trabajo cerca al agua (90) , 1:22:25 con la de identificación de peligros (91) , 1:22:54 con la del permiso (92) , 1:23:03 con la de tecnologías viales (94) , 1:23:42 con la de cámaras ADAS (95) , 1:24:13 con la del protocolo de radios (101) y 1:24:43 con la de controles de emergencia (102); la voz no
 se tocó), más el video (que cuenta 5 minutos mientras el reproductor no da su
 duración; al cargar, usa la real). La estimación (`estimarLaminaCompleta`,
 constantes `EST`) se ajustó con esos tres recorridos y queda a menos de un
