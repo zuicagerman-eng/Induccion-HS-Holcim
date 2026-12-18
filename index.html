@@ -5423,6 +5423,37 @@
     .fm-img.mediaBox{max-width:460px; margin:0 auto}
   }
   @media(max-width:640px){ .fm-tabla .tbl td{font-size:13px} .fm-nota{padding:14px 16px 18px} }
+  /* ===== INDUCCION: FICHAS DE DATOS DE SEGURIDAD (lamina 108, HSE-202) =====
+     Dos columnas: a la izquierda la definición en la banda celeste (línea
+     blanca a la izquierda y filo azul marino abajo, como en el original) y la
+     franja gris "Ver más" con el PDF de la ficha (.pdfgris; se oculta cuando el
+     administrador apaga los PDF); a la derecha el subtítulo del decreto con su
+     línea degradada y el ciclo de vida de los productos químicos, medido por
+     el alto de la pantalla. En celular, una columna. */
+  .fd-cuerpo{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:clamp(18px,3vw,44px); align-items:center; margin-top:14px}
+  .fd-banda{position:relative; padding:22px 26px 24px 46px; background:#05b0e6; border-bottom:6px solid #1d3f73; box-shadow:var(--shadow)}
+  .fd-banda:before{content:""; position:absolute; left:22px; top:18px; bottom:20px; width:2px; background:#fff}
+  .fd-banda p{color:#062a44; font-size:17px; line-height:1.6; font-weight:600; text-wrap:pretty}
+  .fd-banda p+p{margin-top:10px}
+  .fd-banda p b{color:#03213a; font-weight:800}
+  .fd-pdf{margin-top:18px}
+  .fd-der{display:flex; flex-direction:column; align-items:center}
+  .fd-sub{display:inline-block; margin:0 0 10px; padding-bottom:6px; font-size:clamp(19px,1.8vw,24px); color:#1d3f73; text-align:center;
+    background:linear-gradient(90deg,#8bbf3a,#1bb4e4 50%,#1d3f73) bottom/100% 4px no-repeat}
+  .fd-ciclo.mediaBox{display:block!important; margin:0; padding:0; background:#fff; border-radius:14px; box-shadow:var(--shadow); overflow:hidden}
+  .slide .fd-ciclo img{display:block; height:clamp(190px, calc(100vh - 410px), 520px); width:auto; max-width:100%; max-height:none!important;
+    object-fit:contain; border-radius:0; box-shadow:none}
+  @media(max-height:820px){
+    .fd-banda{padding:16px 22px 18px 42px} .fd-banda p{font-size:15.5px; line-height:1.55}
+    .fd-pdf{margin-top:12px}
+  }
+  .apretado .fd-banda p{font-size:14.6px}
+  @media(max-height:640px) and (min-width:861px){ .slide .fd-ciclo img{height:calc(100vh - 350px)} .fd-sub{margin-bottom:6px} }
+  @media(max-width:860px){
+    .fd-cuerpo{grid-template-columns:1fr}
+    .slide .fd-ciclo img{height:auto; width:min(460px,100%)}
+    .fd-banda p{font-size:15.5px}
+  }
   /* ===== INDUCCION: PROCEDIMIENTO SUSTANCIAS PELIGROSAS (lamina 107, HSE-202) =====
      Las seis medidas del original en una cuadrícula de 3 x 2: arriba de cada
      tarjeta la imagen sobre fondo gris, el filo degradado y debajo el panel
@@ -10655,6 +10686,29 @@
   </div>
 </section>
 
+<section class="slide light fd-lam" data-mod="4">
+  <div class="wrap">
+    <div class="eyebrow rv up">HSE-202 · Sustancias peligrosas</div>
+    <h2 class="rv up" style="--d:1">Fichas de datos de seguridad (FDS)</h2>
+    <div class="gline rv up" style="--d:1"></div>
+    <div class="fd-cuerpo">
+      <div class="fd-izq">
+        <div class="fd-banda rv up" style="--d:2">
+          <p>Es un documento que indica las <b>particularidades y propiedades</b> de una determinada sustancia para su uso más adecuado.</p>
+          <p>El principal objetivo de este documento es <b>proteger la integridad física del operador</b> durante la manipulación de la sustancia.</p>
+        </div>
+        <div class="pdfrow pdfgris fd-pdf rv up" style="--d:3; grid-template-columns:1fr">
+<div class="pdfmini"><span>Da clic en el botón “Ver más” para conocer cómo verificar una <b>ficha de datos de seguridad</b> y sus 16 secciones.</span><button class="pdfbtn" data-pdf="documentos-induccion/hse202-ficha-datos-seguridad" data-title="Sustancias peligrosas · Ficha de datos de seguridad">Ver más</button><span class="miniico"><svg viewBox="0 0 72 70" aria-hidden="true"><g transform="rotate(-10 17 19)" stroke="#233a5e" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="4.5" width="21" height="29" rx="2.4" fill="#dfe4fb" stroke-width="2.2"/><path d="M11.5 11h11M11.5 16.5h11M11.5 22h11M11.5 27.5h11" stroke="#2ea6dc" stroke-width="2.4"/></g><g transform="rotate(8 48 17)"><rect x="33" y="5.5" width="30" height="22" rx="2.4" fill="#dfe4fb"/><circle cx="54.2" cy="13.6" r="5" fill="#ffcf3f"/><path d="M37.5 26.3L46.3 10.5L55.6 26.3Z" fill="#c8574b"/><path d="M46.3 10.5L55.6 26.3H50Z" fill="#a8443b"/><rect x="33" y="5.5" width="30" height="22" rx="2.4" fill="none" stroke="#233a5e" stroke-width="2.2"/></g><path d="M6 41.5a3 3 0 0 1 3-3h16a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-4.5l-4.8 5.2-1.6-5.2H9a3 3 0 0 1-3-3z" fill="#2f9fd8" stroke="#233a5e" stroke-width="2.2" stroke-linejoin="round"/><path d="M14 39.6h11a1.9 1.9 0 0 1 1.9 1.9v10a1.9 1.9 0 0 1-1.9 1.9h-1.2A16 16 0 0 0 14 39.6z" fill="#62c6c4"/><g fill="#fff"><circle cx="11.8" cy="46.4" r="1.7"/><circle cx="17" cy="46.4" r="1.7"/><circle cx="22.2" cy="46.4" r="1.7"/></g><rect x="34" y="34" width="30" height="30" rx="3" fill="#6656e0"/><path d="M44.5 35.1h16.4a2 2 0 0 1 2 2v19.4A22 22 0 0 1 44.5 35.1z" fill="#a395f5"/><path d="M47 41.5l8.6 5.2-8.6 5.2z" fill="#fff"/><rect x="34" y="34" width="30" height="30" rx="3" fill="none" stroke="#233a5e" stroke-width="2.2"/><path d="M38.5 59h21" stroke="#233a5e" stroke-width="2.4" stroke-linecap="round"/><circle cx="54" cy="59" r="2.4" fill="#233a5e"/></svg></span><img class="marca" data-img="imagenes/logo-esquina.png" alt="" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="fd-der rv up" style="--d:3">
+        <h3 class="fd-sub">Decreto 1496 de 2018 · SGA</h3>
+        <figure class="mediaBox fd-ciclo" data-media="imagenes-induccion/sustancias-ciclo-vida.jpg" role="img" aria-label="Ciclo de vida de los productos químicos: 01 producción, 02 transporte, 03 almacenamiento, 04 manipulación o reenvase y 05 disposición final."></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="slide dark" data-mod="4">
 <div class="wrap"><div class="eyebrow rv up">HSE-202 · Sustancias peligrosas</div>
 <h2 class="rv up" style="--d:1">Etiqueta de seguridad</h2>
@@ -10670,7 +10724,7 @@
 <figure class="etiqlam rv up" style="--d:4">
   <span class="ph" data-foto="etiqueta(D67)"><svg viewBox="0 0 240 150" aria-hidden="true"><rect x="4" y="4" width="232" height="142" rx="4"/><path d="M120 4v142"/><path d="M128 24h100v26H128z"/><path d="M14 20h84M14 30h70M14 40h84M14 50h60"/><path d="M128 62h100M128 72h84"/><path d="M150 88l14 22h-28zM186 88l14 22h-28z"/><path d="M14 100h84M14 112h84M14 124h60"/><path d="M128 122h100M128 132h72"/></svg></span>
 </figure>
-<div class="pdfrow rv up" style="grid-template-columns:1fr"><div class="pdfmini"><span>Conoce cómo <b>almacenar de acuerdo a la compatibilidad</b>.</span><button class="pdfbtn" data-pdf="etiqueta_guia" data-title="Almacenamiento por compatibilidad">Ver más</button></div></div>
+<div class="pdfrow pdfgris rv up" style="grid-template-columns:1fr"><div class="pdfmini"><span>Da clic en el botón “Ver más” para conocer cómo <b>almacenar de acuerdo a la compatibilidad</b>.</span><button class="pdfbtn" data-pdf="etiqueta_guia" data-title="Almacenamiento por compatibilidad">Ver más</button><span class="miniico"><svg viewBox="0 0 72 70" aria-hidden="true"><g transform="rotate(-10 17 19)" stroke="#233a5e" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="4.5" width="21" height="29" rx="2.4" fill="#dfe4fb" stroke-width="2.2"/><path d="M11.5 11h11M11.5 16.5h11M11.5 22h11M11.5 27.5h11" stroke="#2ea6dc" stroke-width="2.4"/></g><g transform="rotate(8 48 17)"><rect x="33" y="5.5" width="30" height="22" rx="2.4" fill="#dfe4fb"/><circle cx="54.2" cy="13.6" r="5" fill="#ffcf3f"/><path d="M37.5 26.3L46.3 10.5L55.6 26.3Z" fill="#c8574b"/><path d="M46.3 10.5L55.6 26.3H50Z" fill="#a8443b"/><rect x="33" y="5.5" width="30" height="22" rx="2.4" fill="none" stroke="#233a5e" stroke-width="2.2"/></g><path d="M6 41.5a3 3 0 0 1 3-3h16a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-4.5l-4.8 5.2-1.6-5.2H9a3 3 0 0 1-3-3z" fill="#2f9fd8" stroke="#233a5e" stroke-width="2.2" stroke-linejoin="round"/><path d="M14 39.6h11a1.9 1.9 0 0 1 1.9 1.9v10a1.9 1.9 0 0 1-1.9 1.9h-1.2A16 16 0 0 0 14 39.6z" fill="#62c6c4"/><g fill="#fff"><circle cx="11.8" cy="46.4" r="1.7"/><circle cx="17" cy="46.4" r="1.7"/><circle cx="22.2" cy="46.4" r="1.7"/></g><rect x="34" y="34" width="30" height="30" rx="3" fill="#6656e0"/><path d="M44.5 35.1h16.4a2 2 0 0 1 2 2v19.4A22 22 0 0 1 44.5 35.1z" fill="#a395f5"/><path d="M47 41.5l8.6 5.2-8.6 5.2z" fill="#fff"/><rect x="34" y="34" width="30" height="30" rx="3" fill="none" stroke="#233a5e" stroke-width="2.2"/><path d="M38.5 59h21" stroke="#233a5e" stroke-width="2.4" stroke-linecap="round"/><circle cx="54" cy="59" r="2.4" fill="#233a5e"/></svg></span><img class="marca" data-img="imagenes/logo-esquina.png" alt="" aria-hidden="true"></div></div>
 </div></section>
 <section class="slide light" data-mod="4">
 <div class="wrap"><div class="eyebrow rv up">HSE-203 · Conservación de la audición</div>
@@ -11566,7 +11620,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-18-h";
+var VERSION_CURSO = "ind-2026-12-18-i";
 var PIN_ADMIN = "2026";
 /* Dónde guarda el panel de administrador sus ajustes (láminas bloqueadas,
    PDF y actividades del modo automático): un archivo del mismo repositorio
@@ -19243,7 +19297,9 @@ var GUION_40 = {
 '4|Pictogramas': [
   'Toda sustancia peligrosa que ingresa a un sitio debe llevar la etiqueta del Sistema Globalmente Armonizado. Sus pictogramas indican peligros físicos, como explosivos o inflamables; peligros para la salud, como tóxicos; y peligros para el medio ambiente.'],
 '4|Procedimiento sustancias peligrosas': [
-  'En la planta se debe tener inventario y fichas de datos de seguridad; cada producto con su etiqueta SGA; almacenamiento según la matriz de compatibilidad; kit para derrames; elementos para emergencias, y áreas señalizadas: prohibido fumar y solo personal autorizado.'],
+  'Sustancias peligrosas: inventario y fichas de seguridad, etiqueta SGA, almacenar según compatibilidad, kit de derrames y áreas señalizadas.'],
+'4|Fichas de datos de seguridad (FDS)': [
+  'La ficha de datos de seguridad describe la sustancia para usarla bien y proteger a quien la manipula.'],
 '4|Etiqueta de seguridad': [
   'Una etiqueta SGA tiene seis requisitos: identificación del producto, indicaciones de peligro, consejos de prudencia, datos del fabricante, pictogramas y palabra de advertencia.'],
 '4|La audición y sus señales de alerta': [
