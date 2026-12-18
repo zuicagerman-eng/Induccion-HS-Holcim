@@ -1418,6 +1418,40 @@ en modo manual y «Paso 100» en automático.
   1280×600 y 1024×768; en celular va todo en una columna.
 - **Voz:** igual que antes (no cambió el texto).
 
+## Formato de inspección de asbesto (módulo 4, lámina 104)
+
+Segunda lámina de HSE-201, después de «Asbestos» (la 103) y antes de
+sustancias peligrosas (HSE-202) (18-dic-2026). El participante la ve como
+«Paso 102» en modo manual y «Paso 101» en automático. Lámina clara
+(`.fa-lam`):
+
+- **Banda azul marino** con la regla general («Todas las plantas… deben
+  evitar el uso de materiales que contengan asbesto…»), con la línea blanca a
+  la izquierda y el filo degradado abajo, como en el original.
+- **Panel celeste** con la explicación de la lista de chequeo y, a la
+  derecha, el semicírculo gris con el ícono del formato
+  (`imagenes-induccion/asbesto-lista.png`, 192×195, 15 KB: recortado de la
+  captura, con el fondo gris vuelto transparente). En celular el semicírculo
+  pasa abajo.
+- **Título:** «Formato de inspección de materiales con contenido de
+  Asbesto» → «…de asbesto».
+- **Cambios frente al original:** «…para ello debe diligenciar la “Lista de
+  chequeo identificación y/o manejo…”. este documento es una guía… a tener en
+  cuenta en caso de tener presencia de asbestos…» → «…Para ello debe
+  diligenciar la «Lista de chequeo: identificación y/o manejo de la presencia
+  de asbesto en las operaciones de Holcim Colombia». Este documento es una
+  guía para identificar los aspectos de control necesarios en caso de que
+  haya asbesto…». El nombre de la lista va en negrita.
+- **Tamaño:** cabe en 1366×768, 1920×1080, 1280×600 y 1024×768.
+- **Voz y 40 minutos:** lee la banda y el panel. Guion propio
+  (`GUION_40['4|Formato de inspección de materiales con contenido de
+  asbesto']`).
+- **Duración:** el reloj del automático arranca en 1:25:21 en Normal; el menú
+  sigue en «1 h 25».
+- **Corrimiento:** el curso pasa a 143 láminas (141 pasos con las dos
+  bloqueadas); el examen es la 143 y los cierres de módulo, 17, 27, 43, 118,
+  133 y 142.
+
 ## Intro de bienvenida (al abrir el curso)
 
 Al abrir el curso se ve, antes de la guía, una pieza animada de unos 12
@@ -1465,7 +1499,7 @@ la bienvenida a Holcim**.
   no cuenta, porque en este modo se salta. Baja mientras el modo lee, se
   congela en pausa, se recalcula al saltar de lámina o cambiar el ritmo y no
   cuenta el examen. Al empezar, en ritmo Normal, marca alrededor de 1 h 20 en
-  la versión completa (1:24:43 en la prueba) y unos 38 minutos en la de 40,
+  la versión completa (1:25:21 en la prueba) y unos 38 minutos en la de 40,
   las dos con el video; en Ágil, menos; en Pausado, más.
 - Si se pasa de lo estimado en una lámina (una actividad que espera a la
   persona), la cuenta se queda quieta hasta que avance.
@@ -1521,14 +1555,14 @@ la calcula el menú de ajustes con el texto del curso y la muestra como
 | Ritmo | Velocidad de la voz | Duración |
 |---|---|---|
 | Pausado | 1 | alrededor de 1 h 35 (1 h 30 hasta la lámina de izaje, la 88) |
-| Normal | 1,15 | alrededor de 1 h 20; desde la lámina 91 el menú redondea a 1 h 25 (reloj 1:24:43) |
+| Normal | 1,15 | alrededor de 1 h 20; desde la lámina 91 el menú redondea a 1 h 25 (reloj 1:25:21) |
 | Ágil | 1,3 | alrededor de 1 h 10 (1 h 15 desde la lámina 91) |
 
 Los recorridos completos simulados, con las actividades resueltas solas,
 dieron 81,3 min de láminas en Pausado, 69,6 en Normal y 60,7 en Ágil, sin
 errores (antes de agregar la clasificación de la lámina 76 y las láminas 77 y
 78, que suman cerca de tres minutos: por eso el menú ya dice 1 h 30, 1 h 20 y
-1 h 10, y el reloj arranca en 1:17:13 en Normal, 1:18:39 con la lámina 79, 1:19:37 con la 81, 1:19:53 con la 82, 1:20:29 con la 86 y 1:20:55 con la de izaje (88) 1:21:23 con la de trabajo cerca al agua (90) , 1:22:25 con la de identificación de peligros (91) , 1:22:54 con la del permiso (92) , 1:23:03 con la de tecnologías viales (94) , 1:23:42 con la de cámaras ADAS (95) , 1:24:13 con la del protocolo de radios (101) y 1:24:43 con la de controles de emergencia (102); la voz no
+1 h 10, y el reloj arranca en 1:17:13 en Normal, 1:18:39 con la lámina 79, 1:19:37 con la 81, 1:19:53 con la 82, 1:20:29 con la 86 y 1:20:55 con la de izaje (88) 1:21:23 con la de trabajo cerca al agua (90) , 1:22:25 con la de identificación de peligros (91) , 1:22:54 con la del permiso (92) , 1:23:03 con la de tecnologías viales (94) , 1:23:42 con la de cámaras ADAS (95) , 1:24:13 con la del protocolo de radios (101) , 1:24:43 con la de controles de emergencia (102) y 1:25:21 con la del formato de asbesto (104); la voz no
 se tocó), más el video (que cuenta 5 minutos mientras el reproductor no da su
 duración; al cargar, usa la real). La estimación (`estimarLaminaCompleta`,
 constantes `EST`) se ajustó con esos tres recorridos y queda a menos de un
@@ -1760,7 +1794,7 @@ porque no cabe.
 - **Siguiente:** mientras falta explorar, el botón se va llenando
   («Explora todo (2/4)» con la mitad pintada). Si se desbloquea en la misma
   lámina, se enciende con un destello y un pequeño salto.
-- **Cierre de cada módulo** (láminas 17, 27, 43, 117, 132 y 141): el sello
+- **Cierre de cada módulo** (láminas 17, 27, 43, 118, 133 y 142): el sello
   respira con dos ondas, debajo se ven los seis módulos con los terminados de
   su color («2 de 6 módulos») y al llegar sale confeti. Es solo dibujo: la voz
   no lo lee.
