@@ -5423,6 +5423,51 @@
     .fm-img.mediaBox{max-width:460px; margin:0 auto}
   }
   @media(max-width:640px){ .fm-tabla .tbl td{font-size:13px} .fm-nota{padding:14px 16px 18px} }
+  /* ===== INDUCCION: SVE PREVENCION DE DESORDENES MUSCULOESQUELETICOS (lamina 114, HSE-204) =====
+     El diagrama del original hecho en HTML (nítido y legible por la voz):
+     dentro de un marco con borde degradado (verde a la izquierda, azul marino
+     a la derecha), la píldora degradada del sistema, el tallo con dos puntos,
+     la píldora azul marino «Identificación» y la barra que baja a las cuatro
+     píldoras verdes. Debajo, la banda azul marino con la línea blanca a la
+     izquierda y el filo degradado. En celular las hojas van de 2 en 2. */
+  .sv-marco{margin:14px auto 0; max-width:880px; padding:3px; background:linear-gradient(90deg,#8bbf3a,#1bb4e4 55%,#1d3f73)}
+  .sv-arbol{display:flex; flex-direction:column; align-items:center; padding:clamp(14px,2.2vh,26px) clamp(14px,3vw,40px) clamp(16px,2.6vh,30px); background:#fff}
+  .sv-raiz{margin:0; padding:clamp(10px,1.6vh,16px) clamp(24px,4vw,56px); border-radius:26px; text-align:center; text-transform:uppercase;
+    color:#fff; font-weight:800; font-size:clamp(17px,2vw,26px); line-height:1.15; letter-spacing:.02em;
+    background:linear-gradient(90deg,#8bbf3a,#1bb4e4 55%,#1d3f73); box-shadow:var(--shadow); max-width:560px}
+  .sv-tallo{position:relative; display:block; width:3px; height:clamp(20px,3.4vh,34px); margin:6px 0; background:#7a7a7a}
+  .sv-tallo:before,.sv-tallo:after{content:""; position:absolute; left:50%; width:11px; height:11px; margin-left:-5.5px; border-radius:50%; background:#7a7a7a}
+  .sv-tallo:before{top:-5px} .sv-tallo:after{bottom:-5px}
+  .sv-medio{position:relative; margin:0; padding:clamp(8px,1.2vh,12px) 30px; border-radius:20px; background:#1d3f73; color:#fff; text-transform:uppercase;
+    font-weight:600; font-size:clamp(15px,1.4vw,19px); letter-spacing:.03em}
+  .sv-medio:after{content:""; position:absolute; left:50%; bottom:-7px; width:13px; height:13px; margin-left:-6.5px; border-radius:50%; background:#7a7a7a; z-index:1}
+  .sv-hojas{--g:clamp(10px,1.6vw,22px); position:relative; list-style:none; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--g);
+    width:100%; margin:0; padding:clamp(30px,5vh,52px) 0 0}
+  .sv-hojas:before{content:""; position:absolute; top:0; left:calc((100% - 3 * var(--g)) / 8 - 1.5px); right:calc((100% - 3 * var(--g)) / 8 - 1.5px); height:clamp(16px,2.6vh,26px); border:3px solid #7a7a7a;
+    border-bottom:0; border-radius:14px 14px 0 0}
+  .sv-hojas li{position:relative; display:flex; align-items:center; justify-content:center; margin:0; min-height:clamp(48px,7vh,66px);
+    padding:8px 12px; border-radius:24px; background:#8cc63e; color:#fff; text-align:center; text-transform:uppercase; font-weight:600;
+    font-size:clamp(14px,1.35vw,18px); line-height:1.2; box-shadow:0 3px 8px rgba(29,63,115,.14)}
+  .sv-hojas li:before{display:block!important; content:""; position:absolute; left:50%; top:calc(-1 * clamp(30px,5vh,52px) + clamp(16px,2.6vh,26px));
+    height:calc(clamp(30px,5vh,52px) - clamp(16px,2.6vh,26px)); width:3px; margin-left:-1.5px; background:#7a7a7a; border-radius:0}
+  .sv-hojas li:after{content:""; position:absolute; left:50%; top:-8px; width:11px; height:11px; margin-left:-5.5px; border-radius:50%; background:#7a7a7a}
+  .sv-hojas li:nth-child(2):before,.sv-hojas li:nth-child(3):before{top:calc(-1 * clamp(30px,5vh,52px)); height:clamp(30px,5vh,52px)}
+  .sv-banda{position:relative; margin:18px 0 0; padding:16px 34px 20px 46px; background:#1d3f73; color:#fff; text-align:center; font-size:17px;
+    line-height:1.55; text-wrap:balance; box-shadow:var(--shadow)}
+  .sv-banda:before{content:""; position:absolute; left:22px; top:12px; bottom:16px; width:2px; background:#fff}
+  .sv-banda:after{content:""; position:absolute; left:0; right:0; bottom:0; height:5px; background:linear-gradient(90deg,#8bbf3a,#1bb4e4 55%,#1d3f73)}
+  .sv-banda b{font-weight:800}
+  @media(max-height:820px){ .sv-banda{font-size:15.5px; padding:12px 30px 16px 42px; margin-top:14px} }
+  .apretado .sv-banda{font-size:14.6px}
+  @media(max-height:640px){ .sv-marco{margin-top:8px} .sv-raiz{font-size:18px; padding:8px 30px} .sv-tallo{height:16px; margin:5px 0}
+    .sv-medio{padding:6px 24px; font-size:15px} .sv-hojas li{min-height:42px; font-size:14px; padding:6px 10px} .sv-banda{margin-top:10px; padding:10px 26px 14px 40px; font-size:14.4px} }
+  @media(max-width:700px){
+    .sv-hojas{grid-template-columns:repeat(2,minmax(0,1fr)); padding-top:22px}
+    .sv-hojas:before,.sv-hojas li:before{display:none!important}
+    .sv-hojas li:after{display:none}
+    .sv-medio:after{display:none}
+    .sv-banda{font-size:15px; padding:12px 18px 16px 34px} .sv-banda:before{left:16px}
+  }
   /* ===== INDUCCION: VIGILANCIA (lamina 112, HSE-203) =====
      Las dos vigilancias del original en una sola lámina, lado a lado: la
      cabecera (azul marino la ambiental, celeste la médica) con el filo
@@ -10837,6 +10882,28 @@
 <h3 class="subverde chico" style="margin-top:14px">Ergonomía</h3>
 <div class="infobanner rv up" style="--d:2">Disciplina científica que adapta el trabajo, las herramientas y el entorno a las <b>capacidades y limitaciones</b> físicas y mentales del ser humano. Busca mejorar la seguridad, eficiencia y bienestar, previniendo lesiones y fatiga (OMS, OIT).</div>
 </div></section>
+<section class="slide light sv-lam" data-mod="4">
+  <div class="wrap">
+    <div class="eyebrow rv up">HSE-204 · Ergonomía</div>
+    <h2 class="rv up" style="--d:1">Sistema de vigilancia epidemiológica: prevención de desórdenes musculoesqueléticos</h2>
+    <div class="gline rv up" style="--d:1"></div>
+    <div class="sv-marco rv up" style="--d:2">
+      <div class="sv-arbol">
+        <p class="sv-raiz">Sistema de vigilancia epidemiológico</p>
+        <span class="sv-tallo" aria-hidden="true"></span>
+        <p class="sv-medio">Identificación</p>
+        <ul class="sv-hojas">
+          <li>Postura</li>
+          <li>Esfuerzo</li>
+          <li>Movimiento</li>
+          <li>Manipulación de cargas</li>
+        </ul>
+      </div>
+    </div>
+    <p class="sv-banda rv up" style="--d:3">Alrededor de un tercio de nosotros adquiere malas posturas en el trabajo, <b>porque no seguimos las recomendaciones ergonómicas</b>.</p>
+  </div>
+</section>
+
 <section class="slide dark" data-mod="4">
 <div class="wrap"><div class="eyebrow rv up">HSE-205 · Vibración</div>
 <h2 class="rv up" style="--d:1">Vibración</h2>
@@ -11678,7 +11745,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-18-j";
+var VERSION_CURSO = "ind-2026-12-18-k";
 var PIN_ADMIN = "2026";
 /* Dónde guarda el panel de administrador sus ajustes (láminas bloqueadas,
    PDF y actividades del modo automático): un archivo del mismo repositorio
@@ -19366,6 +19433,8 @@ var GUION_40 = {
   'Vigilancia ambiental: monitoreo y mapas de ruido. Vigilancia médica: audiometrías y su seguimiento.'],
 '4|Ergonomía': [
   'La ergonomía adapta el trabajo, las herramientas y el entorno a las personas, para prevenir lesiones y fatiga. Holcim tiene un sistema de vigilancia de desórdenes musculoesqueléticos y un programa de rehabilitación y reincorporación.'],
+'4|Sistema de vigilancia epidemiológica: prevención de desórdenes musculoesqueléticos': [
+  'El sistema de vigilancia identifica la postura, el esfuerzo, el movimiento y la manipulación de cargas.'],
 '4|Vibración': [
   'Hay vibraciones de cuerpo completo, que llegan por los asientos o los pies, y vibraciones mano-brazo, que llegan por el agarre de herramientas.'],
 '4|Componentes de la Gestión de Salud en el Trabajo': [

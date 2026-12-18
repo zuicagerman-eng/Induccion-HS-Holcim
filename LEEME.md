@@ -1555,6 +1555,37 @@ original (dos de cada vigilancia) van en una sola lámina clara (`.vg-lam`):
   bloqueadas); el examen es la 146 y los cierres de módulo, 17, 27, 43, 121,
   136 y 145.
 
+## Sistema de vigilancia epidemiológica: DME (módulo 4, lámina 114)
+
+Segunda lámina de HSE-204, después de «Ergonomía» (la 113) y antes de
+«Vibración» (ahora la 115) (18-dic-2026). El usuario pidió «después de la
+111, o sea la 112», en modo manual: se ve como «Paso 112» en manual y «Paso
+111» en automático. Lámina clara (`.sv-lam`):
+
+- **Diagrama en HTML** (no imagen, para que se vea nítido y lo lea la voz):
+  marco con borde degradado; píldora degradada «Sistema de vigilancia
+  epidemiológico», tallo gris con dos puntos, píldora azul marino
+  «Identificación» y la barra que baja a cuatro píldoras verdes (postura,
+  esfuerzo, movimiento, manipulación de cargas). Los extremos de la barra se
+  calculan con el espacio entre columnas (`--g`) para caer en el centro de
+  cada píldora. En celular las hojas van de 2 en 2 y sin la barra.
+- **Banda azul marino** con la línea blanca a la izquierda y el filo
+  degradado: «Alrededor de un tercio de nosotros adquiere malas posturas en
+  el trabajo, porque no seguimos las recomendaciones ergonómicas».
+- **Título:** «S.V.E. - D.M.E. Sistema de Vigilancia Epidemiológica -
+  Prevención Desórdenes Musculoesqueléticos» → «Sistema de vigilancia
+  epidemiológica: prevención de desórdenes musculoesqueléticos» (sin las
+  siglas, que la voz leería letra por letra).
+- **Tamaño:** cabe en 1366×768, 1920×1080, 1280×600 (regla compacta por
+  debajo de 640 px de alto) y 1024×768.
+- **40 minutos:** guion corto propio. Reloj de la versión de 40: 0:42:03; el
+  menú sigue en «40 min», con muy poco margen.
+- **Duración:** el reloj del automático arranca en 1:26:45 en Normal; el menú
+  sigue en «1 h 25».
+- **Corrimiento:** el curso pasa a 147 láminas (145 pasos con las dos
+  bloqueadas); el examen es la 147 y los cierres de módulo, 17, 27, 43, 122,
+  137 y 146.
+
 ## Intro de bienvenida (al abrir el curso)
 
 Al abrir el curso se ve, antes de la guía, una pieza animada de unos 12
@@ -1602,7 +1633,7 @@ la bienvenida a Holcim**.
   no cuenta, porque en este modo se salta. Baja mientras el modo lee, se
   congela en pausa, se recalcula al saltar de lámina o cambiar el ritmo y no
   cuenta el examen. Al empezar, en ritmo Normal, marca alrededor de 1 h 20 en
-  la versión completa (1:26:31 en la prueba) y unos 42 minutos en la de 40 (0:41:56 en la prueba),
+  la versión completa (1:26:45 en la prueba) y unos 42 minutos en la de 40 (0:42:03 en la prueba),
   las dos con el video; en Ágil, menos; en Pausado, más.
 - Si se pasa de lo estimado en una lámina (una actividad que espera a la
   persona), la cuenta se queda quieta hasta que avance.
@@ -1658,14 +1689,14 @@ la calcula el menú de ajustes con el texto del curso y la muestra como
 | Ritmo | Velocidad de la voz | Duración |
 |---|---|---|
 | Pausado | 1 | alrededor de 1 h 35 (1 h 30 hasta la lámina de izaje, la 88) |
-| Normal | 1,15 | alrededor de 1 h 20; desde la lámina 91 el menú redondea a 1 h 25 (reloj 1:26:31) |
+| Normal | 1,15 | alrededor de 1 h 20; desde la lámina 91 el menú redondea a 1 h 25 (reloj 1:26:45) |
 | Ágil | 1,3 | alrededor de 1 h 10 (1 h 15 desde la lámina 91) |
 
 Los recorridos completos simulados, con las actividades resueltas solas,
 dieron 81,3 min de láminas en Pausado, 69,6 en Normal y 60,7 en Ágil, sin
 errores (antes de agregar la clasificación de la lámina 76 y las láminas 77 y
 78, que suman cerca de tres minutos: por eso el menú ya dice 1 h 30, 1 h 20 y
-1 h 10, y el reloj arranca en 1:17:13 en Normal, 1:18:39 con la lámina 79, 1:19:37 con la 81, 1:19:53 con la 82, 1:20:29 con la 86 y 1:20:55 con la de izaje (88) 1:21:23 con la de trabajo cerca al agua (90) , 1:22:25 con la de identificación de peligros (91) , 1:22:54 con la del permiso (92) , 1:23:03 con la de tecnologías viales (94) , 1:23:42 con la de cámaras ADAS (95) , 1:24:13 con la del protocolo de radios (101) , 1:24:43 con la de controles de emergencia (102) , 1:25:21 con la del formato de asbesto (104) , 1:25:47 con la del procedimiento de sustancias peligrosas (107) , 1:26:06 con la de fichas de datos de seguridad (108) y 1:26:31 con la de vigilancia (112); la voz no
+1 h 10, y el reloj arranca en 1:17:13 en Normal, 1:18:39 con la lámina 79, 1:19:37 con la 81, 1:19:53 con la 82, 1:20:29 con la 86 y 1:20:55 con la de izaje (88) 1:21:23 con la de trabajo cerca al agua (90) , 1:22:25 con la de identificación de peligros (91) , 1:22:54 con la del permiso (92) , 1:23:03 con la de tecnologías viales (94) , 1:23:42 con la de cámaras ADAS (95) , 1:24:13 con la del protocolo de radios (101) , 1:24:43 con la de controles de emergencia (102) , 1:25:21 con la del formato de asbesto (104) , 1:25:47 con la del procedimiento de sustancias peligrosas (107) , 1:26:06 con la de fichas de datos de seguridad (108) , 1:26:31 con la de vigilancia (112) y 1:26:45 con la del sistema de vigilancia epidemiológica (114); la voz no
 se tocó), más el video (que cuenta 5 minutos mientras el reproductor no da su
 duración; al cargar, usa la real). La estimación (`estimarLaminaCompleta`,
 constantes `EST`) se ajustó con esos tres recorridos y queda a menos de un
@@ -1897,7 +1928,7 @@ porque no cabe.
 - **Siguiente:** mientras falta explorar, el botón se va llenando
   («Explora todo (2/4)» con la mitad pintada). Si se desbloquea en la misma
   lámina, se enciende con un destello y un pequeño salto.
-- **Cierre de cada módulo** (láminas 17, 27, 43, 121, 136 y 145): el sello
+- **Cierre de cada módulo** (láminas 17, 27, 43, 122, 137 y 146): el sello
   respira con dos ondas, debajo se ven los seis módulos con los terminados de
   su color («2 de 6 módulos») y al llegar sale confeti. Es solo dibujo: la voz
   no lo lee.
