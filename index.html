@@ -338,14 +338,14 @@
   .vista .videobox{padding-top:0;width:auto;max-width:100%;aspect-ratio:16/9;
     height:calc(100vh - 372px);max-height:546px;min-height:190px;margin:18px auto 0}
   .vista .vhint{justify-content:center;text-align:center;margin-left:auto;margin-right:auto}
-  /* En pantallas angostas el menú va arriba, en dos columnas: los cinco botones
-     quedan a la vista. Antes era una fila desplazable y los últimos se salían de
+  /* En pantallas angostas el menú va arriba, en dos columnas: todos los botones
+     quedan a la vista (si son impares, el último ocupa la fila). Antes era una fila desplazable y los últimos se salían de
      la pantalla, aunque hay que pasar por todos para poder continuar. */
   @media(max-width:900px){
     .tabs2{grid-template-columns:1fr;gap:12px}
     .tabmenu{display:grid;grid-template-columns:1fr 1fr;gap:7px;position:static}
     .tabbtn{max-width:none;font-size:11.8px;padding:9px 10px;line-height:1.28}
-    .tabbtn:last-child{grid-column:1 / -1}
+    .tabbtn:last-child:nth-child(odd){grid-column:1 / -1}
     .tabbtn:hover{transform:none}
   }
 
@@ -8011,16 +8011,15 @@
       </div>
     </div>
   </section>
-  <!-- 6 ANÁLISIS DE PELIGROS Y RIESGOS (5 vistas con menú lateral) -->
+  <!-- 6 ANÁLISIS DE PELIGROS Y RIESGOS (4 vistas con menú lateral) -->
   <section class="slide light" data-gate="video">
     <div class="wrap wrap-ancho">
       <div class="tabs2">
         <nav class="tabmenu" aria-label="Secciones de análisis de peligros y riesgos">
           <button type="button" class="tabbtn on" data-vista="0">1 · Video: análisis de peligros y riesgos</button>
-          <button type="button" class="tabbtn" data-vista="1">2 · Conceptos clave</button>
-          <button type="button" class="tabbtn" data-vista="2">3 · ¿Cómo diferencias el peligro del riesgo?</button>
-          <button type="button" class="tabbtn" data-vista="3">4 · ¿Cuál escenario tiene mayor riesgo?</button>
-          <button type="button" class="tabbtn" data-vista="4">5 · Ejemplo: peligro → riesgo → accidente</button>
+          <button type="button" class="tabbtn" data-vista="1">2 · ¿Cómo diferencias el peligro del riesgo?</button>
+          <button type="button" class="tabbtn" data-vista="2">3 · ¿Cuál escenario tiene mayor riesgo?</button>
+          <button type="button" class="tabbtn" data-vista="3">4 · Ejemplo: peligro → riesgo → accidente</button>
         </nav>
         <div class="tabcont">
         <div class="vista on" data-vista="0">
@@ -8041,29 +8040,6 @@
         </div>
         <div class="vista" data-vista="1">
 <div class="eyebrow rv up">Generalidades</div>
-      <h2 class="rv up" style="--d:1">Conceptos clave</h2>
-      <p class="lead rv up" style="--d:2">Toca cada tarjeta para ver su definición y un ejemplo. 👆</p>
-      <div class="flips flips-foto" style="margin-top:24px">
-        <div class="flip rv up" style="--d:0" tabindex="0" role="button"><div class="flip-in">
-          <div class="face front"><div class="n">1</div><h3>Acto inseguro</h3><div class="hint">Toca para ver ↺</div></div>
-          <div class="face back"><h4>Acto inseguro</h4><div class="backrow"><div class="backtxt"><p>Acción inapropiada de un trabajador que se ejecuta de manera insegura, desobedeciendo la forma estandarizada y segura.</p><div class="ej"><b>Ejemplo:</b> usar el celular mientras se operan equipos o se camina en la operación.</div></div><div class="fotoflip" data-foto="acto(D7)"></div></div></div>
-        </div></div>
-        <div class="flip rv up" style="--d:1" tabindex="0" role="button"><div class="flip-in">
-          <div class="face front"><div class="n">2</div><h3>Condición insegura</h3><div class="hint">Toca para ver ↺</div></div>
-          <div class="face back"><h4>Condición insegura</h4><div class="backrow"><div class="backtxt"><p>Situación inapropiada en el lugar de trabajo, con presencia de condiciones peligrosas no gestionadas.</p><div class="ej"><b>Ejemplo:</b> barreras físicas inapropiadas.</div></div><div class="fotoflip" data-foto="condicion(D7)"></div></div></div>
-        </div></div>
-        <div class="flip rv up" style="--d:2" tabindex="0" role="button"><div class="flip-in">
-          <div class="face front"><div class="n">3</div><h3>Incidente de trabajo</h3><div class="hint">Toca para ver ↺</div></div>
-          <div class="face back"><h4>Incidente de trabajo</h4><div class="backrow"><div class="backtxt"><p>Suceso con el potencial de ser un accidente, en el que hubo personas involucradas sin lesiones ni daños.</p><div class="ej"><b>Ejemplo:</b> un trabajador casi se cae de una plataforma elevadora.</div></div><div class="fotoflip" data-foto="incidente(D7)"></div></div></div>
-        </div></div>
-        <div class="flip rv up" style="--d:3" tabindex="0" role="button"><div class="flip-in">
-          <div class="face front"><div class="n">4</div><h3>Accidente de trabajo</h3><div class="hint">Toca para ver ↺</div></div>
-          <div class="face back"><h4>Accidente de trabajo</h4><div class="backrow"><div class="backtxt"><p>Suceso repentino por causa u ocasión del trabajo que produce lesión, perturbación funcional, invalidez o muerte.</p><div class="ej"><b>Ejemplo:</b> caída de alturas al realizar labores en la cubierta.</div></div><div class="fotoflip" data-foto="accidente(D7)"></div></div></div>
-        </div></div>
-      </div>
-        </div>
-        <div class="vista" data-vista="2">
-<div class="eyebrow rv up">Conceptos clave</div>
       <h2 class="rv up" style="--d:1">¿Cómo diferencias el peligro del riesgo?</h2>
       <div class="pr rv up" style="--d:2;margin-top:22px">
         <div class="col pel">
@@ -8094,7 +8070,7 @@
         </div>
       </div>
         </div>
-        <div class="vista" data-vista="3">
+        <div class="vista" data-vista="2">
 <div class="eyebrow rv up">Ponte a prueba</div>
       <h2 class="rv up" style="--d:1">¿Cuál escenario tiene mayor riesgo?</h2>
       <p class="lead rv up" style="--d:2">Un colaborador debe pintar una pared. Elige y descubre por qué.</p>
@@ -8104,7 +8080,7 @@
       </div>
       <div class="verdict" id="verdict">Hay <b>mayor riesgo en el escenario B</b>: subir con mayor frecuencia y mediante una escalera implica mayor exposición y mayor daño al caerse a distinto nivel.</div>
         </div>
-        <div class="vista" data-vista="4">
+        <div class="vista" data-vista="3">
 <div class="eyebrow rv up">Ejemplo</div>
       <h2 class="rv up" style="--d:1">Peligro → Riesgo → Accidente</h2>
       <div class="steps3" style="margin-top:28px">
@@ -11893,7 +11869,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-18-n";
+var VERSION_CURSO = "ind-2026-12-18-o";
 var PIN_ADMIN = "2026";
 /* Dónde guarda el panel de administrador sus ajustes (láminas bloqueadas,
    PDF y actividades del modo automático): un archivo del mismo repositorio
@@ -17966,7 +17942,7 @@ document.addEventListener('DOMContentLoaded', function(){
 });
 
 /* ====== MENÚ LATERAL DE VISTAS ======
-   Las cinco vistas comparten diapositiva. Cada botón es una interacción
+   Las vistas comparten diapositiva. Cada botón es una interacción
    obligatoria: así nadie se salta un tema por no abrirlo. */
 document.querySelectorAll('.tabs2, .tabs3').forEach(function(caja){
   var botones = Array.prototype.slice.call(caja.querySelectorAll('.tabbtn'));
@@ -19353,7 +19329,6 @@ var GUION_40 = {
 '1|¿Cómo se produce un accidente?': [
   'Una condición insegura más un acto inseguro dan como resultado un incidente o un accidente.'],
 '1|Video de bienvenida': [
-  'Repasemos los conceptos clave: acto inseguro, condición insegura, incidente y accidente de trabajo.',
   'Peligro es la fuente, situación o acto con potencial de causar daño a las personas, los equipos o las instalaciones. Riesgo es la combinación de la probabilidad de que ocurra un evento peligroso y la severidad del daño que puede causar.',
   'Ponte a prueba: ¿qué escenario tiene mayor riesgo? ¿Subir dos veces al día con un andamio, o diez veces con una escalera?',
   'El escenario B: subir más veces, y por escalera, es mayor exposición y mayor daño en una caída.',

@@ -150,12 +150,21 @@ completos del curso anterior. Hay que abrir las cuatro pestañas para avanzar
 
 Los dibujos **no están copiados aquí**: son los de la reinducción
 (`imagenes/acto(D7).png`, `condicion(D7).png`, `incidente(D7).png` y
-`accidente(D7).png`), los mismos que usan las tarjetas de «Conceptos clave».
+`accidente(D7).png`), los mismos que usaban las tarjetas de «Conceptos clave».
 No se deben borrar ni renombrar allá.
 
-**Se repite con la lámina siguiente:** la pestaña «2 · Conceptos clave» de la
-lámina del video (heredada de la reinducción) tiene estos mismos cuatro
-conceptos, más cortos, en tarjetas volteables.
+**Ya no se repite:** la lámina del video (la 10, heredada de la reinducción)
+tenía la pestaña «2 · Conceptos clave» con estos mismos cuatro conceptos en
+tarjetas volteables. El usuario la pidió quitar por repetida (18-dic-2026):
+la lámina 10 queda con cuatro pestañas (1 · Video, 2 · ¿Cómo diferencias el
+peligro del riesgo?, 3 · ¿Cuál escenario tiene mayor riesgo?, 4 · Ejemplo),
+cada `data-vista` renumerado; la pestaña de peligro y riesgo pasó de la
+etiqueta «Conceptos clave» a «Generalidades», y el guion de 40 minutos de esa
+lámina perdió su primera frase («Repasemos los conceptos clave…»). En
+celular, la regla que estiraba el último botón a todo el ancho solo actúa si
+los botones son impares (`.tabbtn:last-child:nth-child(odd)`), así que las
+cuatro pestañas van de 2 en 2. El reloj del automático baja de 1:28:14 a
+1:27:28 (el menú sigue en «1 h 30») y el de 40, de 0:42:05 a 0:41:57.
 
 ## ¿Cómo se produce un accidente? (lámina 9)
 
@@ -1725,7 +1734,7 @@ la bienvenida a Holcim**.
   no cuenta, porque en este modo se salta. Baja mientras el modo lee, se
   congela en pausa, se recalcula al saltar de lámina o cambiar el ritmo y no
   cuenta el examen. Al empezar, en ritmo Normal, marca alrededor de 1 h 20 en
-  la versión completa (1:28:14 en la prueba) y unos 42 minutos en la de 40 (0:42:05 en la prueba),
+  la versión completa (1:27:28 en la prueba) y unos 42 minutos en la de 40 (0:41:57 en la prueba),
   las dos con el video; en Ágil, menos; en Pausado, más.
 - Si se pasa de lo estimado en una lámina (una actividad que espera a la
   persona), la cuenta se queda quieta hasta que avance.
