@@ -5423,6 +5423,35 @@
     .fm-img.mediaBox{max-width:460px; margin:0 auto}
   }
   @media(max-width:640px){ .fm-tabla .tbl td{font-size:13px} .fm-nota{padding:14px 16px 18px} }
+  /* ===== INDUCCION: TRABAJO SEGURO CON COMPUTADOR (lamina 117, HSE-204) =====
+     Arriba, el cuadro gris con «Higiene postural» (palabras en verde y celeste)
+     y su definición, con el filo degradado abajo. Debajo, la ilustración de la
+     postura correcta en un marco degradado (verde a la izquierda, azul marino
+     a la derecha), medida por el alto de la pantalla, y a la derecha las ocho
+     recomendaciones en la lista de línea punteada (.lineat), compacta para
+     que quepa sin deslizar. En celular, la ilustración arriba y la lista
+     debajo. */
+  .tc-def{position:relative; margin-top:12px; padding:12px 26px 16px; background:#efefef; border-bottom:5px solid transparent;
+    border-image:linear-gradient(90deg,#8bbf3a,#1bb4e4 55%,#1d3f73) 1}
+  .tc-def h3{margin:0 0 4px; font-size:clamp(19px,1.7vw,23px); font-weight:800}
+  .tc-verde{color:#7cb82f} .tc-cian{color:#0aa3d6}
+  .tc-def p{margin:0; font-size:16px; line-height:1.5; color:#1f2a3a}
+  .tc-cuerpo{display:grid; grid-template-columns:auto minmax(0,1fr); gap:clamp(16px,2.6vw,38px); align-items:center; margin-top:14px}
+  .tc-foto.mediaBox{display:block!important; margin:0; padding:4px; border-radius:0; box-shadow:var(--shadow);
+    background:linear-gradient(135deg,#8bbf3a,#1bb4e4 50%,#1d3f73)}
+  .slide .tc-foto img{display:block; height:clamp(170px, calc(100vh - 430px), 480px); width:auto; max-width:min(46vw,540px); max-height:none!important;
+    object-fit:contain; border-radius:0; box-shadow:none; background:#fff}
+  .tc-lista{margin:0; --t0:12px} .tc-lista li{padding:6px 0 6px 18px; font-size:15px; line-height:1.42}
+  @media(max-height:820px){ .tc-def{padding:9px 22px 12px; margin-top:8px} .tc-def p{font-size:14.6px; line-height:1.42}
+    .tc-cuerpo{margin-top:10px} .tc-lista li{padding:4px 0 4px 18px; font-size:14px; line-height:1.36} }
+  @media(max-height:640px){ .tc-def h3{font-size:17px; margin:0} .tc-def p{font-size:13.4px} .tc-lista li{padding:3px 0 3px 16px; font-size:13.6px; line-height:1.32}
+    .tc-cuerpo{margin-top:6px} .slide .tc-foto img{height:calc(100vh - 380px)} }
+  @media(max-width:860px){
+    .tc-cuerpo{grid-template-columns:1fr}
+    .slide .tc-foto img{height:auto; width:100%; max-width:100%}
+    .tc-foto.mediaBox{justify-self:center; max-width:480px}
+    .tc-lista li{font-size:15px; padding:8px 0 8px 18px}
+  }
   /* ===== INDUCCION: MANIPULACION DE CARGAS (lamina 116, HSE-204) =====
      Manual y mecánica en dos columnas, cada una con su título verde, el texto
      y la ilustración con el filo degradado abajo; las dos ilustraciones se
@@ -10998,6 +11027,31 @@
   </div>
 </section>
 
+<section class="slide light tc-lam" data-mod="4">
+  <div class="wrap">
+    <div class="eyebrow rv up">HSE-204 · Ergonomía</div>
+    <h2 class="rv up" style="--d:1">Trabajo seguro con computador</h2>
+    <div class="gline rv up" style="--d:1"></div>
+    <div class="tc-def rv up" style="--d:2">
+      <h3><span class="tc-verde">Higiene</span> <span class="tc-cian">postural</span></h3>
+      <p>Es un conjunto de recomendaciones cuyo objetivo es mantener una adecuada posición del cuerpo y prevenir lesiones o síntomas osteomusculares.</p>
+    </div>
+    <div class="tc-cuerpo">
+      <figure class="mediaBox tc-foto rv up" style="--d:3" data-media="imagenes-induccion/computador-postura.jpg" role="img" aria-label="Un trabajador sentado frente al computador con la postura correcta: cabeza y cuello rectos, hombros relajados, antebrazos, muslos y piernas a 90 grados o un poco más, el borde del monitor a la altura de los ojos, a 50 o 60 centímetros, y los pies en el suelo o sobre un reposapiés."></figure>
+      <ul class="lineat tc-lista rv up" style="--d:4">
+          <li>Adquiere posturas que permitan mantener los <b>90°</b> de flexión a nivel de los codos, las caderas y las rodillas.</li>
+          <li>Evita realizar tareas que lleven tu brazo por encima de la <b>altura de los hombros</b>.</li>
+          <li>Evita posturas incómodas en <b>mano y muñeca</b>.</li>
+          <li>Los elementos y equipos <b>más utilizados</b> deben estar al alcance de tu mano, y los de uso esporádico, más lejos y/o en los cajones.</li>
+          <li>Si utilizas un <b>computador portátil</b>, recuerda utilizar los insumos necesarios para mantener la altura de la pantalla.</li>
+          <li>Ubica la pantalla a una <b>distancia entre 40 y 80 cm</b>, y a la altura de tus ojos.</li>
+          <li>Ajusta la <b>silla</b> a una altura que te permita mantener una adecuada posición del cuerpo.</li>
+          <li>Recuerda mantener los <b>pies apoyados</b> sobre una superficie.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section class="slide dark" data-mod="4">
 <div class="wrap"><div class="eyebrow rv up">HSE-205 · Vibración</div>
 <h2 class="rv up" style="--d:1">Vibración</h2>
@@ -11839,7 +11893,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-18-m";
+var VERSION_CURSO = "ind-2026-12-18-n";
 var PIN_ADMIN = "2026";
 /* Dónde guarda el panel de administrador sus ajustes (láminas bloqueadas,
    PDF y actividades del modo automático): un archivo del mismo repositorio
@@ -18749,7 +18803,7 @@ function pronunciar(t){
     .replace(/\bmillones\s+CHF\b/g, 'millones de francos suizos').replace(/\bCHF\b/g, 'francos suizos')
     .replace(/\bSMMLV\b/g, 'salarios mínimos').replace(/\bISO, EN, ANSI, AS\b/g, 'ISO, E N, ANSI, A S')
     .replace(/\bvs\.?(?=\s)/gi, 'versus').replace(/\bm[aá]x\.(?=\s)/gi, 'máximo').replace(/\bm[ií]n\.(?=\s)/gi, 'mínimo')
-    .replace(/(\d)\s?dB\b/g, '$1 decibeles').replace(/(\d)\s?kg\b/g, '$1 kilos').replace(/(\d)\s?lbs?\b/g, '$1 libras').replace(/(\d)\s?m\b/g, '$1 metros')
+    .replace(/(\d)\s?dB\b/g, '$1 decibeles').replace(/(\d)\s?kg\b/g, '$1 kilos').replace(/(\d)\s?cm\b/g, '$1 centímetros').replace(/(\d)\s?[°º]/g, '$1 grados').replace(/\by\/o\b/g, 'y o').replace(/(\d)\s?lbs?\b/g, '$1 libras').replace(/(\d)\s?m\b/g, '$1 metros')
     .replace(SIGLAS, function(m){ return deletrear(m); })
     .replace(/\s[·•|]\s/g, '. ').replace(/[·•]/g, ', ').replace(/\s[–—]\s/g, ', ').replace(/\s\/\s/g, ', ')
     .replace(/[«»"“”]/g, '').replace(/\s+/g, ' ').trim();
@@ -19533,6 +19587,8 @@ var GUION_40 = {
   'Los factores de riesgo son físicos, individuales, organizativos y psicosociales, y biomecánicos.'],
 '4|Manipulación de cargas': [
   'Peso máximo recomendable: 25 kilos para hombres y 12,5 para mujeres. Con las piernas sí, con la espalda no.'],
+'4|Trabajo seguro con computador': [
+  'Con el computador: codos, caderas y rodillas a 90 grados, pantalla a la altura de los ojos y pies apoyados.'],
 '4|Vibración': [
   'Hay vibraciones de cuerpo completo, que llegan por los asientos o los pies, y vibraciones mano-brazo, que llegan por el agarre de herramientas.'],
 '4|Componentes de la Gestión de Salud en el Trabajo': [
