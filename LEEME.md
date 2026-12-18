@@ -1315,12 +1315,12 @@ como «Paso 93» (las láminas 2 y 20 están bloqueadas). Lámina clara
   bloqueadas); el examen es la 140 y los cierres de módulo, 17, 27, 43, 115,
   130 y 139.
 
-## Protocolo para personal con radios (módulo 4, lámina 101)
+## Protocolo para personal con radios (módulo 4, lámina 102)
 
 Lámina de trabajo en solitario («Otros controles de seguridad»), después de
 «Comportamientos prohibidos» (la 100) y antes de asbestos (HSE-201)
-(18-dic-2026). El participante la ve como «Paso 99» (las láminas 2 y 20 están
-bloqueadas). Lámina clara (`.rd-lam`):
+(18-dic-2026). Desde que se agregó «Controles de emergencia» antes de ella,
+es la 102 y el participante la ve como «Paso 100». Lámina clara (`.rd-lam`):
 
 - **Izquierda:** los cinco pasos, cada uno con su número en un círculo
   degradado verde-azul (contador CSS; el texto va en un `span` para que las
@@ -1349,6 +1349,45 @@ bloqueadas). Lámina clara (`.rd-lam`):
 - **Corrimiento:** el curso pasa a 141 láminas (139 pasos con las dos
   bloqueadas); el examen es la 141 y los cierres de módulo, 17, 27, 43, 116,
   131 y 140.
+
+## Controles de emergencia (módulo 4, lámina 101)
+
+Lámina de trabajo en solitario («Otros controles de seguridad»), después de
+«Comportamientos prohibidos» (la 100) y antes de «Protocolo para personal
+con radios», que pasa a ser la 102 (18-dic-2026). El participante la ve como
+«Paso 99» (las láminas 2 y 20 están bloqueadas); el protocolo de radios
+queda en el «Paso 100». Lámina clara (`.ce-lam`):
+
+- **Tres controles en columnas:** cada uno con su ilustración enmarcada
+  (azul marino arriba y a la derecha, verde abajo y a la izquierda) montada
+  sobre un panel de color con el número en un cuadro; los paneles alternan
+  azul marino, celeste y azul marino, y el número va del color contrario. En
+  celular, uno debajo de otro.
+  1. Comunicación, monitoreo o reporte con intervalos no mayores de 1 hora.
+  2. Si falla, el seguimiento empieza a los 10 minutos aproximadamente (o en
+     el tiempo de cada protocolo).
+  3. Sin contacto ni monitoreo positivo, se activa el plan de emergencia.
+- **Imágenes:** la 1 es la misma del protocolo de radios
+  (`radio-protocolo.jpg`, se comprobó que es idéntica y no se duplicó); las
+  otras dos son nuevas: `imagenes-induccion/emergencia-seguimiento.jpg` y
+  `emergencia-plan.jpg` (480×480, 64 y 49 KB). Ninguna está en la
+  reinducción.
+- **Rótulo:** «Otros controles de seguridad · Trabajo en solitario».
+- **Cambios frente al original:** «se debe tener establecido comunicación o
+  monitoreo o reporte» → «se debe tener establecida la comunicación, el
+  monitoreo o el reporte»; «se inicia seguimiento diez (10) minutos
+  aproximadamente o el tiempo estipulado» → «se inicia el seguimiento a los
+  10 minutos aproximadamente, o en el tiempo estipulado» (el número va en
+  cifras para que la voz no diga «diez diez»); «Plan de Emergencia» → «plan
+  de emergencia».
+- **Tamaño:** cabe en 1366×768, 1920×1080, 1280×600 y 1024×768.
+- **Voz y 40 minutos:** lee los tres controles (los números de los cuadros
+  no). Guion propio (`GUION_40['4|Controles de emergencia']`).
+- **Duración:** el reloj del automático arranca en 1:24:43 en Normal; el menú
+  sigue en «1 h 25».
+- **Corrimiento:** el curso pasa a 142 láminas (140 pasos con las dos
+  bloqueadas); el examen es la 142 y los cierres de módulo, 17, 27, 43, 117,
+  132 y 141.
 
 ## Intro de bienvenida (al abrir el curso)
 
@@ -1397,7 +1436,7 @@ la bienvenida a Holcim**.
   no cuenta, porque en este modo se salta. Baja mientras el modo lee, se
   congela en pausa, se recalcula al saltar de lámina o cambiar el ritmo y no
   cuenta el examen. Al empezar, en ritmo Normal, marca alrededor de 1 h 20 en
-  la versión completa (1:24:13 en la prueba) y unos 38 minutos en la de 40,
+  la versión completa (1:24:43 en la prueba) y unos 38 minutos en la de 40,
   las dos con el video; en Ágil, menos; en Pausado, más.
 - Si se pasa de lo estimado en una lámina (una actividad que espera a la
   persona), la cuenta se queda quieta hasta que avance.
@@ -1453,14 +1492,14 @@ la calcula el menú de ajustes con el texto del curso y la muestra como
 | Ritmo | Velocidad de la voz | Duración |
 |---|---|---|
 | Pausado | 1 | alrededor de 1 h 35 (1 h 30 hasta la lámina de izaje, la 88) |
-| Normal | 1,15 | alrededor de 1 h 20; desde la lámina 91 el menú redondea a 1 h 25 (reloj 1:24:13) |
+| Normal | 1,15 | alrededor de 1 h 20; desde la lámina 91 el menú redondea a 1 h 25 (reloj 1:24:43) |
 | Ágil | 1,3 | alrededor de 1 h 10 (1 h 15 desde la lámina 91) |
 
 Los recorridos completos simulados, con las actividades resueltas solas,
 dieron 81,3 min de láminas en Pausado, 69,6 en Normal y 60,7 en Ágil, sin
 errores (antes de agregar la clasificación de la lámina 76 y las láminas 77 y
 78, que suman cerca de tres minutos: por eso el menú ya dice 1 h 30, 1 h 20 y
-1 h 10, y el reloj arranca en 1:17:13 en Normal, 1:18:39 con la lámina 79, 1:19:37 con la 81, 1:19:53 con la 82, 1:20:29 con la 86 y 1:20:55 con la de izaje (88) 1:21:23 con la de trabajo cerca al agua (90) , 1:22:25 con la de identificación de peligros (91) , 1:22:54 con la del permiso (92) , 1:23:03 con la de tecnologías viales (94) , 1:23:42 con la de cámaras ADAS (95) y 1:24:13 con la del protocolo de radios (101); la voz no
+1 h 10, y el reloj arranca en 1:17:13 en Normal, 1:18:39 con la lámina 79, 1:19:37 con la 81, 1:19:53 con la 82, 1:20:29 con la 86 y 1:20:55 con la de izaje (88) 1:21:23 con la de trabajo cerca al agua (90) , 1:22:25 con la de identificación de peligros (91) , 1:22:54 con la del permiso (92) , 1:23:03 con la de tecnologías viales (94) , 1:23:42 con la de cámaras ADAS (95) , 1:24:13 con la del protocolo de radios y 1:24:43 con la de controles de emergencia (101); la voz no
 se tocó), más el video (que cuenta 5 minutos mientras el reproductor no da su
 duración; al cargar, usa la real). La estimación (`estimarLaminaCompleta`,
 constantes `EST`) se ajustó con esos tres recorridos y queda a menos de un
@@ -1692,7 +1731,7 @@ porque no cabe.
 - **Siguiente:** mientras falta explorar, el botón se va llenando
   («Explora todo (2/4)» con la mitad pintada). Si se desbloquea en la misma
   lámina, se enciende con un destello y un pequeño salto.
-- **Cierre de cada módulo** (láminas 17, 27, 43, 116, 131 y 140): el sello
+- **Cierre de cada módulo** (láminas 17, 27, 43, 117, 132 y 141): el sello
   respira con dos ondas, debajo se ven los seis módulos con los terminados de
   su color («2 de 6 módulos») y al llegar sale confeti. Es solo dibujo: la voz
   no lo lee.
