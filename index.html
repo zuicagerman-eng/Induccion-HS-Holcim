@@ -5423,6 +5423,26 @@
     .fm-img.mediaBox{max-width:460px; margin:0 auto}
   }
   @media(max-width:640px){ .fm-tabla .tbl td{font-size:13px} .fm-nota{padding:14px 16px 18px} }
+  /* ===== INDUCCION: FACTORES DE RIESGO DME (lamina 115, HSE-204) =====
+     Los cuatro factores del original, cada uno en una fila: el nombre en la
+     caja azul marino (mayúsculas), la flecha verde y la descripción en la
+     caja celeste. En celular la flecha gira hacia abajo y la fila se apila. */
+  .fr-lista{list-style:none; margin:16px 0 0; padding:0; display:flex; flex-direction:column; gap:clamp(10px,1.8vh,18px)}
+  .fr-fila{display:grid; grid-template-columns:minmax(0,.85fr) 64px minmax(0,1.6fr); align-items:stretch; min-height:clamp(54px, calc((100vh - 330px) / 4.6), 96px); gap:clamp(10px,1.6vw,22px); margin:0; padding:0}
+  .fr-fila:before{display:none!important}
+  .fr-tit{display:flex; align-items:center; justify-content:center; min-height:100%; margin:0; padding:14px 18px; border-radius:10px; background:#1d3f73;
+    color:#fff; text-align:center; text-transform:uppercase; font-size:clamp(15px,1.4vw,19px); font-weight:800; line-height:1.25; letter-spacing:.01em}
+  .fr-flecha{display:block; width:56px; height:30px; justify-self:center; align-self:center}
+  .fr-desc{display:flex; align-items:center; justify-content:center; min-height:100%; margin:0; padding:14px 22px; border-radius:10px; background:#05b0e6;
+    color:#062a44; text-align:center; font-size:17px; font-weight:600; line-height:1.45; text-wrap:balance}
+  @media(max-height:820px){ .fr-tit{padding:11px 16px} .fr-desc{padding:11px 18px; font-size:16px} }
+  @media(max-height:640px){ .fr-lista{margin-top:8px; gap:8px} .fr-tit{padding:8px 14px; font-size:14px} .fr-desc{padding:8px 16px; font-size:14px} }
+  .apretado .fr-desc{font-size:14.4px}
+  @media(max-width:700px){
+    .fr-fila{grid-template-columns:1fr; gap:6px; min-height:0}
+    .fr-flecha{transform:rotate(90deg); width:36px; height:22px}
+    .fr-desc{font-size:15px}
+  }
   /* ===== INDUCCION: SVE PREVENCION DE DESORDENES MUSCULOESQUELETICOS (lamina 114, HSE-204) =====
      El diagrama del original hecho en HTML (nítido y legible por la voz):
      dentro de un marco con borde degradado (verde a la izquierda, azul marino
@@ -10904,6 +10924,20 @@
   </div>
 </section>
 
+<section class="slide light fr-lam" data-mod="4">
+  <div class="wrap">
+    <div class="eyebrow rv up">HSE-204 · Ergonomía</div>
+    <h2 class="rv up" style="--d:1">Factores de riesgo de desórdenes musculoesqueléticos</h2>
+    <div class="gline rv up" style="--d:1"></div>
+    <ul class="fr-lista">
+      <li class="fr-fila rv up" style="--d:2"><h3 class="fr-tit">Factores físicos</h3><svg class="fr-flecha" viewBox="0 0 64 34" aria-hidden="true"><path d="M3 17H58M44 3L58 17L44 31" fill="none" stroke="#8bbf3a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><p class="fr-desc">Iluminación, temperatura (fatiga), diseño del puesto de trabajo.</p></li>
+      <li class="fr-fila rv up" style="--d:3"><h3 class="fr-tit">Factores individuales</h3><svg class="fr-flecha" viewBox="0 0 64 34" aria-hidden="true"><path d="M3 17H58M44 3L58 17L44 31" fill="none" stroke="#8bbf3a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><p class="fr-desc">Peso, talla, género, antecedentes médicos, salud, hábitos.</p></li>
+      <li class="fr-fila rv up" style="--d:4"><h3 class="fr-tit">Factores organizativos y psicosociales</h3><svg class="fr-flecha" viewBox="0 0 64 34" aria-hidden="true"><path d="M3 17H58M44 3L58 17L44 31" fill="none" stroke="#8bbf3a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><p class="fr-desc">Falta de descanso, ritmo de trabajo alto, jornadas de trabajo extensas, relaciones interpersonales, estrés.</p></li>
+      <li class="fr-fila rv up" style="--d:5"><h3 class="fr-tit">Factores biomecánicos</h3><svg class="fr-flecha" viewBox="0 0 64 34" aria-hidden="true"><path d="M3 17H58M44 3L58 17L44 31" fill="none" stroke="#8bbf3a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><p class="fr-desc">Manipulación de cargas, movimientos repetitivos, sobreesfuerzos, posturas inadecuadas o forzadas.</p></li>
+    </ul>
+  </div>
+</section>
+
 <section class="slide dark" data-mod="4">
 <div class="wrap"><div class="eyebrow rv up">HSE-205 · Vibración</div>
 <h2 class="rv up" style="--d:1">Vibración</h2>
@@ -11745,7 +11779,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-18-k";
+var VERSION_CURSO = "ind-2026-12-18-l";
 var PIN_ADMIN = "2026";
 /* Dónde guarda el panel de administrador sus ajustes (láminas bloqueadas,
    PDF y actividades del modo automático): un archivo del mismo repositorio
@@ -19435,6 +19469,8 @@ var GUION_40 = {
   'La ergonomía adapta el trabajo, las herramientas y el entorno a las personas, para prevenir lesiones y fatiga. Holcim tiene un sistema de vigilancia de desórdenes musculoesqueléticos y un programa de rehabilitación y reincorporación.'],
 '4|Sistema de vigilancia epidemiológica: prevención de desórdenes musculoesqueléticos': [
   'El sistema de vigilancia identifica la postura, el esfuerzo, el movimiento y la manipulación de cargas.'],
+'4|Factores de riesgo de desórdenes musculoesqueléticos': [
+  'Los factores de riesgo son físicos, individuales, organizativos y psicosociales, y biomecánicos.'],
 '4|Vibración': [
   'Hay vibraciones de cuerpo completo, que llegan por los asientos o los pies, y vibraciones mano-brazo, que llegan por el agarre de herramientas.'],
 '4|Componentes de la Gestión de Salud en el Trabajo': [
