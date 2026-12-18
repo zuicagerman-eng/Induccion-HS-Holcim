@@ -1452,13 +1452,13 @@ sustancias peligrosas (HSE-202) (18-dic-2026). El participante la ve como
   bloqueadas); el examen es la 143 y los cierres de módulo, 17, 27, 43, 118,
   133 y 142.
 
-## Procedimiento sustancias peligrosas (módulo 4, lámina 108)
+## Procedimiento sustancias peligrosas (módulo 4, lámina 107)
 
-Cuarta lámina de HSE-202, después de «Etiqueta de seguridad» (la 107) y antes
-de conservación de la audición (HSE-203) (18-dic-2026). El usuario pidió
-«después de la 104», contando como en modo automático: la etiqueta es el
-«Paso 104» en automático. La nueva se ve como «Paso 106» en modo manual y
-«Paso 105» en automático. Lámina clara (`.sp-lam`):
+Tercera lámina de HSE-202, entre «Pictogramas» (la 106) y «Etiqueta de
+seguridad» (la 108) (18-dic-2026). Se ve como «Paso 105» en modo manual y
+«Paso 104» en automático. Primero quedó después de la etiqueta (Paso 106 en
+manual) y el usuario la corrigió: «este es 105 no 106», con una captura en
+modo manual. Lámina clara (`.sp-lam`):
 
 - **Seis tarjetas en 3 × 2**, como en el original: arriba la imagen sobre
   fondo gris con el filo degradado y debajo el panel con el texto (celeste,
@@ -1594,7 +1594,7 @@ Los recorridos completos simulados, con las actividades resueltas solas,
 dieron 81,3 min de láminas en Pausado, 69,6 en Normal y 60,7 en Ágil, sin
 errores (antes de agregar la clasificación de la lámina 76 y las láminas 77 y
 78, que suman cerca de tres minutos: por eso el menú ya dice 1 h 30, 1 h 20 y
-1 h 10, y el reloj arranca en 1:17:13 en Normal, 1:18:39 con la lámina 79, 1:19:37 con la 81, 1:19:53 con la 82, 1:20:29 con la 86 y 1:20:55 con la de izaje (88) 1:21:23 con la de trabajo cerca al agua (90) , 1:22:25 con la de identificación de peligros (91) , 1:22:54 con la del permiso (92) , 1:23:03 con la de tecnologías viales (94) , 1:23:42 con la de cámaras ADAS (95) , 1:24:13 con la del protocolo de radios (101) , 1:24:43 con la de controles de emergencia (102) , 1:25:21 con la del formato de asbesto (104) y 1:25:47 con la del procedimiento de sustancias peligrosas (108); la voz no
+1 h 10, y el reloj arranca en 1:17:13 en Normal, 1:18:39 con la lámina 79, 1:19:37 con la 81, 1:19:53 con la 82, 1:20:29 con la 86 y 1:20:55 con la de izaje (88) 1:21:23 con la de trabajo cerca al agua (90) , 1:22:25 con la de identificación de peligros (91) , 1:22:54 con la del permiso (92) , 1:23:03 con la de tecnologías viales (94) , 1:23:42 con la de cámaras ADAS (95) , 1:24:13 con la del protocolo de radios (101) , 1:24:43 con la de controles de emergencia (102) , 1:25:21 con la del formato de asbesto (104) y 1:25:47 con la del procedimiento de sustancias peligrosas (107); la voz no
 se tocó), más el video (que cuenta 5 minutos mientras el reproductor no da su
 duración; al cargar, usa la real). La estimación (`estimarLaminaCompleta`,
 constantes `EST`) se ajustó con esos tres recorridos y queda a menos de un
