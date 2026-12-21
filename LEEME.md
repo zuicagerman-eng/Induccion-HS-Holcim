@@ -1719,6 +1719,41 @@ Lámina clara (`.vc-lam`):
   bloqueadas); el examen es la 151 y los cierres de módulo, 17, 27, 43, 126,
   141 y 150.
 
+## Controles operacionales · Es importante contar con (módulo 4, lámina 120)
+
+Tercera lámina de HSE-205, justo después de la 119 (la de las dos tarjetas y
+el martillo neumático) y antes de «Componentes de la Gestión de Salud en el
+Trabajo» (ahora la 121) (21-dic-2026). Lleva el mismo título que la 119,
+como en el original; su clave en `GUION_40` es
+`'4|Controles operacionales complementarios#2'`. Se ve como «Paso 118» en
+manual y «Paso 117» en automático. Lámina clara (`.vf-lam`):
+
+- «Es importante contar con:», la pista «Pasa el cursor…» y **cuatro tarjetas
+  que giran** al pasar el cursor (las mismas `.ip-flips` de la lámina 91:
+  azul y verde alternadas, ícono al frente y texto atrás): mantenimiento
+  preventivo, mediciones higiénicas periódicas, ficha técnica y vigilancia
+  médica. Las tarjetas se miden por el alto de la pantalla (`#deck .ip-flips.vf-flips
+  .flip`, `100vh − 540px`); en pantallas medianas y en celular van de 2 en 2.
+- **Íconos:** `imagenes-induccion/vb-mantenimiento.png`, `vb-mediciones.png`,
+  `vb-ficha.png` y `vb-medico.png` (256×256, transparentes, sin metadatos; no
+  estaban en la reinducción).
+- Abajo, el **cuadro gris** «Desde compras se debe verificar que los equipos
+  son adecuados para la labor a realizar.» con el filo degradado.
+- **Cambios frente al original:** «Mantenimiento preventivo para equipos que
+  generan vibración tanto cuerpo entero como mano brazo» → «…para los equipos
+  que generan vibración, tanto de cuerpo entero como mano-brazo»; «Vigilancia
+  médica de trabajadores» → «de los trabajadores».
+- **Tamaño:** cabe en 1366×768, 1920×1080, 1280×600 y 1024×768.
+- **40 minutos:** guion corto propio; para ganar margen se acortaron los
+  guiones de la 119 y de «Trabajo seguro con computador». Reloj de la
+  versión de 40: 0:42:09 (el menú pasa a «45» hacia 0:42:20; queda poco
+  margen).
+- **Duración:** el reloj del automático arranca en 1:28:39 en Normal; el
+  menú sigue en «1 h 30».
+- **Corrimiento:** el curso pasa a 152 láminas (150 pasos con las dos
+  bloqueadas); el examen es la 152 y los cierres de módulo, 17, 27, 43, 127,
+  142 y 151.
+
 ## Intro de bienvenida (al abrir el curso)
 
 Al abrir el curso se ve, antes de la guía, una pieza animada de unos 12
@@ -1766,7 +1801,7 @@ la bienvenida a Holcim**.
   no cuenta, porque en este modo se salta. Baja mientras el modo lee, se
   congela en pausa, se recalcula al saltar de lámina o cambiar el ritmo y no
   cuenta el examen. Al empezar, en ritmo Normal, marca alrededor de 1 h 20 en
-  la versión completa (1:28:13 en la prueba) y unos 42 minutos en la de 40 (0:42:04 en la prueba),
+  la versión completa (1:28:39 en la prueba) y unos 42 minutos en la de 40 (0:42:09 en la prueba),
   las dos con el video; en Ágil, menos; en Pausado, más.
 - Si se pasa de lo estimado en una lámina (una actividad que espera a la
   persona), la cuenta se queda quieta hasta que avance.
@@ -1829,7 +1864,7 @@ Los recorridos completos simulados, con las actividades resueltas solas,
 dieron 81,3 min de láminas en Pausado, 69,6 en Normal y 60,7 en Ágil, sin
 errores (antes de agregar la clasificación de la lámina 76 y las láminas 77 y
 78, que suman cerca de tres minutos: por eso el menú ya dice 1 h 30, 1 h 20 y
-1 h 10, y el reloj arranca en 1:17:13 en Normal, 1:18:39 con la lámina 79, 1:19:37 con la 81, 1:19:53 con la 82, 1:20:29 con la 86 y 1:20:55 con la de izaje (88) 1:21:23 con la de trabajo cerca al agua (90) , 1:22:25 con la de identificación de peligros (91) , 1:22:54 con la del permiso (92) , 1:23:03 con la de tecnologías viales (94) , 1:23:42 con la de cámaras ADAS (95) , 1:24:13 con la del protocolo de radios (101) , 1:24:43 con la de controles de emergencia (102) , 1:25:21 con la del formato de asbesto (104) , 1:25:47 con la del procedimiento de sustancias peligrosas (107) , 1:26:06 con la de fichas de datos de seguridad (108) , 1:26:31 con la de vigilancia (112) , 1:26:45 con la del sistema de vigilancia epidemiológica (114) , 1:27:06 con la de factores de riesgo (115) , 1:27:24 con la de manipulación de cargas (116) , 1:28:14 con la de trabajo seguro con computador (117), 1:27:28 al quitar la pestaña repetida de la lámina 10 y 1:28:13 con la de controles operacionales de vibración (119); la voz no
+1 h 10, y el reloj arranca en 1:17:13 en Normal, 1:18:39 con la lámina 79, 1:19:37 con la 81, 1:19:53 con la 82, 1:20:29 con la 86 y 1:20:55 con la de izaje (88) 1:21:23 con la de trabajo cerca al agua (90) , 1:22:25 con la de identificación de peligros (91) , 1:22:54 con la del permiso (92) , 1:23:03 con la de tecnologías viales (94) , 1:23:42 con la de cámaras ADAS (95) , 1:24:13 con la del protocolo de radios (101) , 1:24:43 con la de controles de emergencia (102) , 1:25:21 con la del formato de asbesto (104) , 1:25:47 con la del procedimiento de sustancias peligrosas (107) , 1:26:06 con la de fichas de datos de seguridad (108) , 1:26:31 con la de vigilancia (112) , 1:26:45 con la del sistema de vigilancia epidemiológica (114) , 1:27:06 con la de factores de riesgo (115) , 1:27:24 con la de manipulación de cargas (116) , 1:28:14 con la de trabajo seguro con computador (117), 1:27:28 al quitar la pestaña repetida de la lámina 10, 1:28:13 con la de controles operacionales de vibración (119) y 1:28:39 con la de «Es importante contar con» (120); la voz no
 se tocó), más el video (que cuenta 5 minutos mientras el reproductor no da su
 duración; al cargar, usa la real). La estimación (`estimarLaminaCompleta`,
 constantes `EST`) se ajustó con esos tres recorridos y queda a menos de un
@@ -2061,7 +2096,7 @@ porque no cabe.
 - **Siguiente:** mientras falta explorar, el botón se va llenando
   («Explora todo (2/4)» con la mitad pintada). Si se desbloquea en la misma
   lámina, se enciende con un destello y un pequeño salto.
-- **Cierre de cada módulo** (láminas 17, 27, 43, 126, 141 y 150): el sello
+- **Cierre de cada módulo** (láminas 17, 27, 43, 127, 142 y 151): el sello
   respira con dos ondas, debajo se ven los seis módulos con los terminados de
   su color («2 de 6 módulos») y al llegar sale confeti. Es solo dibujo: la voz
   no lo lee.

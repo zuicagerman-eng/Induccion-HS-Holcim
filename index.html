@@ -5423,6 +5423,23 @@
     .fm-img.mediaBox{max-width:460px; margin:0 auto}
   }
   @media(max-width:640px){ .fm-tabla .tbl td{font-size:13px} .fm-nota{padding:14px 16px 18px} }
+  /* ===== INDUCCION: CONTROLES OPERACIONALES · ES IMPORTANTE CONTAR CON (lamina 120, HSE-205) =====
+     Las tarjetas que giran de la lámina 91 (.ip-flips: ícono al frente,
+     texto atrás, azul y verde alternadas), aquí cuatro en fila, un poco más
+     grandes, y debajo el cuadro gris «Desde compras…» con el filo degradado.
+     En pantallas medianas y en celular van de 2 en 2. */
+  .vf-flips{margin-top:16px}
+  .ip-flips.vf-flips .flip{max-width:270px}
+  #deck .ip-flips.vf-flips .flip{min-height:clamp(150px, calc(100vh - 540px), 290px)}
+  .flips4.ip-flips.vf-flips .back p,.flips4.ip-flips.vf-flips .flip:nth-child(4) .back p{font-size:16px; line-height:1.45}
+  .ip-flips.vf-flips .ip-ico.mediaBox{width:min(140px,64%)}
+  .vf-banda{max-width:830px; margin:26px auto 0; padding:16px 28px 18px; background:#efefef; color:#1f2a3a; text-align:center; font-size:17px;
+    line-height:1.5; border-bottom:5px solid transparent; border-image:linear-gradient(90deg,#8bbf3a,#1bb4e4 55%,#1d3f73) 1}
+  @media(max-height:820px){ .ip-flips.vf-flips .ip-ico.mediaBox{width:min(112px,60%)} .vf-banda{margin-top:18px; padding:12px 24px 14px; font-size:16px} }
+  .apretado .ip-flips.vf-flips .ip-ico.mediaBox{width:min(88px,60%)}
+  .apretado .flips4.ip-flips.vf-flips .back p,.apretado .flips4.ip-flips.vf-flips .flip:nth-child(4) .back p{font-size:14.4px}
+  @media(max-width:1000px){ .ip-flips.vf-flips .flip{flex:0 1 calc((100% - 14px) / 2); max-width:260px} }
+  @media(max-width:600px){ #deck .ip-flips.vf-flips .flip{min-height:190px} .vf-banda{font-size:15.5px; padding:12px 16px 14px} }
   /* ===== INDUCCION: CONTROLES OPERACIONALES COMPLEMENTARIOS (lamina 119, HSE-205) =====
      Arriba, las dos tarjetas del original lado a lado: «Evaluar los requisitos
      del equipo…» en azul marino y «Evaluar riesgos» en celeste, cada una con
@@ -11124,6 +11141,43 @@
   </div>
 </section>
 
+<section class="slide light vf-lam" data-mod="4">
+  <div class="wrap">
+    <div class="eyebrow rv up">HSE-205 · Vibración</div>
+    <h2 class="rv up" style="--d:1">Controles operacionales complementarios</h2>
+    <div class="gline rv up" style="--d:1"></div>
+    <p class="ip-intro rv up" style="--d:2">Es importante contar con:</p>
+    <p class="lead ip-pista rv up" style="--d:2">Pasa el cursor sobre las tarjetas para conocer la información. En celular, tócalas. 👆</p>
+    <div class="flips flips4 ip-flips vf-flips">
+      <div class="flip rv up" tabindex="0" role="button" aria-label="Mantenimiento">
+        <div class="flip-in">
+          <div class="face front"><span class="mediaBox ip-ico" data-media="imagenes-induccion/vb-mantenimiento.png" aria-hidden="true"></span></div>
+          <div class="face back"><p>Mantenimiento preventivo para los equipos que generan vibración, tanto de cuerpo entero como mano-brazo.</p></div>
+        </div>
+      </div>
+      <div class="flip rv up" tabindex="0" role="button" aria-label="Mediciones">
+        <div class="flip-in">
+          <div class="face front"><span class="mediaBox ip-ico" data-media="imagenes-induccion/vb-mediciones.png" aria-hidden="true"></span></div>
+          <div class="face back"><p>Mediciones higiénicas periódicas.</p></div>
+        </div>
+      </div>
+      <div class="flip rv up" tabindex="0" role="button" aria-label="Ficha técnica">
+        <div class="flip-in">
+          <div class="face front"><span class="mediaBox ip-ico" data-media="imagenes-induccion/vb-ficha.png" aria-hidden="true"></span></div>
+          <div class="face back"><p>Ficha técnica de los equipos que generan vibración.</p></div>
+        </div>
+      </div>
+      <div class="flip rv up" tabindex="0" role="button" aria-label="Vigilancia médica">
+        <div class="flip-in">
+          <div class="face front"><span class="mediaBox ip-ico" data-media="imagenes-induccion/vb-medico.png" aria-hidden="true"></span></div>
+          <div class="face back"><p>Vigilancia médica de los trabajadores con exposición a vibración.</p></div>
+        </div>
+      </div>
+    </div>
+    <p class="vf-banda rv up" style="--d:4">Desde compras se debe verificar que los equipos son adecuados para la labor a realizar.</p>
+  </div>
+</section>
+
 <section class="slide light" data-mod="4">
 <div class="wrap"><div class="eyebrow rv up">Otros controles de salud</div>
 <h2 class="rv up" style="--d:1">Componentes de la Gestión de Salud en el Trabajo</h2>
@@ -11947,7 +12001,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-21-a";
+var VERSION_CURSO = "ind-2026-12-21-b";
 var PIN_ADMIN = "2026";
 /* Dónde guarda el panel de administrador sus ajustes (láminas bloqueadas,
    PDF y actividades del modo automático): un archivo del mismo repositorio
@@ -19641,11 +19695,13 @@ var GUION_40 = {
 '4|Manipulación de cargas': [
   'Peso máximo recomendable: 25 kilos para hombres y 12,5 para mujeres. Con las piernas sí, con la espalda no.'],
 '4|Trabajo seguro con computador': [
-  'Con el computador: codos, caderas y rodillas a 90 grados, pantalla a la altura de los ojos y pies apoyados.'],
+  'Frente al computador: codos, caderas y rodillas a 90 grados y la pantalla a la altura de los ojos.'],
 '4|Vibración': [
   'Hay vibraciones de cuerpo completo, que llegan por los asientos o los pies, y vibraciones mano-brazo, que llegan por el agarre de herramientas.'],
 '4|Controles operacionales complementarios': [
-  'Para la vibración: evaluar el equipo y los riesgos, y minimizar la exposición con mantenimiento preventivo.'],
+  'Para la vibración: evaluar equipos y riesgos, y minimizar la exposición.'],
+'4|Controles operacionales complementarios#2': [
+  'Además: mediciones periódicas, ficha técnica y vigilancia médica.'],
 '4|Componentes de la Gestión de Salud en el Trabajo': [
   'La gestión de salud en el trabajo tiene cuatro componentes: higiene industrial, exámenes médicos ocupacionales, medicina preventiva y el programa de rehabilitación y reincorporación laboral.'],
 '4|Higiene Industrial y Medicina Preventiva': [
