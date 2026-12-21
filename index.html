@@ -5423,6 +5423,44 @@
     .fm-img.mediaBox{max-width:460px; margin:0 auto}
   }
   @media(max-width:640px){ .fm-tabla .tbl td{font-size:13px} .fm-nota{padding:14px 16px 18px} }
+  /* ===== INDUCCION: CONTROLES OPERACIONALES COMPLEMENTARIOS (lamina 119, HSE-205) =====
+     Arriba, las dos tarjetas del original lado a lado: «Evaluar los requisitos
+     del equipo…» en azul marino y «Evaluar riesgos» en celeste, cada una con
+     su lista sobre la línea vertical (punto degradado y separador punteado)
+     y el filo degradado abajo. Debajo, «Minimizar la exposición» en azul
+     marino y, a su derecha, la ilustración en el marco degradado (medida por
+     el alto de la pantalla). En celular, todo en una columna. */
+  .vc-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(14px,2vw,26px); margin-top:12px}
+  .vc-card{position:relative; margin:0; padding:14px 22px 20px; color:#fff; background:#1d3f73; box-shadow:var(--shadow)}
+  .vc-card.cian{background:#05b0e6}
+  .vc-card:after{content:""; position:absolute; left:0; right:0; bottom:0; height:6px; background:linear-gradient(90deg,#8bbf3a,#1bb4e4 55%,#1d3f73)}
+  .vc-tit{margin:0 0 8px; text-align:center; color:#fff; font-size:clamp(19px,1.75vw,25px); font-weight:800; line-height:1.18; text-wrap:balance}
+  .vc-card p{margin:0 0 6px; font-size:15.5px; line-height:1.45; color:#fff}
+  .vc-lista{list-style:none; position:relative; margin:0; padding:0 0 0 2px}
+  .vc-lista:before{content:""; position:absolute; left:9px; top:6px; bottom:6px; width:2px; background:#1bb4e4}
+  .vc-card.cian .vc-lista:before{background:#1d3f73}
+  .vc-lista li{position:relative; margin:0; padding:7px 0 7px 26px; border-bottom:1px dashed rgba(255,255,255,.85); font-size:15.5px; line-height:1.42; color:#fff}
+  .vc-lista li:before{content:""; display:block!important; position:absolute; left:1px; top:calc(7px + .71em - 8px); width:16px; height:16px; margin:0; border-radius:50%;
+    background:linear-gradient(135deg,#8bbf3a,#1bb4e4 55%,#1d3f73); border:1.5px solid #fff; box-shadow:none; transform:none}
+  .vc-lista li b{font-weight:800}
+  .vc-fila{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:clamp(14px,2vw,26px); align-items:center; margin-top:clamp(12px,1.8vh,18px)}
+  .vc-min{align-self:stretch; display:flex; flex-direction:column; justify-content:center}
+  .vc-foto.mediaBox{display:block!important; margin:0; padding:4px; border-radius:0; box-shadow:var(--shadow);
+    background:linear-gradient(135deg,#8bbf3a,#1bb4e4 50%,#1d3f73)}
+  .slide .vc-foto img{display:block; height:clamp(120px, calc(100vh - 600px), 320px); width:auto; max-width:min(40vw,600px); max-height:none!important;
+    object-fit:cover; border-radius:0; box-shadow:none; background:#fff}
+  @media(max-height:820px){ .vc-card{padding:10px 20px 16px} .vc-tit{font-size:20px; margin-bottom:4px}
+    .vc-lista li{padding:5px 0 5px 26px; font-size:14.6px; line-height:1.36} .vc-lista li:before{top:calc(5px + .68em - 8px)} .vc-card p{font-size:14.6px} }
+  @media(max-height:640px){ .vc-grid{margin-top:6px} .vc-card{padding:7px 16px 12px} .vc-tit{font-size:17px; margin-bottom:2px}
+    .vc-lista li{padding:3px 0 3px 24px; font-size:13.4px; line-height:1.3} .vc-lista li:before{top:calc(3px + .65em - 7px); width:14px; height:14px}
+    .vc-card p{font-size:13.4px; margin-bottom:2px} .vc-fila{margin-top:8px} .slide .vc-foto img{height:calc(100vh - 500px); min-height:96px} }
+  .apretado .vc-lista li,.apretado .vc-card p{font-size:13.8px}
+  @media(max-width:760px){
+    .vc-grid,.vc-fila{grid-template-columns:1fr}
+    .slide .vc-foto img{height:auto; width:100%; max-width:100%}
+    .vc-foto.mediaBox{justify-self:center; max-width:520px}
+    .vc-lista li{font-size:15px}
+  }
   /* ===== INDUCCION: TRABAJO SEGURO CON COMPUTADOR (lamina 117, HSE-204) =====
      Arriba, el cuadro gris con «Higiene postural» (palabras en verde y celeste)
      y su definición, con el filo degradado abajo. Debajo, la ilustración de la
@@ -11046,6 +11084,46 @@
   </div>
 </div>
 </div></section>
+<section class="slide light vc-lam" data-mod="4">
+  <div class="wrap">
+    <div class="eyebrow rv up">HSE-205 · Vibración</div>
+    <h2 class="rv up" style="--d:1">Controles operacionales complementarios</h2>
+    <div class="gline rv up" style="--d:1"></div>
+    <div class="vc-grid">
+      <article class="vc-card osc rv up" style="--d:2">
+        <h3 class="vc-tit">Evaluar los requisitos del equipo con diversos proveedores</h3>
+        <ul class="vc-lista">
+          <li>Verificar que el equipo sea adecuado y eficaz.</li>
+          <li>Comparar la información sobre la amplitud de vibración.</li>
+          <li>Solicitar datos sobre la amplitud de vibración.</li>
+          <li>Realizar pruebas del equipo con los trabajadores.</li>
+          <li>Documentar las instrucciones de operación y mantenimiento.</li>
+        </ul>
+      </article>
+      <article class="vc-card cian rv up" style="--d:3">
+        <h3 class="vc-tit">Evaluar riesgos</h3>
+        <ul class="vc-lista">
+          <li>Factores físicos.</li>
+          <li>Factores conductuales y ambientales.</li>
+          <li>Capacidades y exigencias humanas.</li>
+          <li>Expresar como promedio ponderado en el tiempo durante un turno de 8 horas como <b>A(8)</b>.</li>
+          <li>Se requiere una <b>medición cuantitativa</b> de la exposición a vibraciones reales cuando sea difícil evaluar si se superan los niveles de acción y los límites de exposición ocupacional (LEP).</li>
+        </ul>
+      </article>
+    </div>
+    <div class="vc-fila">
+      <article class="vc-card osc vc-min rv up" style="--d:4">
+        <h3 class="vc-tit">Minimizar la exposición</h3>
+        <p>Se deben tomar medidas para minimizar la exposición a las vibraciones.</p>
+        <ul class="vc-lista">
+          <li>Todos los equipos expuestos a vibraciones deben incluirse en el <b>programa de mantenimiento preventivo</b>.</li>
+        </ul>
+      </article>
+      <figure class="mediaBox vc-foto rv up" style="--d:5" data-media="imagenes-induccion/vibracion-controles.jpg" role="img" aria-label="Un trabajador con casco, protección auditiva, gafas y guantes revisa un martillo neumático sobre una mesa y anota en una tabla; en la mesa hay brocas, una manguera, un manómetro y herramientas."></figure>
+    </div>
+  </div>
+</section>
+
 <section class="slide light" data-mod="4">
 <div class="wrap"><div class="eyebrow rv up">Otros controles de salud</div>
 <h2 class="rv up" style="--d:1">Componentes de la Gestión de Salud en el Trabajo</h2>
@@ -11869,7 +11947,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-18-o";
+var VERSION_CURSO = "ind-2026-12-21-a";
 var PIN_ADMIN = "2026";
 /* Dónde guarda el panel de administrador sus ajustes (láminas bloqueadas,
    PDF y actividades del modo automático): un archivo del mismo repositorio
@@ -19566,6 +19644,8 @@ var GUION_40 = {
   'Con el computador: codos, caderas y rodillas a 90 grados, pantalla a la altura de los ojos y pies apoyados.'],
 '4|Vibración': [
   'Hay vibraciones de cuerpo completo, que llegan por los asientos o los pies, y vibraciones mano-brazo, que llegan por el agarre de herramientas.'],
+'4|Controles operacionales complementarios': [
+  'Para la vibración: evaluar el equipo y los riesgos, y minimizar la exposición con mantenimiento preventivo.'],
 '4|Componentes de la Gestión de Salud en el Trabajo': [
   'La gestión de salud en el trabajo tiene cuatro componentes: higiene industrial, exámenes médicos ocupacionales, medicina preventiva y el programa de rehabilitación y reincorporación laboral.'],
 '4|Higiene Industrial y Medicina Preventiva': [
