@@ -255,6 +255,25 @@ verdad:
 En la regla 8 la olla queda cortada por el encuadre; ahí se oculta su logo y se
 ve el de la puerta.
 
+### Las escenas y la voz en modo automático
+
+La voz abre cada tarjeta, regla o clase, y con eso se mueve la escena 3D. Si la
+lámina ya se había visto no quedaba nada por abrir: la voz leía y la escena no
+se movía. Ahora, al empezar a leer una lámina ya vista, el modo automático la
+deja como nueva (`rearmarAuto`) y la recorre otra vez paso a paso. Vale para
+todas las láminas con tarjetas, pestañas o números, no solo las de 3D.
+
+- Se hace una vez por visita: al pausar y seguir, la voz retoma donde iba.
+- Si la lámina ya estaba completa, **Siguiente** la pasa de una vez y al salir
+  sigue contando como completa (`AUTO.yaVista`).
+- Las actividades no se reinician, para no borrar respuestas.
+- Si la escena todavía está cargando, la voz espera hasta 5 segundos antes de
+  abrir lo primero (`__carga3d`).
+- En la 150 los tres textos están siempre a la vista; la escena muestra la clase
+  que la voz tiene enmarcada.
+- Una escena nueva necesita `__rearmar` en su caja (con la clase `rearmable`) y
+  `__carga3d` y `__falta3d` en su lámina.
+
 ## Reglas HSE en 3D (módulo 2, lámina 21)
 
 La lámina que ya existía (mismos ocho textos e íconos), ahora con una planta de

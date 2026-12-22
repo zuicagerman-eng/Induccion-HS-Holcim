@@ -12420,7 +12420,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-22-k";
+var VERSION_CURSO = "ind-2026-12-22-l";
 var PIN_ADMIN = "2026";
 /* Dónde guarda el panel de administrador sus ajustes (láminas bloqueadas,
    PDF y actividades del modo automático): un archivo del mismo repositorio
@@ -13447,7 +13447,9 @@ var pipEls = [], pipFlags = [];
 function reveal(s){ s.querySelectorAll('.rv').forEach(function(el){ el.classList.remove('in'); void el.offsetWidth; el.classList.add('in'); }); if(window.despliegaAuto) despliegaAuto(s); }
 function clearReveal(s){ s.querySelectorAll('.rv').forEach(function(el){ el.classList.remove('in'); }); if(window.cierraAuto) cierraAuto(s); }
 /* ====== BARRERA DE INTERACCIÓN ====== */
-function reqStats(s){ if(s.classList.contains('nogate')) return {total:0,done:0}; return { total:s.querySelectorAll('.req').length, done:s.querySelectorAll('.req.done').length }; }
+/* Una lamina ya completada que el modo automatico esta repasando (yaVista) no
+   vuelve a exigir nada: Siguiente la pasa de una vez. */
+function reqStats(s){ if(s.classList.contains('nogate') || (window.AUTO && AUTO.yaVista === s)) return {total:0,done:0}; return { total:s.querySelectorAll('.req').length, done:s.querySelectorAll('.req.done').length }; }
 /* LAVADO DE CARA: el boton Siguiente cuenta lo que falta sin leerlo. Mientras
    falta explorar, se va llenando (1/4, 2/4...) y, si se desbloquea en la
    misma lamina, se enciende con un destello: asi se ve que ya se puede seguir. */
@@ -13543,8 +13545,8 @@ function chrome(){
    controles que ya no responden (el quiz contestado, el deslizador al tope):
    la flecha se quedaria sin hacer nada y sin poder avanzar, que es peor que
    el fallo que se quiere arreglar. */
-function rearmar(s){
-  if(!s || s.classList.contains('nogate')) return;
+function rearmar(s, todas){
+  if(!s || (s.classList.contains('nogate') && !todas)) return;   // todas: lo pide el modo automatico (rearmarAuto)
   if(!s.querySelector('.req')) return;
   if(slides[idx] === s && idx === iExamen()) return;   // el examen no se rearma
 
@@ -14425,7 +14427,12 @@ function cierraAuto(s){
      vieron, y sin vaciarlo el repaso se daria por hecho en la primera
      pulsacion. Lo llama rearmar() al volver a la lamina hacia atras. */
   caja.classList.add('rearmable');
-  caja.__rearmar = function(){ alto = -1; pintar(0); };
+  var aviso=panel.innerHTML;
+  caja.__rearmar = function(){
+    alto = -1; pintar(0);
+    pasos[0].classList.remove('activo'); cols[0].classList.remove('on'); dots[0].setAttribute('aria-current','false');
+    panel.style.background=''; panel.innerHTML=aviso;
+  };
 })();
 /* ====== INDUCCION: MODELOS 3D ======
    guion3D('mar-3d.js') trae js-induccion/tres.js (three.js, comun a todos) y
@@ -14497,6 +14504,7 @@ function guion3D(modelo){
   ctl.querySelector('.r3-todo').onclick=function(){ var b=bot[actual]; ver(-1); if(b) b.focus({ preventScroll:true }); };
   /* Lo llama rearmar() al volver a la lamina hacia atras. */
   caja.classList.add('rearmable');
+  s.__carga3d = function(){ return !M && !fallo; };
   caja.__rearmar = function(){ bot.concat(pin).forEach(function(b){ b.classList.remove('visto'); }); ver(-1); };
 
   function dibujo(){
@@ -14598,6 +14606,10 @@ var PERMISOS = [
   /* Para la voz: cuanto le falta a la escena, y su ritmo en la version de 40 minutos. */
   s.__falta3d=function(){ return M && M.n && dentro && !fallo ? Math.max(0, M.HASTA[M.n]-M.t) : 0; };
   s.__ritmo3d=function(v){ if(M) M.ritmo(v>1 ? 1.6 : 1); };
+  s.__carga3d=function(){ return !M && !fallo; };
+  /* El modo automatico la reinicia si ya estaba vista (rearmarAuto). */
+  caja.classList.add('rearmable');
+  caja.__rearmar=function(){ bot.concat(pin).forEach(function(b){ b.classList.remove('visto'); }); ver(-1); };
 
   function dibujo(){
     if(!plano){ plano=document.createElement('div'); plano.className='r3-plano'; esc.appendChild(plano); }
@@ -14681,6 +14693,18 @@ var PERMISOS = [
   /* Para la voz: cuanto le falta a la escena, y su ritmo en la version de 40 minutos. */
   s.__falta3d=function(){ return M && M.n && dentro && !fallo ? Math.max(0, M.HASTA[M.n]-M.t) : 0; };
   s.__ritmo3d=function(v){ if(M) M.ritmo(v); };
+  s.__carga3d=function(){ return !M && !fallo; };
+  /* El modo automatico la reinicia si ya estaba vista (rearmarAuto). */
+  caja.classList.add('rearmable');
+  caja.__rearmar=function(){ tarj.concat(pin).forEach(function(b){ b.classList.remove('visto'); }); ver(-1); };
+  /* Los tres textos estan siempre a la vista: la clase que la voz enmarca
+     (.auto-lee) es la que se ve, aunque alguien haya tocado otra. */
+  new MutationObserver(function(l){
+    l.forEach(function(m){
+      if(!m.target.classList.contains('auto-lee')) return;
+      var k=tarj.indexOf(m.target.closest('.bg-c')); if(k>=0 && k!==actual) ver(k);
+    });
+  }).observe(caja, { attributes:true, attributeFilter:['class'], subtree:true });
 
   function dibujo(){
     if(!plano){ plano=document.createElement('div'); plano.className='r3-plano'; esc.appendChild(plano); }
@@ -14774,6 +14798,7 @@ var PERMISOS = [
   sinCtl.onclick=function(){ var n=niveles[actual]; ver(-1); if(n) n.focus({ preventScroll:true }); };
   /* Lo llama rearmar() al volver a la lamina hacia atras. */
   caja.classList.add('rearmable');
+  s.__carga3d = function(){ return !M && !fallo; };
   caja.__rearmar = function(){ niveles.forEach(function(n){ n.classList.remove('visto'); }); ver(-1); };
 
   function sin3d(e){
@@ -15999,6 +16024,7 @@ function pue3d(box, datos, D){
   /* Para la voz: cuanto le falta a la escena, y su ritmo en la version de 40 minutos. */
   s.__falta3d=function(){ return M && dentro && !fallo ? Math.max(0, M.HASTA[M.n]-M.t) : 0; };
   s.__ritmo3d=function(v){ if(M) M.ritmo(v); };
+  s.__carga3d=function(){ return !M && !fallo; };
 
   function dibujo(){
     if(!plano){ plano=document.createElement('div'); plano.className='r3-plano'; esc.appendChild(plano); }
@@ -19844,6 +19870,9 @@ function nuevaVisita(){
      y los títulos ya leídos. */
   A.plan40 = null; A.hechas40 = new Set(); A.dicho40 = Object.create(null); A.frase40 = null;
   A.narradaOk = false; A.titulos40 = new Set(); A.v0 = A.virtual || 0;
+  /* La que se estaba repasando ya estaba completa: así queda al salir. */
+  if(A.yaVista) A.yaVista.querySelectorAll('.req').forEach(function(x){ x.classList.add('done'); });
+  A.yaVista = null; A.rearmada = false;
 }
 nuevaVisita();
 
@@ -20002,7 +20031,7 @@ function coleccionar(raiz, s){
   return out;
 }
 function noLeido(el){
-  if((A.veces.get(el) || 0) >= 4) return false;
+  if((A.veces.get(el) || 0) >= 12) return false;   // un mismo recuadro cambia de texto en cada paso (hasta 8); el tope es solo para no quedar dando vueltas
   var t = normal(textoDe(el));
   return !!t && A.leidos.get(el) !== t;
 }
@@ -20427,11 +20456,32 @@ async function leerBloque(el, g){
   A.palabras += contar(txt);
   await esperar(Math.max(0, pausaTras(el, txt) - (A.voz ? A.latencia || 0 : 0)), g);
 }
+/* La voz abre lo que está sin ver, y con cada cosa se mueve la escena 3D, la
+   tarjeta o la pestaña. En una lámina que ya se había visto no quedaba nada por
+   abrir: la voz leía y la pantalla se quedaba quieta. Por eso, al empezar a
+   leerla (una vez por visita, no al volver de una pausa), se deja como nueva.
+   Las actividades no se tocan: ahí están las respuestas de la persona. */
+function rearmarAuto(s){
+  if(A.rearmada) return;
+  A.rearmada = true;
+  if(esActividad(s) || s.getAttribute('data-gate')) return;
+  var vistos = s.querySelectorAll('.req.done').length - s.querySelectorAll('.tabs2, .tabs3').length;   // la primera pestaña ya viene marcada
+  if(vistos < 1) return;
+  if(!s.querySelector('.req:not(.done)')) A.yaVista = s;
+  rearmar(s, true);
+  /* Las pestañas, otra vez desde la primera. */
+  s.querySelectorAll('.tabs2, .tabs3').forEach(function(c){ var b = c.querySelector('.tabbtn'); if(b) b.click(); });
+  refreshNext();
+}
 /* Una maqueta 3D que todavia esta mostrando su escena (los PUE en 3D): se le
    deja terminar, sin pasar de unos segundos, antes de abrir lo que sigue. */
 async function dejarTerminar(g){
   var s = slides[idx];
-  if(A.medir || !s.__falta3d) return true;
+  if(A.medir) return true;
+  /* Si la escena todavía está cargando, se le dan unos segundos: que lo
+     primero que dice la voz también se vea. */
+  for(var c = 0; c < 25 && s.__carga3d && s.__carga3d(); c++) if(!await esperar(200, g)) return false;
+  if(!s.__falta3d) return true;
   for(var k = 0; k < 26 && s.__falta3d() > 0; k++) if(!await esperar(200, g)) return false;
   return true;
 }
@@ -21412,6 +21462,7 @@ async function recorrer(g){
     avanzar(true);
     return;
   }
+  rearmarAuto(s);
   /* Versión de 40 minutos: el guion resumido. Las actividades, como siempre. */
   if(version40() && !esActividad(s)){
     if(!await recorrer40(g, i0, s, vivo) || !vivo()) return;
