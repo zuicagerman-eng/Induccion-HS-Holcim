@@ -112,6 +112,10 @@ Temporal). La planta o centro de trabajo **no se pregunta** en el examen (22/12/
 En las jornadas grupales la planta la elige quien abre la jornada y queda en `Planta_Jornada`.
 El certificado solo lleva la fila «Centro de trabajo» cuando el dato existe.
 
+**La dirección para `REPORTE_URL`** se copia en Apps Script: Implementar → Administrar
+implementaciones → Aplicación web (termina en `/exec`). No sirve la que queda en la barra del
+navegador al abrirla: Google la cambia por otra de `googleusercontent.com`.
+
 **Tratamiento de datos (Ley 1581 de 2012):** el aviso sale debajo de la cédula, antes de
 «Continuar» (`#exLey` en `index.html`). Si algún día se piden más datos, hay que nombrarlos ahí.
 

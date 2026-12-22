@@ -12431,7 +12431,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-22-q";
+var VERSION_CURSO = "ind-2026-12-22-r";
 var PIN_ADMIN = "2026";
 /* Dónde guarda el panel de administrador sus ajustes (láminas bloqueadas,
    PDF y actividades del modo automático): un archivo del mismo repositorio
@@ -19088,6 +19088,11 @@ document.addEventListener('DOMContentLoaded', function(){
      lo archiva en Drive, manda la copia por correo y escribe el enlace en la
      fila que ya existe. */
   var certEstado = null;
+  /* true: el resultado salio · false: no se pudo registrar · null: en camino.
+     El aviso del certificado no puede afirmar que el resultado quedo guardado
+     cuando el cuadro de arriba dice que no. */
+  var registro = null;
+  function registroFallo(){ registro = false; if(certEstado === 'falló') marcarCert('falló'); }
   function marcarCert(estado){
     certEstado = estado;
     var caja = document.getElementById('exCert');
@@ -19102,8 +19107,10 @@ document.addEventListener('DOMContentLoaded', function(){
       caja.innerHTML = '✓ Certificado guardado. Ya puedes cerrar esta ventana.';
     } else {
       caja.className = 'exguardado no';
-      caja.innerHTML = '⚠ No se pudo guardar la copia del certificado. Tu resultado ' +
-                       'sí quedó registrado: descarga el PDF con el botón de abajo y guárdalo.';
+      caja.innerHTML = '⚠ ' + (registro === false ? 'La copia del certificado tampoco se guardó.'
+                                                  : 'No se pudo guardar la copia del certificado.') +
+                       (registro === true ? ' Tu resultado sí quedó registrado.' : '') +
+                       ' Descarga el PDF con el botón de abajo y guárdalo.';
     }
   }
 
@@ -19162,14 +19169,17 @@ document.addEventListener('DOMContentLoaded', function(){
     var caja = document.getElementById('exGuardado');
     caja.className = 'exguardado no';
     caja.textContent = 'Guardando el resultado…';
+    registro = null; certEstado = null;
     if(window.google && google.script && google.script.run){
       google.script.run
         .withSuccessHandler(function(r){
+          registro = true;
           caja.className = 'exguardado ok';
           caja.textContent = '✓ Resultado registrado a nombre de ' + datos.nombre +
                              ' (C.C. ' + datos.cedula + ').' + avisoCert(r);
         })
         .withFailureHandler(function(err){
+          registroFallo();
           caja.className = 'exguardado no';
           caja.innerHTML = '⚠ No se pudo registrar el resultado: ' + String(err && err.message ? err.message : err) +
                            '<br>Toma una captura de esta pantalla y avisa al administrador del curso.';
@@ -19198,11 +19208,13 @@ document.addEventListener('DOMContentLoaded', function(){
       fetch(REPORTE_URL, { method:'POST', mode:'no-cors',
         headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(datos) })
       .then(function(){
+        registro = true;
         caja.className = 'exguardado ok';
         caja.textContent = '✓ Resultado enviado a nombre de ' + datos.nombre +
                            ' (C.C. ' + datos.cedula + ').';
       })
       .catch(function(){
+        registroFallo();
         caja.className = 'exguardado no';
         caja.innerHTML = '⚠ <b>No se pudo enviar el resultado.</b> Revisa tu conexión y ' +
                          'presenta de nuevo, o toma una captura de esta pantalla y avisa a ' +
@@ -19211,6 +19223,7 @@ document.addEventListener('DOMContentLoaded', function(){
       return;
     }
 
+    registroFallo();
     caja.className = 'exguardado no';
     caja.innerHTML = '⚠ <b>Este resultado NO quedó registrado.</b> Falta configurar la variable <b>REPORTE_URL</b> ' +
                      'con la URL /exec de Apps Script, o abrir el curso desde el propio Apps Script. ' +
