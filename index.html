@@ -1375,7 +1375,7 @@
   .slide.ultra .flip{height:190px}
   .slide.ultra .face{padding:16px}
   .slide.ultra .wbwrap{gap:18px;margin-top:10px}
-  .slide.ultra .wbring{width:min(250px,70vw)}
+  .slide.ultra .wbring{width:min(clamp(210px,calc(100vh - 350px),250px),70vw)}
   .slide.ultra .mediaBox img,.slide.ultra .mediaBox video{max-height:min(38vh,300px)}
   /* En el escalon mas apretado la ilustracion suelta se limita ademas por alto:
      iba mandada por el ancho y en pantallas de 720 px dejaba el aviso del pie
@@ -3916,18 +3916,32 @@
   }
 
   /* 11) WELLBEING: rueda de pilares con barra deslizante */
-  .wbwrap{display:grid;grid-template-columns:minmax(0,330px) 1fr;gap:26px;align-items:center;margin-top:16px}
-  @media(max-width:820px){.wbwrap{grid-template-columns:1fr;justify-items:center}}
-  .wbring{position:relative;width:min(320px,80vw);aspect-ratio:1;flex:none}
-  .wbdisc{position:absolute;inset:0;border-radius:50%;box-shadow:var(--shadow);transition:background .45s ease}
-  .wbcenter{position:absolute;inset:29%;border-radius:50%;display:grid;place-items:center;text-align:center;
-    background:#fff;color:var(--ink);box-shadow:0 0 0 5px rgba(255,255,255,.9),0 6px 18px -6px rgba(0,0,0,.5);
-    font-size:10.5px;font-weight:800;line-height:1.15;letter-spacing:.3px;padding:8px;transition:background .4s,color .4s}
-  .wbcenter.on{background:var(--teal);color:#fff}
-  .wblabel{position:absolute;transform:translate(-50%,-50%);font-size:11.5px;font-weight:800;color:#fff;
-    text-align:center;line-height:1.15;text-shadow:0 1px 3px rgba(0,0,0,.55);pointer-events:none;
-    width:74px;transition:transform .35s,opacity .35s;opacity:.85}
-  .wblabel.on{transform:translate(-50%,-50%) scale(1.16);opacity:1}
+  .wbwrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:30px;align-items:center;margin-top:14px}
+  .wbizq{display:flex;flex-direction:column;align-items:center}
+  @media(max-width:820px){.wbwrap{grid-template-columns:minmax(0,1fr);justify-items:center}}
+  /* La rueda: cinco gajos separados con su icono, en grises, y el pilar elegido
+     en su color (rueda e iconos son SVG). Un pilar ya visto deja una franja de
+     su color en el borde. Los nombres van aparte, en HTML, para los lectores de
+     pantalla; la voz no los repite al final (ver pintar). */
+  .wbring{position:relative;width:min(clamp(230px,calc(100vh - 446px),430px),80vw);aspect-ratio:1;flex:none;container-type:inline-size}
+  .wbrueda{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 12px 18px rgba(8,25,55,.28))}
+  .wbgajo{cursor:pointer;transition:transform .4s cubic-bezier(.2,1.2,.4,1)}
+  .wbgajo .g{fill:var(--gris);transition:fill .35s} .wbgajo:hover .g{fill:var(--gris2)}
+  .wbgajo.on{transform:translate(var(--dx),var(--dy))} .wbgajo.on .g{fill:var(--c)}
+  .wbgajo .b{fill:none;stroke:var(--c);stroke-width:7;opacity:0;transition:opacity .35s} .wbgajo.visto .b{opacity:1} .wbgajo.on .b{opacity:0}
+  .slide.dark .wbgajo .g{stroke:rgba(255,255,255,.28);stroke-width:1}
+  .wbcubo{cursor:pointer} .wbcubo .aro{fill:#fff} .wbcubo .txt{fill:#0b2545;font:800 13.6px/1 var(--font)}
+  /* Las separaciones: blancas en claro, como el original; en oscuro dejan ver el fondo. */
+  .wbrueda .base{fill:#fff} .slide.dark .wbrueda .base{fill:none}
+  .wbcubo .nuc{fill:#46546a;transition:fill .35s} .wbcubo:hover .nuc{fill:#33415a} .wbcubo.visto .nuc{fill:#2f6f7a} .wbcubo.on .nuc{fill:#17868a}
+  .wbcubo .vivo{transform-origin:200px 200px;transition:transform .4s cubic-bezier(.2,1.2,.4,1)} .wbcubo.on .vivo{transform:scale(1.1)}
+  .wbico{position:absolute;width:19.5%;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;filter:grayscale(1);transition:filter .35s,transform .4s cubic-bezier(.2,1.2,.4,1)}
+  .wbico svg{display:block;width:100%;height:100%;overflow:visible;stroke:#101828;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .wbico:first-of-type{width:18%}
+  .wbico.on{filter:none;transform:translate(-50%,-50%) scale(1.14)}
+  .wblabel{position:absolute;transform:translate(-50%,-50%);font-size:12.5px;font-size:max(11.5px,3.9cqw);font-weight:800;color:#fff;
+    text-align:center;line-height:1.1;white-space:nowrap;pointer-events:none;transition:transform .35s,color .35s}
+  .wblabel.on{transform:translate(-50%,-50%) scale(1.1);color:var(--tinta,#fff)}
   .wbinfo{border-radius:var(--radius);padding:20px 22px;min-height:160px;width:100%;
     border:2px solid;transition:border-color .4s,background .4s;background:rgba(255,255,255,.06)}
   .slide.light .wbinfo{background:#fff}
@@ -3935,7 +3949,7 @@
   .wbinfo ul{list-style:none;display:flex;flex-direction:column;gap:6px}
   .wbinfo li{font-size:14px;line-height:1.45;display:flex;gap:9px}
   .wbinfo li:before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:currentColor;margin-top:7px;opacity:.65}
-  .wbslider{width:min(340px,86%);margin:18px auto 0;display:block;-webkit-appearance:none;appearance:none;
+  .wbslider{width:min(330px,88%);margin:20px auto 0;display:block;-webkit-appearance:none;appearance:none;
     height:8px;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--blue));outline:none;cursor:grab}
   .wbslider:active{cursor:grabbing}
   /* La barra mide 8 px de alto, asi que con el dedo habia que acertarle justo.
@@ -3944,11 +3958,18 @@
   @media(pointer:coarse){
     .wbslider{padding:12px 0;box-sizing:content-box;background-clip:content-box;margin-top:6px}
   }
-  .wbslider::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;
-    background:var(--cyan);border:3px solid #fff;box-shadow:0 4px 12px -3px rgba(0,0,0,.5);cursor:grab;transition:transform .2s}
-  .wbslider::-webkit-slider-thumb:hover{transform:scale(1.15)}
-  .wbslider::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--cyan);
+  /* El botón lleva las dos flechas del original; late hasta que se mueve por primera vez. */
+  .wbslider{--flechas:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 7l-5 5 5 5M16 7l5 5-5 5'/%3E%3C/svg%3E")}
+  .wbslider::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;border-radius:50%;
+    background:#0e7fb0 var(--flechas) center/17px no-repeat;border:3px solid #fff;box-shadow:0 4px 12px -3px rgba(0,0,0,.5);cursor:grab;transition:transform .2s}
+  .wbslider::-webkit-slider-thumb:hover{transform:scale(1.12)}
+  .wbslider::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#0e7fb0 var(--flechas) center/17px no-repeat;
     border:3px solid #fff;box-shadow:0 4px 12px -3px rgba(0,0,0,.5);cursor:grab}
+  .wbslider.sinmover::-webkit-slider-thumb{animation:wbLate 1.8s ease-out infinite}
+  .wbslider.sinmover::-moz-range-thumb{animation:wbLate 1.8s ease-out infinite}
+  .wbslider:focus-visible{outline:3px solid #ff9f3d;outline-offset:8px}
+  @keyframes wbLate{0%{box-shadow:0 4px 12px -3px rgba(0,0,0,.5),0 0 0 0 rgba(27,180,228,.6)}80%,100%{box-shadow:0 4px 12px -3px rgba(0,0,0,.5),0 0 0 15px rgba(27,180,228,0)}}
+  @media(prefers-reduced-motion:reduce){ .wbslider.sinmover::-webkit-slider-thumb{animation:none} .wbslider.sinmover::-moz-range-thumb{animation:none} .wbgajo,.wbico,.wblabel{transition:none} }
   .wbdots{display:flex;gap:7px;justify-content:center;margin-top:10px}
   .wbdots i{width:9px;height:9px;border-radius:50%;background:rgba(140,160,190,.45);transition:.25s}
   .wbdots i.on{background:var(--cyan);transform:scale(1.35)}
@@ -11370,11 +11391,8 @@
 <div class="infobanner rv up" style="--d:2">En la Salud Ocupacional, la gestión de <b>primeros auxilios</b>, enfermedades laborales y monitoreo de riesgos como sílice, materiales peligrosos y ruido es clave para proteger la salud. Las evaluaciones de salud ocupacional y las condiciones ergonómicas adecuadas son esenciales para prevenir lesiones.</div>
 <p class="lead rv up">Desliza el botón por la línea horizontal para conocer cada pilar. 👆</p>
 <div class="wbwrap" id="wbwrap">
-  <div>
-    <div class="wbring rv scale" id="wbring">
-      <div class="wbdisc" id="wbdisc"></div>
-      <div class="wbcenter" id="wbcenter">SALUD<br>OCUPACIONAL</div>
-    </div>
+  <div class="wbizq">
+    <div class="wbring rv scale" id="wbring"></div>
     <input type="range" class="wbslider" id="wbslider" min="0" max="5" step="1" value="0" aria-label="Pilares de Wellbeing">
     <div class="wbdots" id="wbdots"></div>
   </div>
@@ -12072,7 +12090,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-22-a";
+var VERSION_CURSO = "ind-2026-12-22-b";
 var PIN_ADMIN = "2026";
 /* Dónde guarda el panel de administrador sus ajustes (láminas bloqueadas,
    PDF y actividades del modo automático): un archivo del mismo repositorio
@@ -14879,42 +14897,94 @@ var ENCUESTA = (function(){
 /* ====== WELLBEING · rueda con barra deslizante ====== */
 (function(){
   var ring=document.getElementById('wbring'); if(!ring) return;
-  var disc=document.getElementById('wbdisc'), centro=document.getElementById('wbcenter'),
-      info=document.getElementById('wbinfo'), slider=document.getElementById('wbslider'),
+  var info=document.getElementById('wbinfo'), slider=document.getElementById('wbslider'),
       dots=document.getElementById('wbdots');
 
   /* 5 sectores alrededor + el centro (Salud ocupacional) */
   var P=[
-   {t:'Cuerpo',    c:'#8bbf3a', p:['Sueño y fatiga.','Movimiento y capacidad física.','Nutrición.','Enfermedad.']},
-   {t:'Comunidad', c:'#1bb4e4', p:['Servicios familiares.','Conectando con los colegas.','Voluntariado y servicio.','Comunidades comprometidas.','Celebrando éxitos laborales.']},
-   {t:'Finanzas',  c:'#4aa3df', p:['Presupuesto personal.','Plan de jubilación.','Acontecimientos importantes de la vida.','Invertir en felicidad.','Ahorros e inversiones.']},
-   {t:'Espacios',  c:'#5b7fb5', p:['Estilos de vida.','Espacios recreativos.','Recursos para el cuidado de la niñez.','Modalidades de trabajo flexible.','Desplazamientos: transporte público y carro compartido.','Oficinas verdes.']},
-   {t:'Mente',     c:'#97d13b', p:['Primer auxilio psicológico.','Programa de asistencia al empleado.','Encuestas y recursos de liderazgo.','Recuperación de adicciones.']},
+   {t:'Cuerpo',    c:'#8bbf3a', tinta:'#0b2545', p:['Sueño y fatiga.','Movimiento y capacidad física.','Nutrición.','Enfermedad.']},
+   {t:'Comunidad', c:'#1bb4e4', tinta:'#0b2545', p:['Servicios familiares.','Conectando con los colegas.','Voluntariado y servicio.','Comunidades comprometidas.','Celebrando éxitos laborales.']},
+   {t:'Finanzas',  c:'#4aa3df', tinta:'#0b2545', p:['Presupuesto personal.','Plan de jubilación.','Acontecimientos importantes de la vida.','Invertir en felicidad.','Ahorros e inversiones.']},
+   {t:'Espacios',  c:'#5b7fb5', gajo:'#4f73a9', p:['Estilos de vida.','Espacios recreativos.','Recursos para el cuidado de la niñez.','Modalidades de trabajo flexible.','Desplazamientos: transporte público y carro compartido.','Oficinas verdes.']},
+   {t:'Mente',     c:'#97d13b', tinta:'#0b2545', p:['Primer auxilio psicológico.','Programa de asistencia al empleado.','Encuestas y recursos de liderazgo.','Recuperación de adicciones.']},
    {t:'Salud ocupacional', c:'#17868a', centro:true, p:['Primeros auxilios y respuesta a emergencias médicas.','Gestión de enfermedades laborales.','Monitoreo de exposición a la higiene industrial.','Exposición al polvo respirable (cemento).','Materiales peligrosos.','Ruido.','Ergonomía.','Evaluaciones de salud ocupacional.']}
   ];
-  var vistos={}, GRIS='#9aa4b2';
-
-  /* Etiquetas alrededor del anillo */
-  P.forEach(function(x,i){
-    if(x.centro) return;
-    var rad=(i*72)*Math.PI/180;
-    var el=document.createElement('span');
-    el.className='wblabel'; el.textContent=x.t;
-    el.style.left=(50+34*Math.sin(rad))+'%'; el.style.top=(50-34*Math.cos(rad))+'%';
-    ring.appendChild(el);
+  var vistos={};
+  /* Grises de cada gajo (reposo y al pasar el mouse) y sitio del icono y del
+     nombre, sobre un lienzo de 400 x 400. */
+  var G=[['#566274','#657285',200,54,200,108],['#667282','#758292',331,130,331,183],['#3b485b','#4a586d',287,287,269,344],
+         ['#687484','#778494',113,287,131,344],['#2b3648','#3a475b',69,130,69,183]];
+  function peso(x,y){ return '<path fill="none" stroke-width="1.8" d="M'+(x+3)+' '+(y-3)+'c-.6-2.4-5.8-2.6-6 .4-.2 3 6 2 6 5.2 0 3.2-5.6 3-6.2.4M'+x+' '+(y-7)+'v14"/>'; }
+  function mano(giro,piel,manga){ return '<g transform="rotate('+giro+' 32 32)"><rect x="26" y="9.5" width="12" height="16.5" fill="'+manga+'"/>'+
+    '<path fill="'+piel+'" d="M10 9.5c5-2.6 11-2.4 16 .6V26h-8c-4 0-6.500-.6-8-1.600z"/>'+
+    [8.6,12.7,16.8,20.9].map(function(y){ return '<rect x="2.500" y="'+y+'" width="10.500" height="4.100" rx="2" fill="'+piel+'"/>'; }).join('')+
+    '<circle cx="32" cy="21" r="1.500" fill="#fff" stroke-width="1.500"/></g>'; }
+  var ICO=[
+   /* cuerpo */
+   '<ellipse cx="32" cy="8.500" rx="5.400" ry="6.500" fill="#f8d3a6"/><path fill="#f8d3a6" d="M26.500 17.500h11c3.400 0 5 1.600 5.900 4.800l4.100 14.200c.8 2.900-3 4-4 1.300L39.400 26l.4 12.500L41.400 56l3.400 1.300c1.400.6 1.200 2.700-.6 2.700h-7.400L33 40h-2l-3.800 20h-7.400c-1.800 0-2-2.100-.6-2.700l3.400-1.300 1.600-17.500.4-12.500-4.100 11.800c-1 2.700-4.800 1.600-4-1.300l4.100-14.200c.9-3.200 2.500-4.800 5.900-4.800z"/>'+
+   '<path fill="none" stroke="#e39a68" stroke-width="2.200" d="M26 28l-.300 11-1.700 16"/><path fill="none" stroke="#e39a68" stroke-width="1.500" d="M29 23.500h.1M35 23.500h.1"/>',
+   /* comunidad: cuatro manos que se sostienen */
+   '<rect x="26" y="26" width="12" height="12" fill="#0e7fb0"/>'+mano(0,'#fbdcb4','#97d13b')+mano(90,'#a86b43','#ffc24b')+mano(180,'#fbdcb4','#4aa3df')+mano(270,'#d99a68','#f2765c'),
+   /* finanzas: factura, monedas y calculadora */
+   '<path fill="#fff" d="M17 3h19l9 9v36H14V6a3 3 0 0 1 3-3z"/><path fill="#cfe3f3" d="M36 3v9h9z"/><path fill="none" d="M20 14h11M20 19.500h19"/>'+peso(24,31)+
+   '<rect x="33" y="24" width="27" height="37" rx="4" fill="#4f8fd0"/><rect x="37.500" y="28.500" width="18" height="7" rx="1.500" fill="#c8f0a0"/>'+
+   [[37.5,40],[44.5,40],[51.500,40],[37.5,46.500],[44.5,46.500],[37.5,53],[44.5,53]].map(function(q){ return '<rect x="'+q[0]+'" y="'+q[1]+'" width="4" height="3.700" rx="1" fill="#fff" stroke-width="1.500"/>'; }).join('')+
+   '<rect x="51.500" y="46.500" width="4" height="10.200" rx="1" fill="#ffc24b" stroke-width="1.500"/>'+
+   [56,51.500,47,42.500].map(function(y){ return '<rect x="9" y="'+y+'" width="20" height="4.500" rx="2" fill="#ffc24b"/>'; }).join('')+
+   '<circle cx="11.500" cy="52.500" r="8.500" fill="#ffd97a"/><g transform="translate(11.500 52.500) scale(.72)">'+peso(0,0)+'</g>',
+   /* espacios: la casa */
+   '<path fill="#c9573f" d="M45 8h8v17l-8-7z"/><rect x="43" y="4" width="12" height="5" rx="1" fill="#e07a5f"/><path fill="#fff4dc" d="M11 29L32 10l21 19v28H11z"/>'+
+   '<path fill="#e07a5f" d="M32 4.500L3.600 29.800c-1.700 1.500-.5 4.400 1.900 4.400.8 0 1.500-.3 2-.8L32 12l24.500 21.400c.5.5 1.200.8 2 .8 2.400 0 3.600-2.900 1.900-4.400z"/>'+
+   '<path fill="#8a5a3c" d="M16 37h13v20H16z"/><circle cx="25.500" cy="47.500" r="1.300" fill="#ffc24b" stroke-width="1.300"/><rect x="34.500" y="37" width="14" height="14" fill="#a5ddf5"/><path fill="none" d="M41.500 37v14M34.500 44h14"/><rect x="7.500" y="56" width="49" height="5" rx="1.500" fill="#97d13b"/>',
+   /* mente: una idea tranquila */
+   '<path fill="#f8d3a6" d="M52 61V50c4.500-5 7-11 7-19C59 14.500 48 3 33 3 18.500 3 9 13 9 26.500c0 2 .4 3.600.1 4.900L4.300 38.600c-.8 1.300 0 2.500 1.300 2.800l2.400.6-.6 3.300 1.500 1.300-1 1.700 1.100 1.500v3.100c0 3 2 4.700 5 4.500l7.200-.5c2.400 0 3.600 1.200 3.600 3.500V61z"/>'+
+   '<path fill="#fff" d="M25.500 13.500c1.500-4.600 8-5.600 10.800-2 4.200-1.400 8.700 1.800 8.200 6.200 3.800 1.800 4.400 7 1 9.700.6 4.400-3.800 7.700-7.900 6.200-2.700 3.700-8.700 3.200-10.700-1-4.500.7-8-3.600-6.500-7.900-3.400-3-2.500-8.500 1.600-10.200.8-.5 2.300-.9 3.500-1z"/>'+
+   '<circle cx="33.500" cy="22.500" r="7.200" fill="#ffd23f"/><path fill="none" stroke-width="1.900" d="M31 20.500v1.200M36 20.500v1.200M30.300 25c1.700 2.200 4.700 2.200 6.400 0"/><circle cx="42" cy="39.500" r="2.900" fill="#fff"/><circle cx="47.500" cy="45" r="1.800" fill="#fff"/>'
+  ];
+  /* Un gajo con los lados paralelos a la separacion, para que quede pareja. */
+  function gajo(i,R,r0,sep){
+    var a=(i*72-126)*Math.PI/180, b=a+72*Math.PI/180;
+    function pt(rad,ang){ return (200+rad*Math.cos(ang)).toFixed(2)+' '+(200+rad*Math.sin(ang)).toFixed(2); }
+    var A=Math.asin(sep/R), B=Math.asin(sep/r0);
+    return { d:'M'+pt(r0,a+B)+'L'+pt(R,a+A)+'A'+R+' '+R+' 0 0 1 '+pt(R,b-A)+'L'+pt(r0,b-B)+'A'+r0+' '+r0+' 0 0 0 '+pt(r0,a+B)+'z',
+             b:'M'+pt(R-3.5,a+A)+'A'+(R-3.5)+' '+(R-3.5)+' 0 0 1 '+pt(R-3.5,b-A) };
+  }
+  ring.innerHTML='<svg class="wbrueda" viewBox="0 0 400 400" aria-hidden="true"><circle class="base" cx="200" cy="200" r="191"/>'+
+    G.map(function(g,i){ var k=gajo(i,192,76,4.5), a=i*72*Math.PI/180;
+      return '<g class="wbgajo" data-i="'+i+'" style="--gris:'+g[0]+';--gris2:'+g[1]+';--c:'+(P[i].gajo||P[i].c)+';--dx:'+(7*Math.sin(a)).toFixed(1)+'px;--dy:'+(-7*Math.cos(a)).toFixed(1)+'px"><path class="g" d="'+k.d+'"/><path class="b" d="'+k.b+'"/></g>'; }).join('')+
+    '<g class="wbcubo" data-i="5"><circle class="aro" cx="200" cy="200" r="74"/><path id="wbarco" fill="none" d="M142.600 211.800A58.600 58.600 0 1 1 257.400 211.800"/>'+
+    '<text class="txt" text-anchor="middle"><textPath href="#wbarco" startOffset="50%" textLength="182">SALUD OCUPACIONAL</textPath></text>'+
+    '<circle class="nuc" cx="200" cy="200" r="52"/><g transform="translate(200 200) scale(.92) translate(-200 -200)"><g class="vivo">'+
+      /* casco y corazon */
+      '<path fill="#fff" d="M172 187c0-14.500 10.500-26 24-28.200v-.8c0-1.700 1.300-3 3-3h4c1.700 0 3 1.300 3 3v.8c13 2.400 22 13.700 22 28.200 3.400.6 5.600 2 5.600 3.800 0 2-1.800 2.700-4.400 2.700H171c-2.700 0-4.500-.7-4.500-2.700 0-1.900 2.100-3.200 5.500-3.800z"/>'+
+      '<path fill="none" stroke="var(--nuc,#46546a)" stroke-width="3" stroke-linecap="round" d="M194 165v13M208 165v13"/>'+
+      '<path fill="none" stroke="#fff" stroke-width="6.500" stroke-linecap="round" stroke-linejoin="round" d="M200 218c-1.500-12-20-13-21.500.2-1 9.500 10.500 17.800 21.500 27.300 11-9.500 22.500-17.800 21.500-27.300-1-8.700-9.500-11.700-15.500-8.200"/>'+
+    '</g></g></g></svg>';
+  /* Iconos y nombres, encima de la rueda */
+  G.forEach(function(g,i){
+    var ic=document.createElement('span'), el=document.createElement('span');
+    ic.className='wbico'; ic.setAttribute('aria-hidden','true'); ic.innerHTML='<svg viewBox="0 0 64 64">'+ICO[i]+'</svg>';
+    ic.style.left=(g[2]/4)+'%'; ic.style.top=(g[3]/4)+'%';
+    el.className='wblabel'; el.textContent=P[i].t; if(P[i].tinta) el.style.setProperty('--tinta',P[i].tinta);
+    el.style.left=(g[4]/4)+'%'; el.style.top=(g[5]/4)+'%';
+    ring.appendChild(ic); ring.appendChild(el);
   });
-  var labels=Array.prototype.slice.call(ring.querySelectorAll('.wblabel'));
+  var labels=Array.prototype.slice.call(ring.querySelectorAll('.wblabel')),
+      icos=Array.prototype.slice.call(ring.querySelectorAll('.wbico')),
+      gajos=Array.prototype.slice.call(ring.querySelectorAll('[data-i]'));   // los cinco y, de ultimo, el centro
+  /* Tocar un gajo (o el centro) lleva la barra hasta ese pilar. */
+  gajos.forEach(function(g,i){ g.addEventListener('click', function(){ slider.value=i; slider.classList.remove('sinmover'); pintar(i); }); });
+  slider.classList.add('sinmover');
 
   /* Puntos indicadores */
   P.forEach(function(){ dots.appendChild(document.createElement('i')); });
   var dotEls=Array.prototype.slice.call(dots.children);
 
   function pintar(n){
-    var partes=[];
-    for(var i=0;i<5;i++) partes.push((i===n?P[i].c:GRIS)+' '+(i*72)+'deg '+((i+1)*72)+'deg');
-    disc.style.background='conic-gradient(from -36deg,'+partes.join(',')+')';
-    centro.classList.toggle('on', n===5);
-    labels.forEach(function(l,i){ l.classList.toggle('on', i===n); });
+    vistos[n]=true;
+    gajos.forEach(function(g,i){ g.classList.toggle('on', i===n); g.classList.toggle('visto', !!vistos[i]); });
+    icos.concat(labels).forEach(function(l,i){ l.classList.toggle('on', i%5===n); });
+    slider.setAttribute('aria-valuetext', P[n].t);
     dotEls.forEach(function(d,i){ d.classList.toggle('on', i===n); });
 
     var x=P[n];
@@ -14925,8 +14995,10 @@ var ENCUESTA = (function(){
     setTimeout(function(){ info.style.transition='opacity .35s,transform .35s';
       info.style.opacity=1; info.style.transform='none'; },20);
 
-    vistos[n]=true;
-    if(Object.keys(vistos).length===P.length) markDone(ring);
+    /* Con los seis ya leidos, la voz no repite los nombres de la rueda. */
+    var todos=Object.keys(vistos).length===P.length;
+    labels.forEach(function(l){ l.toggleAttribute('data-no-leer', todos); });
+    if(todos) markDone(ring);
   }
   ring.classList.add('req');           // barrera: hay que recorrer los 6 pilares
   /* Punto de reanudacion: este componente guarda por dentro que partes ya se
@@ -14934,7 +15006,7 @@ var ENCUESTA = (function(){
      pulsacion. Lo llama rearmar() al volver a la lamina hacia atras. */
   ring.classList.add('rearmable');
   ring.__rearmar = function(){ vistos = {}; slider.value = +(slider.min || 0); pintar(0); };
-  slider.addEventListener('input', function(){ pintar(+slider.value); });
+  slider.addEventListener('input', function(){ slider.classList.remove('sinmover'); pintar(+slider.value); });
   pintar(0);
 })();
 
