@@ -106,6 +106,15 @@ Versión: nueva versión**. Así la dirección sigue siendo la misma.
 - Los certificados no se comparten: los abre quien tenga acceso a la carpeta. Con
   `CARPETA` vacía, el script crea una en la cuenta de Gmail.
 
+**Qué se le pregunta a la persona:** cédula, nombres, apellidos y tipo de usuario (Propio o
+Temporal). La planta o centro de trabajo **no se pregunta** en el examen (22/12/2026): la columna
+`Centro_Trabajo` queda vacía, salvo que la hoja tenga la pestaña `Personal` y de ahí salga el dato.
+En las jornadas grupales la planta la elige quien abre la jornada y queda en `Planta_Jornada`.
+El certificado solo lleva la fila «Centro de trabajo» cuando el dato existe.
+
+**Tratamiento de datos (Ley 1581 de 2012):** el aviso sale debajo de la cédula, antes de
+«Continuar» (`#exLey` en `index.html`). Si algún día se piden más datos, hay que nombrarlos ahí.
+
 ## En qué se diferencia el motor de la reinducción
 
 Aparte de los textos ("Inducción" en vez de "(Re) Inducción"), son pocos
