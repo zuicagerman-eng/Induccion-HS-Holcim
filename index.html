@@ -1389,37 +1389,57 @@
   .slide.ultra .acc-head{padding:7px 11px 2px}
   .slide.ultra .chip3{gap:9px}
   .slide.ultra .chip3 .code{font-size:11.5px;padding:4px 6px;min-width:50px}
-  /* ===== Andamios: "Ten en cuenta" + las dos tarjetas =====
-     Una sola tarjeta gris de tres columnas, como en el material impreso: el
-     listado a la izquierda y los dos avisos de color pegados a su derecha. */
-  .andam{display:grid;grid-template-columns:1.2fr 1fr 1fr;margin-top:14px;
-    background:#eef1f4;border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
-  .andtxt{padding:15px 18px 16px}
-  .andtxt .subt{margin-top:0}
-  .andam .lineat li{font-size:13.6px;padding:8px 0 8px 18px}
-  .andam .lineat li:before{width:15px;height:15px;top:calc(50% - 7px)}
-  .andtar{padding:12px 13px 14px;display:flex;flex-direction:column;gap:9px}
-  .andtar.amarilla{background:#f5c400;color:#10233d}
-  .andtar.verde{background:#0f8a90;color:#fff}
-  .andtar p{font-size:12.6px;line-height:1.4;font-weight:700;text-align:center;margin:0}
-  .andtar .ph{flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
-  .andtar .ph img{width:auto;height:auto;max-width:100%;max-height:212px;display:block;border-radius:4px}
-  .andtar .ph svg{width:100%;max-width:186px;height:150px;fill:none;stroke:currentColor;
-    stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:.6}
-  .apretado .andtar .ph img{max-height:184px}
-  .apretado .andtar .ph svg{height:128px}
-  .apretado .andam .lineat li{font-size:12.8px;padding:6px 0 6px 18px}
-  .muy-apretado .andtar .ph img{max-height:158px}
-  .muy-apretado .andtar .ph svg{height:112px}
-  .muy-apretado .andam .lineat li{font-size:12.2px;padding:5px 0 5px 18px}
-  .ultra .andtar .ph img{max-height:134px}
-  .ultra .andtar .ph svg{height:96px}
-  @media(max-width:980px){
-    /* En pantallas angostas el listado toma la fila entera y las tarjetas van debajo. */
-    .andam{grid-template-columns:1fr 1fr}
-    .andtxt{grid-column:1/-1}
+  /* ===== Andamios en 3D (lámina 73) =====
+     El andamio se gira, se acerca y pasa de «en montaje» (tarjeta roja) a
+     «seguro para usar» (verde). El modelo está en js-induccion/andamio-3d.js y
+     se pide solo al acercarse a la lámina; los números 1 a 5 de encima son
+     botones HTML que siguen al modelo. Clases a3-*. */
+  .a3-cuerpo{display:grid; grid-template-columns:minmax(0,1.72fr) minmax(0,1fr); gap:16px; margin-top:12px; align-items:stretch}
+  .a3-izq{display:flex; flex-direction:column; gap:10px; min-width:0}
+  .a3-escena{position:relative; overflow:hidden; border-radius:16px; box-shadow:var(--shadow); height:clamp(210px, calc(100vh - 400px), 530px);
+    background:linear-gradient(180deg,#bcd6ec 0%,#dfeaf4 58%,#f3f7fb 100%)}
+  .a3-lienzo{display:block; width:100%!important; height:100%!important; cursor:grab; outline:0; max-width:none; max-height:none} .a3-lienzo:active{cursor:grabbing}
+  .a3-p{position:absolute; left:0; top:0; width:44px; height:44px; margin:-22px 0 0 -22px; padding:0; border:0; background:none; cursor:pointer; display:grid; place-items:center; will-change:transform; -webkit-tap-highlight-color:transparent}
+  .a3-p span{position:relative; display:grid; place-items:center; width:28px; height:28px; border-radius:50%; background:#1d3f73; border:2px solid #fff; color:#fff; font:800 14px/1 var(--font); box-shadow:0 3px 10px rgba(8,25,55,.45); transition:background .2s, transform .2s}
+  .a3-p span:before{content:""; position:absolute; inset:-3px; border-radius:50%; border:3px solid #1bb4e4; animation:a3-pulso 2s ease-out infinite}
+  .a3-p:hover span{transform:scale(1.12)} .a3-p.on span{background:#d95f00} .a3-p.on span:before{border-color:#ff9f3d}
+  .a3-p.lejos{opacity:0; pointer-events:none} .a3-p.lejos:focus-visible{opacity:1}
+  @keyframes a3-pulso{from{transform:scale(1); opacity:.9} to{transform:scale(1.75); opacity:0}}
+  .a3-pista,.a3-b{border:0; border-radius:999px; background:rgba(14,44,86,.88); color:#fff; font:700 13px/1.2 var(--font)}
+  .a3-pista{position:absolute; left:50%; bottom:12px; transform:translateX(-50%); margin:0; padding:9px 16px; white-space:nowrap; pointer-events:none; transition:opacity .5s} .a3-pista.fuera{opacity:0}
+  .a3-b{cursor:pointer; min-height:36px; padding:0 15px; display:inline-flex; align-items:center; gap:7px} .a3-b:hover{background:#1877c4}
+  .a3-b svg{width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round}
+  .a3-b[hidden]{display:none!important}
+  .a3-arriba{position:absolute; left:12px; right:58px; top:12px; display:flex; gap:8px; flex-wrap:wrap; pointer-events:none} .a3-arriba .a3-b{pointer-events:auto}
+  .a3-zoom{position:absolute; right:12px; top:12px; display:flex; flex-direction:column; gap:7px} .a3-zoom .a3-b{width:36px; padding:0; justify-content:center}
+  .a3-tarjs{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .a3-t{position:relative; display:flex; align-items:center; gap:12px; min-height:66px; padding:8px 14px 8px 12px; border:0; border-radius:12px; cursor:pointer; text-align:left; color:#fff; font:500 13.4px/1.36 var(--font); background:#c9323a; transition:filter .25s, box-shadow .25s}
+  .a3-t.verde{background:#0a7f3f} .a3-t p{margin:0; font:inherit; color:inherit} .a3-t:hover{filter:brightness(1.1)} .a3-t.on{box-shadow:0 0 0 3px #fff,0 0 0 6px #1bb4e4}
+  .a3-mini{flex:none; display:block; min-width:30px; height:50px; padding:0; border:0; background:none; cursor:pointer} .a3-mini canvas{display:block; height:100%; width:auto; filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))} .a3-t b{font-weight:800; color:inherit}
+  .a3-panel{display:flex; flex-direction:column; padding:14px 14px 12px; border-radius:16px; background:#fff; box-shadow:var(--shadow); min-width:0}
+  .a3-panel h3{margin:0 6px 8px; font-size:20px; font-weight:800; color:#0b2545} .a3-panel h3:after{content:""; display:block; width:100%; max-width:130px; height:3px; margin-top:5px; border-radius:3px; background:var(--grad)}
+  .a3-l{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; flex:1; justify-content:space-between; gap:4px} .a3-l li:before{display:none!important}
+  .a3-l .a3-i{display:grid; margin:0; grid-template-columns:28px minmax(0,1fr); gap:11px; align-items:center; padding:9px 10px; border-radius:12px; cursor:pointer; text-align:left; color:#10233f; font:500 15px/1.4 var(--font); transition:background .2s}
+  .a3-l .a3-i:hover{background:#eef5fb} .a3-l .a3-i.on{background:#fff1e2} .a3-i b{font-weight:800; color:inherit}
+  .a3-i>i{display:grid; place-items:center; width:28px; height:28px; border-radius:50%; background:#1d3f73; color:#fff; font:800 14px/1 var(--font)} .a3-i.on>i{background:#d95f00}
+  .a3-d{display:grid; grid-template-columns:repeat(7,1fr); gap:3px; margin-top:6px; max-width:210px} .a3-d u{height:7px; border-radius:3px; background:#d5dfe9; text-decoration:none} .a3-i.on .a3-d u{background:#0a9a4b; animation:a3-dia .3s both; animation-delay:calc(var(--n) * .13s + .5s)}
+  @keyframes a3-dia{from{background:#d5dfe9; transform:scaleY(.6)}}
+  .a3-p:focus-visible span,.a3-b:focus-visible,.a3-mini:focus-visible{outline:3px solid #ff9f3d; outline-offset:2px}
+  @media(min-height:900px) and (min-width:861px){ .a3-l .a3-i{font-size:16.4px} .a3-t{font-size:14.4px} .a3-l{justify-content:space-evenly} }
+  @media(max-height:820px){ .a3-cuerpo{margin-top:8px} .a3-l .a3-i{font-size:14.2px; line-height:1.34; padding:6px 9px} .a3-panel{padding:11px 11px 9px} .a3-panel h3{font-size:18px; margin-bottom:5px} .a3-t{font-size:12.8px; min-height:60px} .a3-mini{height:46px} }
+  @media(max-height:640px){ .a3-escena{height:clamp(200px, calc(100vh - 340px), 400px)} .a3-l .a3-i{font-size:13.4px; padding:3px 8px; line-height:1.3} .a3-t{min-height:50px; font-size:12.4px; padding-block:5px} .a3-mini{height:38px} .a3-d{margin-top:4px} .a3-d u{height:5px} }
+  @media(max-width:860px){
+    .a3-cuerpo{grid-template-columns:minmax(0,1fr)} .a3-escena{height:clamp(300px, 88vw, 460px)} .a3-l .a3-i{font-size:15px; padding:9px 10px; line-height:1.4} .a3-pista{font-size:12.5px; padding:8px 13px}
   }
-  @media(max-width:560px){ .andam{grid-template-columns:1fr} }
+  @media(max-width:560px){ .a3-tarjs{grid-template-columns:minmax(0,1fr)} .a3-t{font-size:14px} }
+  @media(prefers-reduced-motion:reduce){ .a3-p span:before,.a3-i.on .a3-d u{animation:none} }
+  /* Con los PDF activos aparece abajo el «Ver más» de la guía: el andamio cede ese alto. */
+  @media(min-width:861px){ body:not(.sin-pdf) .a3-lam .a3-escena{height:clamp(190px, calc(100vh - 466px), 530px)} }
+  @media(min-width:861px) and (max-height:640px){ body:not(.sin-pdf) .a3-lam .a3-escena{height:clamp(170px, calc(100vh - 414px), 400px)} body:not(.sin-pdf) .a3-lam .a3-i{padding-block:1px} }
+  /* Equipo sin 3D: en vez del modelo, las dos tarjetas en grande. */
+  .a3-orig{display:none} .sin3d .a3-orig{position:absolute; inset:16px 16px 58px; display:flex; justify-content:center; align-items:center; gap:22px}
+  .a3-orig img{display:block; max-width:calc(50% - 11px); max-height:100%; width:auto; height:auto}
+  .sin3d .a3-puntos,.sin3d .a3-zoom,.sin3d .a3-arriba{display:none} .sin3d .a3-pista{white-space:normal; width:min(88%,520px); text-align:center; opacity:1}
   /* ===== Aislamiento de energia: iconos + fotos de bloqueo =====
      A la izquierda la rejilla de diez tipos de energia (cada uno con su GIF)
      y a la derecha las tres fotos de bloqueo con su pie, como en el impreso. */
@@ -9790,29 +9810,33 @@
     </div>
   </div>
 </section>
-<section class="slide light" data-mod="4">
+<section class="slide light a3-lam" data-mod="4">
 <div class="wrap"><div class="eyebrow rv up">HSE-102 · Trabajo en alturas</div>
 <h2 class="rv up" style="--d:1">Trabajo en alturas (Andamios)</h2>
-<div class="andam rv up" style="--d:2">
-  <div class="andtxt">
-    <h3 class="subt">Ten en cuenta</h3>
-    <ul class="lineat">
-      <li>Solamente <b>personal competente</b> arma y desarma andamios.</li>
-      <li>Todo andamio debe tener una <b>tarjeta de autorización firmada</b>.</li>
-      <li>La vigencia de la tarjeta de inspección de andamio es de <b>7 días</b>.</li>
-      <li>Todas las escaleras deben estar <b>aseguradas</b>, para evitar el uso sin autorización.</li>
-    </ul>
+<div class="a3-cuerpo" id="a3">
+  <div class="a3-izq rv up" style="--d:2">
+    <div class="a3-escena" role="group" aria-label="Andamio en 3D: se gira arrastrando y tiene cinco puntos numerados que acercan la vista a cada recomendación">
+      <div class="a3-puntos"></div>
+      <div class="a3-arriba"><button type="button" class="a3-b" data-a="todo" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Ver todo el andamio</button><button type="button" class="a3-b" data-a="girar" hidden><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v4.5h-4.5"/></svg><span>Ver el reverso</span></button></div>
+      <div class="a3-zoom"><button type="button" class="a3-b" data-a="mas" aria-label="Acercar"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" class="a3-b" data-a="menos" aria-label="Alejar"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div>
+      <p class="a3-pista" data-no-leer>Arrastra para girar el andamio y toca los puntos</p>
+    </div>
+    <div class="a3-tarjs">
+      <div class="a3-t roja on" data-e="0"><button type="button" class="a3-mini" aria-pressed="true" aria-label="Tarjeta roja: ver el andamio en montaje"></button><p>Se utiliza cuando el andamio se encuentra en <b>montaje o desmontaje</b> y <b>no debe ser usado</b>.</p></div>
+      <div class="a3-t verde" data-e="1"><button type="button" class="a3-mini" aria-pressed="false" aria-label="Tarjeta verde: ver el andamio seguro para usar"></button><p>Se utiliza cuando el andamio cumple con la <b>inspección pre-operativa</b>; en este caso el andamio es <b>seguro para usar</b>.</p></div>
+    </div>
   </div>
-  <div class="andtar amarilla">
-    <p>Se utiliza cuando el andamio se encuentra en <b>montaje o desmontaje</b> y <b>no debe ser usado</b>.</p>
-    <span class="ph" data-foto="tarjetaroja(D49)"><svg viewBox="0 0 120 96" aria-hidden="true"><path d="M18 10h34a4 4 0 0 1 4 4v68a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V26z"/><circle cx="35" cy="20" r="3"/><ellipse cx="35" cy="36" rx="15" ry="7"/><rect x="22" y="50" width="26" height="30" rx="2"/><circle cx="35" cy="65" r="9"/><path d="M29 59l12 12"/><path d="M68 10h34a4 4 0 0 1 4 4v68a4 4 0 0 1-4 4H68a4 4 0 0 1-4-4V26z"/><circle cx="85" cy="20" r="3"/><ellipse cx="85" cy="36" rx="15" ry="7"/><path d="M72 50h26M72 58h26M72 66h18M72 74h22"/></svg></span>
-  </div>
-  <div class="andtar verde">
-    <p>Se utiliza cuando el andamio cumple con la <b>inspección pre-operativa</b>; en este caso el andamio es <b>seguro para usar</b>.</p>
-    <span class="ph" data-foto="tarjetaverde(D49)"><svg viewBox="0 0 120 96" aria-hidden="true"><path d="M14 10h38a4 4 0 0 1 4 4v68a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V26z"/><circle cx="33" cy="20" r="3"/><ellipse cx="33" cy="40" rx="17" ry="10"/><path d="M20 58h26M20 66h26M20 74h18"/><rect x="64" y="10" width="46" height="76" rx="4"/><path d="M70 20h34"/><path d="M70 30h34M70 38h34M70 46h34M70 54h34M70 62h22"/><path d="M88 70h16v10H88z"/></svg></span>
+  <div class="a3-panel rv up" style="--d:3">
+    <h3>Ten en cuenta</h3>
+    <ol class="a3-l">
+      <li class="a3-i" data-n="1"><i aria-hidden="true">1</i><span>Solamente <b>personal competente</b> arma y desarma andamios.</span></li>
+      <li class="a3-i" data-n="2"><i aria-hidden="true">2</i><span>Todo andamio debe tener una <b>tarjeta de autorización firmada</b>.</span></li>
+      <li class="a3-i" data-n="3"><i aria-hidden="true">3</i><span>La vigencia de la tarjeta de inspección de andamio es de <b>7 días</b>.<span class="a3-d" aria-hidden="true"><u style="--n:0"></u><u style="--n:1"></u><u style="--n:2"></u><u style="--n:3"></u><u style="--n:4"></u><u style="--n:5"></u><u style="--n:6"></u></span></span></li>
+      <li class="a3-i" data-n="4"><i aria-hidden="true">4</i><span>Todas las escaleras deben estar <b>aseguradas</b>, para evitar el uso sin autorización.</span></li>
+      <li class="a3-i" data-n="5"><i aria-hidden="true">5</i><span>Todos los equipos de alturas deben contar con un <b>precinto</b> que los avala para su uso y deben ser inspeccionados de acuerdo al plan de inspecciones.</span></li>
+    </ol>
   </div>
 </div>
-<div class="infobanner rv up" style="margin-top:16px">Todos los equipos de alturas deben contar con un <b>precinto</b> que los avala para su uso y deben ser inspeccionados de acuerdo al plan de inspecciones.</div>
 <div class="pdfrow rv up" style="grid-template-columns:1fr"><div class="pdfmini"><span>Consulta la <b>guía visual</b> de trabajo en alturas.</span><button class="pdfbtn" data-pdf="alturas_guia" data-title="Guía visual · Trabajo en alturas">Ver más</button></div></div>
 </div>
 </section>
@@ -12048,7 +12072,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-21-c";
+var VERSION_CURSO = "ind-2026-12-22-a";
 var PIN_ADMIN = "2026";
 /* Dónde guarda el panel de administrador sus ajustes (láminas bloqueadas,
    PDF y actividades del modo automático): un archivo del mismo repositorio
@@ -12680,6 +12704,157 @@ Array.prototype.forEach.call(document.querySelectorAll('audio[data-narracion]'),
   a.addEventListener('error', function(){ if(++i < rutas.length) a.src = rutas[i]; });
   registrarMedio(a, function(){ a.src = rutas[0]; });
 });
+/* ====== INDUCCION: ANDAMIO EN 3D (lámina 73) ======
+   js-induccion/andamio-3d.js (three.js + el modelo) se pide al acercarse a la
+   lámina, como las fotos; el dibujo solo corre mientras la lámina está a la
+   vista. Las tarjetas son las de siempre, tarjetaroja(D49) y tarjetaverde(D49)
+   de la reinducción: cada archivo trae el frente y el reverso, y aquí se
+   recortan para colgarlos del andamio. En el modo automático la cámara va al
+   punto que la voz está leyendo. Sin WebGL quedan las dos tarjetas en grande y
+   todo el texto. */
+(function(){
+  var c = document.getElementById('a3'); if(!c) return;
+  var s = c.closest('.slide');
+  function q(x){ return c.querySelector(x); }
+  function qq(x){ return Array.prototype.slice.call(c.querySelectorAll(x)); }
+  var esc = q('.a3-escena'), pts = q('.a3-puntos'), pista = q('.a3-pista'), girar = q('[data-a=girar]');
+  var INVITA = pista.textContent, A3 = null, listo = false, fallo = false, foco = 0, est = 0, P = {}, T = {};
+  var NOMBRE = { 1:'Personal competente', 2:'Tarjeta firmada', 3:'Vigencia de 7 días', 4:'Escaleras aseguradas', 5:'Precinto' };
+  /* Estado del andamio en el que se entiende cada punto; 2 y 5 valen en los dos. */
+  var LADO = { 1:0, 3:1, 4:0 };
+  /* Frente y reverso dentro de cada archivo: x, y, ancho, alto. */
+  var CORTES = { rojaF:['tarjetaroja', 8, 7, 242, 413], rojaR:['tarjetaroja', 259, 7, 243, 413],
+                 verdeF:['tarjetaverde', 0, 0, 259, 424], verdeR:['tarjetaverde', 272, 0, 268, 424] };
+
+  Object.keys(NOMBRE).forEach(function(n){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'a3-p lejos'; b.setAttribute('aria-label', n + '. ' + NOMBRE[n]);
+    b.innerHTML = '<span>' + n + '</span>';
+    b.onclick = function(){ mira(+n === foco ? 0 : +n); };
+    pts.appendChild(b); P[n] = b;
+  });
+  function estado(v){
+    est = v;
+    qq('.a3-t').forEach(function(b){
+      var on = +b.getAttribute('data-e') === v;
+      b.classList.toggle('on', on); b.firstElementChild.setAttribute('aria-pressed', on);
+    });
+    if(A3) A3.estado(v);
+  }
+  function mira(n){
+    foco = n; if(n) pista.classList.add('fuera');
+    qq('.a3-i').forEach(function(b){ b.classList.toggle('on', +b.getAttribute('data-n') === n); });
+    for(var k in P) P[k].classList.toggle('on', +k === n);
+    q('[data-a=todo]').hidden = !n; girar.hidden = n !== 2; girar.lastElementChild.textContent = 'Ver el reverso';
+    if(n in LADO) estado(LADO[n]);
+    if(A3) A3.enfocar(n);
+  }
+  function tarjeta(v){ if(foco in LADO && LADO[foco] !== v && foco !== 1) mira(0); estado(v); }
+  qq('.a3-i').forEach(function(b){ b.onclick = function(){ var n = +b.getAttribute('data-n'); mira(n === foco ? 0 : n); }; });
+  qq('.a3-t').forEach(function(b){ b.onclick = function(){ tarjeta(+b.getAttribute('data-e')); }; });
+  q('[data-a=todo]').onclick = function(){ mira(0); };
+  girar.onclick = function(){ girar.lastElementChild.textContent = A3 && A3.girar() ? 'Ver el frente' : 'Ver el reverso'; };
+  q('[data-a=mas]').onclick = function(){ if(A3) A3.zoom(.82); };
+  q('[data-a=menos]').onclick = function(){ if(A3) A3.zoom(1.22); };
+  /* Si la lámina no cabe y hay que bajar, la rueda del mouse baja la lámina. */
+  esc.addEventListener('wheel', function(e){ if(s.scrollHeight - s.clientHeight > 8) e.stopPropagation(); }, { capture:true, passive:true });
+
+  function sin3d(e){
+    if(e && window.console) console.warn('Andamio 3D:', e);
+    fallo = true; esc.classList.add('sin3d');
+    pista.textContent = 'Este equipo no puede mostrar el andamio en 3D. La información está completa en los textos.';
+    var o = document.createElement('div'); o.className = 'a3-orig';
+    ['roja', 'verde'].forEach(function(k){ if(!T[k]) return; var i = new Image(); i.alt = 'Tarjeta ' + k + ', frente y reverso'; i.src = T[k].src; o.appendChild(i); });
+    esc.appendChild(o);
+  }
+  function imagen(n){
+    return new Promise(function(ok){
+      var r = candidatos('imagenes/' + n + '(D49).png'), i = 0, m = new Image();
+      m.crossOrigin = 'anonymous';
+      m.onload = function(){ ok(m); };
+      m.onerror = function(){ if(++i < r.length) m.src = r[i]; else ok(null); };
+      m.src = r[0];
+    });
+  }
+  function guion(){
+    return new Promise(function(ok, mal){
+      var r = candidatos('js-induccion/andamio-3d.js'), i = 0;
+      (function pide(){
+        var e = document.createElement('script');
+        e.src = r[i] + '?v=1'; e.async = true; e.onload = ok;
+        e.onerror = function(){ if(++i < r.length) pide(); else mal(new Error('no llegó andamio-3d.js')); };
+        document.head.appendChild(e);
+      })();
+    });
+  }
+  /* Una cara de la tarjeta en su propio lienzo, al triple para que se lea de cerca. */
+  function recorta(img, k){
+    var r = CORTES[k], a = document.createElement('canvas'), b = document.createElement('canvas'), g = a.getContext('2d'), h = b.getContext('2d');
+    a.width = r[3]; a.height = r[4]; b.width = r[3] * 3; b.height = r[4] * 3;
+    if(img){
+      g.drawImage(img, r[1], r[2], r[3], r[4], 0, 0, r[3], r[4]);
+      try{   // el borde de la verde viene a medio transparentar: se deja firme
+        var d = g.getImageData(0, 0, r[3], r[4]);
+        for(var i = 3; i < d.data.length; i += 4) d.data[i] = d.data[i] > 40 ? 255 : 0;
+        g.putImageData(d, 0, 0);
+      }catch(e){}
+    } else { g.fillStyle = k.indexOf('roja') ? '#0a9a4b' : '#e8323a'; g.fillRect(0, 0, r[3], r[4]); }
+    h.imageSmoothingEnabled = true; h.imageSmoothingQuality = 'high';
+    h.drawImage(a, 0, 0, b.width, b.height);
+    return b;
+  }
+  var caras = {};
+  function crea(){
+    if(A3 || fallo || !listo) return;
+    try{
+      A3 = Andamio3D.crear(esc, { captura: !!window.__a3Captura, tarjetas: caras,
+        alTocar: function(){ pista.classList.add('fuera'); },
+        alMover: function(o){
+          var w = esc.clientWidth, h = esc.clientHeight;
+          for(var k in o){
+            var b = P[k], x = o[k][0], y = o[k][1];
+            b.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
+            b.classList.toggle('lejos', !o[k][2] || x < 4 || y < 4 || x > w - 4 || y > h - 4 || (foco > 0 && +k !== foco));
+          }
+        } });
+      pista.textContent = INVITA;
+      if(est) A3.estado(est);
+      if(foco) A3.enfocar(foco);
+      if(window.__a3Captura) window.__a3 = { modelo:A3, mira:mira, tarjeta:tarjeta };
+    }catch(e){ sin3d(e); }
+  }
+  registrarMedio(c, function(){
+    pista.textContent = 'Cargando el andamio en 3D…';
+    Promise.all([imagen('tarjetaroja'), imagen('tarjetaverde')]).then(function(m){
+      T.roja = m[0]; T.verde = m[1];
+      for(var k in CORTES) caras[k] = recorta(T[k.replace(/[FR]$/, '')], k);
+      q('.a3-t.roja .a3-mini').appendChild(caras.rojaF); q('.a3-t.verde .a3-mini').appendChild(caras.verdeF);
+      return guion();
+    }).then(function(){ listo = true; if(s.classList.contains('active')) crea(); }, sin3d);
+  });
+  /* Entrar la enciende; salir la apaga y la deja como al principio. */
+  var dentro = false, quitaPista = 0;
+  function revisa(){
+    var on = s.classList.contains('active');
+    if(on === dentro) return;
+    dentro = on;
+    clearTimeout(quitaPista);
+    if(on){ crea(); quitaPista = setTimeout(function(){ if(A3) pista.classList.add('fuera'); }, 9000); }
+    else { mira(0); estado(0); pista.classList.remove('fuera'); }
+    if(A3) A3.activar(on);
+  }
+  new MutationObserver(revisa).observe(s, { attributes:true, attributeFilter:['class'] });
+  /* Modo automático: lo que la voz enmarca (.auto-lee) es lo que se muestra. */
+  new MutationObserver(function(l){
+    l.forEach(function(m){
+      var e = m.target; if(!e.classList.contains('auto-lee')) return;
+      var i = e.closest('.a3-i'), t = e.closest('.a3-t');
+      if(i){ if(+i.getAttribute('data-n') !== foco) mira(+i.getAttribute('data-n')); }
+      else if(t){ if(foco) mira(0); estado(+t.getAttribute('data-e')); }
+    });
+  }).observe(c, { attributes:true, attributeFilter:['class'], subtree:true });
+  revisa();
+})();
 /* ====== Tiburón ====== */
 function shark(c){return '<svg viewBox="0 0 64 64" width="100%" height="100%"><g fill="'+c+'"><path d="M6 40c8-2 14-2 20 0 6-10 16-16 30-16-4 6-6 10-6 14 4 2 8 4 8 4-6 2-14 2-20 0-4 6-12 8-20 6l-2 6-4-8c-4 0-8-2-6-6z"/><circle cx="46" cy="30" r="1.8" fill="#0b2545"/></g><path d="M4 46c6 3 10 3 16 0 6 3 10 3 16 0 6 3 10 3 16 0" fill="none" stroke="#1bb4e4" stroke-width="2.5" stroke-linecap="round"/></svg>';}
 document.getElementById('a_shark1').innerHTML = shark('#5aa9d6');

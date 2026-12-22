@@ -15,6 +15,7 @@ repositorio y sigue funcionando por su lado: lo que se cambie aquí no la toca.
 | `index.html` | **Propio.** Salió de la reinducción del 3-dic-2026 (su versión `2026-12-03-b`). |
 | Imágenes y PDF comunes | **Se leen del repositorio de la reinducción** (variable `BASE`). No se copian. |
 | Imágenes, audio y PDF que solo usa la inducción | En las carpetas `imagenes-induccion/`, `audio-induccion/` y `documentos-induccion/` de este repositorio. Toda ruta que empiece por una carpeta terminada en `-induccion/` se lee de aquí (`BASE_PROPIA`). |
+| Código aparte | `js-induccion/`: el modelo 3D de la lámina 73 y su original. |
 | Avance guardado en el navegador | **Propio:** claves `induccion_*`. La reinducción usa `hse001_*`. |
 | Ajustes del administrador | **Propio:** `config-induccion/ajustes.json`. Lo escribe el panel de administrador (ver «Ajustes del administrador»); no hace falta editarlo a mano. |
 
@@ -812,6 +813,51 @@ original.
   645 px en 360×740).
 - **Código:** las clases son `al-*`; el cambio de las pantallas bajas está en
   `@media (max-height:700px) and (min-width:901px)`.
+
+## Andamios en 3D (módulo 4, lámina 73)
+
+«Trabajo en alturas (Andamios)» muestra desde el 22-dic un andamio en 3D que se
+gira y se acerca. Reemplaza la tabla de tres columnas; los textos son los
+mismos: los cuatro «Ten en cuenta», las dos tarjetas y el precinto, que ahora
+es el punto 5. No cambia la numeración.
+
+- **Tarjeta roja y tarjeta verde:** al tocarlas, el andamio pasa de «en montaje
+  o desmontaje» (conos, cinta, piezas en el piso y la escalera tapada con
+  candado) a «seguro para usar» (barandas, rodapiés y plataformas completas,
+  escalera abierta). La que cuelga del andamio es la misma: `tarjetaroja(D49)`
+  y `tarjetaverde(D49)` de la reinducción. Cada archivo trae frente y reverso;
+  se recortan al abrir la lámina (`CORTES`), no se copió ninguna imagen.
+- **Puntos 1 a 5:** están sobre el andamio y en la lista; tocar uno acerca la
+  cámara y, si hace falta, cambia el estado (1 y 4, en montaje; 3, seguro).
+  En el 2, «Ver el reverso» voltea la tarjeta. Tocarlo otra vez, o «Ver todo
+  el andamio», aleja la vista.
+- **Modo automático:** la voz lee las dos tarjetas y luego los cinco puntos, y
+  el andamio muestra lo que se está leyendo, también en la versión de 40
+  minutos. No se obliga a tocar nada para seguir.
+- **Archivos:** `js-induccion/andamio-3d.js` (three.js 0.170, licencia MIT, más
+  el modelo; 569 KB, unos 150 KB comprimido). Se pide al acercarse a la lámina
+  y solo dibuja mientras está a la vista. El original para hacer cambios es
+  `js-induccion/fuente/andamio-3d.src.js`; se compila con:
+
+  ```bash
+  npm i three@0.170.0 esbuild@0.24.0
+  npx esbuild js-induccion/fuente/andamio-3d.src.js --bundle --minify --format=iife --global-name=Andamio3D --outfile=js-induccion/andamio-3d.js
+  ```
+
+  Al cambiarlo, subir también el `?v=1` de `guion()` en `index.html`, para que
+  los navegadores no se queden con el anterior.
+- **Sin 3D:** si el equipo no tiene WebGL o el archivo no llega, en lugar del
+  andamio quedan las dos tarjetas en grande con un aviso, y todo el texto.
+- **Movimiento:** con «reducir movimiento» activado en el equipo no gira solo ni
+  anima el armado. Si la lámina no cabe, la rueda del mouse la desplaza en vez
+  de acercar el andamio.
+- **Contenido por validar:** el muro, los trabajadores, la línea de vida y el
+  precinto celeste son una ilustración hecha para el curso; conviene que los
+  revise alguien de alturas.
+- **Tamaños:** cabe sin deslizar en 1920×1080, 1366×768, 1280×600 y 1024×768,
+  también con el «Ver más» de los PDF activo (el andamio cede ese alto). En
+  celular hay que deslizar (unos 490 px en 390×844).
+- **Código:** clases `a3-*`.
 
 ## Guía visual de aislamiento de energías (módulo 4, lámina 74)
 
