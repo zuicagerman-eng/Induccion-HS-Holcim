@@ -2,26 +2,29 @@
  * RECEPTOR DE LA INDUCCIÓN H&S
  *
  * El curso manda aquí cada examen, el PDF del certificado, las jornadas, la
- * encuesta y los reportes, y este script los guarda en la hoja de Holcim.
+ * encuesta y los reportes. Este script los guarda en la hoja de esta cuenta y,
+ * cada cinco minutos, pasa lo nuevo a la hoja de Holcim.
  * Es independiente del de la reinducción: no la toca ni pasa nada a GSTOR.
  *
  * PUESTA EN MARCHA (una sola vez; el paso a paso está en LEEME.md, «Registro
- * en la hoja de Holcim»):
- *   1. Pegar abajo los enlaces de la hoja y de la carpeta.
- *   2. Ejecutar la función  preparar  y aceptar los permisos.
- *   3. Implementar → Nueva implementación → Aplicación web
+ * en la hoja»):
+ *   1. En la hoja de esta cuenta: Extensiones → Apps Script, y pegar este archivo.
+ *   2. Poner abajo el enlace de la hoja de Holcim (compartida como Editor con esta cuenta).
+ *   3. Ejecutar la función  preparar  y aceptar los permisos.
+ *   4. Implementar → Nueva implementación → Aplicación web
  *      (Ejecutar como: Yo · Quién tiene acceso: Cualquier usuario).
- *   4. La dirección que termina en /exec va en REPORTE_URL, en index.html.
+ *   5. La dirección que termina en /exec va en REPORTE_URL, en index.html.
  *
  * Los enlaces quedan guardados en el proyecto al ejecutar preparar: si después
  * se pega una versión nueva de este archivo con las líneas vacías, no se pierden.
  * No se escriben en el repositorio, que es público.
  */
-var HOJA    = '';   // la hoja de cálculo:  https://docs.google.com/spreadsheets/d/…
-var CARPETA = '';   // la carpeta de los certificados:  https://drive.google.com/drive/folders/…
-var CORREO  = '';   // a dónde llegan los reportes de problemas (vacío = no se manda correo)
+var HOLCIM  = '';   // la hoja de Holcim:  https://docs.google.com/spreadsheets/d/…   (vacío = solo se guarda en la de esta cuenta)
+var CARPETA = '';   // la carpeta de los certificados:  https://drive.google.com/drive/folders/…   (vacío = se crea una en esta cuenta)
+var CORREO  = '';   // a dónde llegan los reportes de problemas   (vacío = no se manda correo)
+var HOJA    = '';   // vacío = la hoja desde la que se abrió este código
 
-var VERSION = 'receptor-induccion-1';
+var VERSION = 'receptor-induccion-2';
 var ZONA = 'America/Bogota';
 
 /* Si la hoja ya tiene estas pestañas, se respeta el orden de sus columnas: cada
@@ -45,15 +48,23 @@ var MAX_PDF = 9e6;   // caracteres en base64: unos 6,5 MB
 /* ═══ PUESTA EN MARCHA ═══ */
 
 function preparar() {
-  var p = PropertiesService.getScriptProperties();
-  if (HOJA)    p.setProperty('HOJA', idDe_(HOJA));
+  var p = PropertiesService.getScriptProperties(), propia = SpreadsheetApp.getActiveSpreadsheet();
+  if (HOJA) p.setProperty('HOJA', idDe_(HOJA));
+  else if (propia && !p.getProperty('HOJA')) p.setProperty('HOJA', propia.getId());
+  if (HOLCIM)  p.setProperty('HOLCIM', idDe_(HOLCIM));
   if (CARPETA) p.setProperty('CARPETA', idDe_(CARPETA));
   if (CORREO)  p.setProperty('CORREO', String(CORREO).trim());
-  var libro = libro_(), carpeta = carpeta_();
-  Object.keys(PESTANAS).forEach(function (n) { pestana_(libro, n); });
+  var libro = libro_();
+  if (!p.getProperty('CARPETA')) p.setProperty('CARPETA', DriveApp.createFolder('Certificados · Inducción H&S').getId());
+  var carpeta = carpeta_(), holcim = holcim_();
+  if (holcim && holcim.getId() === libro.getId()) throw new Error('HOLCIM y la hoja de esta cuenta son la misma. En HOLCIM va el enlace de la otra.');
+  Object.keys(PESTANAS).forEach(function (n) { pestana_(libro, n); if (holcim) pestana_(holcim, n); });
   // Escribir y borrar un archivo: es la única forma de saber que de verdad se puede guardar ahí.
   carpeta.createFile('prueba.txt', 'prueba').setTrashed(true);
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'pasarAHolcim') ScriptApp.deleteTrigger(t); });
+  if (holcim) ScriptApp.newTrigger('pasarAHolcim').timeBased().everyMinutes(5).create();
   console.log('LISTO.\nHoja: ' + libro.getName() + '\n' + libro.getUrl() +
+              '\nHoja de Holcim: ' + (holcim ? holcim.getName() + '\n' + holcim.getUrl() : 'NO CONECTADA (falta su enlace en HOLCIM)') +
               '\nCertificados: ' + carpeta.getName() + '\n' + carpeta.getUrl() +
               '\nReportes por correo: ' + (p.getProperty('CORREO') || 'no se envían') +
               '\nAhora: Implementar → Nueva implementación → Aplicación web.');
@@ -65,11 +76,21 @@ function idDe_(t) {
   return m[1];
 }
 
+function abrir_(id, cual) {
+  try { return SpreadsheetApp.openById(id); }
+  catch (e) { throw new Error('No se pudo abrir ' + cual + '. Revise que el enlace sea de una hoja de cálculo y que esta cuenta tenga permiso de editor. Detalle: ' + e.message); }
+}
+
 function libro_() {
   var id = PropertiesService.getScriptProperties().getProperty('HOJA');
-  if (!id) throw new Error('Falta la hoja: pegue su enlace en HOJA y ejecute preparar.');
-  try { return SpreadsheetApp.openById(id); }
-  catch (e) { throw new Error('No se pudo abrir la hoja. Revise que el enlace sea de una hoja de cálculo y que esta cuenta tenga permiso de editor. Detalle: ' + e.message); }
+  if (!id) throw new Error('Falta la hoja: abra este código desde la hoja (Extensiones → Apps Script) o pegue su enlace en HOJA, y ejecute preparar.');
+  return abrir_(id, 'la hoja');
+}
+
+/** La hoja de Holcim, o null si no se ha conectado. */
+function holcim_() {
+  var id = PropertiesService.getScriptProperties().getProperty('HOLCIM');
+  return id ? abrir_(id, 'la hoja de Holcim') : null;
 }
 
 function carpeta_() {
@@ -107,7 +128,7 @@ function doGet(e) {
   }
   // Abrir la dirección en el navegador dice si quedó bien, sin mostrar datos de nadie.
   var estado = 'listo: la hoja y la carpeta abren bien.', bien = true;
-  try { libro_(); carpeta_(); } catch (x) { bien = false; estado = 'FALTA ALGO. ' + x.message.replace(/ Detalle:[\s\S]*/, ''); }
+  try { libro_(); carpeta_(); if (!holcim_()) estado += ' Falta conectar la hoja de Holcim.'; } catch (x) { bien = false; estado = 'FALTA ALGO. ' + x.message.replace(/ Detalle:[\s\S]*/, ''); }
   if (q.ping) return json_({ ok: bien, version: VERSION });
   return ContentService.createTextOutput('Receptor de la Inducción H&S (' + VERSION + '): ' + estado);
 }
@@ -167,18 +188,27 @@ function certificado_(d) {
   } catch (x) { cache.remove('certok|' + ced); throw x; }
 }
 
-/** El enlace va en la última fila aprobada de esa cédula que no lo tenga. */
+/** El enlace va en la última fila aprobada de esa cédula que no lo tenga. Si esa fila ya pasó a Holcim, también allá. */
 function enlazar_(ced, url) {
-  var h = pestana_(libro_(), 'Resultados'), v = h.getDataRange().getValues(), t = v[0].map(String);
+  var fila = enlazarEn_(libro_(), ced, url);
+  if (!fila) console.warn('El certificado quedó en la carpeta, pero no se encontró la fila para poner su enlace.');
+  else if (fila[MARCA] === 'SI') try { enlazarEn_(holcim_(), ced, url); } catch (x) { console.error('El enlace no llegó a la hoja de Holcim: ' + x.message); }
+}
+
+function enlazarEn_(libro, ced, url) {
+  var h = pestana_(libro, 'Resultados'), v = h.getDataRange().getValues(), t = v[0].map(String);
   var c = t.indexOf('ID_Identificacion'), r = t.indexOf('Resultado'), k = t.indexOf('Vinculo');
   for (var f = v.length - 1; f > 0; f--) {
     if (digitos_(v[f][c]) === ced && v[f][r] === 'APROBADO' && !v[f][k]) {
-      h.getRange(f + 1, k + 1).setRichTextValue(SpreadsheetApp.newRichTextValue().setText('Ver certificado').setLinkUrl(url).build());
-      return;
+      h.getRange(f + 1, k + 1).setRichTextValue(enlace_(url));
+      var o = {}; t.forEach(function (n, i) { o[n] = v[f][i]; });
+      return o;
     }
   }
-  console.warn('El certificado quedó en la carpeta, pero no se encontró la fila para poner su enlace.');
+  return null;
 }
+
+function enlace_(url) { return SpreadsheetApp.newRichTextValue().setText('Ver certificado').setLinkUrl(url).build(); }
 
 function jornada_(tipo, d) {
   if (!/^[A-Za-z0-9-]{3,40}$/.test(String(d.Codigo || ''))) throw new Error('Código de jornada no válido.');
@@ -204,6 +234,48 @@ function reporte_(d) {
         foto && foto.length < MAX_PDF ? { attachments: [Utilities.newBlob(Utilities.base64Decode(foto), 'image/jpeg', 'captura.jpg')] } : {});
     } catch (x) { console.error('El reporte quedó en la hoja, pero el correo no salió: ' + x.message); }
     return { ok: true, guardado: true };
+  });
+}
+
+
+/* ═══ DE LA HOJA DE ESTA CUENTA A LA DE HOLCIM ═══ */
+
+var MARCA = 'En_Holcim';        // columna de la hoja de esta cuenta: SI = esa fila ya está en la de Holcim
+var ESPERA_ENLACE = 10 * 60000; // un aprobado espera hasta 10 minutos a que llegue su certificado, para pasar con el enlace
+
+/** Pasa lo que falte. Corre solo cada cinco minutos; también se puede ejecutar a mano. Si algo falla, lo recoge la vuelta siguiente. */
+function pasarAHolcim() {
+  var otro = holcim_();
+  if (!otro) { console.warn('No hay hoja de Holcim conectada.'); return; }
+  conCandado_(function () {
+    var libro = libro_();
+    Object.keys(PESTANAS).forEach(function (n) {
+      var h = pestana_(libro, n), t = titulos_(h, PESTANAS[n].concat(MARCA)), m = t.indexOf(MARCA), filas = h.getLastRow() - 1;
+      if (filas < 1) return;
+      var marcas = h.getRange(2, m + 1, filas, 1).getValues(), desde = 0;
+      while (desde < filas && marcas[desde][0] === 'SI') desde++;
+      if (desde === filas) return;
+      var rango = h.getRange(desde + 2, 1, filas - desde, t.length), v = rango.getValues(), ver = rango.getDisplayValues(), pasan = [];
+      var k = t.indexOf('Vinculo'), fe = t.indexOf('Fecha'), re = t.indexOf('Resultado');
+      v.forEach(function (f, i) {
+        if (f[m] === 'SI' || !f.some(function (x, c) { return c !== m && x !== ''; })) return;
+        if (k >= 0 && f[re] === 'APROBADO' && !f[k] && f[fe] instanceof Date && Date.now() - f[fe].getTime() < ESPERA_ENLACE) return;
+        pasan.push(i);
+      });
+      if (!pasan.length) return;
+      var d = pestana_(otro, n), td = titulos_(d, PESTANAS[n]), kd = td.indexOf('Vinculo'), primera = d.getLastRow() + 1, falta = primera + pasan.length - 1 - d.getMaxRows();
+      if (falta > 0) d.insertRowsAfter(d.getMaxRows(), falta);
+      d.getRange(primera, 1, pasan.length, td.length).setValues(pasan.map(function (i) {
+        return td.map(function (c) { var x = PESTANAS[n].indexOf(c) < 0 ? -1 : t.indexOf(c); return x < 0 ? '' : celda_(c, c === 'Puntaje' ? ver[i][x] : v[i][x]); });
+      }));
+      pasan.forEach(function (i, q) {
+        var u = k >= 0 && v[i][k] ? h.getRange(desde + 2 + i, k + 1).getRichTextValue() : null;
+        if (u && u.getLinkUrl()) d.getRange(primera + q, kd + 1).setRichTextValue(enlace_(u.getLinkUrl()));
+      });
+      SpreadsheetApp.flush();   // primero queda escrito allá; solo entonces se marca aquí
+      pasan.forEach(function (i) { h.getRange(desde + 2 + i, m + 1).setValue('SI'); });
+      console.log(n + ': ' + pasan.length + ' a la hoja de Holcim.');
+    });
   });
 }
 
@@ -256,14 +328,15 @@ function divisiones_() {
 function digitos_(v) { return String(v == null ? '' : v).replace(/\D/g, ''); }
 function llano_(v) { return String(v).normalize('NFD').replace(/[^A-Za-z0-9]/g, '').toLowerCase(); }
 
-/* Lo que llega de la página se escribe como texto: así «=IMPORTXML(…)» no se
-   ejecuta como fórmula y las cédulas conservan sus ceros. */
+/* Todo lo que llega de la página se escribe como texto (con el apóstrofo): así
+   «=IMPORTXML(…)» no se ejecuta como fórmula, las cédulas conservan sus ceros y
+   Hojas no cambia «05/12/2026» por el 12 de mayo. */
 function celda_(titulo, v) {
-  if (v == null) return '';
+  if (v == null || v === '') return '';
   if (typeof v === 'number') return isFinite(v) ? v : '';
   if (v instanceof Date) return v;
   v = String(v).slice(0, 4000);
-  return titulo === 'ID_Identificacion' || /^[=+\-@\t\r]/.test(v) ? "'" + v : v;
+  return titulo === 'Puntaje' ? v : "'" + v;
 }
 
 function pestana_(libro, nombre) {
@@ -277,11 +350,21 @@ function pestana_(libro, nombre) {
   return h;
 }
 
+/** Los títulos de la primera fila; agrega al final los que falten. */
+function titulos_(h, esperados) {
+  var ancho = h.getLastColumn(), t = ancho ? h.getRange(1, 1, 1, ancho).getValues()[0].map(String) : [];
+  esperados.forEach(function (c) {
+    if (t.indexOf(c) >= 0) return;
+    t.push(c);
+    if (t.length > h.getMaxColumns()) h.insertColumnsAfter(h.getMaxColumns(), 1);   // una hoja nueva solo trae 26
+    h.getRange(1, t.length).setValue(c);
+  });
+  return t;
+}
+
 /** Agrega una fila buscando cada columna por su título. Siempre dentro del candado. */
 function agregar_(nombre, dato) {
-  var h = pestana_(libro_(), nombre), ancho = h.getLastColumn();
-  var t = ancho ? h.getRange(1, 1, 1, ancho).getValues()[0].map(String) : [];
-  PESTANAS[nombre].forEach(function (c) { if (t.indexOf(c) < 0) { t.push(c); h.getRange(1, t.length).setValue(c); } });
+  var h = pestana_(libro_(), nombre), t = titulos_(h, PESTANAS[nombre]);
   h.appendRow(t.map(function (c) { return c === 'Fecha' ? new Date() : PESTANAS[nombre].indexOf(c) < 0 ? '' : celda_(c, dato[c]); }));
 }
 
