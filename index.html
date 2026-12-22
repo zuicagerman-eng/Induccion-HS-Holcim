@@ -774,6 +774,20 @@
   #admpanel{position:fixed;inset:0;z-index:90;background:rgba(4,12,22,.82);
     display:none;align-items:center;justify-content:center;padding:20px}
   #admpanel.show{display:flex}
+  #pinCaja{position:fixed;inset:0;z-index:95;background:rgba(4,12,22,.72);
+    display:none;align-items:center;justify-content:center;padding:20px}
+  #pinCaja.show{display:flex}
+  .pinform{background:#0b1b2e;border:1px solid rgba(255,255,255,.14);border-radius:16px;width:min(340px,100%);
+    padding:20px;color:#fff;box-shadow:0 30px 80px -30px #000}
+  .pinform h3{font-size:17px;font-weight:800;margin-bottom:12px}
+  .pinform label{display:block;font-size:13.5px;color:#c2d3ea;margin-bottom:6px}
+  .pinform input{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);
+    border-radius:9px;padding:10px 12px;color:#fff;font-size:16px;font-family:inherit}
+  .pinform p{min-height:20px;margin-top:7px;font-size:13px;font-weight:700;color:#ffb4ae}
+  .pinbts{display:flex;justify-content:flex-end;gap:10px;margin-top:8px}
+  .pinbts button{border:0;border-radius:9px;padding:10px 16px;font-weight:700;font-size:14px;font-family:inherit;
+    cursor:pointer;color:#fff;background:rgba(255,255,255,.12)}
+  .pinbts .si{background:#1877c4}
   .admbox{background:#0b1b2e;border:1px solid rgba(255,255,255,.14);border-radius:16px;
     width:min(920px,100%);max-height:88vh;display:flex;flex-direction:column;overflow:hidden;
     box-shadow:0 30px 80px -30px #000}
@@ -12420,7 +12434,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-22-n";
+var VERSION_CURSO = "ind-2026-12-22-o";
 var PIN_ADMIN = "2026";
 /* Dónde guarda el panel de administrador sus ajustes (láminas bloqueadas,
    PDF y actividades del modo automático): un archivo del mismo repositorio
@@ -12588,9 +12602,9 @@ function asset(ruta){ return (/^[a-z]+-induccion\//.test(ruta) ? BASE_PROPIA : B
    Pon aqui esa direccion publica, con la barra o el "/exec" final, y todos los
    enlaces saldran con ella. Vacio = como siempre, la direccion desde la que se
    abrio. */
-/* INDUCCION: vacia mientras no haya un enlace de Google propio que la
-   enmarque. La que tenia era el de la reinduccion. */
-var ENLACE_PUBLICO = "";
+/* INDUCCION: la ventana de GitLab, que muestra este mismo curso a pantalla
+   completa (ver "La ventana de GitLab" en LEEME.md). */
+var ENLACE_PUBLICO = "https://induccion-hs-2026-52b265.gitlab.io/";
 function enlaceBase(){
   return ENLACE_PUBLICO || (location.origin + location.pathname);
 }
@@ -19435,11 +19449,50 @@ document.addEventListener('DOMContentLoaded', function(){
     if(!(e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a'))) return;
     e.preventDefault();
     if(window.ADMIN){ desactivar(); return; }
-    var pin = prompt('PIN de administrador:');
-    if(pin === null) return;
-    if(pin === PIN_ADMIN) activar(false);
-    else alert('PIN incorrecto.');
+    pedirPin();
   });
+
+  /* El PIN se pide con un cuadro propio y no con prompt(): dentro de la ventana
+     de GitLab el curso va en un marco de otro dominio, y ahi el navegador
+     bloquea prompt() y alert() sin avisar. */
+  var cajaPin = null;
+  function pedirPin(){
+    if(!cajaPin){
+      cajaPin = document.createElement('div');
+      cajaPin.id = 'pinCaja';
+      cajaPin.setAttribute('role', 'dialog');
+      cajaPin.setAttribute('aria-modal', 'true');
+      cajaPin.setAttribute('aria-labelledby', 'pinTit');
+      cajaPin.innerHTML = '<form class="pinform" autocomplete="off"><h3 id="pinTit">Administrador</h3>' +
+        '<label for="pinCampo">Escriba el PIN</label>' +
+        '<input id="pinCampo" type="password" autocomplete="off" inputmode="text" aria-describedby="pinMal">' +
+        '<p id="pinMal" role="alert"></p>' +
+        '<div class="pinbts"><button type="button" class="no">Cancelar</button><button type="submit" class="si">Entrar</button></div></form>';
+      document.body.appendChild(cajaPin);
+      cajaPin.querySelector('form').addEventListener('submit', function(e){
+        e.preventDefault();
+        var campo = document.getElementById('pinCampo');
+        if(campo.value === PIN_ADMIN){ cerrarPin(); activar(false); return; }
+        document.getElementById('pinMal').textContent = 'PIN incorrecto.';
+        campo.value = ''; campo.focus();
+      });
+      cajaPin.querySelector('.no').addEventListener('click', cerrarPin);
+      cajaPin.addEventListener('mousedown', function(e){ if(e.target === cajaPin) cerrarPin(); });
+      /* Lo que se teclea aqui no puede mover las laminas. */
+      cajaPin.addEventListener('keydown', function(e){
+        e.stopPropagation();
+        if(e.key === 'Escape') cerrarPin();
+      });
+    }
+    var c = document.getElementById('pinCampo');
+    c.value = ''; document.getElementById('pinMal').textContent = '';
+    cajaPin.classList.add('show');
+    c.focus();
+  }
+  function cerrarPin(){
+    cajaPin.classList.remove('show');
+    try{ document.activeElement.blur(); }catch(e){}
+  }
 
   // si ya se activó en esta pestaña, se mantiene al recargar
   try{ if(sessionStorage.getItem('induccion_admin') === '1') activar(true); }catch(e){}

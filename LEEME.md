@@ -8,6 +8,9 @@ repositorio y sigue funcionando por su lado: lo que se cambie aquí no la toca.
 | Inducción (este) | `zuicagerman-eng/Induccion-HS-Holcim` | `main` | https://zuicagerman-eng.github.io/Induccion-HS-Holcim/ |
 | Reinducción | `zuicagerman-eng/Pagina-html-recapacitaciones-Holcim` | `claude/code-performance-design-xg89yz` | https://zuicagerman-eng.github.io/Pagina-html-recapacitaciones-Holcim/ |
 
+**Enlace para repartir:** https://induccion-hs-2026-52b265.gitlab.io/ (ver «La
+ventana de GitLab»).
+
 ## Qué es propio y qué se comparte
 
 | | |
@@ -22,6 +25,26 @@ repositorio y sigue funcionando por su lado: lo que se cambie aquí no la toca.
 **Regla:** en el repositorio de la reinducción no se borra ni se renombra nada
 de `imagenes/` ni de `documentos/` sin revisar antes si la inducción lo usa. Si
 se cambia un archivo ahí (un logo, por ejemplo), cambia en los dos cursos.
+
+## La ventana de GitLab
+
+https://induccion-hs-2026-52b265.gitlab.io/ muestra este curso a pantalla
+completa, dentro de un marco. Vive en el proyecto de GitLab
+`holcim-group8611545/induccion-hs-2026` (código privado, página pública) y es un
+solo archivo, `public/index.html`.
+
+- **No hay que tocarla para actualizar el curso.** Lo que se publica en este
+  repositorio sale solo por la ventana. La dirección de github.io sigue
+  funcionando y no se puede apagar: de ahí sale el curso.
+- Lo que va después de la dirección (`?ir=examen&ses=…`) pasa al curso, así los
+  QR abren el examen de su jornada. Con `ENLACE_PUBLICO` el curso arma esos
+  enlaces con la dirección de GitLab, se abra desde donde se abra.
+- **Dentro de un marco de otro dominio el navegador bloquea `prompt()`,
+  `alert()` y `confirm()`** sin avisar. Por eso el PIN de administrador se pide
+  con un cuadro propio (`pedirPin`). No usar esas tres funciones en el curso.
+- El navegador guarda aparte lo de la ventana y lo de github.io: el avance de
+  una no aparece en la otra, y la clave de GitHub del administrador se escribe
+  una vez en cada una.
 
 ## En qué se diferencia el motor de la reinducción
 
@@ -38,8 +61,8 @@ motor en un curso, hay que llevarlo al otro a mano.
    los dos repositorios comparten dominio: la inducción buscaba las fotos en su
    propia carpeta y salía sin fotos y sin fondo en el certificado.
 3. **`REPORTE_URL` vacía** (ver el primer pendiente).
-4. **`ENLACE_PUBLICO` vacía:** todavía no hay un enlace de Google propio. Los QR
-   de las jornadas llevan la dirección de github.io.
+4. **`ENLACE_PUBLICO` con la ventana de GitLab:** los QR de las jornadas y el
+   enlace del examen llevan esa dirección.
 5. Asuntos de los correos ("Inducción · Problema en la diapositiva…",
    "Satisfacción Inducción…") y nombre del archivo del QR.
 6. **Arreglos de presentación (auditoría del 3-dic-2026).** Ver la sección
@@ -2604,8 +2627,7 @@ GitHub (**Delete**) y se crea otra.
 - [x] La duración prevista: 2 horas en modo manual (`MINUTOS_MANUAL`); en
   automático el reloj marca lo que le falta al recorrido (ver «Reloj: cuenta
   atrás según el modo»).
-- [ ] Si se quiere repartir un enlace de Google en vez del de github.io: un
-  Apps Script que enmarque esta página, y su `/exec` en `ENLACE_PUBLICO`.
+- [x] Un enlace para repartir distinto del de github.io: la ventana de GitLab.
 
 ## Activar GitHub Pages (se hace una sola vez)
 
