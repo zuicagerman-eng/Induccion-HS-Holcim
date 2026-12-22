@@ -60,12 +60,14 @@ function preparar() {
   if (holcim && holcim.getId() === libro.getId()) throw new Error('HOLCIM y la hoja de esta cuenta son la misma. En HOLCIM va el enlace de la otra.');
   Object.keys(PESTANAS).forEach(function (n) { pestana_(libro, n); if (holcim) pestana_(holcim, n); });
   // Escribir y borrar un archivo: es la única forma de saber que de verdad se puede guardar ahí.
-  carpeta.createFile('prueba.txt', 'prueba').setTrashed(true);
+  // En una unidad compartida puede dejar guardar y no borrar: ahí el archivo de prueba se queda.
+  var sobra = '', prueba = carpeta.getFilesByName('prueba.txt').hasNext() ? null : carpeta.createFile('prueba.txt', 'prueba');
+  try { if (prueba) prueba.setTrashed(true); } catch (x) { sobra = '\n(En esa carpeta quedó un archivo prueba.txt: lo puede borrar.)'; }
   ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'pasarAHolcim') ScriptApp.deleteTrigger(t); });
   if (holcim) ScriptApp.newTrigger('pasarAHolcim').timeBased().everyMinutes(5).create();
   console.log('LISTO.\nHoja: ' + libro.getName() + '\n' + libro.getUrl() +
               '\nHoja de Holcim: ' + (holcim ? holcim.getName() + '\n' + holcim.getUrl() : 'NO CONECTADA (falta su enlace en HOLCIM)') +
-              '\nCertificados: ' + carpeta.getName() + '\n' + carpeta.getUrl() +
+              '\nCertificados: ' + carpeta.getName() + '\n' + carpeta.getUrl() + sobra +
               '\nReportes por correo: ' + (p.getProperty('CORREO') || 'no se envían') +
               '\nAhora: Implementar → Nueva implementación → Aplicación web.');
 }
