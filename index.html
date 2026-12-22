@@ -6925,6 +6925,122 @@
   @media(max-height:700px){ .logro{margin:-4px auto 12px;gap:6px} .logro-tramos i{width:26px;height:7px} }
   .slide.cierre .rotfila{justify-content:center}
 
+  /* ===== INDUCCION: VERDADERO O FALSO SOBRE LA OBRA (actividad del modulo 4) =====
+     Como en el curso anterior: la tabla de enunciados con las dos caritas y,
+     detras, una obra con el camion de Holcim que pasa. La escena es un solo
+     SVG dibujado aqui (sin imagenes): el camion cruza y sus ruedas giran a la
+     par, las nubes van despacio y los ganchos de las gruas se mecen. Solo se
+     mueve con la lamina a la vista; con "reducir movimiento", el camion queda
+     parqueado. Al calificar, cada fila lleva su marca.
+       --vf-letra letra de los enunciados   --vf-fila aire de cada fila
+       --vf-obra franja libre bajo la tabla, por donde pasa el camion */
+  .vf{--vf-letra:15.5px; --vf-fila:8px; --vf-obra:104px; --vf-cara:27px; margin-top:12px}
+  .lead.vf-lead{max-width:none}
+  .vf-marco{position:relative; overflow:hidden; padding:14px 24px var(--vf-obra); border-radius:16px; background:#cbecf5;
+    box-shadow:0 22px 46px -30px rgba(4,14,32,.6)}
+  .vf-escena{position:absolute; left:0; bottom:0; width:100%; height:304px; display:block}
+  .vf-tabla{position:relative; width:100%; border-collapse:separate; border-spacing:0; border-radius:12px; overflow:hidden;
+    background:rgba(255,255,255,.88); color:#14202c; font-size:var(--vf-letra); line-height:1.32}
+  .vf-tabla thead th{padding:7px 12px; background:#c24e00; color:#fff; font-size:15px; font-weight:800; text-align:center}
+  .vf-tabla thead th:first-child{text-align:left}
+  .vf-tabla th:not(:first-child),.vf-tabla td{width:104px; text-align:center; vertical-align:middle}
+  .vf-fila th{padding:var(--vf-fila) 12px; text-align:left; font-weight:600}
+  .vf-fila td{padding:0}
+  .vf-fila + .vf-fila > *{border-top:1px solid rgba(20,32,44,.32)}
+  .vf-fila.falta th{box-shadow:inset 5px 0 0 #c24e00}
+  .vf-op{position:relative; display:inline-grid; place-items:center; width:calc(var(--vf-cara) + 14px); height:calc(var(--vf-cara) + 6px); padding:0; border:0;
+    border-radius:999px; background:none; color:#3b4a57; cursor:pointer; transition:transform .15s, background .15s, color .15s}
+  .vf-n{display:none}
+  .vf-op::before{content:""; position:absolute; inset:-4px -14px}          /* mas facil de tocar */
+  .vf-op svg{width:var(--vf-cara); height:var(--vf-cara); fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
+  .vf:not(.calificada) .vf-op:hover{transform:scale(1.14); color:#155c9a}
+  .vf-op:focus-visible{outline:3px solid #1877c4; outline-offset:1px}
+  .vf-op[aria-pressed="true"]{background:#1d4370; color:#fff}
+  .vf.calificada .vf-op{cursor:default}
+  .vf.calificada .vf-op:not(.bien):not(.mal){opacity:.35}
+  .vf-op.bien{background:#2f8a3a; color:#fff}
+  .vf-op.mal{background:#c62f27; color:#fff}
+  .vf-op.bien:not([aria-pressed="true"]){background:#fff; color:#2f8a3a; box-shadow:0 0 0 2.5px #2f8a3a}
+  .vf-op.bien::after,.vf-op.mal::after{position:absolute; top:-3px; right:-7px; display:grid; place-items:center; width:17px; height:17px;
+    border:2px solid #fff; border-radius:50%; box-sizing:content-box; color:#fff; font-size:11px; font-weight:900; line-height:1}
+  .vf-op.bien::after{content:"✓"; background:#2f8a3a}
+  .vf-op.mal::after{content:"✕"; background:#c62f27}
+  .vf-fila.fallo th{background:rgba(226,59,50,.1)}
+  .vf-pie{display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px 18px; min-height:46px; margin-top:12px}
+  .vf-cuenta{font-size:15px; font-weight:700; color:var(--muted)}
+  .vf-res{font-size:16px; font-weight:700}
+  .vf-res:empty,.vf-cuenta:empty{display:none}
+  .vf-res b{font-size:1.15em}
+  .vf-res.todo{color:#2f8a3a}
+  .vf-res.aviso{color:#a14f00}
+  .slide.dark .vf-res.todo{color:var(--green)}
+  .slide.dark .vf-res.aviso{color:#ff9f3d}
+  /* La obra en movimiento. Las ruedas dan una vuelta cada 79 unidades de
+     camino (2 x pi x 14 x 0,9): 1650 / 79 = 20,9 vueltas en 17 segundos. */
+  .vf-camion{transform:translateX(-270px)}
+  .vf-nube{opacity:.9}
+  .vf-gancho{transform:rotate(-3deg)}
+  .slide.active .vf-camion{animation:vfPasa 17s linear infinite}
+  .slide.active .vf-rueda{animation:vfRueda .814s linear infinite}
+  .slide.active .vf-bote{animation:vfBote .52s ease-in-out infinite alternate}
+  .slide.active .vf-gancho{animation:vfGancho 4.6s ease-in-out infinite alternate}
+  .slide.active .vf-brazo{animation:vfBrazo 2.4s ease-in-out infinite alternate}
+  .slide.active .vf-nube{animation:vfNube 70s linear infinite}
+  .slide.active .vf-nube.n2{animation-duration:95s; animation-delay:-40s}
+  .slide.active .vf-nube.n3{animation-duration:82s; animation-delay:-12s}
+  @keyframes vfPasa{from{transform:translateX(-270px)} to{transform:translateX(1380px)}}
+  @keyframes vfRueda{to{transform:rotate(360deg)}}
+  @keyframes vfBote{from{transform:translateY(0)} to{transform:translateY(-.9px)}}
+  @keyframes vfGancho{from{transform:rotate(-4deg)} to{transform:rotate(4deg)}}
+  @keyframes vfBrazo{from{transform:rotate(0)} to{transform:rotate(-7deg)}}
+  @keyframes vfNube{0%{transform:translateX(0);opacity:.9} 46%{opacity:.9} 50%{transform:translateX(260px);opacity:0} 50.01%{transform:translateX(-260px);opacity:0} 54%{opacity:.9} 100%{transform:translateX(0);opacity:.9}}
+  @media(prefers-reduced-motion:reduce){
+    .slide.active .vf-escena *{animation:none}
+    .vf-camion{transform:translateX(660px)}
+    .vf-op{transition:none}
+  }
+  /* En computador la tabla sale un poco del ancho de la lamina, para que casi
+     todos los enunciados quepan en un renglon. */
+  @media(min-width:1240px){.vf{margin-inline:-64px}}
+  @media(max-height:820px){.vf{--vf-letra:14.5px; --vf-fila:5px; --vf-obra:98px; --vf-cara:23px; margin-top:8px} .vf-marco{padding-top:10px} .vf-tabla thead th{padding:5px 12px; font-size:14px} .vf-pie{margin-top:8px; min-height:42px}}
+  .slide.apretado .vf{--vf-letra:14px; --vf-fila:3.5px; --vf-obra:96px; --vf-cara:21px; margin-top:6px}
+  .slide.apretado .vf-marco{padding-top:8px}
+  .slide.apretado .vf-tabla thead th{padding:3px 12px; font-size:13.5px}
+  .slide.apretado .vf-pie{margin-top:6px; min-height:38px}
+  .slide.apretado .vf .ac-btn{padding:7px 24px; font-size:15px}
+  .slide.muy-apretado .vf,.slide.ultra .vf{--vf-letra:13px; --vf-fila:2.5px; --vf-obra:94px; --vf-cara:19px}
+  .slide.ultra .vf{--vf-obra:56px; --vf-fila:1.5px}
+  /* Portatil con Windows ampliado (unos 600 px de alto): el boton sube al
+     lado del titulo, para que la tabla quepa sin deslizar. */
+  @media(min-width:1200px){.slide.ultra .vf{position:relative} .slide.ultra .vf-pie{position:absolute; right:0; bottom:calc(100% + 19px); min-height:0; margin:0}
+    .slide.ultra .vf .ac-btn{padding:4px 22px}}
+  .slide.muy-apretado .vf-op.bien::after,.slide.muy-apretado .vf-op.mal::after{width:14px; height:14px; font-size:9.5px}
+  /* Celular: el enunciado a todo el ancho y debajo las dos caritas con su nombre. */
+  @media(max-width:640px){
+    .vf,.slide.apretado .vf,.slide.muy-apretado .vf,.slide.ultra .vf{--vf-letra:15px; --vf-fila:10px; --vf-obra:104px; --vf-cara:24px}
+    .vf-marco{padding-inline:8px}
+    .vf-tabla,.vf-tabla thead,.vf-tabla tbody{display:block}
+    .vf-tabla thead tr{display:block}
+    .vf-tabla thead th:not(:first-child){display:none}
+    .vf-tabla thead th,.slide.apretado .vf-tabla thead th{display:block; padding:7px 12px; font-size:14px}
+    .vf-fila{display:grid; grid-template-columns:1fr 1fr; gap:0 10px; padding:var(--vf-fila) 12px 12px}
+    .vf-fila + .vf-fila{border-top:1px solid rgba(20,32,44,.32)}
+    .vf-fila + .vf-fila > *{border-top:0}
+    .vf-fila th{grid-column:1 / -1; padding:0 0 9px}
+    .vf-tabla .vf-fila td{width:auto}
+    .vf-fila.falta{box-shadow:inset 5px 0 0 #c24e00}
+    .vf-fila.falta th{box-shadow:none}
+    .vf-fila.fallo{background:rgba(226,59,50,.1)}
+    .vf-fila.fallo th{background:none}
+    .vf-n{display:inline}
+    .vf-op{display:flex; align-items:center; justify-content:center; gap:8px; width:100%; height:44px; box-shadow:inset 0 0 0 1.5px rgba(20,32,44,.3);
+      background:rgba(255,255,255,.75); font:inherit; font-size:15px; font-weight:700}
+    .vf-op::before{content:none}
+    .vf:not(.calificada) .vf-op:hover{transform:none}
+    .vf-op.bien::after,.vf-op.mal::after{top:-6px; right:2px}
+    .vf-res{flex-basis:100%; text-align:center}
+  }
+
   /* ===== IDENTIDAD PROPIA DE LA INDUCCION: cada modulo con su color =====
      La reinduccion lleva el mismo degradado en todo. La induccion se recorre
      como una ruta de seis lineas de color, las mismas de la barra de avance y
@@ -11425,6 +11541,73 @@
 </div>
 <div class="banner rv up" style="--d:2">Recuerda que fortalecer tus <b>músculos abdominales</b> puede prevenir y aliviar dolores de espalda.</div>
 </div></section>
+<!-- ACTIVIDAD DE ENTRENAMIENTO: CONTROLES OPERACIONALES COMPLEMENTARIOS (portada; solo en la inducción) -->
+<section class="slide dark teal" data-mod="4">
+    <div class="wrap">
+      <div class="ae rv up">
+        <span class="ae-tag" aria-hidden="true">Actividad de entrenamiento</span>
+        <div class="ae-txt">
+          <h2 class="ae-tit"><span class="sr-only">Actividad de entrenamiento: </span>Controles operacionales complementarios</h2>
+          <p>Es hora de poner a prueba lo estudiado, realiza la siguiente actividad de entrenamiento.</p>
+          <button type="button" class="ae-btn" onclick="next()">Realizar actividad <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3.2c.9 0 1.6.7 1.6 1.6v6.1l.5-.1c.8-.1 1.5.4 1.7 1.1l.1.4.3-.1c.8-.2 1.6.3 1.8 1.1l.1.3.3-.1c.9-.1 1.7.5 1.8 1.4l.4 3.1c.2 1.6-.3 3.2-1.4 4.4l-.6.6H10l-3.6-4.6c-.5-.7-.4-1.7.3-2.2.6-.5 1.5-.4 2 .2l.7.8V4.8c0-.9.6-1.6 1.5-1.6z"/></svg></button>
+        </div>
+        <div class="ae-fig" data-foto="imagenes-induccion/actividad-trabajador" data-alt=""></div>
+      </div>
+    </div>
+  </section>
+<!-- ACTIVIDAD: CONTROLES OPERACIONALES COMPLEMENTARIOS (la abre "Realizar actividad" de la
+     lámina anterior). Tabla de verdadero o falso sobre la obra animada. La
+     respuesta correcta de cada fila va en data-ok (V o F). -->
+<section class="slide light" data-mod="4">
+    <div class="wrap">
+      <div class="eyebrow rv up">Actividad de entrenamiento / Controles operacionales complementarios</div>
+      <h2 class="rv up" style="--d:1">¿Verdadero o falso?</h2>
+      <p class="lead vf-lead rv up" style="--d:2">Selecciona la opción que consideres correcta y al finalizar presiona el botón <b>«Calificar»</b> para conocer tu calificación.</p>
+      <div class="vf rv up" id="vfCOC" style="--d:3">
+        <div class="vf-marco">
+          <svg class="vf-escena" viewBox="0 0 1224 304" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><g class="vf-nube n1"><path transform="translate(150 30) scale(1.1)" d="M0 26c4-12 18-16 30-13C38 0 62-4 76 9c14-6 32 0 34 17z" fill="#fff"/></g><g class="vf-nube n2"><path transform="translate(560 64) scale(0.8)" d="M0 26c4-12 18-16 30-13C38 0 62-4 76 9c14-6 32 0 34 17z" fill="#fff"/></g><g class="vf-nube n3"><path transform="translate(860 24) scale(1.3)" d="M0 26c4-12 18-16 30-13C38 0 62-4 76 9c14-6 32 0 34 17z" fill="#fff"/></g><path fill="#a9c6d9" d="M-20 290V188H57V167H77V153H119V167H139V189H206V206H228V180H232V206H254V172H307V203H325V189H363V203H381V168H404V142H408V168H432V200H494V203H536V218H552V204H586V218H602V194H640V199H662V173H666V199H688V151H738V208H757V194H797V208H816V195H898V196H913V182H945V196H960V199H1024V212H1049V186H1053V212H1078V159H1097V145H1135V159H1154V191H1174V177H1215V191H1235V191L1295 175V290Z"/><g fill="none" stroke="#7f9fb8" stroke-width="1.6"><path d="M336.5 290.0L336.5 92.0M323.5 290.0L323.5 92.0M336.5 290.0L323.5 279.0L336.5 268.0L323.5 257.0L336.5 246.0L323.5 235.0L336.5 224.0L323.5 213.0L336.5 202.0L323.5 191.0L336.5 180.0L323.5 169.0L336.5 158.0L323.5 147.0L336.5 136.0L323.5 125.0L336.5 114.0L323.5 103.0L336.5 92.0"/><path d="M268.0 89.0L480.0 89.0M268.0 79.0L480.0 79.0M268.0 89.0L276.8 79.0L285.7 89.0L294.5 79.0L303.3 89.0L312.2 79.0L321.0 89.0L329.8 79.0L338.7 89.0L347.5 79.0L356.3 89.0L365.2 79.0L374.0 89.0L382.8 79.0L391.7 89.0L400.5 79.0L409.3 89.0L418.2 79.0L427.0 89.0L435.8 79.0L444.7 89.0L453.5 79.0L462.3 89.0L471.2 79.0L480.0 89.0"/><path d="M330 52L272 80M330 52L472 80M324 90L330 50L336 90"/></g><path fill="#7f9fb8" d="M260 80h22v20h-22zM321 88h18v13h-18z"/><g class="vf-gancho" style="transform-origin:426px 90px"><path fill="none" stroke="#7f9fb8" stroke-width="1.4" d="M426 90v46"/><path fill="#7f9fb8" d="M414 136h24v7h-24z"/></g><g fill="none" stroke="#7f9fb8" stroke-width="1.6"><path d="M1016.5 290.0L1016.5 92.0M1003.5 290.0L1003.5 92.0M1016.5 290.0L1003.5 279.0L1016.5 268.0L1003.5 257.0L1016.5 246.0L1003.5 235.0L1016.5 224.0L1003.5 213.0L1016.5 202.0L1003.5 191.0L1016.5 180.0L1003.5 169.0L1016.5 158.0L1003.5 147.0L1016.5 136.0L1003.5 125.0L1016.5 114.0L1003.5 103.0L1016.5 92.0"/><path d="M948.0 89.0L1160.0 89.0M948.0 79.0L1160.0 79.0M948.0 89.0L956.8 79.0L965.7 89.0L974.5 79.0L983.3 89.0L992.2 79.0L1001.0 89.0L1009.8 79.0L1018.7 89.0L1027.5 79.0L1036.3 89.0L1045.2 79.0L1054.0 89.0L1062.8 79.0L1071.7 89.0L1080.5 79.0L1089.3 89.0L1098.2 79.0L1107.0 89.0L1115.8 79.0L1124.7 89.0L1133.5 79.0L1142.3 89.0L1151.2 79.0L1160.0 89.0"/><path d="M1010 52L952 80M1010 52L1152 80M1004 90L1010 50L1016 90"/></g><path fill="#7f9fb8" d="M940 80h22v20h-22zM1001 88h18v13h-18z"/><g class="vf-gancho" style="transform-origin:1106px 90px"><path fill="none" stroke="#7f9fb8" stroke-width="1.4" d="M1106 90v46"/><path fill="#7f9fb8" d="M1094 136h24v7h-24z"/></g><path fill="#86a7bf" d="M-20 290V205L42 189V244H64V230H108V244H130V194H196V245H217V231H259V245H280V250H293V236H320V250H333V249H418V197H477V234H550V201H571V187H616V201H637V230H673V251H745V198H799V188H820V162H824V188H845V205H858V191H884V205H897V196H936V244H996V235L1050 219V246H1085V217H1095V203H1115V217H1125V219H1138V205H1164V219H1177V268H1185V254H1204V268H1212V258L1304 242V290Z"/><path fill="#cdeaf3" opacity=".55" d="M487 255h5v6h-5zM1114 226h5v6h-5zM757 256h5v6h-5zM970 258h5v6h-5zM1189 222h5v6h-5zM26 248h5v6h-5zM531 253h5v6h-5zM479 230h5v6h-5zM963 252h5v6h-5zM1125 248h5v6h-5zM813 258h5v6h-5zM308 232h5v6h-5zM310 251h5v6h-5zM798 218h5v6h-5zM131 228h5v6h-5zM87 237h5v6h-5zM63 235h5v6h-5zM968 256h5v6h-5zM793 245h5v6h-5zM808 254h5v6h-5zM910 226h5v6h-5zM748 224h5v6h-5zM73 226h5v6h-5zM1013 231h5v6h-5zM528 261h5v6h-5zM893 258h5v6h-5zM616 244h5v6h-5zM1038 242h5v6h-5zM1175 240h5v6h-5zM1093 255h5v6h-5zM834 255h5v6h-5zM475 239h5v6h-5zM58 235h5v6h-5zM334 262h5v6h-5zM668 252h5v6h-5zM1171 254h5v6h-5zM213 259h5v6h-5zM432 258h5v6h-5zM1174 235h5v6h-5zM583 225h5v6h-5zM129 248h5v6h-5zM990 223h5v6h-5zM704 222h5v6h-5zM840 227h5v6h-5zM41 236h5v6h-5zM874 244h5v6h-5z"/><path stroke="#9dbbd0" stroke-width="1.4" d="M784 196v44"/><path stroke="#9dbbd0" stroke-width="1.4" d="M795 196v44"/><path stroke="#9dbbd0" stroke-width="1.4" d="M806 196v44"/><path stroke="#9dbbd0" stroke-width="1.4" d="M817 196v44"/><path stroke="#9dbbd0" stroke-width="1.4" d="M828 196v44"/><path stroke="#9dbbd0" stroke-width="1.4" d="M839 196v44"/><path stroke="#9dbbd0" stroke-width="1.4" d="M784 206h66M784 220h66M784 234h66"/><g><g fill="none" stroke="#22333b" stroke-width="2"><path d="M626.7 258.6L538.7 88.6M613.3 265.4L525.3 95.4M626.7 258.6L606.6 252.4L613.1 232.4L593.0 226.2L599.6 206.2L579.5 200.1L586.0 180.1L566.0 173.9L572.5 153.9L552.4 147.8L559.0 127.8L538.9 121.6L545.4 101.6L525.3 95.4"/></g><path fill="none" stroke="#4a5d68" stroke-width="1" d="M532 90L664 250"/><g class="vf-gancho" style="transform-origin:532px 92px"><path fill="none" stroke="#22333b" stroke-width="1.6" d="M532 92v70"/><path fill="#f6bf12" d="M526 160h12v9h-12z"/><path fill="none" stroke="#22333b" stroke-width="2.4" d="M532 169v5q0 6-6 4"/></g><path fill="#f6bf12" d="M612 246h26v-12h26v12h40l4 20H608z"/><path fill="#31454f" d="M641 237h9v12h-9zM652 237h9v12h-9z"/><path fill="#22333b" d="M606 266h106v6H606z"/><rect x="600" y="270" width="118" height="17" rx="8.500" fill="#22333b"/><path stroke="#5f6a70" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 14" d="M610 278.500h102"/></g><path fill="#dbe5ec" d="M-20 286h1264v24H-20z"/><path fill="#c3d1db" d="M-20 286h1264v1.600H-20z"/><g transform="translate(46 249)"><path stroke="#22333b" stroke-width="2.4" d="M6 2v36M38 2v36"/><g><rect y="6" width="44" height="9" rx="1" fill="#fff"/><rect y="19" width="44" height="9" rx="1" fill="#fff"/><path fill="#ee6c1a" d="M4 15l6-9h7l-6 9zM18 15l6-9h7l-6 9zM32 15l6-9h6l-6 9zM4 28l6-9h7l-6 9zM18 28l6-9h7l-6 9zM32 28l6-9h6l-6 9z"/></g><circle cx="6" cy="2" r="2.6" fill="#ee6c1a"/><circle cx="38" cy="2" r="2.6" fill="#ee6c1a"/></g><g transform="translate(236 269) scale(1)"><path fill="#8f4636" d="M0 18L4 6 14 2l12 5 4 11z"/><path fill="#b4604c" d="M14 2l12 5 4 11H16z"/><path fill="#7a3a2c" d="M28 18l3-7 8-2 7 9z"/></g><g transform="translate(290 270)"><path fill="#ee6c1a" d="M5 0h3l4 16H1z"/><path fill="#fff" d="M3.7 5.2h5.6l1 4H2.7z"/><path fill="#c9560f" d="M-1 15.4h15v2.4H-1z"/></g><g transform="translate(308 270)"><path fill="#ee6c1a" d="M5 0h3l4 16H1z"/><path fill="#fff" d="M3.7 5.2h5.6l1 4H2.7z"/><path fill="#c9560f" d="M-1 15.4h15v2.4H-1z"/></g><g transform="translate(438 260.0) scale(1.5)"><path fill="#8f4636" d="M0 18L4 6 14 2l12 5 4 11z"/><path fill="#b4604c" d="M14 2l12 5 4 11H16z"/><path fill="#7a3a2c" d="M28 18l3-7 8-2 7 9z"/></g><g transform="translate(410 274.4) scale(0.7)"><path fill="#8f4636" d="M0 18L4 6 14 2l12 5 4 11z"/><path fill="#b4604c" d="M14 2l12 5 4 11H16z"/><path fill="#7a3a2c" d="M28 18l3-7 8-2 7 9z"/></g><g transform="translate(905 233) "><path fill="#263a57" d="M-6 33h12l1 21H1.6L0 40l-1.6 14H-7z"/><path fill="#e8dc1f" d="M-7 45h5.4v6H-7zM1.6 45H7v6H1.6z"/><path fill="#d8dde2" d="M-7 47h5.4v1.6H-7zM1.6 47H7v1.6H1.6z"/><path fill="#5a4330" d="M-8 53h6.6v3H-8zM1.4 53h7.8v3H1.4z"/><path fill="#e8dc1f" d="M-7 16q7-4 14 0l1 19H-8z"/><path fill="#d8dde2" d="M-7.6 28H7.7v2.4H-7.7zM-4.6 15h2v13h-2zM2.6 15h2v13h-2z"/><circle cy="9" r="5" fill="#9a6a45"/><path fill="#fff" stroke="#b9c3cc" stroke-width=".6" d="M-6.4 7.4C-6 .6 6 .6 6.4 7.4h2v1.4H-6.6z"/><g class="vf-brazo"><path fill="none" stroke="#e8dc1f" stroke-width="5" stroke-linecap="round" d="M-1 20L6 25l9-5"/><circle cx="16" cy="19.4" r="2.2" fill="#9a6a45"/></g></g><g transform="translate(938 233) scale(-1 1)"><path fill="#263a57" d="M-6 33h12l1 21H1.6L0 40l-1.6 14H-7z"/><path fill="#e8dc1f" d="M-7 45h5.4v6H-7zM1.6 45H7v6H1.6z"/><path fill="#d8dde2" d="M-7 47h5.4v1.6H-7zM1.6 47H7v1.6H1.6z"/><path fill="#5a4330" d="M-8 53h6.6v3H-8zM1.4 53h7.8v3H1.4z"/><path fill="#e8dc1f" d="M-7 16q7-4 14 0l1 19H-8z"/><path fill="#d8dde2" d="M-7.6 28H7.7v2.4H-7.7zM-4.6 15h2v13h-2zM2.6 15h2v13h-2z"/><circle cy="9" r="5" fill="#9a6a45"/><path fill="#fff" stroke="#b9c3cc" stroke-width=".6" d="M-6.4 7.4C-6 .6 6 .6 6.4 7.4h2v1.4H-6.6z"/><path fill="none" stroke="#e8dc1f" stroke-width="5" stroke-linecap="round" d="M-3 20L4 27l8-1"/><path fill="#fff" stroke="#5b6b78" stroke-width=".8" d="M10 20l8-2 2 9-8 2z"/></g><g transform="translate(1040 249)"><path stroke="#22333b" stroke-width="2.4" d="M6 2v36M38 2v36"/><g><rect y="6" width="44" height="9" rx="1" fill="#fff"/><rect y="19" width="44" height="9" rx="1" fill="#fff"/><path fill="#ee6c1a" d="M4 15l6-9h7l-6 9zM18 15l6-9h7l-6 9zM32 15l6-9h6l-6 9zM4 28l6-9h7l-6 9zM18 28l6-9h7l-6 9zM32 28l6-9h6l-6 9z"/></g><circle cx="6" cy="2" r="2.6" fill="#ee6c1a"/><circle cx="38" cy="2" r="2.6" fill="#ee6c1a"/></g><g transform="translate(1140 270)"><path fill="#ee6c1a" d="M5 0h3l4 16H1z"/><path fill="#fff" d="M3.7 5.2h5.6l1 4H2.7z"/><path fill="#c9560f" d="M-1 15.4h15v2.4H-1z"/></g><g transform="translate(1158 270)"><path fill="#ee6c1a" d="M5 0h3l4 16H1z"/><path fill="#fff" d="M3.7 5.2h5.6l1 4H2.7z"/><path fill="#c9560f" d="M-1 15.4h15v2.4H-1z"/></g><g transform="translate(1084 272.6) scale(0.8)"><path fill="#8f4636" d="M0 18L4 6 14 2l12 5 4 11z"/><path fill="#b4604c" d="M14 2l12 5 4 11H16z"/><path fill="#7a3a2c" d="M28 18l3-7 8-2 7 9z"/></g><g class="vf-camion"><g transform="translate(0 209) scale(.9)"><g class="vf-bote"><path fill="#24313a" d="M4 68h214v14H10z"/><path fill="#14262c" d="M0 80h9v6H0z"/><path fill="#e4e6e8" stroke="#14262c" stroke-width="1.6" d="M1 45h128v25H1z"/><path fill="#c3c7ca" d="M5 49h38v17H5zM46 49h38v17H46zM87 49h38v17H87z"/><path fill="#14262c" d="M0 43h131v3H0zM0 39h2.4v6H0z"/><path fill="#1d4370" d="M129 42h5v29h-5z"/><svg x="33" y="50.5" width="14" height="14.6" viewBox="0 0 440 462"><path fill="#1c86c0" d="M294.1 0L309 -0.5L324 0.6L343 4.5L366 13.4L377 19.4L388 26.9L405.4 43L419.1 61L429.1 80L434 94L436.9 106L439.5 131L437.8 155L435 168L431.1 180L425.4 193L419.3 204L405 222.7L387 239.3L377 246.3L365 253.1L344 261.4L343.3 260L343 96L268 96.2L267.6 196L267 197.5L172 197.7L171.4 197L171.5 140L174.6 109L177.6 95L181.5 83L187.3 70L192.9 60L200.6 49L213 35.5L223 26.9L237 17.5L251 10.5L264 5.6L280 1.7Z"/><path fill="#8bc34a" d="M93.5 200L95 199.7L95.8 201L95.8 364L97 365.3L171.2 365L172 263.3L266 263.3L267.6 264L267.6 313L266 341.2L261.2 367L253.3 388L247.2 399L239.6 410L229.2 422L219.4 431L210 438L198 445.3L185 451.4L174 455.3L151 460.4L138 461.4L123 461.3L112 460.3L96 457.3L83 453.4L69 447.5L49 435.1L40.5 428L30.7 418L23.8 409L16.8 398L6.7 375L2.7 360L0.6 348L-0.3 320L0.7 309L3.8 294L7.5 282L13.6 268L21.1 255L29 244L37 235L47 225.7L67 211.7L83 203.7Z"/></svg><text x="50" y="62.6" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="800" letter-spacing=".5" fill="#1d4370">HOLCIM</text><path fill="#14262c" d="M0 10h42v5H0z"/><path fill="#e4e6e8" d="M-5 4h6v17h-6z"/><path fill="none" stroke="#7d878d" stroke-width="2.6" d="M-2 21v5q0 5-4 4"/><path fill="#1d4370" d="M38 8h52v5H34z"/><path fill="#c3c7ca" d="M35 13h55l-14 8H33z"/><path fill="#8b9398" d="M72 17l26 10-2 5-28-11z"/><path fill="#14262c" d="M96 21l26 9q5 3 2 7-3 3-8 1l-22-9z"/><path fill="#e4e6e8" stroke="#b4babe" stroke-width=".8" d="M91 7q-7 1-6 8 1 4 6 5l46 17 4-13L95 7z"/><path fill="#8b9398" d="M96 13l40 14-1.4 4L95 17z"/><circle cx="91" cy="13" r="2.4" fill="#8b9398"/><path fill="#d3d7da" d="M134 26h9v44h-9z"/><path fill="none" stroke="#14262c" stroke-width="2" d="M160 30q-9 1-7 12 4 14-4 18t10 8"/><path fill="#c3c7ca" stroke="#8b9398" stroke-width=".8" d="M134 62h9v20h-9z"/><path fill="#14262c" d="M131 82h15v3h-15z"/><path fill="#e4e6e8" d="M90 72h16v12H90zM109 72h16v12h-16z"/><path fill="#5f6a70" d="M90 77h16v1.4H90zM109 77h16v1.4h-16z"/><path fill="#14262c" d="M152 27h8v12h-8zM152 58h8v11h-8z"/><path fill="#aeb4b8" d="M160 22h5v47h-5z"/><path fill="#f3f4f5" d="M165 25h29q7 0 9 8l6 20 9 8v19h-53z"/><path fill="#d3d7da" d="M165 62h53v10h-53z"/><path fill="#a9b8c2" stroke="#14262c" stroke-width="1.8" d="M176 28h17q4 0 5 4l4 16h-26z"/><path fill="#cfdbe2" d="M179 30h7l-5 16h-2z"/><path fill="#c3c7ca" d="M168 28h5v20h-5z"/><path fill="#1d4370" d="M179 52h8v2h-8z"/><path fill="none" stroke="#14262c" stroke-width="1.8" d="M199 29h9v9"/><path fill="#14262c" d="M205.600 37h4.400v10h-4.400z"/><path fill="#ffd95a" class="vf-luz" d="M210 73h8v5h-8z"/><path fill="#14262c" d="M206 82h14v3h-14z"/></g><g transform="translate(28 86)"><g class="vf-rueda"><circle r="14" fill="#14262c"/><circle r="8.4" fill="#9aa3a8"/><path stroke="#5f6a70" stroke-width="2" d="M0-8.4V8.4M-7.3-4.2L7.3 4.2M-7.3 4.2L7.3-4.2"/><circle r="3" fill="#14262c"/></g></g><g transform="translate(59 86)"><g class="vf-rueda"><circle r="14" fill="#14262c"/><circle r="8.4" fill="#9aa3a8"/><path stroke="#5f6a70" stroke-width="2" d="M0-8.4V8.4M-7.3-4.2L7.3 4.2M-7.3 4.2L7.3-4.2"/><circle r="3" fill="#14262c"/></g></g><g transform="translate(187 86)"><g class="vf-rueda"><circle r="14" fill="#14262c"/><circle r="8.4" fill="#9aa3a8"/><path stroke="#5f6a70" stroke-width="2" d="M0-8.4V8.4M-7.3-4.2L7.3 4.2M-7.3 4.2L7.3-4.2"/><circle r="3" fill="#14262c"/></g></g></g></g></svg>
+          <table class="vf-tabla">
+            <thead data-no-leer><tr><th scope="col">Enunciado</th><th scope="col">Verdadero</th><th scope="col">Falso</th></tr></thead>
+            <tbody>
+            <tr class="vf-fila" data-ok="V"><th scope="row" id="vfE1">¿El cuerpo, la mente, la comunidad, los espacios, las finanzas y la Salud Ocupacional hacen parte de los pilares Wellbeing?</th>
+              <td><button type="button" class="vf-op" data-v="V" aria-pressed="false" aria-label="Verdadero" aria-describedby="vfE1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M6.600 10.400q1.500-2 3 0M14.400 10.400q1.500-2 3 0M7.400 14.200q4.600 4.600 9.200 0"/></svg><span class="vf-n">Verdadero</span></button></td>
+              <td><button type="button" class="vf-op" data-v="F" aria-pressed="false" aria-label="Falso" aria-describedby="vfE1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M6.800 9l2.600-1.500M17.200 9l-2.600-1.500M8.600 11v.5M15.400 11v.5M7.800 17q4.200-4 8.400 0"/></svg><span class="vf-n">Falso</span></button></td></tr>
+            <tr class="vf-fila" data-ok="V"><th scope="row" id="vfE2">Durante las inspecciones, el trabajador debe notificar y reportar las condiciones y actos subestándar, participar y colaborar con la ejecución de inspecciones y acatar las recomendaciones.</th>
+              <td><button type="button" class="vf-op" data-v="V" aria-pressed="false" aria-label="Verdadero" aria-describedby="vfE2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M6.600 10.400q1.500-2 3 0M14.400 10.400q1.500-2 3 0M7.400 14.200q4.600 4.600 9.200 0"/></svg><span class="vf-n">Verdadero</span></button></td>
+              <td><button type="button" class="vf-op" data-v="F" aria-pressed="false" aria-label="Falso" aria-describedby="vfE2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M6.800 9l2.600-1.500M17.200 9l-2.600-1.500M8.600 11v.5M15.400 11v.5M7.800 17q4.200-4 8.400 0"/></svg><span class="vf-n">Falso</span></button></td></tr>
+            <tr class="vf-fila" data-ok="V"><th scope="row" id="vfE3">El análisis de causas adecuado y el cumplimiento del plan de acción ayudará en la prevención de eventos similares.</th>
+              <td><button type="button" class="vf-op" data-v="V" aria-pressed="false" aria-label="Verdadero" aria-describedby="vfE3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M6.600 10.400q1.500-2 3 0M14.400 10.400q1.500-2 3 0M7.400 14.200q4.600 4.600 9.200 0"/></svg><span class="vf-n">Verdadero</span></button></td>
+              <td><button type="button" class="vf-op" data-v="F" aria-pressed="false" aria-label="Falso" aria-describedby="vfE3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M6.800 9l2.600-1.500M17.200 9l-2.600-1.500M8.600 11v.5M15.400 11v.5M7.800 17q4.200-4 8.400 0"/></svg><span class="vf-n">Falso</span></button></td></tr>
+            <tr class="vf-fila" data-ok="F"><th scope="row" id="vfE4">No es necesario garantizar el almacenamiento de sustancias peligrosas según la matriz de compatibilidad.</th>
+              <td><button type="button" class="vf-op" data-v="V" aria-pressed="false" aria-label="Verdadero" aria-describedby="vfE4"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M6.600 10.400q1.500-2 3 0M14.400 10.400q1.500-2 3 0M7.400 14.200q4.600 4.600 9.200 0"/></svg><span class="vf-n">Verdadero</span></button></td>
+              <td><button type="button" class="vf-op" data-v="F" aria-pressed="false" aria-label="Falso" aria-describedby="vfE4"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M6.800 9l2.600-1.500M17.200 9l-2.600-1.500M8.600 11v.5M15.400 11v.5M7.800 17q4.200-4 8.400 0"/></svg><span class="vf-n">Falso</span></button></td></tr>
+            <tr class="vf-fila" data-ok="V"><th scope="row" id="vfE5">Dentro de la protección de máquinas, todos los puntos críticos de atrapamiento deben ser asegurados con guardas.</th>
+              <td><button type="button" class="vf-op" data-v="V" aria-pressed="false" aria-label="Verdadero" aria-describedby="vfE5"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M6.600 10.400q1.500-2 3 0M14.400 10.400q1.500-2 3 0M7.400 14.200q4.600 4.600 9.200 0"/></svg><span class="vf-n">Verdadero</span></button></td>
+              <td><button type="button" class="vf-op" data-v="F" aria-pressed="false" aria-label="Falso" aria-describedby="vfE5"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M6.800 9l2.600-1.500M17.200 9l-2.600-1.500M8.600 11v.5M15.400 11v.5M7.800 17q4.200-4 8.400 0"/></svg><span class="vf-n">Falso</span></button></td></tr>
+            <tr class="vf-fila" data-ok="V"><th scope="row" id="vfE6">No hacer uso del candado personal de bloqueo es un comportamiento prohibido en la ejecución del procedimiento de aislamiento de energía.</th>
+              <td><button type="button" class="vf-op" data-v="V" aria-pressed="false" aria-label="Verdadero" aria-describedby="vfE6"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M6.600 10.400q1.500-2 3 0M14.400 10.400q1.500-2 3 0M7.400 14.200q4.600 4.600 9.200 0"/></svg><span class="vf-n">Verdadero</span></button></td>
+              <td><button type="button" class="vf-op" data-v="F" aria-pressed="false" aria-label="Falso" aria-describedby="vfE6"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M6.800 9l2.600-1.500M17.200 9l-2.600-1.500M8.600 11v.5M15.400 11v.5M7.800 17q4.200-4 8.400 0"/></svg><span class="vf-n">Falso</span></button></td></tr>
+            <tr class="vf-fila" data-ok="V"><th scope="row" id="vfE7">¿Mejorar la condición osteomuscular de los trabajadores en Holcim a través de prácticas de acondicionamiento físico es el objetivo de ESCALAR?</th>
+              <td><button type="button" class="vf-op" data-v="V" aria-pressed="false" aria-label="Verdadero" aria-describedby="vfE7"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M6.600 10.400q1.500-2 3 0M14.400 10.400q1.500-2 3 0M7.400 14.200q4.600 4.600 9.200 0"/></svg><span class="vf-n">Verdadero</span></button></td>
+              <td><button type="button" class="vf-op" data-v="F" aria-pressed="false" aria-label="Falso" aria-describedby="vfE7"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M6.800 9l2.600-1.500M17.200 9l-2.600-1.500M8.600 11v.5M15.400 11v.5M7.800 17q4.200-4 8.400 0"/></svg><span class="vf-n">Falso</span></button></td></tr>
+            <tr class="vf-fila" data-ok="V"><th scope="row" id="vfE8">Un trabajador puede detener una actividad ante un riesgo grave inminente.</th>
+              <td><button type="button" class="vf-op" data-v="V" aria-pressed="false" aria-label="Verdadero" aria-describedby="vfE8"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M6.600 10.400q1.500-2 3 0M14.400 10.400q1.500-2 3 0M7.400 14.200q4.600 4.600 9.200 0"/></svg><span class="vf-n">Verdadero</span></button></td>
+              <td><button type="button" class="vf-op" data-v="F" aria-pressed="false" aria-label="Falso" aria-describedby="vfE8"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M6.800 9l2.600-1.500M17.200 9l-2.600-1.500M8.600 11v.5M15.400 11v.5M7.800 17q4.200-4 8.400 0"/></svg><span class="vf-n">Falso</span></button></td></tr>
+            <tr class="vf-fila" data-ok="V"><th scope="row" id="vfE9">La regla del hombre caído busca proteger al peatón cuando se encuentra en el área de riesgo, obligando la detención inmediata del equipo móvil.</th>
+              <td><button type="button" class="vf-op" data-v="V" aria-pressed="false" aria-label="Verdadero" aria-describedby="vfE9"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M6.600 10.400q1.500-2 3 0M14.400 10.400q1.500-2 3 0M7.400 14.200q4.600 4.600 9.200 0"/></svg><span class="vf-n">Verdadero</span></button></td>
+              <td><button type="button" class="vf-op" data-v="F" aria-pressed="false" aria-label="Falso" aria-describedby="vfE9"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M6.800 9l2.600-1.500M17.200 9l-2.600-1.500M8.600 11v.5M15.400 11v.5M7.800 17q4.200-4 8.400 0"/></svg><span class="vf-n">Falso</span></button></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="vf-pie">
+          <span class="vf-cuenta" data-no-leer></span>
+          <button type="button" class="ac-btn vf-calificar">Calificar</button>
+          <button type="button" class="ac-btn ac-otra vf-otra" hidden>Repetir actividad</button>
+          <p class="vf-res" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
 <section class="slide dark" data-mod="4">
   <div class="wrap" style="text-align:center">
     <div class="done-badge rv scale"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
@@ -11912,7 +12095,7 @@
      <div class="whero-txt">
        <span class="whero-k">Salud &amp; Seguridad · Holcim Colombia</span>
        <b class="whero-t">Inducción H&amp;S</b>
-       <span class="whero-s">6 módulos · 3 actividades · examen final</span>
+       <span class="whero-s">6 módulos · 4 actividades · examen final</span>
      </div>
      <div class="whero-mods" aria-hidden="true">
        <i style="--c:#97d13b" title="Generalidades y conceptos básicos">1</i><i style="--c:#1bb4e4" title="Planeación estratégica H&amp;S">2</i><i style="--c:#1877c4" title="Control operacional">3</i><i style="--c:#17868a" title="Controles complementarios">4</i><i style="--c:#ef7d00" title="Controles críticos">5</i><i style="--c:#e6007e" title="Comunicación y consulta">6</i>
@@ -12090,7 +12273,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-22-b";
+var VERSION_CURSO = "ind-2026-12-22-c";
 var PIN_ADMIN = "2026";
 /* Dónde guarda el panel de administrador sus ajustes (láminas bloqueadas,
    PDF y actividades del modo automático): un archivo del mismo repositorio
@@ -13501,7 +13684,7 @@ function ajustesParaGuardar(a){
 }
 function bloqueable(i){ return i > 0 && i < N && modDe(i) !== 'EX'; }
 function bloqueadaParaTodos(i){ return !!(AJ && bloqueable(i) && AJ.bloq[claveDe(i)]); }
-function conActividad(i){ return !!(slides[i] && slides[i].querySelector('.ac, .qz')); }
+function conActividad(i){ return !!(slides[i] && slides[i].querySelector('.ac, .qz, .vf')); }
 /* La portada de una actividad («Actividad de entrenamiento: …») va con ella:
    si la actividad se omite, la portada sobra. */
 function portadaDeActividad(i){ return conActividad(i + 1) && /^actividad\b/i.test(tituloDe(i)); }
@@ -14341,6 +14524,89 @@ document.querySelectorAll('.qz').forEach(function(caja){
       return buena ? { pensar:true, clave:paso, el:buena, hacer:function(){ buena.click(); } } : null;
     }
     return { pensar:false, clave:bSig, el:bSig, hacer:function(){ bSig.click(); } };
+  };
+  caja.classList.add('rearmable');
+  caja.__rearmar = reiniciar;
+});
+/* ====== INDUCCION: VERDADERO O FALSO ======
+   Tabla de la actividad del modulo 4: ver el bloque del mismo nombre en el
+   <style>. Se responde en cualquier orden, se puede cambiar la respuesta y
+   "Calificar" marca cada fila. La barrera se cumple al calificar. */
+document.querySelectorAll('.vf').forEach(function(caja){
+  var filas = Array.prototype.slice.call(caja.querySelectorAll('.vf-fila'));
+  var bCal = caja.querySelector('.vf-calificar'), bOtra = caja.querySelector('.vf-otra');
+  var res = caja.querySelector('.vf-res'), cuenta = caja.querySelector('.vf-cuenta');
+  var calificada = false;
+  bCal.classList.add('req');
+  function ops(f){ return Array.prototype.slice.call(f.querySelectorAll('.vf-op')); }
+  function puesta(f){ var o = f.querySelector('.vf-op[aria-pressed="true"]'); return o ? o.getAttribute('data-v') : ''; }
+  function faltan(){ return filas.filter(function(f){ return !puesta(f); }); }
+  function decir(t, clase){ res.className = 'vf-res' + (clase ? ' ' + clase : ''); res.innerHTML = t; }
+  function contar(){ cuenta.textContent = calificada ? '' : (filas.length - faltan().length) + ' de ' + filas.length + ' respondidas'; }
+  function marcar(f, v){
+    if(calificada) return;
+    ops(f).forEach(function(o){ o.setAttribute('aria-pressed', o.getAttribute('data-v') === v ? 'true' : 'false'); });
+    f.classList.remove('falta'); decir(''); contar();
+  }
+  filas.forEach(function(f){
+    ops(f).forEach(function(o){ o.addEventListener('click', function(){ marcar(f, o.getAttribute('data-v')); }); });
+  });
+  bCal.addEventListener('click', function(){
+    if(calificada) return;
+    var f = faltan();
+    if(f.length){
+      f.forEach(function(x){ x.classList.add('falta'); });
+      decir(f.length === 1 ? 'Te falta 1 enunciado por responder.' : 'Te faltan ' + f.length + ' enunciados por responder.', 'aviso');
+      ops(f[0])[0].focus();
+      return;
+    }
+    var bien = 0;
+    filas.forEach(function(x){
+      var ok = x.getAttribute('data-ok'), v = puesta(x);
+      if(v === ok) bien++; else x.classList.add('fallo');
+      ops(x).forEach(function(o){
+        var d = o.getAttribute('data-v'), n = d === 'V' ? 'Verdadero' : 'Falso';
+        if(d === ok){ o.classList.add('bien'); o.setAttribute('aria-label', n + ' (correcta)'); }
+        else if(d === v){ o.classList.add('mal'); o.setAttribute('aria-label', n + ' (incorrecta)'); }
+        o.setAttribute('aria-disabled', 'true');
+      });
+    });
+    calificada = true; caja.classList.add('calificada'); contar();
+    var total = filas.length;
+    if(bien === total) decir('<b>¡Excelente! ' + bien + ' de ' + total + '.</b> Respondiste bien todos los enunciados.', 'todo');
+    else decir('Obtuviste <b>' + bien + ' de ' + total + '</b>. La respuesta correcta quedó marcada con ✓.');
+    bCal.hidden = true; bOtra.hidden = false;
+    markDone(bCal);
+  });
+  function reiniciar(){
+    calificada = false; caja.classList.remove('calificada');
+    filas.forEach(function(f){
+      f.classList.remove('falta', 'fallo');
+      ops(f).forEach(function(o){ o.classList.remove('bien', 'mal'); o.setAttribute('aria-pressed', 'false'); o.removeAttribute('aria-disabled');
+        o.setAttribute('aria-label', o.getAttribute('data-v') === 'V' ? 'Verdadero' : 'Falso'); });
+    });
+    bOtra.hidden = true; bCal.hidden = false; decir(''); contar();
+  }
+  bOtra.addEventListener('click', function(){ reiniciar(); ops(filas[0])[0].focus(); });
+  contar();
+  /* Para el modo automático con «Se resuelven solas»: la primera fila mal o
+     sin responder y, con todas bien, calificar. */
+  caja.__resolver = function(){
+    if(calificada) return null;
+    for(var i = 0; i < filas.length; i++){
+      var ok = filas[i].getAttribute('data-ok');
+      if(puesta(filas[i]) === ok) continue;
+      var o = filas[i].querySelector('.vf-op[data-v="' + ok + '"]');
+      return { pensar:true, clave:filas[i], grupo:caja, el:o, espera:520, hacer:(function(o){ return function(){ o.click(); }; })(o) };
+    }
+    return { pensar:false, clave:caja, el:bCal, hacer:function(){ bCal.click(); } };
+  };
+  /* La voz lee un enunciado y se responde ese antes de leer el siguiente:
+     true si antes de leer este bloque hay filas de arriba por responder. */
+  caja.__antesDe = function(el){
+    var f = el.closest('.vf-fila'), k = f ? filas.indexOf(f) : -1;
+    if(calificada || k < 1) return false;
+    return filas.slice(0, k).some(function(x){ return puesta(x) !== x.getAttribute('data-ok'); });
   };
   caja.classList.add('rearmable');
   caja.__rearmar = reiniciar;
@@ -18909,7 +19175,7 @@ var RITMOS = {
   /* rate: velocidad de la voz (1 = la normal de esa voz). Se subio a pedido:
      a .9 sonaba lenta. f: cuanto se estiran las esperas y el tiempo de lectura. */
   pausada: { rate:.95, f:1.4,  nombre:'Pausado' },
-  normal:  { rate:1.1, f:1,    nombre:'Normal'  },
+  normal:  { rate:1.15, f:1,   nombre:'Normal'  },
   agil:    { rate:1.3, f:.72,  nombre:'Ágil'    }
 };
 /* La versión completa lee TODO (unas 11 500 palabras) en cerca de una hora
@@ -19129,7 +19395,7 @@ function noLeido(el){
   return !!t && A.leidos.get(el) !== t;
 }
 function marcarLeido(el){ if(el) A.leidos.set(el, normal(textoDe(el))); }
-function esActividad(s){ return !!s.querySelector('.ac, .qz'); }
+function esActividad(s){ return !!s.querySelector('.ac, .qz, .vf'); }
 function esPregunta(el){ return !!(el && el.matches('#quiz, .quiz')); }
 function rangoAlInicio(el, s){
   var r = el.matches('input[type=range]') ? el : (el.querySelector('input[type=range]') || s.querySelector('input[type=range]'));
@@ -19152,7 +19418,13 @@ function siguientePaso(s){
   var items = coleccionar(s, s), act = esActividad(s);
   for(var k = 0; k < items.length; k++){
     var it = items[k];
-    if(it.tipo === 'bloque'){ if(noLeido(it.el)) return it; continue; }
+    if(it.tipo === 'bloque'){
+      if(!noLeido(it.el)) continue;
+      /* Verdadero o falso que se resuelve solo: enunciado, respuesta, y el siguiente. */
+      var vf = act && modoEval() === 'resolver' && it.el.closest('.vf');
+      if(vf && vf.__antesDe(it.el)) return { tipo:'turno', el:null };
+      return it;
+    }
     if(act) continue;                                  // en una actividad no se toca nada
     if(esPregunta(it.el)){
       var dentro = coleccionar(it.el, s).filter(function(x){ return x.tipo === 'bloque' && noLeido(x.el); });
@@ -19606,7 +19878,7 @@ function pasoResolver(s, el){
     var buena = el.querySelector('.opt[data-correct="1"]');
     return buena ? { pensar:true, clave:el, el:buena, hacer:function(){ buena.click(); } } : null;
   }
-  var cajas = s.querySelectorAll('.ac, .qz');
+  var cajas = s.querySelectorAll('.ac, .qz, .vf');
   for(var k = 0; k < cajas.length; k++){
     var r = typeof cajas[k].__resolver === 'function' ? cajas[k].__resolver() : null;
     if(r) return r;
@@ -19617,8 +19889,10 @@ function pasoResolver(s, el){
 async function resolverTurno(paso, g, sinFrase){
   var s = slides[idx], r = pasoResolver(s, paso.el);
   if(!r) return turno(paso, g);          // algo que no sabe resolver: espera, como siempre
-  if(r.pensar && modoEval() === 'resolver' && !A.pensados.has(r.clave)){
-    A.pensados.add(r.clave);
+  /* En la de 40 minutos, la tabla de verdadero o falso (grupo) se piensa una sola vez. */
+  var clave = version40() && r.grupo ? r.grupo : r.clave;
+  if(r.pensar && modoEval() === 'resolver' && !A.pensados.has(clave)){
+    A.pensados.add(clave);
     if(!sinFrase && !A.avisados.has('pensar')){
       A.avisados.add('pensar');
       if(!await decir(frase('pensar'), g)) return;
@@ -19878,7 +20152,7 @@ var GUION_40 = {
   'Cuatro comportamientos clave. Primero, ojos en el camino: no uses el teléfono mientras caminas.',
   'Segundo: mantén tres puntos de contacto en escaleras y vehículos, y agárrate del pasamanos.',
   'Tercero: identifica y alerta. Si ves algo mal, informa a tu supervisor, señaliza y restringe el acceso.',
-  'Y cuarto: mantén limpio tu lugar de trabajo. El orden y la limpieza reducen los riesgos; el desorden genera condiciones inseguras.'],
+  'Y cuarto: mantén limpio y en orden tu lugar de trabajo.'],
 '4|Sala de apoyo y lactancia materna': [
   'Holcim cuenta con salas de apoyo y lactancia materna: permiten a las madres trabajadoras mantener la lactancia sin sacrificar su carrera, y crean entornos más inclusivos para las familias.'],
 '4|Identificación de peligros': [
@@ -19909,7 +20183,7 @@ var GUION_40 = {
   'La limpieza se hace primero desde el exterior; solo si no se puede, se ingresa al silo, con protección respiratoria completa y un plan de rescate. La solicitud de autorización se presenta 30 días antes.'],
 '4|Formación': [
   'Formación en espacios confinados. El administrador del programa: curso teórico de 8 horas. El supervisor o emisor de permisos: 20 horas, y antes debe tener el curso de entrante y vigía. El vigía, 8 horas; el entrante, 16; y el rescatista, 8, con reentrenamiento cada año. Los demás se actualizan cada 3 años.',
-  'Está prohibido entrar o dejar entrar sin autorización, no informar los incidentes, ingresar solo y entrar sin monitorear la atmósfera. Cualquier persona tiene autoridad para detener una tarea insegura.'],
+  'Está prohibido entrar o dejar entrar sin autorización, no informar los incidentes, ingresar solo y entrar sin monitorear la atmósfera.'],
 '4|Las 5 Reglas de Oro': [
   'Seguridad eléctrica. Solo un eléctrico autorizado interviene instalaciones y equipos eléctricos, y en Holcim siempre se trabaja sin tensión, cumpliendo las 5 Reglas de Oro.'],
 '4|Equipo de protección personal (EPP)': [
@@ -20010,6 +20284,8 @@ var GUION_40 = {
   'El bienestar se apoya en cinco pilares: cuerpo, comunidad, finanzas, espacios y mente.'],
 '4|ESCALAR': [
   'ESCALAR son las Escuelas de Acondicionamiento Lumbar y Articular: buscan mejorar tu condición osteomuscular para el trabajo y para la vida. Fortalecer el abdomen previene el dolor de espalda.'],
+'4|Actividad de entrenamiento: Controles operacionales complementarios': [
+  'Actividad de entrenamiento: controles operacionales complementarios.'],
 '4|¡Felicitaciones! Terminaste el Módulo 4.': [
   '¡Felicitaciones! Terminaste el Módulo 4.'],
 
@@ -20547,7 +20823,7 @@ function temas(){
   if(TEMAS) return TEMAS;
   var cuenta = {}, lista = [];
   slides.forEach(function(s, i){
-    if(s.getAttribute('data-mod') === 'EX' || s.getAttribute('data-gate') || s.querySelector('.hero-title, .ac, .qz')) return;
+    if(s.getAttribute('data-mod') === 'EX' || s.getAttribute('data-gate') || s.querySelector('.hero-title, .ac, .qz, .vf')) return;
     var eb = s.querySelector('.eyebrow'), h = s.querySelector('h2');
     if(!eb || !h || /completad/i.test(eb.textContent)) return;
     var t = tituloLimpio(h);
@@ -20843,6 +21119,10 @@ function estimar(vel){
    responder, en voz alta, cada paso con su respiro, y la cuenta para seguir. */
 function estimarActividad(s, r){
   var d = datos40(s), voz = 60000 / (PPM_VOZ * r.rate);
+  /* Verdadero o falso: leer los enunciados y, en cada uno, pensar y marcar. */
+  var filas = s.querySelectorAll('.vf-fila').length;
+  if(filas) return EST.base * r.f + d.palAct * voz * (1 + EST.pausa * r.f) + filas * 520 +
+    (version40() ? 1 : filas) * SEG_PENSAR * 1000 * r.f + 3000 + SEG_CONTINUAR * 1000;
   return d.palAct * voz * EST40.act + d.acc * EST40.pasoAct * r.f + SEG_CONTINUAR * 1000;
 }
 /* Lo que se queda, mas o menos, UNA lamina en la version completa: su texto

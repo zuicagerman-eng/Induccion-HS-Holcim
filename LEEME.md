@@ -1859,6 +1859,57 @@ curva. Antes eran cinco colores planos con el nombre. Los textos no cambiaron.
   deslizar en 1920×1080, 1366×768, 1280×600, 1269×607 y 1024×768.
 - **Código:** clases `wb*`; la rueda la arma el bloque «WELLBEING».
 
+## Actividad de entrenamiento: Controles operacionales complementarios (módulo 4, láminas 128 y 129)
+
+Al final del módulo 4, después de ESCALAR y antes del cierre. La portada (128)
+es igual a las de los módulos 1, 2 y 3 (clases `ae-*`) y «Realizar actividad»
+lleva a la actividad (129): nueve enunciados en una tabla, cada uno con la
+carita de «Verdadero» y la de «Falso», sobre una obra animada, como en el
+material original. Clases `vf-*`, bloque `INDUCCION: VERDADERO O FALSO`.
+
+- **Fondo:** un solo SVG dibujado dentro de `index.html` (ningún archivo de
+  imagen). El camión de Holcim cruza la obra en 17 segundos con las ruedas
+  girando a la par, pasan las nubes y se mecen los ganchos de las grúas. Solo
+  se mueve con la lámina a la vista. Si el equipo tiene activado «reducir
+  movimiento», el camión queda parqueado.
+- **Manejo:** se responde en cualquier orden y se puede cambiar la respuesta.
+  «Calificar» avisa cuántos faltan; con los nueve, marca cada fila en verde o
+  rojo, señala la correcta y da el puntaje. «Repetir actividad» empieza de
+  nuevo. La barrera se cumple al calificar, sin exigir 9 de 9.
+- **Celular:** cada enunciado va a todo el ancho, con dos botones debajo.
+- **Pantallas de unos 600 px de alto:** «Calificar» sube al lado del título
+  para que la tabla quepa sin deslizar.
+- **Modo automático:** con «Se resuelven solas», la voz lee un enunciado, da
+  3 segundos para pensar, marca la respuesta y sigue con el otro. En la
+  versión de 40 minutos solo se piensa una vez.
+- **Textos:** los del original, corrigiendo «actus» → «actos», «maquinas» →
+  «máquinas», «peaton» → «peatón» y un espacio antes de un punto.
+
+El original que llegó no traía las respuestas; se sacaron de lo que dice el
+curso (en el HTML, `data-ok` de cada fila: V o F):
+
+| Enunciado | Respuesta | Dónde lo dice el curso |
+|---|---|---|
+| 1 · Los pilares Wellbeing | Verdadero | Lámina 126 |
+| 2 · Deberes del trabajador en las inspecciones | Verdadero (por confirmar) | No está escrito así en el curso |
+| 3 · Análisis de causas y plan de acción | Verdadero | Módulo 4, reporte de eventos |
+| 4 · No es necesario almacenar según la matriz de compatibilidad | **Falso** | Sustancias peligrosas: «Garantizar el almacenamiento según la matriz de compatibilidad» |
+| 5 · Puntos de atrapamiento con guardas | Verdadero | Protección de máquinas |
+| 6 · No usar el candado personal es un comportamiento prohibido | Verdadero (por confirmar) | El curso dice que el candado rojo lo coloca cada ejecutor; no trae la lista de prohibidos de ese estándar |
+| 7 · Objetivo de ESCALAR | Verdadero | Lámina 127 |
+| 8 · Detener una actividad ante un riesgo grave inminente | Verdadero | «¡Recuerda!», módulo 4 |
+| 9 · Regla del hombre caído | Verdadero | «Inspecciones y regla del hombre caído» |
+
+- **Duración:** el reloj del automático arranca en 1:31:01 en Normal con la
+  versión completa. En la de 40 minutos la actividad sumaba minuto y medio:
+  para que siga en 40, su ritmo Normal pasó de 1,1 a 1,15 (la misma velocidad
+  de la completa) y se quitaron dos frases repetidas del guion (la autoridad
+  para detener tareas, en «Formación», y el orden, en «Cuatro comportamientos
+  clave»). Queda en 0:42:11.
+- **Corrimiento:** el curso pasa a 155 láminas (153 pasos con las dos
+  bloqueadas); el examen es la 155 y los cierres de módulo, 17, 27, 43, 130,
+  145 y 154.
+
 ## Intro de bienvenida (al abrir el curso)
 
 Al abrir el curso se ve, antes de la guía, una pieza animada de unos 12
@@ -1906,7 +1957,7 @@ la bienvenida a Holcim**.
   no cuenta, porque en este modo se salta. Baja mientras el modo lee, se
   congela en pausa, se recalcula al saltar de lámina o cambiar el ritmo y no
   cuenta el examen. Al empezar, en ritmo Normal, marca alrededor de 1 h 20 en
-  la versión completa (1:29:07 en la prueba) y unos 42 minutos en la de 40 (0:42:07 en la prueba),
+  la versión completa (1:31:01 en la prueba) y unos 42 minutos en la de 40 (0:42:11 en la prueba),
   las dos con el video; en Ágil, menos; en Pausado, más.
 - Si se pasa de lo estimado en una lámina (una actividad que espera a la
   persona), la cuenta se queda quieta hasta que avance.
@@ -1936,7 +1987,7 @@ panel («Modo automático: versión», ver «Ajustes del administrador»):
 que no se alargue de más, en esta versión:
 
 - la voz va apenas un poco más rápida que la natural (`RATE_COMPLETA`: 1 en
-  Pausado, 1,15 en Normal y 1,3 en Ágil; la de 40 sigue con 0,95 / 1,1 / 1,3).
+  Pausado, 1,15 en Normal y 1,3 en Ágil; la de 40 va con 0,95 / 1,15 / 1,3).
   Primero se puso 1,55 en Normal para que todo cupiera en una hora, pero **no
   se entendía**. Luego 1,25: mejoró, pero **seguía molestando**. Con 1,15 dura
   alrededor de 1 h 15, que es lo que se pidió (17-dic-2026): es mejor pasar de
@@ -1969,7 +2020,7 @@ Los recorridos completos simulados, con las actividades resueltas solas,
 dieron 81,3 min de láminas en Pausado, 69,6 en Normal y 60,7 en Ágil, sin
 errores (antes de agregar la clasificación de la lámina 76 y las láminas 77 y
 78, que suman cerca de tres minutos: por eso el menú ya dice 1 h 30, 1 h 20 y
-1 h 10, y el reloj arranca en 1:17:13 en Normal, 1:18:39 con la lámina 79, 1:19:37 con la 81, 1:19:53 con la 82, 1:20:29 con la 86 y 1:20:55 con la de izaje (88) 1:21:23 con la de trabajo cerca al agua (90) , 1:22:25 con la de identificación de peligros (91) , 1:22:54 con la del permiso (92) , 1:23:03 con la de tecnologías viales (94) , 1:23:42 con la de cámaras ADAS (95) , 1:24:13 con la del protocolo de radios (101) , 1:24:43 con la de controles de emergencia (102) , 1:25:21 con la del formato de asbesto (104) , 1:25:47 con la del procedimiento de sustancias peligrosas (107) , 1:26:06 con la de fichas de datos de seguridad (108) , 1:26:31 con la de vigilancia (112) , 1:26:45 con la del sistema de vigilancia epidemiológica (114) , 1:27:06 con la de factores de riesgo (115) , 1:27:24 con la de manipulación de cargas (116) , 1:28:14 con la de trabajo seguro con computador (117), 1:27:28 al quitar la pestaña repetida de la lámina 10, 1:28:13 con la de controles operacionales de vibración (119), 1:28:39 con la de «Es importante contar con» (120) 1:29:08 con la de medidas preventivas (121) y 1:29:07 con la rueda nueva de Wellbeing (126); la voz no
+1 h 10, y el reloj arranca en 1:17:13 en Normal, 1:18:39 con la lámina 79, 1:19:37 con la 81, 1:19:53 con la 82, 1:20:29 con la 86 y 1:20:55 con la de izaje (88) 1:21:23 con la de trabajo cerca al agua (90) , 1:22:25 con la de identificación de peligros (91) , 1:22:54 con la del permiso (92) , 1:23:03 con la de tecnologías viales (94) , 1:23:42 con la de cámaras ADAS (95) , 1:24:13 con la del protocolo de radios (101) , 1:24:43 con la de controles de emergencia (102) , 1:25:21 con la del formato de asbesto (104) , 1:25:47 con la del procedimiento de sustancias peligrosas (107) , 1:26:06 con la de fichas de datos de seguridad (108) , 1:26:31 con la de vigilancia (112) , 1:26:45 con la del sistema de vigilancia epidemiológica (114) , 1:27:06 con la de factores de riesgo (115) , 1:27:24 con la de manipulación de cargas (116) , 1:28:14 con la de trabajo seguro con computador (117), 1:27:28 al quitar la pestaña repetida de la lámina 10, 1:28:13 con la de controles operacionales de vibración (119), 1:28:39 con la de «Es importante contar con» (120) 1:29:08 con la de medidas preventivas (121) 1:29:07 con la rueda nueva de Wellbeing (126) y 1:31:01 con la actividad del módulo 4 (128 y 129); la voz no
 se tocó), más el video (que cuenta 5 minutos mientras el reproductor no da su
 duración; al cargar, usa la real). La estimación (`estimarLaminaCompleta`,
 constantes `EST`) se ajustó con esos tres recorridos y queda a menos de un
@@ -2054,7 +2105,7 @@ este modo: lo decide el administrador (ver «Ajustes del administrador»).
 Es la otra versión del modo automático («Resumen · 40 min» en el panel). La
 lámina se ve entera, pero la voz no lee todo el texto: dice un **guion** corto
 de cada lámina (`GUION_40`), con lo esencial y con todo lo que pregunta el
-examen. La voz va a la velocidad de siempre (0,95 / 1,1 / 1,3 según el ritmo):
+examen. La voz va a 0,95 / 1,15 / 1,3 según el ritmo (hasta el 22-dic, 1,1 en Normal):
 el guion es corto y no necesita correr.
 
 - **Cada frase enmarca la parte de la lámina de la que habla** (el recuadro
@@ -2093,7 +2144,7 @@ el guion es corto y no necesita correr.
 
 Incluye el video: mientras el reproductor no diga cuánto dura, cuenta 5
 minutos; al cargar, usa su duración real. Con «Esperan respuesta» se suma lo
-que el grupo tarde en las tres actividades y en la pregunta del video. Un
+que el grupo tarde en las cuatro actividades y en la pregunta del video. Un
 recorrido completo simulado, con ritmo Normal, dio 32,4 min de láminas más el
 video.
 
@@ -2201,12 +2252,12 @@ porque no cabe.
 - **Siguiente:** mientras falta explorar, el botón se va llenando
   («Explora todo (2/4)» con la mitad pintada). Si se desbloquea en la misma
   lámina, se enciende con un destello y un pequeño salto.
-- **Cierre de cada módulo** (láminas 17, 27, 43, 128, 143 y 152): el sello
+- **Cierre de cada módulo** (láminas 17, 27, 43, 130, 145 y 154): el sello
   respira con dos ondas, debajo se ven los seis módulos con los terminados de
   su color («2 de 6 módulos») y al llegar sale confeti. Es solo dibujo: la voz
   no lo lee.
 - **Bienvenida:** arriba, una portada con el nombre del curso, «6 módulos ·
-  3 actividades · examen final» y los seis módulos en sus colores. En
+  4 actividades · examen final» y los seis módulos en sus colores. En
   pantallas bajas el pie del logo se quita para dejarle espacio a la guía.
 - **Botones de arriba:** laten tres veces al abrir el curso y se quedan
   quietos (antes latían sin parar durante todo el curso).
