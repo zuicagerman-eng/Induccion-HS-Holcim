@@ -2354,40 +2354,6 @@
      celdas llevan texto de varias lineas y no un dato corto. */
   .tbl td{vertical-align:top}
 
-  /* ===== Clases de brigada (Modulo 6) =====
-     Tres franjas, la del medio en amarillo y con la lamina al otro lado, igual
-     que el material impreso. Antes eran acordeones: al abrirlos quedaban de
-     alturas distintas y el tercero se iba solo a una fila aparte. */
-  .brigs{display:flex;flex-direction:column;gap:11px;margin-top:12px}
-  .brig{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;
-    background:#eef2f7;border-radius:14px;padding:14px 22px}
-  .brig.der{grid-template-columns:1fr auto}
-  .brig.amarilla{background:#f5c400}
-  .brigfoto{display:flex;align-items:center;justify-content:center;flex:none;
-    width:var(--bh,124px);height:var(--bh,124px)}
-  .brigfoto img{max-width:100%;max-height:100%;width:auto;height:auto;display:block;
-    object-fit:contain}
-  .brigfoto svg{width:74%;height:auto;fill:none;stroke:#9db4cc;
-    stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
-  /* El verde de marca sobre la banda clara solo da 1.94 de contraste: los
-     titulos van en un verde mas oscuro, y el de la banda amarilla en azul
-     oscuro, como en el impreso. */
-  .brig h4{font-size:16px;font-weight:800;color:var(--c);margin-bottom:5px}
-  .brig p{font-size:13.6px;line-height:1.5;color:#33465c}
-  .brig p b{color:#0b2036}
-  .brig.amarilla p{color:#3d2f00} .brig.amarilla p b{color:#241c00}
-  .apretado .brigs{gap:9px} .apretado .brig{padding:11px 18px;gap:18px}
-  .apretado .brigfoto{--bh:100px} .apretado .brig h4{font-size:15px}
-  .apretado .brig p{font-size:12.8px;line-height:1.44}
-  .muy-apretado .brigfoto{--bh:82px} .muy-apretado .brig{padding:9px 15px;gap:15px}
-  .muy-apretado .brig h4{font-size:14px} .muy-apretado .brig p{font-size:12.1px;line-height:1.38}
-  .slide.ultra .brigfoto{--bh:64px} .slide.ultra .brig{padding:7px 13px;gap:12px}
-  .slide.ultra .brig h4{font-size:13px} .slide.ultra .brig p{font-size:11.4px;line-height:1.32}
-  @media(max-width:700px){
-    .brig,.brig.der{grid-template-columns:1fr;justify-items:center;text-align:center;gap:10px}
-    .brig.der .brigtxt{order:2}
-  }
-
   /* ===== Carrusel de respuestas (Modulo 6) =====
      Prefijo propio "qcarr": el carrusel de vias del modulo 4 ya usaba
      .carrflecha y .carrpuntos, y esos van posicionados en absoluto. Con el
@@ -7373,6 +7339,26 @@
   .act-reloj b{min-width:2.4em; font-size:20px; font-variant-numeric:tabular-nums; text-align:right} .act-reloj em{width:clamp(90px,16vw,220px); height:7px; border-radius:9px; background:rgba(255,255,255,.22); overflow:hidden} .act-reloj i{display:block; height:100%; border-radius:9px; background:#97d13b; transform-origin:left; transition:transform 1s linear, background .4s} .act-reloj.poco i{background:#ffb020}
   @media(prefers-reduced-motion:reduce){ .act-reloj i{transition:none} }
 
+  /* ----- Brigada de emergencias: las tres clases en 3D -----
+     Usa el marco r3-*. A la izquierda las tres franjas del material impreso (la
+     del medio en amarillo), siempre con su texto; cada una lleva encima un boton
+     transparente (bg-b) que la muestra en la escena. Los titulos van en un verde
+     mas oscuro que el de marca, por contraste. Modelo: js-induccion/brigada-3d.js. */
+  .bg3{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); grid-template-rows:minmax(0,1fr); margin-top:14px} .bg3 .r3-lista{grid-template-columns:1fr; grid-auto-rows:1fr; gap:10px} .bg3 .r3-escena{grid-row:1; min-height:clamp(280px, calc(100vh - 480px), 620px)}
+  .bg-c{position:relative; display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:15px; padding:9px 17px 10px 13px; border:2px solid transparent; border-radius:14px; background:#eef2f7; color:#33465c; box-shadow:0 6px 16px -10px rgba(4,18,44,.7); transition:border-color .2s, box-shadow .2s} .bg-c.am{background:#f5c400; color:#3d2f00}
+  .bg-c:hover{border-color:color-mix(in srgb,var(--c) 55%,#fff)} .bg-c.on{border-color:var(--c); box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 45%,#fff), 0 12px 22px -12px rgba(4,18,44,.8)}
+  .bg-b{position:absolute; inset:-2px; z-index:1; margin:0; padding:0; border:0; border-radius:14px; background:none; cursor:pointer} .bg-b:focus-visible{outline:3px solid #ff9f3d; outline-offset:2px} .bg-b::before,.bg-b::after{content:none!important}
+  .bg-f{display:grid; place-items:center; width:72px; height:72px} .bg-f img{display:block; max-width:100%; max-height:100%; object-fit:contain} .bg-f svg{width:74%; fill:none; stroke:#9db4cc; stroke-width:4; stroke-linecap:round; stroke-linejoin:round}
+  .bg-c h3{margin:0 0 3px; color:var(--c); font:800 17px/1.22 var(--font)} .bg-c p{margin:0; font-size:14.2px; line-height:1.4} .bg-c p b{color:#0b2036} .bg-c.am p b{color:#241c00}
+  .bg-c .r3-ok{position:absolute; right:-6px; top:-7px; box-sizing:content-box; border:2px solid #fff} .bg-c.visto .r3-ok{opacity:1; transform:none}
+  .bg3 .r3-pin{background:var(--c); width:34px; height:34px; margin:-40px 0 0 -17px; font-size:13px; letter-spacing:.3px} .bg3 .r3-pin::after{border-top-color:var(--c)} .bg3 .r3-escena.sin3d .r3-plano img{width:210px}
+  @media(min-height:1060px) and (min-width:1200px){ .bg-c h3{font-size:20px} .bg-c p{font-size:16.4px; line-height:1.45} .bg-f{width:96px; height:96px} .bg-c{gap:20px; padding:12px 22px 13px 18px} }
+  @media(max-height:820px){ .bg3{margin-top:11px} .bg-c{padding-top:7px; padding-bottom:8px} .bg-c h3{font-size:16px} .bg-c p{font-size:13.4px; line-height:1.36} .bg-f{width:62px; height:62px} }
+  .slide.apretado .bg-c{padding:6px 14px 7px 11px; gap:12px} .slide.apretado .bg-c h3{font-size:15px; margin-bottom:2px} .slide.apretado .bg-c p{font-size:12.8px; line-height:1.34} .slide.apretado .bg-f{width:54px; height:54px} .slide.apretado .bg3 .r3-lista{gap:8px} .slide.apretado .bg3 .r3-escena{min-height:clamp(230px, calc(100vh - 470px), 600px)}
+  .slide.muy-apretado .bg-c h3,.slide.ultra .bg-c h3{font-size:14px} .slide.muy-apretado .bg-c p,.slide.ultra .bg-c p{font-size:12px; line-height:1.3} .slide.muy-apretado .bg-f,.slide.ultra .bg-f{width:44px; height:44px} .slide.muy-apretado .bg3 .r3-escena,.slide.ultra .bg3 .r3-escena{min-height:0} .slide.ultra .bg-c{padding-top:4px; padding-bottom:5px} .slide.ultra .bg3{margin-top:8px} .slide.ultra .bg3 .r3-lista{gap:7px}
+  @media(min-width:861px) and (max-width:1120px){ .bg3{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); column-gap:16px} .slide.ultra .bg-f{width:32px; height:32px} .slide.ultra .bg-c{gap:9px; padding-left:9px; padding-right:11px} }
+  @media(max-width:1120px){ .bg3 .r3-b span{display:none} .bg3 .r3-b{width:40px; padding:0; justify-content:center} }
+  @media(max-width:860px){ .bg3{grid-template-columns:minmax(0,1fr); grid-template-rows:none} .bg3 .r3-lista{grid-column:1; grid-row:2} .bg3 .r3-escena{grid-column:1; grid-row:1; min-height:0!important; height:clamp(270px, 72vw, 420px)} .bg-c p,.slide.apretado .bg-c p{font-size:13.6px; line-height:1.4} .bg-f,.slide.apretado .bg-f{width:52px; height:52px} }
   /* ----- Jerarquía de controles: el estanque en 3D -----
      La pirámide y la definición a la izquierda; a la derecha el estanque, que
      cambia con cada nivel. Modelo en js-induccion/mar-3d.js. Clases j3-*. */
@@ -11990,20 +11976,40 @@
 </table></div>
 <div class="banner verde rv up" style="--d:5">Las empresas <b>multisede</b> requieren un comité central y un comité adicional por cada centro de trabajo.</div>
 </div></section>
-<section class="slide dark teal" data-mod="6">
-<div class="wrap"><div class="eyebrow rv up">Brigada de emergencias</div>
+<section class="slide nogate dark teal" data-mod="6" data-seg3d40="7">
+<div class="wrap wrap-ancho"><div class="eyebrow rv up">Brigada de emergencias</div>
 <h2 class="rv up" style="--d:1">Brigada de emergencias</h2>
 <div class="infobanner rv up" style="--d:2">Grupo de empleados que, de acuerdo con las actividades económicas de la empresa y según sus capacidades, tienen la responsabilidad de realizar <b>actividades preventivas y de control de emergencias</b> ante eventualidades de riesgo, siniestro o desastre. Su objetivo primordial es <b>salvaguardar la vida, los bienes y el entorno</b>, actuando como <b>primeros respondedores</b>.</div>
-<div class="brigs">
-  <article class="brig  rv up" style="--c:#4e7a10">
-    <span class="ph brigfoto" data-foto="brigada1(D101)"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="8" y="14" width="104" height="80" rx="9"/><path d="M8 78l28-22 22 17 20-14 34 24"/><circle cx="88" cy="40" r="9"/></svg></span><div class="brigtxt"><h4>Básica o clase I</h4><p>Formadas, capacitadas y entrenadas para la <b>prevención y atención inicial</b> de emergencias que puedan suscitarse al interior o exterior de la empresa y que estén relacionadas con la misma.</p></div>
-  </article>
-  <article class="brig der amarilla rv up" style="--c:#12304f">
-    <div class="brigtxt"><h4>Intermedia o clase II</h4><p>Además de la prevención y atención inicial, están <b>dotadas de todos los elementos, herramientas, equipos y accesorios</b> necesarios para la atención de las emergencias en las primeras etapas de su desarrollo, de acuerdo al riesgo existente.</p></div><span class="ph brigfoto" data-foto="brigada2(D101)"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="8" y="14" width="104" height="80" rx="9"/><path d="M8 78l28-22 22 17 20-14 34 24"/><circle cx="88" cy="40" r="9"/></svg></span>
-  </article>
-  <article class="brig  rv up" style="--c:#4e7a10">
-    <span class="ph brigfoto" data-foto="brigada3(D101)"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="8" y="14" width="104" height="80" rx="9"/><path d="M8 78l28-22 22 17 20-14 34 24"/><circle cx="88" cy="40" r="9"/></svg></span><div class="brigtxt"><h4>Especializada o clase III</h4><p>Formadas para la prevención y atención de emergencias en sectores de <b>alto riesgo</b> (petrolero, minero, portuario, químico, eléctrico, hidroeléctrico y otros), dotadas de los elementos y equipos necesarios para el tipo de riesgo específico.</p></div>
-  </article>
+<div class="r3 bg3" id="brigada3d">
+  <div class="r3-lista">
+    <article data-abre="brigada1" class="bg-c rv up" style="--c:#4e7a10;--d:3">
+      <button type="button" class="bg-b req" id="brigada1" aria-pressed="false" aria-label="Ver la clase I en 3D"></button>
+      <span class="bg-f" data-foto="brigada1(D101)"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="8" y="14" width="104" height="80" rx="9"/><path d="M8 78l28-22 22 17 20-14 34 24"/><circle cx="88" cy="40" r="9"/></svg></span>
+      <div><h3>Básica o clase I</h3><p>Formadas, capacitadas y entrenadas para la <b>prevención y atención inicial</b> de emergencias que puedan suscitarse al interior o exterior de la empresa y que estén relacionadas con la misma.</p></div>
+      <i class="r3-ok" aria-hidden="true"></i>
+    </article>
+    <article data-abre="brigada2" class="bg-c am rv up" style="--c:#12304f;--d:4">
+      <button type="button" class="bg-b req" id="brigada2" aria-pressed="false" aria-label="Ver la clase II en 3D"></button>
+      <span class="bg-f" data-foto="brigada2(D101)"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="8" y="14" width="104" height="80" rx="9"/><path d="M8 78l28-22 22 17 20-14 34 24"/><circle cx="88" cy="40" r="9"/></svg></span>
+      <div><h3>Intermedia o clase II</h3><p>Además de la prevención y atención inicial, están <b>dotadas de todos los elementos, herramientas, equipos y accesorios</b> necesarios para la atención de las emergencias en las primeras etapas de su desarrollo, de acuerdo al riesgo existente.</p></div>
+      <i class="r3-ok" aria-hidden="true"></i>
+    </article>
+    <article data-abre="brigada3" class="bg-c rv up" style="--c:#4e7a10;--d:5">
+      <button type="button" class="bg-b req" id="brigada3" aria-pressed="false" aria-label="Ver la clase III en 3D"></button>
+      <span class="bg-f" data-foto="brigada3(D101)"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="8" y="14" width="104" height="80" rx="9"/><path d="M8 78l28-22 22 17 20-14 34 24"/><circle cx="88" cy="40" r="9"/></svg></span>
+      <div><h3>Especializada o clase III</h3><p>Formadas para la prevención y atención de emergencias en sectores de <b>alto riesgo</b> (petrolero, minero, portuario, químico, eléctrico, hidroeléctrico y otros), dotadas de los elementos y equipos necesarios para el tipo de riesgo específico.</p></div>
+      <i class="r3-ok" aria-hidden="true"></i>
+    </article>
+  </div>
+  <div class="r3-escena rv up" style="--d:4" role="group" aria-label="La brigada en 3D">
+    <div class="r3-pines" aria-hidden="true"></div>
+    <div class="r3-ctl" hidden>
+      <button type="button" class="r3-b r3-rep" aria-label="Repetir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></svg><span>Repetir</span></button>
+      <button type="button" class="r3-b r3-todo" aria-label="Ver las tres clases"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Ver las tres</span></button>
+    </div>
+    <p class="r3-rot" aria-hidden="true" data-no-leer></p>
+    <p class="r3-pista" data-no-leer>Toca una clase para verla en acción</p>
+  </div>
 </div>
 </div></section>
 <section class="slide light mint" data-mod="6">
@@ -12414,7 +12420,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-22-i";
+var VERSION_CURSO = "ind-2026-12-22-j";
 var PIN_ADMIN = "2026";
 /* Dónde guarda el panel de administrador sus ajustes (láminas bloqueadas,
    PDF y actividades del modo automático): un archivo del mismo repositorio
@@ -14425,7 +14431,7 @@ function cierraAuto(s){
    guion3D('mar-3d.js') trae js-induccion/tres.js (three.js, comun a todos) y
    despues el modelo; cada archivo se pide una sola vez. Al cambiar uno, subir
    VER_3D para que no se use la copia guardada. */
-var VER_3D = 5, GUIONES_3D = {};
+var VER_3D = 6, GUIONES_3D = {};
 function guion3D(modelo){
   function trae(n){
     return GUIONES_3D[n] || (GUIONES_3D[n] = new Promise(function(ok, mal){
@@ -14620,6 +14626,89 @@ var PERMISOS = [
     guion3D('permisos-3d.js').then(function(){ listo=true; if(s.classList.contains('active')) crea(); }, sin3d);
   });
   /* Al entrar arranca; al salir se detiene. Al volver, todo el frente otra vez. */
+  function revisa(){
+    var on=s.classList.contains('active');
+    if(on===dentro) return;
+    dentro=on; if(on){ if(actual>=0) ver(-1); crea(); }
+    if(M){ M.activar(on); if(!on) M.ritmo(1); }
+  }
+  new MutationObserver(revisa).observe(s, { attributes:true, attributeFilter:['class'] });
+  revisa();
+})();
+/* ====== INDUCCION: BRIGADA DE EMERGENCIAS EN 3D ======
+   Tres clases y una escena por clase. El texto esta siempre a la vista; el boton
+   que cubre cada franja (y su numero en la escena) lleva la camara a ese frente.
+   La lamina es informativa (nogate): el participante puede seguir sin abrirlas,
+   pero la voz las recorre, por eso cada boton lleva req y va antes de su texto.
+   js-induccion/brigada-3d.js se pide al acercarse a la lamina y solo dibuja
+   mientras esta a la vista. Sin WebGL queda el dibujo en grande. */
+(function(){
+  var caja=document.getElementById('brigada3d'); if(!caja) return;
+  var s=caja.closest('.slide'), q=function(c){ return caja.querySelector(c); };
+  var esc=q('.r3-escena'), ctl=q('.r3-ctl'), rot=q('.r3-rot'), pista=q('.r3-pista'), pines=q('.r3-pines');
+  var INVITA=pista.textContent, actual=-1, M=null, listo=false, fallo=false, plano=null, dentro=false, pin=[];
+  var quieto=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SI='<svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>';
+  var tarj=[].slice.call(caja.querySelectorAll('.bg-c')), bot=tarj.map(function(a){ return a.querySelector('.bg-b'); });
+  tarj.forEach(function(a,k){
+    bot[k].addEventListener('click', function(){ abre(k); });
+    /* El numero de la escena hace lo mismo que la franja. */
+    var p=document.createElement('button'); p.type='button'; p.tabIndex=-1; p.className='r3-pin'; p.style.setProperty('--c', a.style.getPropertyValue('--c')); p.textContent=['I','II','III'][k]; p.title=a.querySelector('h3').textContent;
+    p.addEventListener('click', function(){ bot[k].click(); }); pines.appendChild(p); pin.push(p);
+  });
+
+  function rotulo(tipo, texto){
+    rot.className='r3-rot'+(tipo ? ' '+tipo : ''); rot.innerHTML=texto ? (tipo==='si' ? SI : '')+'<span></span>' : '';
+    if(texto){ rot.lastChild.textContent=texto; void rot.offsetWidth; rot.classList.add('nuevo'); }
+  }
+  function ver(i){
+    actual=i;
+    tarj.forEach(function(a,k){ a.classList.toggle('on', k===i); bot[k].setAttribute('aria-pressed', k===i ? 'true' : 'false'); });
+    caja.classList.toggle('abierta', i>=0); ctl.hidden = i<0;
+    esc.setAttribute('aria-label', 'La brigada en 3D. '+(i<0 ? 'Vista general con un frente por clase.' : tarj[i].querySelector('h3').textContent+'.'));
+    if(M) M.ver(i+1);
+    if(fallo) dibujo();
+  }
+  function abre(i){
+    if(actual===i && M && M.t>1.5) M.repite();
+    ver(i); tarj[i].classList.add('visto'); pin[i].classList.add('visto'); markDone(bot[i]);
+    /* En celular la escena queda arriba: se sube hasta que se vea. */
+    var f=esc.getBoundingClientRect().top-s.getBoundingClientRect().top-10;
+    if(f<0) s.scrollBy({ top:f, behavior:quieto ? 'auto' : 'smooth' });
+  }
+  q('.r3-rep').onclick=function(){ if(M) M.repite(); };
+  q('.r3-todo').onclick=function(){ var b=bot[actual]; ver(-1); if(b) b.focus({ preventScroll:true }); };
+  /* Para la voz: cuanto le falta a la escena, y su ritmo en la version de 40 minutos. */
+  s.__falta3d=function(){ return M && M.n && dentro && !fallo ? Math.max(0, M.HASTA[M.n]-M.t) : 0; };
+  s.__ritmo3d=function(v){ if(M) M.ritmo(v); };
+
+  function dibujo(){
+    if(!plano){ plano=document.createElement('div'); plano.className='r3-plano'; esc.appendChild(plano); }
+    var im=actual>=0 && tarj[actual].querySelector('.bg-f img'); plano.innerHTML='';
+    if(im){ var c=im.cloneNode(); c.alt=''; plano.appendChild(c); }
+  }
+  function sin3d(e){
+    if(fallo) return;
+    if(e && window.console) console.warn('Brigada 3D:', e);
+    fallo=true; esc.classList.add('sin3d'); rotulo('',''); pista.classList.remove('fuera');
+    pista.textContent='Este equipo no puede mostrar la escena en 3D. Al tocar cada clase sale su dibujo.';
+    dibujo();
+  }
+  function crea(){
+    if(M || fallo || !listo) return;
+    try{
+      M=Brigada3D.crear(esc, { captura:!!window.__a3Captura, alTocar:function(){ pista.classList.add('fuera'); }, alCaer:sin3d, alPaso:rotulo,
+        alMover:function(p, general){ pines.classList.toggle('ver', general); if(general) p.forEach(function(v,k){ pin[k].style.transform='translate('+v[0].toFixed(1)+'px,'+v[1].toFixed(1)+'px)'; }); } });
+      pista.textContent=INVITA;
+      if(actual>=0) M.ver(actual+1);
+      if(window.__a3Captura) window.__b3=M;
+    }catch(e){ sin3d(e); }
+  }
+  registrarMedio(caja, function(){
+    pista.textContent='Cargando la escena en 3D…';
+    guion3D('brigada-3d.js').then(function(){ listo=true; if(s.classList.contains('active')) crea(); }, sin3d);
+  });
+  /* Al entrar arranca; al salir se detiene. Al volver, las tres clases otra vez. */
   function revisa(){
     var on=s.classList.contains('active');
     if(on===dentro) return;
@@ -20898,7 +20987,8 @@ var GUION_40 = {
 '6|Comité de Convivencia Laboral': [
   'El Comité de Convivencia Laboral previene el acoso laboral y protege a los trabajadores de los riesgos psicosociales. Su rol es preventivo, orientador y conciliador.'],
 '6|Brigada de emergencias': [
-  'La Brigada de Emergencias son los trabajadores que previenen y controlan emergencias como primeros respondedores, para salvaguardar la vida, los bienes y el entorno. Puede ser básica, intermedia o especializada.'],
+  'La Brigada de Emergencias previene y controla emergencias para salvaguardar la vida, los bienes y el entorno.',
+  'La básica hace la prevención y la atención inicial. La intermedia está dotada de elementos, herramientas y equipos. La especializada atiende los sectores de alto riesgo.'],
 '6|Responsabilidades legales': [
   'Como trabajador, debes procurar el cuidado integral de tu salud, informar con veracidad tu estado de salud, conocer y cumplir las normas y procedimientos de seguridad, informar a tiempo los peligros y participar en las actividades de seguridad y salud.',
   'El empleador define la política, asigna los recursos y gestiona los riesgos. Y la ARL capacita, asesora y presta los servicios por accidentes y enfermedades laborales.'],
@@ -21023,7 +21113,7 @@ function reservas40(plan, p, f){
   return function(x){ return obj.some(function(t){ return t === x || x.contains(t) || t.contains(x); }); };
 }
 function deUnPaso(el){
-  if(el.matches('input[type=range], .puenum, .pt-r') || el.querySelector('input[type=range], .puenum, .pt-r')) return false;
+  if(el.matches('input[type=range], .puenum, .pt-r, .bg-b') || el.querySelector('input[type=range], .puenum, .pt-r, .bg-b')) return false;
   return !el.closest('.qcarr') && !el.querySelector('.qcarr-flecha');
 }
 /* Mientras la voz habla de un grupo, lo va abriendo: cada parte cuando la
@@ -21091,6 +21181,13 @@ async function decirFrase40(s, plan, p, f, g){
   if(el && !visible(el, s)){
     if(!await abrirHasta(s, el, g)) return false;
     if(!visible(el, s)) el = mejorBloque(s, fr.t, true);
+  }
+  /* La brigada: el texto ya se ve, y al decirlo se muestra su clase en 3D. */
+  var d3 = el && el.closest('[data-abre]'), b3 = d3 && document.getElementById(d3.getAttribute('data-abre'));
+  if(b3 && b3.matches('.bg-b') && esPendiente(b3)){
+    if(!await dejarTerminar(g)) return false;
+    if(s.__ritmo3d) s.__ritmo3d(1.6);
+    b3.click();
   }
   A.frase40 = p + '.' + f;
   A.actual = el;
@@ -21286,7 +21383,7 @@ function estimarLamina40(s, r){
   ms += dur ? dur * 1000 + EST40.titulo * r.f : d.pal * voz + d.frs * EST40.pausa * r.f;
   ms += d.acc * EST40.accion * r.f + d.tabs * EST40.pestana * r.f + d.rango * EST40.accion * r.f;
   if(d.pue) ms += d.puePal * voz + d.pue * (EST40.pausa * r.f + 560);
-  ms += (+s.getAttribute('data-seg3d') || 0) * 570;   // lo que se espera a la escena 3D, que va más rápido
+  ms += s.hasAttribute('data-seg3d40') ? s.getAttribute('data-seg3d40') * 1000 : (+s.getAttribute('data-seg3d') || 0) * 570;   // lo que se espera a la escena 3D, que va más rápido
   return Math.max(ms + EST40.salida * r.f, MS_LAMINA * r.f);
 }
 /* Constantes de la estimación, ajustadas midiendo el recorrido completo. */

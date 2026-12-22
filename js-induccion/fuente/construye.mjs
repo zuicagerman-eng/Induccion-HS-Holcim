@@ -7,7 +7,7 @@
 import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module'; import { fileURLToPath } from 'node:url';
 const { build } = createRequire(path.join(process.cwd(), 'x.js'))('esbuild');
 const F = path.dirname(fileURLToPath(import.meta.url)), S = path.dirname(F);
-const MODELOS = { 'mar-3d': 'Mar3D', 'reglas-3d': 'Reglas3D', 'silo-3d': 'Silo3D', 'permisos-3d': 'Permisos3D' };
+const MODELOS = { 'mar-3d': 'Mar3D', 'reglas-3d': 'Reglas3D', 'silo-3d': 'Silo3D', 'permisos-3d': 'Permisos3D', 'brigada-3d': 'Brigada3D' };
 const T = new Set(), extra = new Map();
 for (const n of [...Object.keys(MODELOS).map(n => n + '.src.js'), 'gente.mjs']) { const t = fs.readFileSync(`${F}/${n}`, 'utf8');
   for (const m of t.matchAll(/\bT\.([A-Z]\w*)/g)) T.add(m[1]);

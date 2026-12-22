@@ -404,6 +404,31 @@ el sello «Autorizado», el permiso queda en su atril y empieza el trabajo.
   `fuente/gente.mjs`.
 - **Sin 3D** sale el dibujo de la actividad en grande.
 
+## Brigada de emergencias en 3D (módulo 6, lámina 150)
+
+Desde el 22-dic las tres clases de brigada tienen una escena cada una. Los
+textos y los dibujos `(D101)` son los de antes y siguen siempre a la vista, en
+tres franjas a la izquierda. No cambia la numeración.
+
+| Clase | Lo que se ve |
+|---|---|
+| I. Básica | Revisa el extintor, suena la alarma, evacúan al punto de encuentro y apaga el conato |
+| II. Intermedia | Camión con equipos, chorro de agua sobre unas estibas y atención de un lesionado en camilla |
+| III. Especializada | Trajes con aire propio, área con cinta, barrera alrededor del derrame y cierre de la válvula |
+
+- **No es obligatoria** (`nogate`, como antes). Los botones llevan `req` solo para
+  que la voz los recorra.
+- **Cada franja lleva encima un botón transparente** (`bg-b`), que va antes que
+  su texto en el HTML: así la voz primero abre la escena y después lee.
+- **Modo automático:** en la completa la lectura dura más que la escena, no suma
+  tiempo. En la de 40 minutos el guion dice una frase por clase y la abre al
+  decirla (`decirFrase40` busca `data-abre`); los segundos que se esperan van en
+  `data-seg3d40` de la `<section>`.
+- **Código:** clases `bg-*` más el marco `r3-*`. Modelo:
+  `js-induccion/brigada-3d.js` (fuente `fuente/brigada-3d.src.js`; etiquetas en
+  `PASOS`, cámaras en `VISTA`, momentos del fuego en `FG1` y `FG2`).
+- **Sin 3D** sale el dibujo de la clase en grande.
+
 ## Lámina 33 · IPVR: documentos de la Matriz IPVR
 
 Debajo de las tres tarjetas (Técnica, Definición, Deber) hay dos cuadros grises
