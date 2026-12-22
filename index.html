@@ -7367,6 +7367,12 @@
   }
   .pt .r3-escena.sin3d .r3-plano{inset:64px 16px 78px} .pt .r3-plano img{max-width:min(86%,520px); border-radius:12px}
   @media(prefers-reduced-motion:reduce){ .pt-tit.on{animation:none} }
+  /* ----- El minuto de las actividades en modo automático ----- */
+  .act-reloj{display:none; align-items:center; gap:12px; width:max-content; max-width:100%; margin-top:10px; padding:7px 16px 7px 14px; border-radius:999px; background:var(--panel); color:#fff; font:700 15px/1.2 var(--font); box-shadow:var(--shadow)}
+  .auto-resuelve .act-inst{display:none} .auto-resuelve .act-reloj{display:flex}
+  .act-reloj b{min-width:2.4em; font-size:20px; font-variant-numeric:tabular-nums; text-align:right} .act-reloj em{width:clamp(90px,16vw,220px); height:7px; border-radius:9px; background:rgba(255,255,255,.22); overflow:hidden} .act-reloj i{display:block; height:100%; border-radius:9px; background:#97d13b; transform-origin:left; transition:transform 1s linear, background .4s} .act-reloj.poco i{background:#ffb020}
+  @media(prefers-reduced-motion:reduce){ .act-reloj i{transition:none} }
+
   /* ----- Jerarquía de controles: el estanque en 3D -----
      La pirámide y la definición a la izquierda; a la derecha el estanque, que
      cambia con cada nivel. Modelo en js-induccion/mar-3d.js. Clases j3-*. */
@@ -8283,7 +8289,7 @@
     <div class="wrap">
       <div class="eyebrow rv up">Generalidades / Conceptos básicos</div>
       <h2 class="rv up" style="--d:1">Seguridad</h2>
-      <p class="lead rv up" style="--d:2">Abre cada concepto para ver su definición y un ejemplo. 👆</p>
+      <p class="lead rv up" style="--d:2">Abre cada concepto para ver su definición y un ejemplo.</p>
       <div class="tabs3 sg">
         <nav class="tabmenu3 rv up" style="--d:3" aria-label="Conceptos de seguridad">
           <button type="button" class="tabbtn on" data-vista="0">1 · Acto inseguro</button>
@@ -8457,7 +8463,7 @@
     <div class="wrap wrap-ancho">
       <div class="eyebrow rv up">Generalidades / Conceptos básicos</div>
       <h2 class="rv up" style="--d:1">Condiciones de seguridad</h2>
-      <p class="lead rv up" style="--d:2">Toca cada tarjeta para <b>ampliar</b> su información. 👆</p>
+      <p class="lead rv up" style="--d:2">Toca cada tarjeta para <b>ampliar</b> su información.</p>
       <div class="accgrid dosx4" style="margin-top:22px">
         <div class="acc rv up" style="--d:0" tabindex="0" role="button" aria-expanded="false">
           <div class="acc-head"><span class="tri" id="t_elec" data-foto="electrico(D12)"></span><h4>Eléctrico</h4><span class="chev">+</span></div>
@@ -8504,7 +8510,7 @@
     <div class="wrap">
       <div class="eyebrow rv up">Generalidades / Conceptos básicos</div>
       <h2 class="rv up" style="--d:1">Jerarquía de controles</h2>
-      <p class="lead rv up" style="--d:2">Toca cada nivel de la pirámide para conocer su definición. 👆</p>
+      <p class="lead rv up" style="--d:2">Toca cada nivel de la pirámide para conocer su definición.</p>
       <div class="jc j3" id="jcGeneral">
         <div class="jc-pir rv up" style="--d:3">
           <div class="jc-flecha" aria-hidden="true"><span class="jc-mas">Más<br>eficaz</span><span class="jc-menos">Menos<br>eficaz</span></div>
@@ -8553,7 +8559,7 @@
     <div class="wrap">
       <div class="eyebrow rv up">Generalidades / Conceptos básicos</div>
       <h2 class="rv up" style="--d:1">Indicadores de liderazgo visible B.o.G</h2>
-      <p class="lead rv up" style="--d:2">Abre cada indicador para conocer qué es. 👆</p>
+      <p class="lead rv up" style="--d:2">Abre cada indicador para conocer qué es.</p>
       <div class="tabs3 sg bg">
         <nav class="tabmenu3 rv up" style="--d:3" aria-label="Indicadores de liderazgo visible">
           <button type="button" class="tabbtn on" data-vista="0">1 · T.I.F</button>
@@ -8569,7 +8575,7 @@
                 <span class="sg-norma">Time In the Field · T.I.F</span>
                 <p>Tiempo en campo para <b>supervisar la operación</b>.</p>
               </div>
-              <div class="sg-foto" data-foto="imagenes-induccion/bog-tif" data-alt="Un supervisor con casco, gafas y tableta recorre la planta y dice: «Supervisando la operación»."></div>
+              <div class="sg-foto" data-foto="imagenes-induccion/bog-tif" data-alt="Un supervisor con casco, gafas y tableta recorre la planta y dice: “Supervisando la operación”."></div>
             </div>
           </div>
           <div class="vista" data-vista="1">
@@ -8579,7 +8585,7 @@
                 <span class="sg-norma">Visible Personal Commitment · V.P.C</span>
                 <p>Interacción, abordaje que se realiza a <b>trabajadores que estén ejecutando labores en Holcim Colombia</b>.</p>
               </div>
-              <div class="sg-foto" data-foto="imagenes-induccion/bog-vpc" data-alt="Un trabajador con todos sus EPP le dice a otro, que no tiene tapabocas ni arnés: «Debes usar los EPP para estar en área operativa»."></div>
+              <div class="sg-foto" data-foto="imagenes-induccion/bog-vpc" data-alt="Un trabajador con todos sus EPP le dice a otro, que no tiene tapabocas ni arnés: “Debes usar los EPP para estar en área operativa”."></div>
             </div>
           </div>
           <div class="vista" data-vista="2">
@@ -8589,7 +8595,7 @@
                 <span class="sg-norma">Critical Visible Personal Commitment · <span class="nw">C-V.P.C</span></span>
                 <p>Interacción, abordaje que se realiza a trabajadores que estén ejecutando <b>labores que se relacionen con los Controles Críticos</b>.</p>
               </div>
-              <div class="sg-foto" data-foto="imagenes-induccion/bog-cvpc" data-alt="Un trabajador detiene con la mano al operador de una grúa que no lleva el cinturón y le dice: «Debes usar el cinturón de seguridad»."></div>
+              <div class="sg-foto" data-foto="imagenes-induccion/bog-cvpc" data-alt="Un trabajador detiene con la mano al operador de una grúa que no lleva el cinturón y le dice: “Debes usar el cinturón de seguridad”."></div>
             </div>
           </div>
           <div class="vista" data-vista="3">
@@ -8599,7 +8605,7 @@
                 <span class="sg-norma">Hazard Identification · HAZ-ID</span>
                 <p><b>Condición insegura</b> presente en las operaciones de Holcim Colombia.</p>
               </div>
-              <div class="sg-foto" data-foto="imagenes-induccion/bog-hazid" data-alt="Un trabajador sube a un andamio con una tarjeta roja de «no usar» y sin rodapiés; el aviso dice: «Recuerda que debes trabajar bajo condiciones seguras, andamio con barandas y rodapiés»."></div>
+              <div class="sg-foto" data-foto="imagenes-induccion/bog-hazid" data-alt="Un trabajador sube a un andamio con una tarjeta roja de “no usar” y sin rodapiés; el aviso dice: “Recuerda que debes trabajar bajo condiciones seguras, andamio con barandas y rodapiés”."></div>
             </div>
           </div>
         </div>
@@ -8626,7 +8632,7 @@
     <div class="wrap">
       <div class="eyebrow rv up">Actividad de entrenamiento / Conceptos básicos</div>
       <h2 class="rv up" style="--d:1">¿Qué concepto muestra cada escena?</h2>
-      <p class="lead rv up" style="--d:2">Arrastra cada etiqueta a la escena que le corresponde (o tócala y luego toca la escena). Al terminar, presiona <b>«Calificar»</b> para conocer tu puntuación.</p>
+      <p class="lead act-inst rv up" style="--d:2">Arrastra cada etiqueta a su escena, o toca la etiqueta y luego la escena. Al terminar, presiona <b>Calificar</b> para ver tu puntaje.</p>
       <div class="ac rv up" id="actCB" style="--d:3">
         <div class="ac-banco" role="group" aria-label="Etiquetas">
           <button type="button" class="ac-et ac-cian" data-k="iz-peligro" aria-pressed="false"><b>Peligro</b><small>Izaje de cargas</small></button>
@@ -8664,7 +8670,7 @@
       <div class="done-badge rv scale" style="margin-inline:auto"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
       <div class="eyebrow rv up" style="--d:1">Módulo 1 completado</div>
       <h2 class="rv up" style="--d:2">¡Bien hecho! La seguridad es de todos.</h2>
-      <p class="lead rv up" style="--d:3;max-width:52ch;margin:14px auto 0">Terminaste el Módulo 1. Continúa con el <b>Módulo 2: Planeación estratégica H&amp;S</b> usando el botón <b>Siguiente →</b>.</p>
+      <p class="lead rv up" style="--d:3;max-width:52ch;margin:14px auto 0">Terminaste el Módulo 1. Sigue el <b>Módulo 2: Planeación estratégica H&amp;S</b>. Presiona <b>Siguiente</b> para continuar.</p>
       <div class="recap rv up" style="--d:4;justify-content:center">
         <span class="chip">Emergencias</span><span class="chip">EPP obligatorio</span>
         <span class="chip">Peligro ≠ Riesgo</span><span class="chip">Clasificación de peligros</span>
@@ -8680,7 +8686,7 @@
       <div class="eyebrow rv up">Salud &amp; Seguridad · 2026 · Módulo 2</div>
       <div class="hero-title rv up" style="--d:2">Planeación estratégica H&amp;S<br>SG-SST Holcim Colombia</div>
       <div class="gline rv up" style="--d:3"></div>
-      <p class="lead rv up" style="--d:4">En este módulo verás cómo Holcim Colombia planea y organiza la salud y la seguridad: el sistema de gestión <b>SG-SST</b>, las políticas que lo sostienen, las <b>Reglas HSE</b> que no se negocian y la hoja de ruta hacia la ambición <b>“Cero”</b>.</p>
+      <p class="lead rv up" style="--d:4">En este módulo verás cómo Holcim Colombia planea y organiza la salud y la seguridad: el sistema de gestión <b>SG-SST</b>, las políticas, las <b>Reglas HSE</b> y la hoja de ruta hacia la ambición <b>“Cero”</b>.</p>
       <div class="atajos rv up" style="--d:5">
         <span class="atajos-lbl">Contenido del módulo</span>
         <div class="tag">
@@ -8688,7 +8694,7 @@
           <button class="pill pill-go" data-ir="Reglas HSE">Reglas HSE</button>
         </div>
       </div>
-      <p class="lead hero-hint rv up" style="--d:6">Usa <b>Atrás</b> y <b>Siguiente</b> para avanzar. Tu avance queda guardado automáticamente.</p>
+      <p class="lead hero-hint rv up" style="--d:6">Usa <b>Atrás</b> y <b>Siguiente</b> para avanzar. Tu avance se guarda solo.</p>
     </div>
       <figure class="mediaBox heroMedia rv right" data-media="imagenes/m2-portada" style="--d:3"></figure>
     </div>
@@ -8698,7 +8704,7 @@
     <div class="wrap">
       <div class="eyebrow rv up">Planeación estratégica H&amp;S</div>
       <h2 class="rv up" style="--d:1">SG-SST Holcim Colombia</h2>
-      <p class="lead rv up" style="--d:2">Pasa el cursor o toca cada punto: su mensaje se queda a la vista. 👆</p>
+      <p class="lead rv up" style="--d:2">Toca cada punto para leer su mensaje.</p>
       <div class="wheelwrap">
         <div class="wglobos izq" id="wgizq"></div>
         <div class="wheel rv scale" style="--d:1">
@@ -8741,7 +8747,7 @@
     <div class="wrap wrap-ancho">
       <div class="eyebrow rv up">Modelo operativo de H&amp;S</div>
       <h2 class="rv up" style="--d:1">Reglas HSE</h2>
-      <p class="lead rv up" style="--d:2">Da clic sobre cada regla para conocer su detalle. 👆</p>
+      <p class="lead rv up" style="--d:2">Da clic sobre cada regla para conocer su detalle.</p>
       <div class="r3" id="reglas3d">
         <div class="r3-lista">
           <div class="r3-g">
@@ -8821,7 +8827,7 @@
     <div class="wrap">
       <div class="eyebrow rv up">Actividad de entrenamiento</div>
       <h2 class="rv up" style="--d:1"><span class="sr-only">Actividad: </span>Planeación estratégica H&amp;S</h2>
-      <p class="lead rv up" style="--d:2">Haz clic sobre la respuesta que consideres correcta para cada enunciado.</p>
+      <p class="lead act-inst rv up" style="--d:2">Haz clic en la respuesta que consideres correcta.</p>
       <div class="qz rv up" id="qzPE" style="--d:3">
         <div class="qz-marco">
           <div class="qz-paso on" role="group" aria-label="Pregunta 1 de 4">
@@ -8829,15 +8835,15 @@
             <div class="qz-ops"><button type="button" class="qz-op"><span class="qz-img" data-foto="imagenes-induccion/act-pe-1a" data-alt="Un supervisor imagina a un soldador en llamas pero sigue revisando su tablero sin hacer nada."></span><span>Falso</span></button><button type="button" class="qz-op" data-ok="1"><span class="qz-img" data-foto="imagenes-induccion/act-pe-1b" data-alt="Un trabajador levanta la mano para detener a una compañera antes de un trabajo inseguro."></span><span>Verdadero</span></button></div>
           </div>
           <div class="qz-paso" role="group" aria-label="Pregunta 2 de 4">
-            <div class="qz-preg"><span class="qz-num" aria-hidden="true"><b>2</b><i></i>4</span><p>El objetivo «Gestionar los controles operacionales que mitiguen los riesgos presentes en las rutas donde transitamos considerando factores logísticos, humanos, emergencias y del entorno» hace parte de:</p></div>
+            <div class="qz-preg"><span class="qz-num" aria-hidden="true"><b>2</b><i></i>4</span><p>El objetivo “Gestionar los controles operacionales que mitiguen los riesgos presentes en las rutas donde transitamos considerando factores logísticos, humanos, emergencias y del entorno” hace parte de:</p></div>
             <div class="qz-ops"><button type="button" class="qz-op"><span class="qz-img" data-foto="imagenes-induccion/act-pe-2a" data-alt="Dos trabajadores junto a una grúa revisan un documento de autorización."></span><span>Políticas H&amp;S</span></button><button type="button" class="qz-op" data-ok="1"><span class="qz-img" data-foto="imagenes-induccion/act-pe-2b" data-alt="Un conductor mira la vía con atención desde la cabina."></span><span>Política de Seguridad Vial</span></button></div>
           </div>
           <div class="qz-paso" role="group" aria-label="Pregunta 3 de 4">
             <div class="qz-preg"><span class="qz-num" aria-hidden="true"><b>3</b><i></i>4</span><p>El Programa de Controles Críticos es usado para:</p></div>
-            <div class="qz-ops"><button type="button" class="qz-op"><span class="qz-img" data-foto="imagenes-induccion/act-pe-3a" data-alt="Una volqueta pasa junto a un trabajador que esquiva los conos."></span><span>Cero accidentes viales</span></button><button type="button" class="qz-op" data-ok="1"><span class="qz-img" data-foto="imagenes-induccion/act-pe-3b" data-alt="Un trabajador detiene a otro antes de entrar bajo una carga izada; un letrero dice «No entry»."></span><span>Eliminar fatalidades y lesiones graves</span></button></div>
+            <div class="qz-ops"><button type="button" class="qz-op"><span class="qz-img" data-foto="imagenes-induccion/act-pe-3a" data-alt="Una volqueta pasa junto a un trabajador que esquiva los conos."></span><span>Cero accidentes viales</span></button><button type="button" class="qz-op" data-ok="1"><span class="qz-img" data-foto="imagenes-induccion/act-pe-3b" data-alt="Un trabajador detiene a otro antes de entrar bajo una carga izada; un letrero dice “No entry”."></span><span>Eliminar fatalidades y lesiones graves</span></button></div>
           </div>
           <div class="qz-paso" role="group" aria-label="Pregunta 4 de 4">
-            <div class="qz-preg"><span class="qz-num" aria-hidden="true"><b>4</b><i></i>4</span><p>La regla HSE «No trabajes sin las protecciones de la maquinaria, no te sitúes o camines bajo una carga suspendida o en zonas de exclusión» hace referencia a:</p></div>
+            <div class="qz-preg"><span class="qz-num" aria-hidden="true"><b>4</b><i></i>4</span><p>La regla HSE “No trabajes sin las protecciones de la maquinaria, no te sitúes o camines bajo una carga suspendida o en zonas de exclusión” hace referencia a:</p></div>
             <div class="qz-ops"><button type="button" class="qz-op"><span class="qz-img" data-foto="imagenes-induccion/act-pe-4a" data-alt="El escudo de los Controles Críticos rodeado de los íconos de cada control."></span><span>Controles Críticos</span></button><button type="button" class="qz-op" data-ok="1"><span class="qz-img" data-foto="imagenes-induccion/act-pe-4b" data-alt="Un trabajador guía una carga suspendida desde fuera de la zona marcada en rojo."></span><span>Línea de fuego</span></button></div>
           </div>
           <div class="qz-fin" aria-live="polite"><span class="qz-nota"></span><p></p></div>
@@ -8855,7 +8861,7 @@
       <div class="done-badge rv scale"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
       <div class="eyebrow rv up" style="--d:1">Módulo 2 completado</div>
       <h2 class="rv up" style="--d:2">¡Excelente! Módulo 2 completado.</h2>
-      <p class="lead rv up" style="--d:3;max-width:52ch;margin:14px auto 0">Continúa con el <b>Módulo 3: Control operacional</b> usando el botón <b>Siguiente →</b>.</p>
+      <p class="lead rv up" style="--d:3;max-width:52ch;margin:14px auto 0">Sigue el <b>Módulo 3: Control operacional</b>. Presiona <b>Siguiente</b> para continuar.</p>
       <div class="recap rv up" style="--d:4">
         <span class="chip">SG-SST</span><span class="chip">Políticas</span>
         <span class="chip">Reglas HSE</span><span class="chip">Ambición “Cero”</span>
@@ -8871,7 +8877,7 @@
     <div class="eyebrow rv up">Salud &amp; Seguridad · 2026 · Módulo 3</div>
     <div class="hero-title rv up" style="--d:2">Control operacional<br>Identificación de peligros y requisitos legales</div>
     <div class="gline rv up" style="--d:3"></div>
-    <p class="lead rv up" style="--d:4">Aquí verás cómo se controla el trabajo en el terreno: qué controles operacionales existen, cuándo se usa un <b>ATS</b>, un <b>ITS</b> o la <b>matriz IPVR</b>, cómo se gestiona un cambio y qué normas y estándares aplican en Holcim.</p>
+    <p class="lead rv up" style="--d:4">En este módulo vemos cómo se controla el trabajo en el terreno: qué controles operacionales existen, cuándo se usa un <b>ATS</b>, un <b>ITS</b> o la <b>matriz IPVR</b>, cómo se gestiona un cambio y qué normas y estándares aplican en Holcim.</p>
       <div class="atajos rv up" style="--d:5">
         <span class="atajos-lbl">Contenido del módulo</span>
         <div class="tag">
@@ -8880,7 +8886,7 @@
           <button class="pill pill-go" data-ir="Normas que aplican en Holcim">Normas y estándares</button>
         </div>
       </div>
-    <p class="lead hero-hint rv up" style="--d:6">Explora cada actividad interactiva para poder avanzar. Tu avance queda guardado automáticamente.</p>
+    <p class="lead hero-hint rv up" style="--d:6">Revisa cada actividad para poder avanzar. Tu avance se guarda solo.</p>
   </div>
       <figure class="mediaBox heroMedia rv right" data-media="imagenes/m3-portada" data-loop="no" style="--d:3"></figure>
     </div>
@@ -8898,7 +8904,7 @@
   <div class="wrap wrap-ancho">
     <div class="eyebrow rv up">Control operacional</div>
     <h2 class="rv up" style="--d:1">Actividades que requieren permiso de trabajo</h2>
-    <p class="lead pt-lead rv up" style="--d:2">Toca cada actividad y mira cómo empieza: primero el permiso, después el trabajo. 👆</p>
+    <p class="lead pt-lead rv up" style="--d:2">Toca cada actividad y mira cómo empieza: primero el permiso, después el trabajo.</p>
     <div class="r3 pt" id="permisos3d">
       <div class="r3-lista pt-lista"></div>
       <div class="r3-escena rv up" style="--d:4" role="group" aria-label="Frente de obra en 3D">
@@ -9162,7 +9168,7 @@
   <div class="wrap">
     <div class="eyebrow rv up">Estándares de salud y seguridad</div>
     <h2 class="rv up" style="--d:1">Estándares de salud y seguridad</h2>
-    <p class="lead rv up" style="--d:2">Abre las tres familias y pasa por cada gajo de la rueda: su nombre se enciende y se queda. 👆</p>
+    <p class="lead rv up" style="--d:2">Abre cada familia y toca los gajos de la rueda para ver el nombre de cada estándar.</p>
     <div class="tabs3">
       <nav class="tabmenu3" aria-label="Familias de estándares">
         <button type="button" class="tabbtn on" data-vista="0">Gestión</button>
@@ -9199,7 +9205,7 @@
     <div class="wrap">
       <div class="eyebrow rv up">Actividad de entrenamiento</div>
       <h2 class="rv up" style="--d:1"><span class="sr-only">Actividad: </span>Control operacional</h2>
-      <p class="lead rv up" style="--d:2">Haz clic sobre la respuesta que consideres correcta para cada enunciado.</p>
+      <p class="lead act-inst rv up" style="--d:2">Haz clic en la respuesta que consideres correcta.</p>
       <div class="qz qz-lado rv up" id="qzCO" style="--d:3">
         <div class="qz-marco">
           <div class="qz-paso on" role="group" aria-label="Pregunta 1 de 4">
@@ -9247,9 +9253,9 @@
 <section class="slide dark" data-mod="3">
   <div class="wrap" style="text-align:center">
     <div class="done-badge rv scale"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
-    <div class="eyebrow rv up" style="--d:1">Inducción completada</div>
+    <div class="eyebrow rv up" style="--d:1">Módulo 3 completado</div>
     <h2 class="rv up" style="--d:2">¡Felicitaciones! Módulo 3 completado.</h2>
-    <p class="lead rv up" style="--d:3;max-width:56ch;margin:14px auto 0">Continúa con el <b>Módulo 4: Controles operacionales complementarios</b> usando el botón <b>Siguiente →</b>.</p>
+    <p class="lead rv up" style="--d:3;max-width:56ch;margin:14px auto 0">Sigue el <b>Módulo 4: Controles operacionales complementarios</b>. Presiona <b>Siguiente</b> para continuar.</p>
     <div class="recap rv up" style="--d:4"><span class="chip">Módulo 1</span><span class="chip">Módulo 2</span><span class="chip">Módulo 3</span><span class="chip">¡Cero daños!</span></div>
   </div>
 </section>
@@ -9271,7 +9277,7 @@
           <button class="pill pill-go" data-ir="El propósito del PSM">Seguridad de procesos</button>
         </div>
       </div>
-    <p class="lead hero-hint rv up" style="--d:6">Explora las actividades interactivas para avanzar. Tu avance queda guardado automáticamente.</p>
+    <p class="lead hero-hint rv up" style="--d:6">Revisa cada actividad para poder avanzar. Tu avance se guarda solo.</p>
   </div>
       <figure class="mediaBox heroMedia rv right" data-media="imagenes/m4p1-portada" style="--d:3"></figure>
     </div>
@@ -9379,7 +9385,7 @@
   <div class="wrap">
     <div class="eyebrow rv up">HSE-001 · Sistema de gestión</div>
     <h2 class="rv up" style="--d:1">Soporte, emergencias y desempeño</h2>
-    <p class="lead rv up" style="--d:2">Pasa el cursor sobre cada tarjeta para conocer la información. En celular, tócala. 👆</p>
+    <p class="lead rv up" style="--d:2">Pasa el cursor sobre cada tarjeta, o tócala, para leerla.</p>
     <div class="flips flips4" style="margin-top:14px">
       <div class="flip rv up" tabindex="0" role="button" aria-label="Preparación para emergencias y respuesta">
         <div class="flip-in">
@@ -9694,7 +9700,7 @@
   <div class="wrap">
     <div class="eyebrow rv up">HSE-005 · Gestión de seguridad de procesos (PSM)</div>
     <h2 class="rv up" style="--d:1">El propósito del PSM: evitar la severidad catastrófica</h2>
-    <div class="infobanner rv up" style="--d:2">El HSE-005 no trata sobre incidentes menores; es un sistema de supervivencia corporativa diseñado para prevenir fallas que resultan en:</div>
+    <div class="infobanner rv up" style="--d:2">El HSE-005 busca prevenir las fallas más graves, las que resultan en:</div>
     <div class="gen8 centrado">
       <article class="g8 icono rv up" style="--d:0"><span class="g8foto" data-foto="fatalidades(D42)"><svg viewBox="0 0 80 60"><circle cx="40" cy="28" r="19"/><circle cx="40" cy="26" r="12"/><circle cx="35" cy="24" r="2.6"/><circle cx="45" cy="24" r="2.6"/><path d="M37 32h6M36 36h8"/><path d="M21 40a19 19 0 0 0 38 0"/></svg></span><span class="bar"></span><div class="g8txt"><div class="g8tit">Fatalidades</div><p>Múltiples fatalidades o diagnósticos terminales relacionados con el trabajo.</p></div></article>
       <article class="g8 icono rv up" style="--d:1"><span class="g8foto" data-foto="ambiental(D42)"><svg viewBox="0 0 80 60"><path d="M6 48h68"/><path d="M20 48V34l8-12 8 12v14"/><path d="M44 48V32l8-11 8 11v16"/><path d="M22 16c2-4 5-5 6-9 3 4 6 6 5 10-1 3-4 4-6 3-2-1-3-2-2-4"/><path d="M50 12c2-3 4-4 5-7 2 3 5 5 4 8-1 2-3 3-5 2"/><path d="M6 48c8-4 14-4 22 0 8-4 14-4 22 0 8-4 14-4 22 0"/></svg></span><span class="bar"></span><div class="g8txt"><div class="g8tit">Impacto ambiental</div><p>Efectos perjudiciales a largo plazo (más de 6 meses) en el medio ambiente.</p></div></article>
@@ -9761,7 +9767,7 @@
     <div class="eyebrow rv up">HSE-005 · Gestión de seguridad de procesos (PSM)</div>
     <h2 class="rv up" style="--d:1">Enfoque de seguridad de procesos</h2>
     <div class="gline rv up" style="--d:1"></div>
-    <p class="lead rv up" style="--d:2">Pasa el cursor o toca los puntos titilantes para conocer la información. 👆</p>
+    <p class="lead rv up" style="--d:2">Toca los puntos que titilan para ver qué hay en cada zona.</p>
     <div class="pl rv up" style="--d:3">
       <div class="pl-mapa">
         <div class="pl-lienzo">
@@ -9915,7 +9921,7 @@
         </ul>
         <p class="sl-cierre">Creando así entornos laborales más inclusivos y solidarios para las familias de Holcim y sus filiales.</p>
       </div>
-      <div class="sl-foto rv scale" style="--d:4"><figure class="mediaBox" data-media="imagenes-induccion/lactancia-sala.jpg" role="img" aria-label="Sala de lactancia de Holcim: pared azul con el letrero «Sala de lactancia», lavamanos con dispensadores de jabón y toallas, nevera pequeña, sillón, mesa y canecas de colores."></figure></div>
+      <div class="sl-foto rv scale" style="--d:4"><figure class="mediaBox" data-media="imagenes-induccion/lactancia-sala.jpg" role="img" aria-label="Sala de lactancia de Holcim: pared azul con el letrero “Sala de lactancia”, lavamanos con dispensadores de jabón y toallas, nevera pequeña, sillón, mesa y canecas de colores."></figure></div>
     </div>
   </div>
 </section>
@@ -10062,7 +10068,7 @@
   <div class="wrap">
     <div class="eyebrow rv up">HSE-102 · Trabajo en alturas</div>
     <h2 class="rv up" style="--d:1">Jerarquía de controles para trabajo en alturas</h2>
-    <div class="infobanner rv up" style="--d:2">Aplica la jerarquía de controles al planear una tarea en alturas y seleccionar los controles a utilizar. Da clic sobre los números de manera secuencial para descubrir cada nivel. 👆</div>
+    <div class="infobanner rv up" style="--d:2">Aplica la jerarquía de controles al planear una tarea en alturas y seleccionar los controles a utilizar. Da clic sobre los números de manera secuencial para descubrir cada nivel.</div>
     <div class="jerar rv up" style="--d:2" id="jerar">
       <div class="jerfilas">
         <div class="jercol" data-i="0"><div class="jercard"><span><svg viewBox="0 0 120 168" role="img" aria-label="Grúa trabajando desde el nivel del suelo"><path d="M4 150h112"/><path d="M16 134v-20h50v20"/><rect x="20" y="98" width="24" height="18" rx="3" fill="#1bb4e4" stroke="none"/><path d="M20 116V101a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v15"/><circle cx="28" cy="142" r="8"/><circle cx="54" cy="142" r="8"/><path d="M58 114L96 56" stroke-width="7"/><path d="M96 56l5 3"/><path d="M98 60v30"/><rect x="88" y="90" width="20" height="13" rx="2" fill="#f5b700" stroke="none"/><path d="M88 90h20v13H88z"/><circle cx="16" cy="142" r="7"/><circle cx="32" cy="128" r="7"/><circle cx="48" cy="142" r="7"/></svg></span></div></div>
@@ -10418,7 +10424,7 @@
     <h2 class="rv up" style="--d:1">Evita</h2>
     <div class="gline rv up" style="--d:1"></div>
     <div class="ev-grid rv up" style="--d:2">
-      <article class="ev-card osc"><figure class="mediaBox ev-img ajusta" data-media="imagenes-induccion/ev-sin-autorizacion.jpg" role="img" aria-label="Un trabajador abre un tablero eléctrico; en un globo, un certificado de «entrenado y autorizado» con un signo de interrogación."></figure><p>Trabajar en sistemas eléctricos cuando no esté autorizado.</p></article>
+      <article class="ev-card osc"><figure class="mediaBox ev-img ajusta" data-media="imagenes-induccion/ev-sin-autorizacion.jpg" role="img" aria-label="Un trabajador abre un tablero eléctrico; en un globo, un certificado de “entrenado y autorizado” con un signo de interrogación."></figure><p>Trabajar en sistemas eléctricos cuando no esté autorizado.</p></article>
       <article class="ev-card"><figure class="mediaBox ev-img ev-der ev-ancha" data-media="imagenes-induccion/ev-no-informar.jpg" role="img" aria-label="Un trabajador recibe una descarga en un tablero mojado mientras otro pasa de largo; después, frente al supervisor, lo recuerda y no dice nada."></figure><p>No informar de los incidentes eléctricos a un supervisor.</p></article>
       <article class="ev-card"><figure class="mediaBox ev-img" data-media="imagenes-induccion/ev-herramientas.jpg" role="img" aria-label="Un trabajador manipula el tablero de un generador; en un globo, un alicate sin aislamiento, una señal de riesgo eléctrico y un signo de interrogación."></figure><p>Utilizar herramientas que no están diseñadas para trabajar en sistemas eléctricos.</p></article>
       <article class="ev-card osc"><figure class="mediaBox ev-img ajusta" data-media="imagenes-induccion/ev-permitir.jpg" role="img" aria-label="Un trabajador sin certificado de autorización mide en un tablero mientras otro lo observa sin detenerlo."></figure><p>Permitir que una persona no autorizada trabaje en sistemas eléctricos.</p></article>
@@ -10705,7 +10711,7 @@
       <li>El trabajo en altura cerca al agua debe estar alineado con el programa y procedimiento de trabajo en alturas (por ejemplo, protección contra caídas que eviten caer en el agua).</li>
       <li>Todo el personal que trabaja cerca al agua debe estar protegido durante su trabajo; por lo tanto, debe cumplir las siguientes medidas:</li>
     </ul>
-    <p class="lead ip-pista rv up" style="--d:3">Pasa el cursor sobre las tarjetas para conocer la información. En celular, tócalas. 👆</p>
+    <p class="lead ip-pista rv up" style="--d:3">Pasa el cursor sobre cada tarjeta, o tócala, para leerla.</p>
     <div class="flips flips4 ip-flips">
       <div class="flip rv up" tabindex="0" role="button" aria-label="Chaleco salvavidas">
         <div class="flip-in">
@@ -10862,7 +10868,7 @@
 <div class="wrap"><div class="eyebrow rv up">Otros controles de seguridad</div>
 <h2 class="rv up" style="--d:1">Trabajo en excavaciones</h2>
 <div class="infobanner rv up" style="--d:2">Es un corte artificial, cavidad, zanja o depresión en la superficie de la tierra formada por el retiro de suelo y roca con una <b>profundidad mayor a 30 centímetros</b>.</div>
-<p class="lead rv up">Usa las flechas para conocer cada ejemplo. 👆</p>
+<p class="lead rv up">Usa las flechas para conocer cada ejemplo.</p>
 <div class="carru rv up" style="--d:3" id="carruExc">
   <button type="button" class="carrflecha izq" id="carruAnt" aria-label="Ejemplo anterior">
     <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -11098,7 +11104,7 @@
     <div class="gline rv up" style="--d:1"></div>
     <p class="fa-banda rv up" style="--d:2">Todas las plantas de las operaciones de todos los segmentos en Holcim Colombia deben evitar el uso de materiales que contengan asbesto en sus instalaciones y operaciones.</p>
     <div class="fa-panel rv up" style="--d:3">
-      <p>Cada planta debe realizar una verificación de sus instalaciones e identificar si dentro de su infraestructura hay elementos con contenido de asbesto. Para ello debe diligenciar la <b>«Lista de chequeo: identificación y/o manejo de la presencia de asbesto en las operaciones de Holcim Colombia»</b>. Este documento es una guía para identificar los aspectos de control necesarios en caso de que haya asbesto en la infraestructura o en los materiales usados en las operaciones.</p>
+      <p>Cada planta debe realizar una verificación de sus instalaciones e identificar si dentro de su infraestructura hay elementos con contenido de asbesto. Para ello debe diligenciar la <b>Lista de chequeo: identificación y/o manejo de la presencia de asbesto en las operaciones de Holcim Colombia</b>. Este documento es una guía para identificar los aspectos de control necesarios en caso de que haya asbesto en la infraestructura o en los materiales usados en las operaciones.</p>
       <div class="fa-disco"><span class="mediaBox fa-ico" data-media="imagenes-induccion/asbesto-lista.png" aria-hidden="true"></span></div>
     </div>
   </div>
@@ -11106,7 +11112,7 @@
 <section class="slide dark teal" data-mod="4">
 <div class="wrap"><div class="eyebrow rv up">HSE-202 · Sustancias peligrosas</div>
 <h2 class="rv up" style="--d:1">Conceptos básicos</h2>
-<p class="lead rv up" style="--d:2">Voltea cada tarjeta para conocer su definición. 👆</p>
+<p class="lead rv up" style="--d:2">Voltea cada tarjeta para conocer su definición.</p>
 <div class="flips" style="margin-top:14px"><div class="flip rv up" tabindex="0" role="button"><div class="flip-in"><div class="face front"><span class="flipfoto" data-foto="sustancias(D65)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M20 6h8v14l10 18a4 4 0 0 1-3 6H13a4 4 0 0 1-3-6l10-18z"/><path d="M17 6h14"/><path d="M24 24v6M24 34h0"/></svg></span><h3>Sustancias peligrosas</h3><div class="hint">Toca para ver ↺</div></div><div class="face back"><h4>Sustancias peligrosas</h4><p>Amplio rango de sustancias <b>químicas, minerales, biológicas y microbiológicas</b> con potencial de causar efectos sobre la salud cuando se está expuesto.</p></div></div></div><div class="flip rv up" tabindex="0" role="button"><div class="flip-in"><div class="face front"><span class="flipfoto" data-foto="riesgoquimico(D65)"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="4"/><path d="M24 20a13 13 0 0 1 11 6M24 20a13 13 0 0 0-11 6M20 27a13 13 0 0 0 8 10M28 27a13 13 0 0 1-8 10"/></svg></span><h3>Riesgo químico</h3><div class="hint">Toca para ver ↺</div></div><div class="face back"><h4>Riesgo químico</h4><p>El que se genera por la <b>exposición no controlada</b> a sustancias químicas o residuos potencialmente peligrosos, denominados agentes químicos.</p></div></div></div><div class="flip rv up" tabindex="0" role="button"><div class="flip-in"><div class="face front"><span class="flipfoto" data-foto="fds(D65)"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="7" width="30" height="34" rx="3"/><path d="M9 16h30"/><rect x="14" y="21" width="7" height="6" rx="1"/><rect x="24" y="21" width="7" height="6" rx="1"/><rect x="14" y="31" width="7" height="5" rx="1"/><rect x="24" y="31" width="7" height="5" rx="1"/></svg></span><h3>Fichas de datos de seguridad</h3><div class="hint">Toca para ver ↺</div></div><div class="face back"><h4>FDS</h4><p>Antes conocidas como Hojas de Datos de Seguridad. Informan las <b>propiedades</b> de las sustancias y señalan los <b>peligros potenciales</b> para quien las manipula y para quien esté expuesto.</p></div></div></div><div class="flip rv up" tabindex="0" role="button"><div class="flip-in"><div class="face front"><span class="flipfoto" data-foto="sga(D65)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8l16 28H8z"/><path d="M24 19v8M24 31h0"/><path d="M24 36v8M17 44h14"/></svg></span><h3>Sistema globalmente armonizado</h3><div class="hint">Toca para ver ↺</div></div><div class="face back"><h4>SGA</h4><p>Sistema integral de comunicación de riesgos de alcance internacional reconocido por la <b>ONU</b>. Implica etiquetado claro y uniforme y fichas de datos de seguridad estandarizadas en nuestro idioma.</p></div></div></div><div class="flip rv up" tabindex="0" role="button"><div class="flip-in"><div class="face front"><span class="flipfoto" data-foto="pictograma(D65)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l19 19-19 19L5 24z"/><path d="M24 16v10M24 31h0"/></svg></span><h3>Pictograma</h3><div class="hint">Toca para ver ↺</div></div><div class="face back"><h4>Pictograma</h4><p>Composición gráfica que contiene un <b>símbolo</b> y otros elementos (borde rojo, motivo negro y fondo blanco) que sirve para comunicar informaciones específicas.</p></div></div></div></div>
 </div></section>
 <section class="slide light mint" data-mod="4">
@@ -11465,7 +11471,7 @@
     <h2 class="rv up" style="--d:1">Controles operacionales complementarios</h2>
     <div class="gline rv up" style="--d:1"></div>
     <p class="ip-intro rv up" style="--d:2">Es importante contar con:</p>
-    <p class="lead ip-pista rv up" style="--d:2">Pasa el cursor sobre las tarjetas para conocer la información. En celular, tócalas. 👆</p>
+    <p class="lead ip-pista rv up" style="--d:2">Pasa el cursor sobre cada tarjeta, o tócala, para leerla.</p>
     <div class="flips flips4 ip-flips vf-flips">
       <div class="flip rv up" tabindex="0" role="button" aria-label="Mantenimiento">
         <div class="flip-in">
@@ -11640,7 +11646,7 @@
 <div class="wrap"><div class="eyebrow rv up">Otros controles de salud</div>
 <h2 class="rv up" style="--d:1">Wellbeing (Pilares)</h2>
 <div class="infobanner rv up" style="--d:2">En la Salud Ocupacional, la gestión de <b>primeros auxilios</b>, enfermedades laborales y monitoreo de riesgos como sílice, materiales peligrosos y ruido es clave para proteger la salud. Las evaluaciones de salud ocupacional y las condiciones ergonómicas adecuadas son esenciales para prevenir lesiones.</div>
-<p class="lead rv up">Desliza el botón por la línea horizontal para conocer cada pilar. 👆</p>
+<p class="lead rv up">Desliza el botón por la línea horizontal para conocer cada pilar.</p>
 <div class="wbwrap" id="wbwrap">
   <div class="wbizq">
     <div class="wbring rv scale" id="wbring"></div>
@@ -11697,7 +11703,7 @@
     <div class="wrap">
       <div class="eyebrow rv up">Actividad de entrenamiento / Controles operacionales complementarios</div>
       <h2 class="rv up" style="--d:1">¿Verdadero o falso?</h2>
-      <p class="lead vf-lead rv up" style="--d:2">Selecciona la opción que consideres correcta y al finalizar presiona el botón <b>«Calificar»</b> para conocer tu calificación.</p>
+      <p class="lead act-inst vf-lead rv up" style="--d:2">Marca verdadero o falso en cada enunciado. Al terminar, presiona <b>Calificar</b> para ver tu puntaje.</p>
       <div class="vf rv up" id="vfCOC" style="--d:3">
         <div class="vf-marco">
           <svg class="vf-escena" viewBox="0 0 1224 304" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><g class="vf-nube n1"><path transform="translate(150 30) scale(1.1)" d="M0 26c4-12 18-16 30-13C38 0 62-4 76 9c14-6 32 0 34 17z" fill="#fff"/></g><g class="vf-nube n2"><path transform="translate(560 64) scale(0.8)" d="M0 26c4-12 18-16 30-13C38 0 62-4 76 9c14-6 32 0 34 17z" fill="#fff"/></g><g class="vf-nube n3"><path transform="translate(860 24) scale(1.3)" d="M0 26c4-12 18-16 30-13C38 0 62-4 76 9c14-6 32 0 34 17z" fill="#fff"/></g><path fill="#a9c6d9" d="M-20 290V188H57V167H77V153H119V167H139V189H206V206H228V180H232V206H254V172H307V203H325V189H363V203H381V168H404V142H408V168H432V200H494V203H536V218H552V204H586V218H602V194H640V199H662V173H666V199H688V151H738V208H757V194H797V208H816V195H898V196H913V182H945V196H960V199H1024V212H1049V186H1053V212H1078V159H1097V145H1135V159H1154V191H1174V177H1215V191H1235V191L1295 175V290Z"/><g fill="none" stroke="#7f9fb8" stroke-width="1.6"><path d="M336.5 290.0L336.5 92.0M323.5 290.0L323.5 92.0M336.5 290.0L323.5 279.0L336.5 268.0L323.5 257.0L336.5 246.0L323.5 235.0L336.5 224.0L323.5 213.0L336.5 202.0L323.5 191.0L336.5 180.0L323.5 169.0L336.5 158.0L323.5 147.0L336.5 136.0L323.5 125.0L336.5 114.0L323.5 103.0L336.5 92.0"/><path d="M268.0 89.0L480.0 89.0M268.0 79.0L480.0 79.0M268.0 89.0L276.8 79.0L285.7 89.0L294.5 79.0L303.3 89.0L312.2 79.0L321.0 89.0L329.8 79.0L338.7 89.0L347.5 79.0L356.3 89.0L365.2 79.0L374.0 89.0L382.8 79.0L391.7 89.0L400.5 79.0L409.3 89.0L418.2 79.0L427.0 89.0L435.8 79.0L444.7 89.0L453.5 79.0L462.3 89.0L471.2 79.0L480.0 89.0"/><path d="M330 52L272 80M330 52L472 80M324 90L330 50L336 90"/></g><path fill="#7f9fb8" d="M260 80h22v20h-22zM321 88h18v13h-18z"/><g class="vf-gancho" style="transform-origin:426px 90px"><path fill="none" stroke="#7f9fb8" stroke-width="1.4" d="M426 90v46"/><path fill="#7f9fb8" d="M414 136h24v7h-24z"/></g><g fill="none" stroke="#7f9fb8" stroke-width="1.6"><path d="M1016.5 290.0L1016.5 92.0M1003.5 290.0L1003.5 92.0M1016.5 290.0L1003.5 279.0L1016.5 268.0L1003.5 257.0L1016.5 246.0L1003.5 235.0L1016.5 224.0L1003.5 213.0L1016.5 202.0L1003.5 191.0L1016.5 180.0L1003.5 169.0L1016.5 158.0L1003.5 147.0L1016.5 136.0L1003.5 125.0L1016.5 114.0L1003.5 103.0L1016.5 92.0"/><path d="M948.0 89.0L1160.0 89.0M948.0 79.0L1160.0 79.0M948.0 89.0L956.8 79.0L965.7 89.0L974.5 79.0L983.3 89.0L992.2 79.0L1001.0 89.0L1009.8 79.0L1018.7 89.0L1027.5 79.0L1036.3 89.0L1045.2 79.0L1054.0 89.0L1062.8 79.0L1071.7 89.0L1080.5 79.0L1089.3 89.0L1098.2 79.0L1107.0 89.0L1115.8 79.0L1124.7 89.0L1133.5 79.0L1142.3 89.0L1151.2 79.0L1160.0 89.0"/><path d="M1010 52L952 80M1010 52L1152 80M1004 90L1010 50L1016 90"/></g><path fill="#7f9fb8" d="M940 80h22v20h-22zM1001 88h18v13h-18z"/><g class="vf-gancho" style="transform-origin:1106px 90px"><path fill="none" stroke="#7f9fb8" stroke-width="1.4" d="M1106 90v46"/><path fill="#7f9fb8" d="M1094 136h24v7h-24z"/></g><path fill="#86a7bf" d="M-20 290V205L42 189V244H64V230H108V244H130V194H196V245H217V231H259V245H280V250H293V236H320V250H333V249H418V197H477V234H550V201H571V187H616V201H637V230H673V251H745V198H799V188H820V162H824V188H845V205H858V191H884V205H897V196H936V244H996V235L1050 219V246H1085V217H1095V203H1115V217H1125V219H1138V205H1164V219H1177V268H1185V254H1204V268H1212V258L1304 242V290Z"/><path fill="#cdeaf3" opacity=".55" d="M487 255h5v6h-5zM1114 226h5v6h-5zM757 256h5v6h-5zM970 258h5v6h-5zM1189 222h5v6h-5zM26 248h5v6h-5zM531 253h5v6h-5zM479 230h5v6h-5zM963 252h5v6h-5zM1125 248h5v6h-5zM813 258h5v6h-5zM308 232h5v6h-5zM310 251h5v6h-5zM798 218h5v6h-5zM131 228h5v6h-5zM87 237h5v6h-5zM63 235h5v6h-5zM968 256h5v6h-5zM793 245h5v6h-5zM808 254h5v6h-5zM910 226h5v6h-5zM748 224h5v6h-5zM73 226h5v6h-5zM1013 231h5v6h-5zM528 261h5v6h-5zM893 258h5v6h-5zM616 244h5v6h-5zM1038 242h5v6h-5zM1175 240h5v6h-5zM1093 255h5v6h-5zM834 255h5v6h-5zM475 239h5v6h-5zM58 235h5v6h-5zM334 262h5v6h-5zM668 252h5v6h-5zM1171 254h5v6h-5zM213 259h5v6h-5zM432 258h5v6h-5zM1174 235h5v6h-5zM583 225h5v6h-5zM129 248h5v6h-5zM990 223h5v6h-5zM704 222h5v6h-5zM840 227h5v6h-5zM41 236h5v6h-5zM874 244h5v6h-5z"/><path stroke="#9dbbd0" stroke-width="1.4" d="M784 196v44"/><path stroke="#9dbbd0" stroke-width="1.4" d="M795 196v44"/><path stroke="#9dbbd0" stroke-width="1.4" d="M806 196v44"/><path stroke="#9dbbd0" stroke-width="1.4" d="M817 196v44"/><path stroke="#9dbbd0" stroke-width="1.4" d="M828 196v44"/><path stroke="#9dbbd0" stroke-width="1.4" d="M839 196v44"/><path stroke="#9dbbd0" stroke-width="1.4" d="M784 206h66M784 220h66M784 234h66"/><g><g fill="none" stroke="#22333b" stroke-width="2"><path d="M626.7 258.6L538.7 88.6M613.3 265.4L525.3 95.4M626.7 258.6L606.6 252.4L613.1 232.4L593.0 226.2L599.6 206.2L579.5 200.1L586.0 180.1L566.0 173.9L572.5 153.9L552.4 147.8L559.0 127.8L538.9 121.6L545.4 101.6L525.3 95.4"/></g><path fill="none" stroke="#4a5d68" stroke-width="1" d="M532 90L664 250"/><g class="vf-gancho" style="transform-origin:532px 92px"><path fill="none" stroke="#22333b" stroke-width="1.6" d="M532 92v70"/><path fill="#f6bf12" d="M526 160h12v9h-12z"/><path fill="none" stroke="#22333b" stroke-width="2.4" d="M532 169v5q0 6-6 4"/></g><path fill="#f6bf12" d="M612 246h26v-12h26v12h40l4 20H608z"/><path fill="#31454f" d="M641 237h9v12h-9zM652 237h9v12h-9z"/><path fill="#22333b" d="M606 266h106v6H606z"/><rect x="600" y="270" width="118" height="17" rx="8.500" fill="#22333b"/><path stroke="#5f6a70" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 14" d="M610 278.500h102"/></g><path fill="#dbe5ec" d="M-20 286h1264v24H-20z"/><path fill="#c3d1db" d="M-20 286h1264v1.600H-20z"/><g transform="translate(46 249)"><path stroke="#22333b" stroke-width="2.4" d="M6 2v36M38 2v36"/><g><rect y="6" width="44" height="9" rx="1" fill="#fff"/><rect y="19" width="44" height="9" rx="1" fill="#fff"/><path fill="#ee6c1a" d="M4 15l6-9h7l-6 9zM18 15l6-9h7l-6 9zM32 15l6-9h6l-6 9zM4 28l6-9h7l-6 9zM18 28l6-9h7l-6 9zM32 28l6-9h6l-6 9z"/></g><circle cx="6" cy="2" r="2.6" fill="#ee6c1a"/><circle cx="38" cy="2" r="2.6" fill="#ee6c1a"/></g><g transform="translate(236 269) scale(1)"><path fill="#8f4636" d="M0 18L4 6 14 2l12 5 4 11z"/><path fill="#b4604c" d="M14 2l12 5 4 11H16z"/><path fill="#7a3a2c" d="M28 18l3-7 8-2 7 9z"/></g><g transform="translate(290 270)"><path fill="#ee6c1a" d="M5 0h3l4 16H1z"/><path fill="#fff" d="M3.7 5.2h5.6l1 4H2.7z"/><path fill="#c9560f" d="M-1 15.4h15v2.4H-1z"/></g><g transform="translate(308 270)"><path fill="#ee6c1a" d="M5 0h3l4 16H1z"/><path fill="#fff" d="M3.7 5.2h5.6l1 4H2.7z"/><path fill="#c9560f" d="M-1 15.4h15v2.4H-1z"/></g><g transform="translate(438 260.0) scale(1.5)"><path fill="#8f4636" d="M0 18L4 6 14 2l12 5 4 11z"/><path fill="#b4604c" d="M14 2l12 5 4 11H16z"/><path fill="#7a3a2c" d="M28 18l3-7 8-2 7 9z"/></g><g transform="translate(410 274.4) scale(0.7)"><path fill="#8f4636" d="M0 18L4 6 14 2l12 5 4 11z"/><path fill="#b4604c" d="M14 2l12 5 4 11H16z"/><path fill="#7a3a2c" d="M28 18l3-7 8-2 7 9z"/></g><g transform="translate(905 233) "><path fill="#263a57" d="M-6 33h12l1 21H1.6L0 40l-1.6 14H-7z"/><path fill="#e8dc1f" d="M-7 45h5.4v6H-7zM1.6 45H7v6H1.6z"/><path fill="#d8dde2" d="M-7 47h5.4v1.6H-7zM1.6 47H7v1.6H1.6z"/><path fill="#5a4330" d="M-8 53h6.6v3H-8zM1.4 53h7.8v3H1.4z"/><path fill="#e8dc1f" d="M-7 16q7-4 14 0l1 19H-8z"/><path fill="#d8dde2" d="M-7.6 28H7.7v2.4H-7.7zM-4.6 15h2v13h-2zM2.6 15h2v13h-2z"/><circle cy="9" r="5" fill="#9a6a45"/><path fill="#fff" stroke="#b9c3cc" stroke-width=".6" d="M-6.4 7.4C-6 .6 6 .6 6.4 7.4h2v1.4H-6.6z"/><g class="vf-brazo"><path fill="none" stroke="#e8dc1f" stroke-width="5" stroke-linecap="round" d="M-1 20L6 25l9-5"/><circle cx="16" cy="19.4" r="2.2" fill="#9a6a45"/></g></g><g transform="translate(938 233) scale(-1 1)"><path fill="#263a57" d="M-6 33h12l1 21H1.6L0 40l-1.6 14H-7z"/><path fill="#e8dc1f" d="M-7 45h5.4v6H-7zM1.6 45H7v6H1.6z"/><path fill="#d8dde2" d="M-7 47h5.4v1.6H-7zM1.6 47H7v1.6H1.6z"/><path fill="#5a4330" d="M-8 53h6.6v3H-8zM1.4 53h7.8v3H1.4z"/><path fill="#e8dc1f" d="M-7 16q7-4 14 0l1 19H-8z"/><path fill="#d8dde2" d="M-7.6 28H7.7v2.4H-7.7zM-4.6 15h2v13h-2zM2.6 15h2v13h-2z"/><circle cy="9" r="5" fill="#9a6a45"/><path fill="#fff" stroke="#b9c3cc" stroke-width=".6" d="M-6.4 7.4C-6 .6 6 .6 6.4 7.4h2v1.4H-6.6z"/><path fill="none" stroke="#e8dc1f" stroke-width="5" stroke-linecap="round" d="M-3 20L4 27l8-1"/><path fill="#fff" stroke="#5b6b78" stroke-width=".8" d="M10 20l8-2 2 9-8 2z"/></g><g transform="translate(1040 249)"><path stroke="#22333b" stroke-width="2.4" d="M6 2v36M38 2v36"/><g><rect y="6" width="44" height="9" rx="1" fill="#fff"/><rect y="19" width="44" height="9" rx="1" fill="#fff"/><path fill="#ee6c1a" d="M4 15l6-9h7l-6 9zM18 15l6-9h7l-6 9zM32 15l6-9h6l-6 9zM4 28l6-9h7l-6 9zM18 28l6-9h7l-6 9zM32 28l6-9h6l-6 9z"/></g><circle cx="6" cy="2" r="2.6" fill="#ee6c1a"/><circle cx="38" cy="2" r="2.6" fill="#ee6c1a"/></g><g transform="translate(1140 270)"><path fill="#ee6c1a" d="M5 0h3l4 16H1z"/><path fill="#fff" d="M3.7 5.2h5.6l1 4H2.7z"/><path fill="#c9560f" d="M-1 15.4h15v2.4H-1z"/></g><g transform="translate(1158 270)"><path fill="#ee6c1a" d="M5 0h3l4 16H1z"/><path fill="#fff" d="M3.7 5.2h5.6l1 4H2.7z"/><path fill="#c9560f" d="M-1 15.4h15v2.4H-1z"/></g><g transform="translate(1084 272.6) scale(0.8)"><path fill="#8f4636" d="M0 18L4 6 14 2l12 5 4 11z"/><path fill="#b4604c" d="M14 2l12 5 4 11H16z"/><path fill="#7a3a2c" d="M28 18l3-7 8-2 7 9z"/></g><g class="vf-camion"><g transform="translate(0 209) scale(.9)"><g class="vf-bote"><path fill="#24313a" d="M4 68h214v14H10z"/><path fill="#14262c" d="M0 80h9v6H0z"/><path fill="#e4e6e8" stroke="#14262c" stroke-width="1.6" d="M1 45h128v25H1z"/><path fill="#c3c7ca" d="M5 49h38v17H5zM46 49h38v17H46zM87 49h38v17H87z"/><path fill="#14262c" d="M0 43h131v3H0zM0 39h2.4v6H0z"/><path fill="#1d4370" d="M129 42h5v29h-5z"/><svg x="33" y="50.5" width="14" height="14.6" viewBox="0 0 440 462"><path fill="#1c86c0" d="M294.1 0L309 -0.5L324 0.6L343 4.5L366 13.4L377 19.4L388 26.9L405.4 43L419.1 61L429.1 80L434 94L436.9 106L439.5 131L437.8 155L435 168L431.1 180L425.4 193L419.3 204L405 222.7L387 239.3L377 246.3L365 253.1L344 261.4L343.3 260L343 96L268 96.2L267.6 196L267 197.5L172 197.7L171.4 197L171.5 140L174.6 109L177.6 95L181.5 83L187.3 70L192.9 60L200.6 49L213 35.5L223 26.9L237 17.5L251 10.5L264 5.6L280 1.7Z"/><path fill="#8bc34a" d="M93.5 200L95 199.7L95.8 201L95.8 364L97 365.3L171.2 365L172 263.3L266 263.3L267.6 264L267.6 313L266 341.2L261.2 367L253.3 388L247.2 399L239.6 410L229.2 422L219.4 431L210 438L198 445.3L185 451.4L174 455.3L151 460.4L138 461.4L123 461.3L112 460.3L96 457.3L83 453.4L69 447.5L49 435.1L40.5 428L30.7 418L23.8 409L16.8 398L6.7 375L2.7 360L0.6 348L-0.3 320L0.7 309L3.8 294L7.5 282L13.6 268L21.1 255L29 244L37 235L47 225.7L67 211.7L83 203.7Z"/></svg><text x="50" y="62.6" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="800" letter-spacing=".5" fill="#1d4370">HOLCIM</text><path fill="#14262c" d="M0 10h42v5H0z"/><path fill="#e4e6e8" d="M-5 4h6v17h-6z"/><path fill="none" stroke="#7d878d" stroke-width="2.6" d="M-2 21v5q0 5-4 4"/><path fill="#1d4370" d="M38 8h52v5H34z"/><path fill="#c3c7ca" d="M35 13h55l-14 8H33z"/><path fill="#8b9398" d="M72 17l26 10-2 5-28-11z"/><path fill="#14262c" d="M96 21l26 9q5 3 2 7-3 3-8 1l-22-9z"/><path fill="#e4e6e8" stroke="#b4babe" stroke-width=".8" d="M91 7q-7 1-6 8 1 4 6 5l46 17 4-13L95 7z"/><path fill="#8b9398" d="M96 13l40 14-1.4 4L95 17z"/><circle cx="91" cy="13" r="2.4" fill="#8b9398"/><path fill="#d3d7da" d="M134 26h9v44h-9z"/><path fill="none" stroke="#14262c" stroke-width="2" d="M160 30q-9 1-7 12 4 14-4 18t10 8"/><path fill="#c3c7ca" stroke="#8b9398" stroke-width=".8" d="M134 62h9v20h-9z"/><path fill="#14262c" d="M131 82h15v3h-15z"/><path fill="#e4e6e8" d="M90 72h16v12H90zM109 72h16v12h-16z"/><path fill="#5f6a70" d="M90 77h16v1.4H90zM109 77h16v1.4h-16z"/><path fill="#14262c" d="M152 27h8v12h-8zM152 58h8v11h-8z"/><path fill="#aeb4b8" d="M160 22h5v47h-5z"/><path fill="#f3f4f5" d="M165 25h29q7 0 9 8l6 20 9 8v19h-53z"/><path fill="#d3d7da" d="M165 62h53v10h-53z"/><path fill="#a9b8c2" stroke="#14262c" stroke-width="1.8" d="M176 28h17q4 0 5 4l4 16h-26z"/><path fill="#cfdbe2" d="M179 30h7l-5 16h-2z"/><path fill="#c3c7ca" d="M168 28h5v20h-5z"/><path fill="#1d4370" d="M179 52h8v2h-8z"/><path fill="none" stroke="#14262c" stroke-width="1.8" d="M199 29h9v9"/><path fill="#14262c" d="M205.600 37h4.400v10h-4.400z"/><path fill="#ffd95a" class="vf-luz" d="M210 73h8v5h-8z"/><path fill="#14262c" d="M206 82h14v3h-14z"/></g><g transform="translate(28 86)"><g class="vf-rueda"><circle r="14" fill="#14262c"/><circle r="8.4" fill="#9aa3a8"/><path stroke="#5f6a70" stroke-width="2" d="M0-8.4V8.4M-7.3-4.2L7.3 4.2M-7.3 4.2L7.3-4.2"/><circle r="3" fill="#14262c"/></g></g><g transform="translate(59 86)"><g class="vf-rueda"><circle r="14" fill="#14262c"/><circle r="8.4" fill="#9aa3a8"/><path stroke="#5f6a70" stroke-width="2" d="M0-8.4V8.4M-7.3-4.2L7.3 4.2M-7.3 4.2L7.3-4.2"/><circle r="3" fill="#14262c"/></g></g><g transform="translate(187 86)"><g class="vf-rueda"><circle r="14" fill="#14262c"/><circle r="8.4" fill="#9aa3a8"/><path stroke="#5f6a70" stroke-width="2" d="M0-8.4V8.4M-7.3-4.2L7.3 4.2M-7.3 4.2L7.3-4.2"/><circle r="3" fill="#14262c"/></g></g></g></g></svg>
@@ -11748,7 +11754,7 @@
     <div class="done-badge rv scale"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
     <div class="eyebrow rv up" style="--d:1">Módulo 4 completado</div>
     <h2 class="rv up" style="--d:2">¡Felicitaciones! Terminaste el Módulo 4.</h2>
-    <p class="lead rv up" style="--d:3;max-width:58ch;margin:14px auto 0">Continúa con el <b>Módulo 5: Gestión de Controles Críticos</b> usando el botón <b>Siguiente →</b>.</p>
+    <p class="lead rv up" style="--d:3;max-width:58ch;margin:14px auto 0">Sigue el <b>Módulo 5: Gestión de Controles Críticos</b>. Presiona <b>Siguiente</b> para continuar.</p>
     <div class="recap rv up" style="--d:4"><span class="chip">Módulo 1</span><span class="chip">Módulo 2</span><span class="chip">Módulo 3</span><span class="chip">Módulo 4 · P1, P2 y P3</span></div>
   </div>
 </section>
@@ -11760,7 +11766,7 @@
     <div class="eyebrow rv up">Salud &amp; Seguridad · 2026 · Módulo 5</div>
     <div class="hero-title rv up" style="--d:2">Gestión de Controles Críticos<br>PUE y CCM</div>
     <div class="gline rv up" style="--d:3"></div>
-    <p class="lead rv up" style="--d:4">El último módulo reúne los <b>Peligros de Único Evento (PUE)</b> y sus <b>Controles Críticos de Mitigación (CCM)</b>: los escenarios que pueden causar una fatalidad y los controles que impiden que ocurran.</p>
+    <p class="lead rv up" style="--d:4">Este módulo reúne los <b>Peligros de Único Evento (PUE)</b> y sus <b>Controles Críticos de Mitigación (CCM)</b>: los escenarios que pueden causar una fatalidad y los controles que impiden que ocurran.</p>
       <div class="atajos rv up" style="--d:5">
         <span class="atajos-lbl">Contenido del módulo</span>
         <div class="tag">
@@ -11768,7 +11774,7 @@
           <button class="pill pill-go" data-ir="PUE · Caída de Alturas">Los 12 escenarios</button>
         </div>
       </div>
-    <p class="lead hero-hint rv up" style="--d:6">Explora los controles críticos de cada PUE para avanzar.</p>
+    <p class="lead hero-hint rv up" style="--d:6">Revisa los controles críticos de cada PUE para avanzar.</p>
   </div>
       <figure class="mediaBox heroMedia rv right" data-media="imagenes/m5-portada" style="--d:3"></figure>
     </div>
@@ -11833,73 +11839,73 @@
 <section class="slide dark" data-mod="5">
 <div class="wrap"><div class="eyebrow rv up">Gestión de Controles Críticos</div>
 <h2 class="rv up" style="--d:1">PUE · Caída de Alturas</h2>
-<p class="lead rv up" style="--d:2">Cuatro controles críticos. Presiona los números para conocer cada control crítico. 👆</p>
+<p class="lead rv up" style="--d:2">Cuatro controles críticos. Toca los números para verlos.</p>
 <div class="pueBox rv up" data-pue="caida"></div>
 </div></section>
 <section class="slide light" data-mod="5">
 <div class="wrap"><div class="eyebrow rv up">Gestión de Controles Críticos</div>
 <h2 class="rv up" style="--d:1">PUE · Contacto con energías peligrosas</h2>
-<p class="lead rv up" style="--d:2">Tres controles críticos. Presiona los números para conocer cada control crítico. 👆</p>
+<p class="lead rv up" style="--d:2">Tres controles críticos. Toca los números para verlos.</p>
 <div class="pueBox rv up" data-pue="energias"></div>
 </div></section>
 <section class="slide dark teal" data-mod="5">
 <div class="wrap wrap-ancho"><div class="eyebrow rv up">Gestión de Controles Críticos</div>
 <h2 class="rv up" style="--d:1">PUE · Sepultamiento por material</h2>
-<p class="lead rv up" style="--d:2">Cuatro controles críticos. Presiona los números para conocer cada control crítico. 👆</p>
+<p class="lead rv up" style="--d:2">Cuatro controles críticos. Toca los números para verlos.</p>
 <div class="pueBox rv up" data-pue="sepultamiento"></div>
 </div></section>
 <section class="slide light mint" data-mod="5">
 <div class="wrap"><div class="eyebrow rv up">Gestión de Controles Críticos</div>
 <h2 class="rv up" style="--d:1">PUE · Fallo en respuesta de emergencias</h2>
-<p class="lead rv up" style="--d:2">Tres controles críticos. Presiona los números para conocer cada control crítico. 👆</p>
+<p class="lead rv up" style="--d:2">Tres controles críticos. Toca los números para verlos.</p>
 <div class="pueBox rv up" data-pue="emergencias"></div>
 </div></section>
 <section class="slide dark" data-mod="5">
 <div class="wrap"><div class="eyebrow rv up">Gestión de Controles Críticos</div>
 <h2 class="rv up" style="--d:1">PUE · Incendio por Combustible Líquido</h2>
-<p class="lead rv up" style="--d:2">Cinco controles críticos. Presiona los números para conocer cada control crítico. 👆</p>
+<p class="lead rv up" style="--d:2">Cinco controles críticos. Toca los números para verlos.</p>
 <div class="pueBox rv up" data-pue="incendio"></div>
 </div></section>
 <section class="slide light" data-mod="5">
 <div class="wrap"><div class="eyebrow rv up">Gestión de Controles Críticos</div>
 <h2 class="rv up" style="--d:1">PUE · Colapso estructural</h2>
-<p class="lead rv up" style="--d:2">Cinco controles críticos. Presiona los números para conocer cada control crítico. 👆</p>
+<p class="lead rv up" style="--d:2">Cinco controles críticos. Toca los números para verlos.</p>
 <div class="pueBox rv up" data-pue="colapso"></div>
 </div></section>
 <section class="slide dark teal" data-mod="5">
 <div class="wrap"><div class="eyebrow rv up">Gestión de Controles Críticos</div>
 <h2 class="rv up" style="--d:1">PUE · Accidente Fatal de Tráfico</h2>
-<p class="lead rv up" style="--d:2">Cinco controles críticos. Presiona los números para conocer cada control crítico. 👆</p>
+<p class="lead rv up" style="--d:2">Cinco controles críticos. Toca los números para verlos.</p>
 <div class="pueBox rv up" data-pue="trafico"></div>
 </div></section>
 <section class="slide light mint" data-mod="5">
 <div class="wrap"><div class="eyebrow rv up">Gestión de Controles Críticos</div>
 <h2 class="rv up" style="--d:1">PUE · Incidente con equipo móvil</h2>
-<p class="lead rv up" style="--d:2">Cinco controles críticos. Presiona los números para conocer cada control crítico. 👆</p>
+<p class="lead rv up" style="--d:2">Cinco controles críticos. Toca los números para verlos.</p>
 <div class="pueBox rv up" data-pue="movil"></div>
 </div></section>
 <section class="slide dark" data-mod="5">
 <div class="wrap"><div class="eyebrow rv up">Gestión de Controles Críticos</div>
 <h2 class="rv up" style="--d:1">PUE · Enfermedad respiratoria</h2>
-<p class="lead rv up" style="--d:2">Dos controles críticos. Presiona los números para conocer cada control crítico. 👆</p>
+<p class="lead rv up" style="--d:2">Dos controles críticos. Toca los números para verlos.</p>
 <div class="pueBox rv up" data-pue="respiratoria"></div>
 </div></section>
 <section class="slide light" data-mod="5">
 <div class="wrap"><div class="eyebrow rv up">Gestión de Controles Críticos</div>
 <h2 class="rv up" style="--d:1">PUE · Explosión en Molino de Carbón</h2>
-<p class="lead rv up" style="--d:2">Cuatro controles críticos. Presiona los números para conocer cada control crítico. 👆</p>
+<p class="lead rv up" style="--d:2">Cuatro controles críticos. Toca los números para verlos.</p>
 <div class="pueBox rv up" data-pue="carbon"></div>
 </div></section>
 <section class="slide dark teal" data-mod="5">
 <div class="wrap"><div class="eyebrow rv up">Gestión de Controles Críticos</div>
 <h2 class="rv up" style="--d:1">PUE · Contacto con Harina Caliente</h2>
-<p class="lead rv up" style="--d:2">Cinco controles críticos. Presiona los números para conocer cada control crítico. 👆</p>
+<p class="lead rv up" style="--d:2">Cinco controles críticos. Toca los números para verlos.</p>
 <div class="pueBox rv up" data-pue="harina"></div>
 </div></section>
 <section class="slide light mint" data-mod="5">
 <div class="wrap"><div class="eyebrow rv up">Gestión de Controles Críticos</div>
 <h2 class="rv up" style="--d:1">PUE · Contaminación</h2>
-<p class="lead rv up" style="--d:2">Cinco controles críticos. Presiona los números para conocer cada control crítico. 👆</p>
+<p class="lead rv up" style="--d:2">Cinco controles críticos. Toca los números para verlos.</p>
 <div class="pueBox rv up" data-pue="contaminacion"></div>
 </div></section>
 <section class="slide dark teal" data-mod="5">
@@ -11907,7 +11913,7 @@
     <div class="done-badge rv scale"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
     <div class="eyebrow rv up" style="--d:1">Módulo 5 completado</div>
     <h2 class="rv up" style="--d:2">¡Excelente! Terminaste los controles críticos.</h2>
-    <p class="lead rv up" style="--d:3;max-width:58ch;margin:14px auto 0">Continúa con el <b>Módulo 6: Comunicación, participación y consulta</b> usando el botón <b>Siguiente →</b>.</p>
+    <p class="lead rv up" style="--d:3;max-width:58ch;margin:14px auto 0">Sigue el <b>Módulo 6: Comunicación, participación y consulta</b>. Presiona <b>Siguiente</b> para continuar.</p>
     <div class="recap rv up" style="--d:4"><span class="chip">Módulo 1</span><span class="chip">Módulo 2</span><span class="chip">Módulo 3</span><span class="chip">Módulo 4</span><span class="chip">Módulo 5</span></div>
   </div>
 </section>
@@ -11920,7 +11926,7 @@
     <div class="hero-title rv up" style="--d:2">Comunicación, participación<br>y consulta en SST</div>
     <div class="gline rv up" style="--d:3"></div>
     <div class="tag rv up" style="--d:4"><span class="pill">COPASST · Convivencia</span><span class="pill">Brigada</span><span class="pill">Responsabilidades</span></div>
-    <p class="lead rv up" style="--d:5">Último módulo del curso. Explora cada mecanismo para avanzar.</p>
+    <p class="lead rv up" style="--d:5">Último módulo del curso. Revisa cada mecanismo para avanzar.</p>
   </div>
       <figure class="mediaBox heroMedia rv right" data-media="imagenes/m6-portada" style="--d:3"></figure>
     </div>
@@ -12009,14 +12015,14 @@
 <section class="slide dark" data-mod="6">
 <div class="wrap"><div class="eyebrow rv up">Responsabilidades en un accidente de trabajo</div>
 <h2 class="rv up" style="--d:1">Responsabilidades en un A.T.</h2>
-<p class="lead rv up" style="--d:2">Toca cada tipo de responsabilidad. 👆</p>
+<p class="lead rv up" style="--d:2">Toca cada tipo de responsabilidad.</p>
 <div class="accgrid parejo auto-si vivo" style="margin-top:12px"><div class="acc rv up" style="--ac:#168184"><div class="acc-head"><span class="stripe" style="background:#17868a"></span><span class="atico" data-foto="laboral(D103)"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#17868a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="21" cy="20" r="11"/><path d="M21 14v6l4 3"/><path d="M16 40c0-5 4-9 10-9s10 4 10 9"/><path d="M14 40h24"/></g></svg></span><h4>Laboral</h4><span class="chev">+</span></div><div class="acc-body"><div class="li"><span class="b"></span>Prestaciones de atención de la salud de los trabajadores.</div><div class="li"><span class="b"></span>Prestaciones económicas por incapacidad.</div><div class="li"><span class="b"></span>Pensión de invalidez.</div><div class="li"><span class="b"></span>Pensión de sobrevivencia.</div></div></div><div class="acc rv up" style="--ac:#1877c4"><div class="acc-head"><span class="stripe" style="background:#1877c4"></span><span class="atico" data-foto="civil(D103)"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#1877c4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 9v30"/><path d="M14 39h20"/><path d="M10 16h28"/><path d="M10 16l-5 11h10z"/><path d="M38 16l-5 11h10z"/><circle cx="24" cy="12" r="2.4"/></g></svg></span><h4>Civil</h4><span class="chev">+</span></div><div class="acc-body"><div class="li"><span class="b"></span>Reparar daños, hasta 1000 SMMLV.</div><div class="li"><span class="b"></span><b>Daño moral</b> (dolor, angustia, sentimiento de pérdida).</div><div class="li"><span class="b"></span><b>Daño emergente</b> (gastos fúnebres, traslados y egresos que afectaron el patrimonio familiar).</div><div class="li"><span class="b"></span><b>Lucro cesante</b> (ganancia que deja de reportarse a consecuencia del accidente).</div></div></div><div class="acc rv up" style="--ac:#ef7d00;--acink:#0b2036"><div class="acc-head"><span class="stripe" style="background:#ef7d00"></span><span class="atico" data-foto="administrativa(D103)"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#ef7d00" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="16" r="7"/><path d="M7 39c0-7 6-12 13-12s13 5 13 12"/><path d="M33 12h9v9h-9z"/><path d="M35 16.5h5"/></g></svg></span><h4>Administrativa</h4><span class="chev">+</span></div><div class="acc-body"><div class="li"><span class="b"></span>Sanciones por autoridades: cierre temporal o permanente.</div><div class="li"><span class="b"></span>Sanción por autoridad: desde 400 hasta 1000 SMMLV.</div></div></div><div class="acc rv up" style="--ac:#d73830"><div class="acc-head"><span class="stripe" style="background:#e23b32"></span><span class="atico" data-foto="penal(D103)"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#e23b32" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 10h28v28H10z"/><path d="M19 10v28M29 10v28"/><path d="M10 22h28"/><circle cx="34" cy="27" r="1.8"/></g></svg></span><h4>Penal</h4><span class="chev">+</span></div><div class="acc-body"><p><b>Culpa:</b> infracción al deber objetivo de cuidado; debió haberse previsto por ser previsible, o habiéndolo previsto confió en poder evitarlo.</p><p class="tdd"><b>Dolo:</b> cuando conoce los hechos constitutivos de la infracción penal y quiere su realización.</p><p class="tdd"><b>Preterintención:</b> a pesar de conocer que la conducta es ilegal o punible quiere cometer un acto que no sea de gravedad, pero que al final resulta mucho más grave de lo que pensó.</p><p class="tdd">El causante del accidente —gerente, jefe inmediato, compañero de trabajo o supervisor— <b>puede ser privado de su libertad</b>.</p></div></div></div>
 </div></section>
 <section class="slide light sinencoger" data-mod="6">
 <div class="wrap"><div class="eyebrow rv up">Mejora continua</div>
 <h2 class="rv up" style="--d:1">Mejora continua</h2>
 <div class="infobanner rv up" style="--d:2">El cumplimiento de los lineamientos internos y de la normativa nacional exigida para la industria en Colombia, así como la requerida a nivel mundial por organismos internacionales, nos ha permitido ser <b>certificados por ICONTEC</b>.</div>
-<p class="lead rv up">Revisa la información y continúa con <b>Siguiente →</b>.</p>
+<p class="lead rv up">Revisa la información y presiona <b>Siguiente</b> para continuar.</p>
 <div class="mc-iso rv up" style="--d:3"><div class="mc-card" style="--c:#a01e28"><span class="mc-logo" data-foto="iso9001(D104)"><span class="mc-sello" style="color:#a01e28"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#a01e28" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#a01e28" stroke-width="2"/><circle cx="12" cy="12" r="1.4" fill="#a01e28"/></svg><b>ISO 9001</b></span></span><span class="mc-nm">Sistema de Gestión de la Calidad</span><span class="mc-pie"></span></div><div class="mc-card" style="--c:#4b2a6b"><span class="mc-logo" data-foto="iso14001(D104)"><span class="mc-sello" style="color:#4b2a6b"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#4b2a6b" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#4b2a6b" stroke-width="2"/><circle cx="12" cy="12" r="1.4" fill="#4b2a6b"/></svg><b>ISO 14001</b></span></span><span class="mc-nm">Sistema de Gestión Ambiental</span><span class="mc-pie"></span></div><div class="mc-card" style="--c:#157a7e"><span class="mc-logo" data-foto="iso45001(D104)"><span class="mc-sello" style="color:#157a7e"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#157a7e" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#157a7e" stroke-width="2"/><circle cx="12" cy="12" r="1.4" fill="#157a7e"/></svg><b>ISO 45001</b></span></span><span class="mc-nm">Sistema de Gestión de la Seguridad y Salud en el Trabajo</span><span class="mc-pie"></span></div><div class="mc-card" style="--c:#0e2c56"><span class="mc-logo" data-foto="iso39001(D104)"><span class="mc-sello" style="color:#0e2c56"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#0e2c56" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#0e2c56" stroke-width="2"/><circle cx="12" cy="12" r="1.4" fill="#0e2c56"/></svg><b>ISO 39001</b></span></span><span class="mc-nm">Sistema de Gestión de la Seguridad Vial</span><span class="mc-pie"></span></div></div>
 <div class="mc-band rv up" style="--d:4"><div class="mc-band-t">Organización Saludable<br>Certificada</div><div class="mc-band-l"><span class="mc-mini" data-foto="corazon(D104)"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#c0392b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 52C17 42 10 34 10 25a11 11 0 0 1 22-3 11 11 0 0 1 22 3c0 9-7 17-22 27z"/></g></svg></span><span class="mc-mini" data-foto="corazones(D104)"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#c0392b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M23 44C12 37 7 31 7 24a8.5 8.5 0 0 1 16-3 8.5 8.5 0 0 1 16 3c0 7-5 13-16 20z"/><path d="M43 25a8.5 8.5 0 0 1 14 3c0 6-4 11-13 17"/></g></svg></span><span class="mc-mini" data-foto="saludables(D104)"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#c0392b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M27 47C15 39 9 32 9 24a9.5 9.5 0 0 1 18-3 9.5 9.5 0 0 1 15-1"/><circle cx="45" cy="41" r="9"/><path d="M45 29v-3M45 56v-3M57 41h3M30 41h3M53.5 32.5l2-2M34.5 49.5l2-2"/></g></svg></span></div></div>
 <div class="mc-rec rv up" style="--d:5"><div class="mc-card" style="--c:#e6007e"><span class="mc-logo" data-foto="countrygold(D104)"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="38" r="14"/><path d="M32 30l3 6 6 .8-4.4 4.3 1.1 6.1L32 44.3 26.3 47.2l1.1-6.1L23 36.8l6-.8z"/><path d="M22 24l-6-14h12l4 10M42 24l6-14H36l-4 10"/></g></svg></span><span class="mc-nm">Country Gold · primero en recibir Oro en 2023 y repitió en 2024</span><span class="mc-pie"></span></div><div class="mc-card" style="--c:#157a7e"><span class="mc-logo mc-duo"><span class="mc-sub" data-foto="gold(D104)"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="40" r="15"/><path d="M32 31l3.2 6.5 7.2 1-5.2 5.1 1.2 7.1L32 47.4l-6.4 3.3 1.2-7.1-5.2-5.1 7.2-1z"/><path d="M20 22l-7-16h13l5 11M44 22l7-16H38l-5 11"/></g></svg></span><span class="mc-sub" data-foto="silver(D104)"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="40" r="15"/><path d="M22 40c0 7 5 11 10 11s10-4 10-11"/><path d="M27 34v6M37 34v6"/><path d="M20 22l-7-16h13l5 11M44 22l7-16H38l-5 11"/></g></svg></span></span><span class="mc-nm">Distinciones Gold y Silver de sostenibilidad</span><span class="mc-pie"></span></div><div class="mc-card claro" style="--c:#eef2f7"><span class="mc-logo mc-duo"><span class="mc-sub" data-foto="ccs(D104)"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#0b2036" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 8l20 7v16c0 13-9 21-20 25-11-4-20-12-20-25V15z"/><path d="M23 32l6 6 12-13"/></g></svg></span><span class="mc-sub" data-foto="ruc(D104)"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#0b2036" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8h22l10 10v38H16z"/><path d="M38 8v10h10"/><path d="M23 30h18M23 38h18M23 46h11"/></g></svg></span></span><span class="mc-nm">Consejo Colombiano de Seguridad · Registro Uniforme para Contratistas</span><span class="mc-pie"></span></div><div class="mc-card" style="--c:#1877c4"><span class="mc-logo" data-foto="gcca(D104)"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="22"/><path d="M10 32h44M32 10c6 7 6 37 0 44M32 10c-6 7-6 37 0 44"/></g></svg></span><span class="mc-nm">Asociación Global del Cemento y el Concreto</span><span class="mc-pie"></span></div></div>
@@ -12026,7 +12032,7 @@
     <div class="done-badge rv scale"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
     <div class="eyebrow rv up" style="--d:1">Inducción H&amp;S completada</div>
     <h2 class="rv up" style="--d:2">¡Felicitaciones! Terminaste la Inducción.</h2>
-    <p class="lead rv up" style="--d:3;max-width:58ch;margin:14px auto 0">Completaste los <b>Módulos 1 a 6</b> de la Inducción en Salud y Seguridad. Solo falta el <b>examen final</b>: presiona <b>Siguiente →</b> para presentarlo.</p>
+    <p class="lead rv up" style="--d:3;max-width:58ch;margin:14px auto 0">Completaste los seis módulos de la Inducción en Salud y Seguridad. Solo falta el <b>examen final</b>. Presiona <b>Siguiente</b> para presentarlo.</p>
     <div class="recap rv up" style="--d:4"><span class="chip">Módulo 1</span><span class="chip">Módulo 2</span><span class="chip">Módulo 3</span><span class="chip">Módulo 4</span><span class="chip">Módulo 5</span><span class="chip">Módulo 6</span><span class="chip">¡Cero daños!</span></div>
   </div>
 </section>
@@ -12262,7 +12268,7 @@
       </div>
       <div class="wtool">
         <span class="wtool-ic wtool-hora"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-        <span class="wtool-tx"><b>Hora y cuenta atrás</b> · el contador marca las <b>2 horas</b> que dura la Inducción sin examen y arranca al pulsar «Iniciar». En <b>modo automático</b> se pone azul y muestra el tiempo que le falta al recorrido. Es solo de referencia: al llegar a cero no se cierra nada.</span>
+        <span class="wtool-tx"><b>Hora y cuenta atrás</b> · el contador marca las <b>2 horas</b> que dura la Inducción sin examen y arranca cuando presionas <b>Iniciar</b>. En <b>modo automático</b> se pone azul y muestra el tiempo que le falta al recorrido. Es solo de referencia: al llegar a cero no se cierra nada.</span>
       </div>
     </div>
     <p>Ahora usa el botón de abajo para comenzar.</p>
@@ -12273,7 +12279,7 @@
       <div class="wmodo" id="wModo" role="radiogroup" aria-label="¿Cómo quieres ver la Inducción?" hidden>
         <button type="button" class="wmodo-op on" data-modo="manual" role="radio" aria-checked="true">
           <span class="wmodo-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M12 10.5V4a1.5 1.5 0 0 1 3 0v6.5"/><path d="M15 10.5V6a1.5 1.5 0 0 1 3 0v7.5c0 4-2.6 7-6.5 7-2.7 0-4.2-1.3-5.6-3.4L3.6 13a1.5 1.5 0 0 1 2.4-1.8L9 14"/></svg></span>
-          <span class="wmodo-tx"><b>Modo manual</b><small>Lees a tu ritmo y avanzas con «Siguiente».</small></span>
+          <span class="wmodo-tx"><b>Modo manual</b><small>Lees a tu ritmo y avanzas con el botón Siguiente.</small></span>
         </button>
         <button type="button" class="wmodo-op" data-modo="auto" role="radio" aria-checked="false">
           <span class="wmodo-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18.3 6.3a8 8 0 0 1 0 11.4"/></svg></span>
@@ -12408,7 +12414,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-22-h";
+var VERSION_CURSO = "ind-2026-12-22-i";
 var PIN_ADMIN = "2026";
 /* Dónde guarda el panel de administrador sus ajustes (láminas bloqueadas,
    PDF y actividades del modo automático): un archivo del mismo repositorio
@@ -12773,7 +12779,7 @@ try{
     var titulo = auto
       ? 'Modo automático: tiempo aproximado que le falta a la Inducción con este ritmo, con el video y sin el examen. En pausa se detiene.'
       : queda === 0 ? 'Las 2 horas previstas ya pasaron. El curso sigue igual: esto es solo informativo.'
-      : 'Tiempo previsto para la Inducción, sin contar el examen: 2 horas' + (inicio ? '' : '. Arranca al pulsar «Iniciar».');
+      : 'Tiempo previsto para la Inducción, sin contar el examen: 2 horas' + (inicio ? '' : '. Arranca cuando presionas Iniciar.');
     if(elCuenta.title !== titulo) elCuenta.title = titulo;
   }
   pintar();
@@ -13806,7 +13812,7 @@ var AJ = normalizarAjustes({}), AJ_PUBLICADO = null;
    título de cada lámina bloqueada (solo de referencia: manda la clave). */
 function ajustesParaGuardar(a){
   return {
-    _leeme: 'Lo escribe el panel de administrador del curso (Ctrl+Shift+A). Ver «Ajustes del administrador» en LEEME.md.',
+    _leeme: 'Lo escribe el panel de administrador del curso (Ctrl+Shift+A). Ver Ajustes del administrador en LEEME.md.',
     actualizado: a.actualizado,
     pdf: a.pdf,
     versionAuto: a.versionAuto,
@@ -13908,7 +13914,7 @@ function base64Utf8(t){
 }
 function errorGitHub(status){
   var m = status === 401 ? 'La clave no es válida o ya venció. Escriba una nueva.'
-    : status === 403 ? 'La clave no tiene permiso para guardar en este repositorio: debe tener acceso a ' + AJUSTES_REPO.repo + ' con «Contents: Read and write».'
+    : status === 403 ? 'La clave no tiene permiso para guardar en este repositorio: debe tener acceso a ' + AJUSTES_REPO.repo + ' con el permiso “Contents: Read and write”.'
     : status === 404 ? 'La clave no tiene acceso a este repositorio.'
     : (status === 409 || status === 422) ? 'Alguien más guardó al mismo tiempo. Vuelva a intentarlo.'
     : status === 0 ? 'No se pudo conectar con GitHub. Revise la conexión a internet.'
@@ -14906,7 +14912,7 @@ document.querySelectorAll('.qz').forEach(function(caja){
         ops.forEach(function(o){ o.setAttribute('aria-disabled','true'); });
         msg.className = 'qz-msg ' + (ok ? 'bien' : 'mal');
         /* sin el punto final de la opcion: «Verdadero.». se veia raro */
-        msg.textContent = ok ? '¡Correcto!' : 'Incorrecto. La respuesta correcta es «' + buena.textContent.trim().replace(/\.$/, '') + '».';
+        msg.textContent = ok ? '¡Correcto!' : 'Incorrecto. La respuesta correcta es: ' + buena.textContent.trim().replace(/\.$/, '') + '.';
         bSig.textContent = i === pasos.length - 1 ? 'Ver resultado →' : 'Siguiente pregunta →';
         bSig.hidden = false; bSig.focus();
       });
@@ -16892,14 +16898,14 @@ var BANCO = [
   ['Usted cuenta con la autoridad de detener un trabajo inseguro.',1],
   ['Cumplir las Reglas HSE es condición de trabajo y empleo.',1]
 ]},
-{m:'2',ob:1,f:'reportar(D14)',p:'Completa la regla HSE: «Yo ______ todos los incidentes.»',o:['Reporto','Utilizo siempre','Obtengo y hago seguimiento','Cumplo'],r:0},
-{m:'2',ob:1,f:'epp(D14)',p:'Completa la regla HSE: «Yo ______ el Equipo de Protección Personal (EPP) básico y específico para cada tarea.»',o:['Utilizo siempre','Reporto','Obtengo y hago seguimiento','Cumplo'],r:0},
-{m:'2',ob:1,f:'permisos(D14)',p:'Completa la regla HSE: «Yo ______ de los permisos de trabajo en alturas, en caliente, en espacios confinados, de aislamiento y bloqueo, y de elevación y soporte de cargas. Aíslo, bloqueo, etiqueto y pruebo siempre.»',o:['Obtengo y hago seguimiento','Reporto','Utilizo siempre','Cumplo'],r:0},
-{m:'2',ob:1,f:'cumplimiento(D14)',p:'Completa la regla HSE: «Yo ______ con todos los permisos ambientales y operacionales.»',o:['Cumplo','Reporto','Utilizo siempre','Obtengo y hago seguimiento'],r:0},
-{m:'2',ob:1,f:'controles(D14)',p:'Completa la regla HSE: «Yo ______ ningún dispositivo de seguridad ni control crítico.»',o:['No me salto ni deshabilito','No trabajo sin las protecciones de la maquinaria, ni me sitúo o camino','No conduzco sin','No trabajo ni conduzco'],r:0},
-{m:'2',ob:1,f:'lineafuego(D14)',p:'Completa la regla HSE: «Yo ______ bajo una carga suspendida, en zonas de exclusión o en línea de fuego.»',o:['No trabajo sin las protecciones de la maquinaria, ni me sitúo o camino','No me salto ni deshabilito','No conduzco sin','No trabajo ni conduzco'],r:0},
-{m:'2',ob:1,f:'conduccion(D14)',p:'Completa la regla HSE: «Yo ______ el cinturón o mientras utilizo el teléfono celular, ni supero los límites de velocidad o las horas de servicio.»',o:['No conduzco sin','No me salto ni deshabilito','No trabajo sin las protecciones de la maquinaria, ni me sitúo o camino','No trabajo ni conduzco'],r:0},
-{m:'2',ob:1,f:'alcohol(D14)',p:'Completa la regla HSE: «Yo ______ bajo la influencia del alcohol o las drogas.»',o:['No trabajo ni conduzco','No me salto ni deshabilito','No trabajo sin las protecciones de la maquinaria, ni me sitúo o camino','No conduzco sin'],r:0},
+{m:'2',ob:1,f:'reportar(D14)',p:'Completa la regla HSE: “Yo ______ todos los incidentes.”',o:['Reporto','Utilizo siempre','Obtengo y hago seguimiento','Cumplo'],r:0},
+{m:'2',ob:1,f:'epp(D14)',p:'Completa la regla HSE: “Yo ______ el Equipo de Protección Personal (EPP) básico y específico para cada tarea.”',o:['Utilizo siempre','Reporto','Obtengo y hago seguimiento','Cumplo'],r:0},
+{m:'2',ob:1,f:'permisos(D14)',p:'Completa la regla HSE: “Yo ______ de los permisos de trabajo en alturas, en caliente, en espacios confinados, de aislamiento y bloqueo, y de elevación y soporte de cargas. Aíslo, bloqueo, etiqueto y pruebo siempre.”',o:['Obtengo y hago seguimiento','Reporto','Utilizo siempre','Cumplo'],r:0},
+{m:'2',ob:1,f:'cumplimiento(D14)',p:'Completa la regla HSE: “Yo ______ con todos los permisos ambientales y operacionales.”',o:['Cumplo','Reporto','Utilizo siempre','Obtengo y hago seguimiento'],r:0},
+{m:'2',ob:1,f:'controles(D14)',p:'Completa la regla HSE: “Yo ______ ningún dispositivo de seguridad ni control crítico.”',o:['No me salto ni deshabilito','No trabajo sin las protecciones de la maquinaria, ni me sitúo o camino','No conduzco sin','No trabajo ni conduzco'],r:0},
+{m:'2',ob:1,f:'lineafuego(D14)',p:'Completa la regla HSE: “Yo ______ bajo una carga suspendida, en zonas de exclusión o en línea de fuego.”',o:['No trabajo sin las protecciones de la maquinaria, ni me sitúo o camino','No me salto ni deshabilito','No conduzco sin','No trabajo ni conduzco'],r:0},
+{m:'2',ob:1,f:'conduccion(D14)',p:'Completa la regla HSE: “Yo ______ el cinturón o mientras utilizo el teléfono celular, ni supero los límites de velocidad o las horas de servicio.”',o:['No conduzco sin','No me salto ni deshabilito','No trabajo sin las protecciones de la maquinaria, ni me sitúo o camino','No trabajo ni conduzco'],r:0},
+{m:'2',ob:1,f:'alcohol(D14)',p:'Completa la regla HSE: “Yo ______ bajo la influencia del alcohol o las drogas.”',o:['No trabajo ni conduzco','No me salto ni deshabilito','No trabajo sin las protecciones de la maquinaria, ni me sitúo o camino','No conduzco sin'],r:0},
 
 /* ---------- Módulo 3 · Control operacional ---------- */
 {m:'3',ob:1,p:'Marca las 5 actividades que requieren permiso de trabajo.',o:[
@@ -19334,7 +19340,7 @@ var ajPanel = (function(){
   var borrador = null, estado = { txt:'', tipo:'' }, guardando = false, genPub = 0, lista = null;
   var DESC = {
     esperar: 'Se detiene en cada actividad y pregunta hasta que alguien responda (lo de siempre).',
-    resolver: 'Da unos segundos para pensar, con la cuenta a la vista, y marca solo la respuesta correcta. Para proyectar a un grupo sin detener el ritmo.',
+    resolver: 'Da un minuto para responder cada actividad, con el reloj a la vista, y luego marca la respuesta correcta. Sirve para proyectar a un grupo.',
     omitir: 'Salta las actividades (con su portada) y no hace preguntas relámpago. La pregunta del video se responde sola.'
   };
   var DESC_VER = {
@@ -19394,7 +19400,7 @@ var ajPanel = (function(){
           '<button type="button" role="radio" data-eval="esperar">Esperan respuesta</button>' +
           '<button type="button" role="radio" data-eval="resolver">Se resuelven solas</button>' +
           '<button type="button" role="radio" data-eval="omitir">Se omiten</button></div></div>' +
-      '<div class="admaj-fila"><div class="admaj-tx"><b>Documentos PDF («Ver más»)</b>' +
+      '<div class="admaj-fila"><div class="admaj-tx"><b>Documentos PDF (botones Ver más)</b>' +
         '<small>Desactivados, no se muestran los botones ni los recuadros que abren un PDF.</small></div>' +
         '<div class="admseg" role="radiogroup" aria-label="Documentos PDF">' +
           '<button type="button" role="radio" data-pdf="1">Activados</button>' +
@@ -19429,7 +19435,7 @@ var ajPanel = (function(){
     var huerf = a.lista.filter(function(b){ return indiceDe(b.clave) < 0; }), av = $('ajHuerfanos');
     av.hidden = !huerf.length;
     if(huerf.length) av.innerHTML = (huerf.length === 1 ? 'Un bloqueo guardado ya no encuentra su lámina' : huerf.length + ' bloqueos guardados ya no encuentran su lámina') +
-      ' (le cambiaron el título): ' + huerf.map(function(b){ return '«' + esc(b.titulo || b.clave) + '»'; }).join(', ') +
+      ' (le cambiaron el título): ' + huerf.map(function(b){ return '“' + esc(b.titulo || b.clave) + '”'; }).join(', ') +
       '. Bloquee de nuevo la lámina si hace falta. <button type="button" id="ajQuitarHuerf">Quitarlos</button>';
     $('ajPublicado').textContent = AJ_PUBLICADO && AJ_PUBLICADO.actualizado ? 'Guardados el ' + fecha(AJ_PUBLICADO.actualizado) : 'Todavía no se ha guardado ningún ajuste';
     var cambios = hayCambios(), conClave = !$('ajClave').hidden;
@@ -19708,7 +19714,8 @@ var LS = { modo:'induccion_modo', vel:'induccion_auto_vel', voz:'induccion_auto_
 var FRASES = {
   turno:         ['Ahora es tu turno.', 'Te toca a ti.', 'Es tu momento de practicar.', 'Ahora, ponlo en práctica.'],
   turnoPregunta: ['Ahora es tu turno: elige una respuesta.', 'Te toca responder.', 'Piensa tu respuesta y elige una opción.'],
-  pensar:        ['¿Cuál es la respuesta? Piénsalo unos segundos.', 'Tómate unos segundos para pensarlo.', 'Piensa tu respuesta; en unos segundos la vemos.'],
+  pensar:        ['¿Cuál es la respuesta? Piénsalo unos segundos.', 'Tómate unos segundos para pensarlo.', 'Piensa tu respuesta. Ya casi la vemos.'],
+  minuto:        ['Tienes un minuto para responder.', 'Hay un minuto para resolverla.', 'Un minuto para responder.'],
   examen:        ['Llegaste al examen final. Respóndelo a tu ritmo. ¡Éxitos!'],
   relampago:     ['¿De cuál de estos temas acabamos de hablar?', '¿Qué tema estuvimos viendo hace un momento?', '¿Cuál de estos temas acaba de explicar el curso?'],
   relampagoBien: ['¡Correcto!', '¡Muy bien!', '¡Exacto!', '¡Así es!'],
@@ -19742,7 +19749,7 @@ function nuevaVisita(){
   A.leidos = new Map(); A.veces = new Map(); A.dichos = []; A.intentos = new Map();
   A.ignorar = new Set(); A.avisados = new Set(); A.palabras = 0; A.inicio = Date.now();
   A.narrada = false; A.narrando = null; A.retomado = false;
-  A.videoPorAuto = false; A.actual = null; A.pensados = new Set();
+  A.videoPorAuto = false; A.actual = null; A.pensados = new Map(); A.segAct = null; A.parteAct = 0;
   /* Versión de 40 minutos: su guion ya ubicado en la lámina, las frases ya
      dichas (al retomar tras una pausa no se repiten), lo que la voz ya nombró
      y los títulos ya leídos. */
@@ -19815,7 +19822,7 @@ function esHoja(el){
    distintos ("Hidrátate" + "Toma agua..." no puede salir pegado). */
 /* todo: para calcular cuanto dura el curso cuenta tambien lo que hoy esta
    escondido (otras pestañas, otros pasos del carrusel). */
-var SALTAR_CONTAR = SALTAR.replace(',[aria-hidden="true"]', '');
+var SALTAR_CONTAR = SALTAR.replace(',[aria-hidden="true"]', '') + ',.act-inst,.act-reloj';
 function textoPlano(n, todo){
   var out = '', saltar = todo ? SALTAR_CONTAR : SALTAR;
   (function rec(x){
@@ -20394,7 +20401,8 @@ async function turno(paso, g){
        pregunta del video se responde sin esperar.
    Cada actividad sabe cuál es su paso siguiente (__resolver, en su bloque);
    la pregunta del video es de un solo clic. */
-var SEG_PENSAR = 3;            // segundos para pensar una respuesta
+var SEG_PENSAR = 3;            // segundos para pensar una respuesta (la pregunta del video)
+var SEG_ACTIVIDAD = 60;        // segundos para responder cada actividad, repartidos entre sus preguntas
 var SEG_CONTINUAR = 5;         // cuenta para seguir tras una actividad
 function modoEval(){ return (typeof AJ !== 'undefined' && AJ && AJ.evalAuto) || 'esperar'; }
 function pasoResolver(s, el){
@@ -20410,22 +20418,66 @@ function pasoResolver(s, el){
   }
   return null;
 }
+/* ---- El minuto de cada actividad ----
+   Cada actividad da un minuto para responder. Si tiene varias preguntas, el
+   minuto se reparte entre ellas (4 preguntas, 15 segundos cada una) y el reloj
+   se detiene mientras la voz lee la siguiente. En la versión de 40 minutos el
+   minuto es lo que dura la actividad completa, con la lectura. El reloj va en
+   el lugar de la consigna, que en este modo no hace falta (.act-inst). */
+function partesAct(s){
+  var q = s.querySelectorAll('.qz-paso').length, f = s.querySelectorAll('.vf-fila').length;
+  return q || (f && !version40() ? f : 1);
+}
+function segActividad(s){
+  if(!version40()) return SEG_ACTIVIDAD;
+  return Math.max(SEG_PENSAR * partesAct(s), Math.round(SEG_ACTIVIDAD - actividadSinMinuto(s, { rate: rateDe(A.vel), f: F() }) / 1000));
+}
+function segParte(s){
+  var n = partesAct(s), t = segActividad(s), i = A.parteAct++;
+  if(A.segAct === null) A.segAct = t;
+  return Math.round(t * (i + 1) / n) - Math.round(t * i / n);
+}
+function mmss(t){ t = Math.max(0, t); return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
+function pintarMinuto(s){
+  var r = s.querySelector('.act-reloj'); if(!r) return;
+  var t = segActividad(s), q = A.segAct === null ? t : Math.max(0, A.segAct);
+  r.querySelector('b').textContent = mmss(q);
+  r.querySelector('i').style.transform = 'scaleX(' + (q / t).toFixed(3) + ')';
+  r.classList.toggle('poco', q <= 10);
+}
+/* La consigna se cambia por el reloj solo si las actividades se resuelven
+   solas. Si esperan a que alguien responda, la consigna sigue ahí. */
+function marcaEval(){
+  document.body.classList.toggle('auto-resuelve', A.activo && modoEval() === 'resolver');
+  if(slides[idx].querySelector('.act-reloj')) pintarMinuto(slides[idx]);
+}
+document.querySelectorAll('.act-inst').forEach(function(p){
+  var d = document.createElement('div'); d.className = 'act-reloj'; d.setAttribute('aria-hidden', 'true');
+  d.innerHTML = '<span>Tiempo para responder</span><b>1:00</b><em><i></i></em>';
+  p.parentNode.insertBefore(d, p.nextSibling);
+});
 /* sinFrase: la versión de 40 minutos ya hizo la pregunta en su guion. */
 async function resolverTurno(paso, g, sinFrase){
   var s = slides[idx], r = pasoResolver(s, paso.el);
   if(!r) return turno(paso, g);          // algo que no sabe resolver: espera, como siempre
   /* En la de 40 minutos, la tabla de verdadero o falso (grupo) se piensa una sola vez. */
   var clave = version40() && r.grupo ? r.grupo : r.clave;
-  if(r.pensar && modoEval() === 'resolver' && !A.pensados.has(clave)){
-    A.pensados.add(clave);
+  if(r.pensar && modoEval() === 'resolver' && A.pensados.get(clave) !== 0){
+    var act = esActividad(s);
+    if(!A.pensados.has(clave)) A.pensados.set(clave, act ? segParte(s) : Math.max(2, Math.round(SEG_PENSAR * F())));
     if(!sinFrase && !A.avisados.has('pensar')){
       A.avisados.add('pensar');
-      if(!await decir(frase('pensar'), g)) return;
+      if(!await decir(frase(act && !version40() ? 'minuto' : 'pensar'), g)) return;
     }
-    var seg = Math.max(2, Math.round(SEG_PENSAR * F()));
-    for(var k = seg; k > 0; k--){
-      estado('turno', 'Piensa la respuesta · ' + k + ' s');
+    /* Lo que falta queda guardado por pregunta: si se pausa, sigue donde iba. */
+    for(var k = A.pensados.get(clave); k > 0; k--){
+      if(act){ pintarMinuto(s); estado('turno', 'Tiempo para responder · ' + mmss(A.segAct)); }
+      else estado('turno', 'Piensa la respuesta · ' + k + ' s');
       if(!await esperar(1000, g)) return;
+      A.pensados.set(clave, k - 1); if(act){ A.segAct--; pintarMinuto(s); }
+      /* Si alguien ya la respondió, no hace falta esperar el resto. */
+      var q = act && pasoResolver(s, paso.el);
+      if(act && (!q || !q.pensar || (version40() && q.grupo ? q.grupo : q.clave) !== clave)){ A.segAct -= k - 1; pintarMinuto(s); A.pensados.set(clave, 0); return; }
     }
   }
   estado(A.voz ? 'leyendo' : 'silencio');
@@ -20716,7 +20768,7 @@ var GUION_40 = {
   'En trabajos eléctricos se usa ropa aislante, calzado con aislamiento eléctrico y EPP dieléctricos, con herramientas aisladas y equipos portátiles de puesta a tierra.',
   'Los tomacorrientes y extensiones van con RCD, los equipos portátiles se inspeccionan cada trimestre, nada de accesorios metálicos cerca de riesgo eléctrico, y en un cuarto de control de motores el contratista siempre va con el técnico eléctrico de Holcim.'],
 '4|Evita': [
-  'En seguridad eléctrica, evite trabajar sin estar autorizado, usar herramientas que no son para trabajo eléctrico, callar un incidente eléctrico y permitir que alguien sin autorización intervenga un sistema eléctrico.'],
+  'En seguridad eléctrica, evita trabajar sin estar autorizado, usar herramientas que no son para trabajo eléctrico, callar un incidente eléctrico y permitir que alguien sin autorización intervenga un sistema eléctrico.'],
 '4|Protección en maquinaria': [
   'Todas las partes móviles de las máquinas llevan guardas y las paradas de emergencia se revisan. Antes de retirar una protección para mantenimiento, el equipo se bloquea; al terminar, se reinstalan las protecciones.'],
 '4|Comportamientos prohibidos': [
@@ -20735,9 +20787,9 @@ var GUION_40 = {
   'En el izaje, los peligros son el movimiento de equipos, la carga sobredimensionada o mal asegurada, el terreno inestable, el clima y el contacto con redes eléctricas.',
   'Sus consecuencias van desde la caída de la carga, atrapamientos, golpes y caídas hasta lesiones graves, muerte y daños materiales.'],
 '4|Trabajo cerca al agua': [
-  'Cerca al agua, como represas o tanques, inspeccione pasarelas, plataformas y escaleras antes de usarlas, use protección para la cabeza, tenga un centinela con comunicación y un plan de rescate con dispositivos de flotación.'],
+  'Cerca al agua, como represas o tanques, inspecciona las pasarelas, plataformas y escaleras antes de usarlas, usa protección para la cabeza y ten un centinela con comunicación y un plan de rescate con dispositivos de flotación.'],
 '4|Identificación de peligros#2': [
-  'Cerca al agua: use un dispositivo de flotación aprobado, tenga un vigía con comunicación permanente y nunca trabaje solo.'],
+  'Cerca al agua: usa un dispositivo de flotación aprobado, ten un vigía con comunicación permanente y nunca trabajes solo.'],
 '4|Permiso de trabajo cerca al agua': [
   'Cerca al agua, las tareas no rutinarias y las de sobre o debajo de un muelle requieren ATS y permiso de trabajo.'],
 '4|Contexto de seguridad vial Holcim': [
@@ -20757,7 +20809,7 @@ var GUION_40 = {
 '4|Comportamientos prohibidos#2': [
   'Y está prohibido trabajar solo sin autorización, desconectar la comunicación o el monitoreo, omitir los reportes, seguir en condiciones inseguras o trabajar bajo efectos del alcohol, las drogas o medicamentos.'],
 '4|Protocolo para personal con radios': [
-  'Con radio: verifique que funcione, deje el mecanismo de comunicación en su ATS y reporte cualquier cambio.'],
+  'Con radio: verifica que funcione, deja el mecanismo de comunicación en tu ATS y reporta cualquier cambio.'],
 '4|Controles de emergencia': [
   'En trabajo en solitario, la comunicación, el monitoreo o el reporte no deben pasar de una hora. Si fallan, el seguimiento empieza a los 10 minutos, y si no se logra contacto, se activa el plan de emergencia.'],
 '4|Asbestos': [
@@ -21238,7 +21290,7 @@ function estimarLamina40(s, r){
   return Math.max(ms + EST40.salida * r.f, MS_LAMINA * r.f);
 }
 /* Constantes de la estimación, ajustadas midiendo el recorrido completo. */
-var EST40 = { entrada: 500, pausa: 360, titulo: 1500, accion: 600, pestana: 450, salida: 650, act: 2.2, pasoAct: 4000 };
+var EST40 = { entrada: 500, pausa: 360, titulo: 1500, accion: 600, pestana: 450, salida: 650 };
 
 async function recorrer(g){
   var i0 = idx, s = slides[i0];
@@ -21478,8 +21530,8 @@ async function relampago(g){
     if(!r.ok) r.b.classList.add('mal');
     var bien = frase('relampagoBien'), casi = frase('relampagoMal');
     msg.className = 'rl-msg ' + (r.ok ? 'bien' : 'mal');
-    msg.textContent = r.sola ? 'La respuesta: «' + q.buena.t + '». Seguimos.'
-      : r.ok ? bien + ' Seguimos.' : casi + ' Era «' + q.buena.t + '». Seguimos.';
+    msg.textContent = r.sola ? 'La respuesta: ' + q.buena.t + '. Seguimos.'
+      : r.ok ? bien + ' Seguimos.' : casi + ' Era: ' + q.buena.t + '. Seguimos.';
     if(r.ok && !r.sola) confeti(caja);           // respondida sola no se celebra
     await decir(r.sola ? 'La respuesta era: ' + q.buena.t + '.' : r.ok ? bien : casi + ' Era: ' + q.buena.t + '.', g);
     await esperar(r.ok ? 700 : 1400, g, true);
@@ -21507,7 +21559,7 @@ function activar(conGesto){
   pedirDurVideo();                  // el reloj cuenta el video con su duración real
   A.activo = true; A.pausado = false; A.elegido = 'auto';
   guardarLS(LS.modo, 'auto');
-  document.body.classList.add('auto-on');
+  document.body.classList.add('auto-on'); marcaEval();
   chrome();      // sin el descanso (y sin las actividades, si se omiten): «Paso X / Y» y la barra cambian
   estado('inicio');
   pintar();
@@ -21526,7 +21578,7 @@ function desactivar(){
   guardarLS(LS.modo, 'manual');
   cancelarVoz(); quitarResaltado();
   if(A.narrando){ try{ A.narrando.pause(); }catch(e){} }
-  document.body.classList.remove('auto-on');
+  document.body.classList.remove('auto-on'); marcaEval();
   chrome();
   cerrarMenu();
   pintar();
@@ -21559,6 +21611,7 @@ window.alNavegarManual = function(dir){
 document.addEventListener('lamina', function(){
   nuevaVisita();
   if(!A.activo) return;
+  marcaEval();
   A.gen++; cancelarVoz(); quitarResaltado();
   if(!A.pausado){ estado(A.voz ? 'leyendo' : 'silencio'); programar(380); }
 });
@@ -21567,7 +21620,7 @@ document.addEventListener('lamina', function(){
    lámina se retoma con la nueva. */
 var versionVista = version40();
 document.addEventListener('ajustes', function(){
-  textosVersion(); pintarFalta();
+  textosVersion(); pintarFalta(); marcaEval();
   if(versionVista === version40()) return;
   versionVista = version40();
   if(A.activo && !A.pausado){ A.gen++; cancelarVoz(); quitarResaltado(); nuevaVisita(); programar(300); }
@@ -21654,12 +21707,14 @@ function estimar(vel){
 /* Una actividad, en las dos versiones: la consigna y lo que aparece al
    responder, en voz alta, cada paso con su respiro, y la cuenta para seguir. */
 function estimarActividad(s, r){
-  var d = datos40(s), voz = 60000 / (PPM_VOZ * r.rate);
-  /* Verdadero o falso: leer los enunciados y, en cada uno, pensar y marcar. */
-  var filas = s.querySelectorAll('.vf-fila').length;
-  if(filas) return EST.base * r.f + d.palAct * voz * (1 + EST.pausa * r.f) + filas * 520 +
-    (version40() ? 1 : filas) * SEG_PENSAR * 1000 * r.f + 3000 + SEG_CONTINUAR * 1000;
-  return d.palAct * voz * EST40.act + d.acc * EST40.pasoAct * r.f + SEG_CONTINUAR * 1000;
+  return actividadSinMinuto(s, r) + (modoEval() === 'resolver' ? segActividad(s) : SEG_PENSAR * partesAct(s) * r.f) * 1000;
+}
+function actividadSinMinuto(s, r){
+  var d = datos40(s), voz = 60000 / (PPM_VOZ * r.rate), n = function(q){ return s.querySelectorAll(q).length; };
+  /* Leer lo que hay, marcar cada respuesta (medido: verdadero o falso 520 ms,
+     una pregunta con su resultado 3 s, una etiqueta 1,4 s) y la cuenta final. */
+  return EST.base * r.f + d.palAct * voz * (1 + EST.pausa * r.f) + n('.vf-fila') * 860 +
+    (n('.qz-paso') * 3000 + n('.ac-esc') * 1450) * r.f + SEG_CONTINUAR * 1000;
 }
 /* Lo que se queda, mas o menos, UNA lamina en la version completa: su texto
    en voz alta con las pausas, lo que tarda en abrir cada tarjeta, pestaña o
@@ -21740,7 +21795,7 @@ function abrirMenu(){
 function cerrarMenu(){ var m = $('abMenu'); if(m) m.hidden = true; var b = $('abAjustes'); if(b) b.setAttribute('aria-expanded', 'false'); }
 
 $('abPlay').addEventListener('click', function(){ if(A.pausado) reanudar(); else pausar(); });
-$('abSalir').addEventListener('click', function(){ desactivar(); toast('Modo manual: avanzas tú con «Siguiente».'); });
+$('abSalir').addEventListener('click', function(){ desactivar(); toast('Modo manual: avanzas con el botón Siguiente.'); });
 $('abAjustes').addEventListener('click', function(e){ e.stopPropagation(); if($('abMenu').hidden) abrirMenu(); else cerrarMenu(); });
 $('abMenu').addEventListener('click', function(e){
   e.stopPropagation();
@@ -21766,7 +21821,7 @@ var bAuto = $('autoBtn');
 if(bAuto){
   bAuto.hidden = false;
   bAuto.addEventListener('click', function(){
-    if(A.activo){ desactivar(); toast('Modo manual: avanzas tú con «Siguiente».'); }
+    if(A.activo){ desactivar(); toast('Modo manual: avanzas con el botón Siguiente.'); }
     else { activar(true); toast(version40() ? 'Modo automático, versión de 40 minutos: el curso presenta y avanza solo. Lo pausas abajo.'
                                             : 'Modo automático: el curso lee todo en voz alta, en cerca de una hora y veinte, y avanza solo. Lo pausas abajo.'); }
   });

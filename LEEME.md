@@ -2007,7 +2007,7 @@ material original. Clases `vf-*`, bloque `INDUCCION: VERDADERO O FALSO`.
 - **Pantallas de unos 600 px de alto:** «Calificar» sube al lado del título
   para que la tabla quepa sin deslizar.
 - **Modo automático:** con «Se resuelven solas», la voz lee un enunciado, da
-  3 segundos para pensar, marca la respuesta y sigue con el otro. En la
+  su parte del minuto (ver «El minuto de cada actividad»), marca la respuesta y sigue con el otro. En la
   versión de 40 minutos solo se piensa una vez.
 - **Textos:** los del original, corrigiendo «actus» → «actos», «maquinas» →
   «máquinas», «peaton» → «peatón» y un espacio antes de un punto.
@@ -2125,7 +2125,7 @@ que no se alargue de más, en esta versión:
   párrafo, un poco más según lo largo que sea (`pausaTras`);
 - no hay tiempo de lectura para el grupo ni descanso: la lámina se queda lo
   que dura su lectura y un respiro (al menos 4,5 s, `MS_LAMINA`);
-- en las actividades, 3 s para pensar y 5 s antes de seguir (`SEG_PENSAR` y
+- en las actividades, un minuto para responder y 5 s antes de seguir (`SEG_ACTIVIDAD` y
   `SEG_CONTINUAR`, iguales en las dos versiones);
 - **descuenta lo que la voz tarda en arrancar.** Algunas voces (las naturales
   de Edge, por ejemplo) tardan un poco en empezar cada frase. El modo lo mide
@@ -2250,8 +2250,8 @@ el guion es corto y no necesita correr.
   (MP3) suenan con su grabación, entera; su guion solo se usa si el audio no
   carga.
 - **Actividades:** igual que en la versión completa, con el ajuste del panel
-  («Esperan respuesta», «Se resuelven solas» o «Se omiten»), 3 s para pensar
-  (`SEG_PENSAR`) y 5 s antes de seguir (`SEG_CONTINUAR`). La pregunta del
+  («Esperan respuesta», «Se resuelven solas» o «Se omiten»), un minuto por actividad
+  (`SEG_ACTIVIDAD`) y 5 s antes de seguir (`SEG_CONTINUAR`). La pregunta del
   video la hace el guion.
 - **Pausa:** al continuar, retoma la frase que cortó; lo ya dicho no se repite.
 - **«Siguiente» con el modo encendido** corta la frase. Si la lámina aún tiene
@@ -2295,6 +2295,30 @@ del avance guardado) y una lista de partes; cada parte, una o varias frases:
   `AUTO.plan40de(numeroDeLámina - 1)`.
 - Si el guion crece o se acorta mucho, hay que volver a medir: la estimación
   usa las constantes `EST40`, ajustadas con el recorrido simulado.
+
+### El minuto de cada actividad (22-dic-2026)
+
+Con *Se resuelven solas*, cada una de las cuatro actividades (láminas 16, 26, 42
+y 129) da un minuto para responder.
+
+- La consigna («Arrastra cada etiqueta…», clase `act-inst`) no se muestra ni se
+  lee: en su lugar va el reloj (`act-reloj`). En manual, y cuando el curso espera
+  a que alguien responda, la consigna sigue ahí.
+- Si la actividad tiene varias preguntas, el minuto se reparte entre ellas: 15 s
+  en las de cuatro preguntas y entre 6 y 7 s por enunciado en verdadero o falso.
+  El reloj se detiene mientras la voz lee la siguiente y cuando se pausa.
+- Si alguien responde antes, no se espera el resto.
+- En la versión de 40 minutos el minuto es lo que dura la actividad completa, con
+  la lectura, para que siga durando unos 40.
+- La pregunta del video (lámina 10) no es una actividad: conserva 3 s
+  (`SEG_PENSAR`).
+
+### Cómo se escribe lo que se ve (22-dic-2026)
+
+A pedido: nada de comillas « » en pantalla. Un botón se nombra en negrita y sin
+comillas (presiona **Calificar**); una cita va entre “ ”. Tampoco 👆 al final de
+las instrucciones. Las instrucciones, en una frase corta. (En los comentarios del
+código y en este archivo da igual.)
 
 ## Lavado de cara (15-dic-2026)
 
@@ -2432,7 +2456,7 @@ los que abren el curso, con el mismo enlace de siempre.
 |---|---|
 | **Candado de una lámina** | El participante se la salta: con «Siguiente», «Atrás», los puntos de abajo o al retomar el avance. No cuenta en «Paso X / Y», en la barra de módulos ni en los tiempos del modo automático (menú, módulo y reloj). La portada (lámina 1) y el examen no se bloquean. Si la bloqueada es la última antes del examen, el examen se abre igual. |
 | **Modo automático: versión** | *Completa · 1 h 20 min* (por defecto): lee cada lámina entera, sin resumir nada, en cerca de una hora y veinte (alrededor de 1 h 20 con el ritmo Normal), sin contar el examen y sin descanso (ver «Modo automático»). *Resumen · 40 min*: presenta la Inducción en unos 40 minutos con un guion corto por lámina, también sin examen ni descanso (ver «Versión de 40 minutos»). **Solo cambia el modo automático.** |
-| **Modo automático: actividades y preguntas** | *Esperan respuesta*: lo de siempre. *Se resuelven solas*: deja unos segundos para pensar, con la cuenta a la vista (3 s con el ritmo Normal, en las dos versiones), y marca la respuesta correcta; las de varios pasos, paso a paso. La pregunta relámpago lee la pregunta, da 8 s y muestra la respuesta sin pausar el curso y sin anotar atención (no la contestó nadie). *Se omiten*: salta las tres actividades con su portada (láminas 15-16, 25-26 y 41-42), no hace preguntas relámpago y la pregunta del video se responde sola. **Solo cambia el modo automático:** a mano todo sigue igual. |
+| **Modo automático: actividades y preguntas** | *Esperan respuesta*: lo de siempre. *Se resuelven solas*: da un minuto para responder cada actividad, con el reloj a la vista, y marca la respuesta correcta; las de varios pasos, paso a paso. La pregunta relámpago lee la pregunta, da 8 s y muestra la respuesta sin pausar el curso y sin anotar atención (no la contestó nadie). *Se omiten*: salta las tres actividades con su portada (láminas 15-16, 25-26 y 41-42), no hace preguntas relámpago y la pregunta del video se responde sola. **Solo cambia el modo automático:** a mano todo sigue igual. |
 | **Documentos PDF («Ver más»)** | Desactivados, se ocultan los botones «Ver más» y los recuadros que abren un PDF, y la instrucción de la lámina 20 (sus tres tarjetas quedan como lista de documentos). |
 
 El examen final no cambia con ninguno de los cuatro.
