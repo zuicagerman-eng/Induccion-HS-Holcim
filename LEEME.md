@@ -19,6 +19,7 @@ ventana de GitLab»).
 | Imágenes y PDF comunes | **Se leen del repositorio de la reinducción** (variable `BASE`). No se copian. |
 | Imágenes, audio y PDF que solo usa la inducción | En las carpetas `imagenes-induccion/`, `audio-induccion/` y `documentos-induccion/` de este repositorio. Toda ruta que empiece por una carpeta terminada en `-induccion/` se lee de aquí (`BASE_PROPIA`). |
 | Código aparte | `js-induccion/`: el modelo 3D de la lámina 73 y su original. |
+| Registro de resultados | **Propio:** `apps-script-induccion/Codigo.gs` escribe en la hoja de Holcim. |
 | Avance guardado en el navegador | **Propio:** claves `induccion_*`. La reinducción usa `hse001_*`. |
 | Ajustes del administrador | **Propio:** `config-induccion/ajustes.json`. Lo escribe el panel de administrador (ver «Ajustes del administrador»); no hace falta editarlo a mano. |
 
@@ -46,6 +47,53 @@ solo archivo, `public/index.html`.
   una no aparece en la otra, y la clave de GitHub del administrador se escribe
   una vez en cada una.
 
+## Registro en la hoja de Holcim
+
+El curso manda cada resultado a un script de Google, y el script lo guarda en la
+hoja. Es independiente del de la reinducción y no pasa nada a GSTOR.
+
+| Pestaña | Qué guarda |
+|---|---|
+| `Resultados` | Una fila por intento: datos de la persona, puntaje, aprobado o no, enlace del certificado, preguntas falladas y jornada |
+| `Sesiones` | Cada jornada grupal que se abre |
+| `Ingresos` | Quién escaneó el QR de una jornada (sirve para ver quién no terminó) |
+| `Encuesta` | Estrellas y comentario |
+| `Reportes` | Lo que llega del botón Reportar (también por correo) |
+
+### Ponerlo en marcha (una sola vez)
+
+1. **En la cuenta de Holcim:** crear la hoja y una carpeta para los certificados,
+   y compartir las dos como **Editor** con la cuenta de Gmail que publicará el
+   script. Se publica desde la de Gmail porque la de Holcim no deja abrir un
+   script a gente sin iniciar sesión, y quien presenta el examen no la inicia.
+2. **En la cuenta de Gmail:** abrir https://script.new, borrar lo que trae, pegar
+   `apps-script-induccion/Codigo.gs` y llenar arriba `HOJA`, `CARPETA` y `CORREO`.
+   Esos enlaces no se escriben en este repositorio, que es público.
+3. Elegir la función **preparar**, **Ejecutar** y aceptar los permisos. El
+   registro tiene que decir **LISTO**; si no, dice qué falta.
+4. **Implementar → Nueva implementación → Aplicación web.** Ejecutar como: **Yo**.
+   Quién tiene acceso: **Cualquier usuario**. Copiar la dirección que termina en
+   `/exec`.
+5. Abrir esa dirección en el navegador: tiene que decir **listo**. Ponerla en
+   `REPORTE_URL`, en `index.html`.
+
+Si se cambia el código: **Implementar → Administrar implementaciones → editar →
+Versión: nueva versión**. Así la dirección sigue siendo la misma.
+
+### Detalles
+
+- Las columnas se pueden mover de lugar y se pueden agregar otras: el script
+  busca cada una por su título. Lo que no se debe es cambiarle el título.
+- **Lista de personal (opcional).** Con una pestaña `Personal` (títulos `Cedula`,
+  `Nombre_Completo`, `Centro`, `Cargo`, `Tipo`, `Empresa`, `Estado`) la persona
+  escribe la cédula y los demás datos salen solos. Sin ella, cada quien los
+  escribe. Ojo: la dirección es pública, así que con la lista puesta cualquiera
+  que escriba una cédula en el curso ve el nombre y el cargo de esa persona.
+- El mismo envío repetido deja una sola fila. Hay topes por hora (`TOPE_HORA`)
+  para que nadie llene la hoja; si se cita a más de 400 personas en una hora, hay
+  que subirlos.
+- Los certificados no se comparten: los abre quien tenga acceso a la carpeta.
+
 ## En qué se diferencia el motor de la reinducción
 
 Aparte de los textos ("Inducción" en vez de "(Re) Inducción"), son pocos
@@ -60,7 +108,8 @@ motor en un curso, hay que llevarlo al otro a mano.
    original decidía si un archivo estaba "en casa" mirando solo el dominio, y
    los dos repositorios comparten dominio: la inducción buscaba las fotos en su
    propia carpeta y salía sin fotos y sin fondo en el certificado.
-3. **`REPORTE_URL` vacía** (ver el primer pendiente).
+3. **`REPORTE_URL` con un receptor propio**, `apps-script-induccion/Codigo.gs`
+   (ver «Registro en la hoja de Holcim» y el primer pendiente).
 4. **`ENLACE_PUBLICO` con la ventana de GitLab:** los QR de las jornadas y el
    enlace del examen llevan esa dirección.
 5. Asuntos de los correos ("Inducción · Problema en la diapositiva…",
@@ -2615,14 +2664,10 @@ GitHub (**Delete**) y se crea otra.
 
 ## Pendientes antes de abrirla a la gente
 
-- [ ] **La app de Capacitaciones tiene que distinguir la inducción.** Hoy asigna
-  a la reinducción todo lo que manda una página (`cursoDePagina_`, en
-  `02-capacitaciones/Codigo.gs` de `holcim-centro-formacion`). Con
-  `REPORTE_URL` puesta, cada aprobado de la inducción quedaría como
-  "(Re) Inducción General H&S", también en GSTOR. Mientras tanto la variable
-  queda vacía: no se envía nada, la cédula no se consulta (se escriben los
-  datos) y el examen avisa "Este resultado NO quedó registrado". Cuando la app
-  esté corregida, se pone la URL que está en el comentario junto a `REPORTE_URL`.
+- [ ] **Conectar la hoja de Holcim.** El receptor está hecho y probado; falta
+  publicarlo desde la cuenta de Google y poner su dirección en `REPORTE_URL`
+  (ver «Registro en la hoja de Holcim»). Mientras esté vacía no se guarda nada y
+  el examen avisa "Este resultado NO quedó registrado".
 - [ ] El contenido nuevo de la inducción y las preguntas del examen sobre él.
 - [x] La duración prevista: 2 horas en modo manual (`MINUTOS_MANUAL`); en
   automático el reloj marca lo que le falta al recorrido (ver «Reloj: cuenta

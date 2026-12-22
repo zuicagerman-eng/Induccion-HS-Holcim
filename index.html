@@ -12434,7 +12434,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-22-o";
+var VERSION_CURSO = "ind-2026-12-22-p";
 var PIN_ADMIN = "2026";
 /* Dónde guarda el panel de administrador sus ajustes (láminas bloqueadas,
    PDF y actividades del modo automático): un archivo del mismo repositorio
@@ -12565,14 +12565,13 @@ var VIDEO_INICIO = 9;
 /* Desde el 2-oct-2026 es la URL /exec de la app de Capacitaciones (holcim-centro-formacion):
    la cédula se busca en Personal, el examen y el PDF quedan en el libro y la carpeta de
    Capacitaciones, y el aprobado de un trabajador Holcim pasa a GSTOR. */
-/* INDUCCION: VACIA A PROPOSITO. Hoy la app de Capacitaciones asigna a la
-   reinduccion todo lo que llega de una pagina (cursoDePagina_, en
-   02-capacitaciones/Codigo.gs): con la URL puesta, cada aprobado de la
-   induccion quedaria como "(Re) Induccion General H&S", tambien en GSTOR.
-   Vacia, no se manda nada: la cedula no se consulta (se escriben los datos)
-   y el examen avisa "Este resultado NO quedo registrado".
-   Cuando la app distinga los dos cursos, se pone esta:
-   https://script.google.com/macros/s/AKfycbwvsZML04hyfx5kB6x5-QXDduVgIvmyli6U8gSxKB6Z7IWdxY-fJcWJBrAJGDqa8175/exec */
+/* INDUCCION: aqui va la /exec del receptor PROPIO de la induccion
+   (apps-script-induccion/Codigo.gs), que escribe en la hoja de Holcim. Los
+   pasos estan en LEEME.md, "Registro en la hoja de Holcim".
+   NO poner la de la app de Capacitaciones: esa asigna a la reinduccion todo lo
+   que llega de una pagina, y pasaria a GSTOR a cada aprobado con el curso
+   equivocado.
+   Vacia no se manda nada y el examen avisa "Este resultado NO quedo registrado". */
 var REPORTE_URL   = "";                       // ej: "https://script.google.com/macros/s/XXXX/exec"
 var REPORTE_EMAIL = "german.zuica@holcim.com"; // correo de respaldo (modo "abrir correo")
 
@@ -18174,6 +18173,20 @@ document.addEventListener('DOMContentLoaded', function(){
           if(r && r.detalle) porque += ' — ' + String(r.detalle).substring(0, 160);
           elErr.textContent = 'No se pudo consultar la lista (' + porque + '). Escribe tus datos y continúa.';
           mostrarDetalle(r);
+          return;
+        }
+
+        /* INDUCCION: la hoja no tiene lista de personal (lo normal con gente que
+           apenas entra). No es que la persona falte en ella: se abre el
+           formulario sin avisos, y sin el boton de buscar, que no serviria. */
+        if(!r.encontrado && r.motivo === 'sin-personal'){
+          verificado = 'SIN LISTA';
+          bloquear(false);
+          verif.hidden = true;
+          elErr.textContent = '';
+          var sinBuscar = document.getElementById('exBuscar');
+          if(sinBuscar) sinBuscar.hidden = true;
+          abrirCampos();
           return;
         }
 
