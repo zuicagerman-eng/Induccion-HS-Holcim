@@ -12311,7 +12311,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-22-d";
+var VERSION_CURSO = "ind-2026-12-22-e";
 var PIN_ADMIN = "2026";
 /* Dónde guarda el panel de administrador sus ajustes (láminas bloqueadas,
    PDF y actividades del modo automático): un archivo del mismo repositorio
@@ -14320,7 +14320,7 @@ function cierraAuto(s){
    guion3D('mar-3d.js') trae js-induccion/tres.js (three.js, comun a todos) y
    despues el modelo; cada archivo se pide una sola vez. Al cambiar uno, subir
    VER_3D para que no se use la copia guardada. */
-var VER_3D = 1, GUIONES_3D = {};
+var VER_3D = 2, GUIONES_3D = {};
 function guion3D(modelo){
   function trae(n){
     return GUIONES_3D[n] || (GUIONES_3D[n] = new Promise(function(ok, mal){

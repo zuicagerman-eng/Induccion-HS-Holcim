@@ -209,7 +209,7 @@ export function crear(cont, op = {}) {
   function meta(a, i, dt) {           // a dónde va cada tiburón
     const s = S.n, A = a.p;
     const ronda = (cx, cz, rx, rz, v) => { const g = Math.atan2((A.z - cz) / rz, (A.x - cx) / rx) + .62; a.ang = g; let otro = TI[1 - i].ang ?? g + Math.PI; const d = angulo(otro - g); return { x: cx + Math.cos(g) * rx, z: cz + Math.sin(g) * rz, y: -.44 - i * .1 + .06 * Math.sin(S.reloj * .7 + i * 2), v: v * (1 - .28 * Math.cos(d / 2) * Math.sign(d || 1)), g: 2.1 }; };
-    if (s === 1 || s === 2) return { x: AN, z: A.z * .4, y: -1.1, v: 3.6, g: 2.6, sale: true };
+    if (s === 1 || s === 2) return { x: AN, z: A.z * .4, y: -1.1, v: 4.8, g: 3.4, sale: true };
     if (S.jaula > .5 && s !== 3 || s === 3) return { fijo: V(JX + (i ? -.12 : .1) + .16 * Math.sin(S.reloj * .55 + i * 2), -1.02 - i * .16 + .06 * Math.sin(S.reloj * .9 + i), i ? -.62 : .58), giro: i ? 1.45 : -1.0 };
     if (s === 4) return ronda(2.55, .1, 1.75, 1.85, 1.15);
     const q = ronda(NA.G.position.x, NA.G.position.z, ...RING, 1.55); if (s === 5) q.y -= 1.05 * smoothstep(A.z - NA.G.position.z, -.3, .9); return q;
@@ -223,7 +223,7 @@ export function crear(cont, op = {}) {
     a.m.rotation.set(a.cab, a.y, clamp(-a.giro * .16, -.4, .4));
   }
   function delfin(a, i, dt) {
-    if (S.n !== 2) return mueve(a, { x: AN, z: a.p.z * .5, y: -1.1, v: 3.6, g: 2.6, sale: true }, dt);
+    if (S.n !== 2) return mueve(a, { x: AN, z: a.p.z * .5, y: -1.1, v: 4.8, g: 3.4, sale: true }, dt);
     const c = NA.G.position, rx = 2.65, rz = 1.7, g = Math.atan2((a.p.z - c.z) / rz, (a.p.x - c.x) / rx), sg = 1, d = angulo(DE[1 - i].ga - g), ventana = .78, q = angulo(g + Math.PI / 2 - .05); a.ga = g;
     const m = { x: c.x + Math.cos(g + sg * .5) * rx, z: c.z + Math.sin(g + sg * .5) * rz, y: -.75, v: 2.35 * (1 - .22 * Math.cos((d || 0) / 2) * Math.sign(d || 1)), g: 3.2 }; const e = Math.hypot((a.p.x - c.x) / rx, (a.p.z - c.z) / rz);
     if (Math.abs(q) < ventana && e < 1.25 && (a.salta || q < -.5)) { a.salta = true; m.salto = true; const y0 = a.p.y, y = -.75 + 1.95 * (1 - (q / ventana) ** 2); a.p.y = y; const an = a.p.clone(); mueve(a, m, dt); a.p.y = y; const s = Math.hypot(a.p.x - an.x, a.p.z - an.z); a.cab = lerp(a.cab, -Math.atan2(y - y0, Math.max(s, .001)), .35); a.m.rotation.x = a.cab; if ((y0 < 0) !== (y < 0) && S.reloj - a.antes > .25) { a.antes = S.reloj; salpica(a.p.x, a.p.z, 26, .95); } return; }
@@ -264,7 +264,8 @@ export function crear(cont, op = {}) {
     const a = K.a + drag.a + (quieto ? 0 : .07 * Math.sin(t * .22)), e = clamp(K.e + drag.e, .03, 1.15), d = base * Math.max(K.d, ancho < 1.15 && S.n === 5 ? .5 : 0); const g = S.golpe * .035 * Math.sin(t * 60); cam.position.set(K.o.x + Math.sin(a) * Math.cos(e) * d, K.o.y + Math.sin(e) * d + g, K.o.z + Math.cos(a) * Math.cos(e) * d); cam.lookAt(K.o.x, K.o.y + g, K.o.z); }
   function dibuja() { R.render(E, cam); }
   function cuadro(ahora) { corre = false; if (!activo) return; const cr = (ahora - ult) / 1000; ult = ahora; const dt = clamp(cr, .001, .05);
-    if (!quieto) { paso(dt); camara(dt); dibuja();   // si el equipo va corto, baja la resolución antes que los cuadros
+    if (!quieto) { for (let q = clamp(cr, .001, .6); q > 0; q -= .05) { const h = Math.min(q, .05); paso(h); camara(h); } dibuja();   // un equipo lento salta cuadros, pero la historia va a tiempo con la voz
+        // si el equipo va corto, baja la resolución antes que los cuadros
       if (cr < .5) { lento = lerp(lento, cr, .05); if (++cuadros > 50 && lento > .03 && dpr > .75) { dpr = Math.max(.75, dpr * .8); cuadros = 0; lento = .016; R.setPixelRatio(dpr); R.setSize(cont.clientWidth, cont.clientHeight, false); } } pide(); }
     else { camara(0, true); dibuja(); } }
   function pide() { if (!corre && activo && lista) { corre = true; requestAnimationFrame(cuadro); } }
