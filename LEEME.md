@@ -180,22 +180,54 @@ leía: se recortó de la imagen y va escrita debajo (clases `ca-*`, bloque
 | `imagenes-induccion/caso-accidente.jpg` | La tira, sin la fórmula. |
 | `audio-induccion/caso.mp3` | Narración (30 s), pasada a mono 80 kbps. |
 
-## Jerarquía de controles (lámina 13, cierra el módulo 1)
+## Jerarquía de controles en 3D (lámina 13)
 
-Va después de «Condiciones de seguridad». Como en el curso anterior: la
-pirámide invertida de cinco niveles con la flecha de «más eficaz» a «menos
-eficaz» y, al tocar un nivel o su número, su definición con el ejemplo de los
-tiburones. Hay que abrir los cinco para avanzar. Es HTML y CSS (clases `jc-*`,
-bloque `INDUCCION: JERARQUIA DE CONTROLES` del `<style>` y su bloque en el
-código). No tiene que ver con la «Jerarquía de controles para trabajo en
-alturas» del módulo 4, que es otro componente (`jer*`).
+Va después de «Condiciones de seguridad». A la izquierda, la pirámide
+invertida de cinco niveles con la flecha de «más eficaz» a «menos eficaz» y,
+debajo, la definición del nivel que se toque. A la derecha, el ejemplo de los
+tiburones en un estanque 3D que cambia con cada nivel:
 
-Los cinco dibujos (el nadador solo, con delfines, con el tiburón enjaulado,
-con el letrero «Peligro» y con gorro, gafas y snorkel) imitan los del curso
-anterior, pero son SVG dentro de la lámina, no imágenes: se ven nítidos a
-cualquier tamaño. Los trapecios llevan degradado, sombra y, el abierto, un
-filete blanco; en pantallas de 900 px o menos los lados son menos inclinados
-para que «Controles administrativos» quepa adentro.
+| Nivel | Lo que pasa en el estanque | Reducción |
+|---|---|---|
+| (ninguno) | La persona asustada, con dos tiburones rondando | 0 % |
+| 1. Eliminación | Los tiburones se van | 100 % |
+| 2. Sustitución | Llegan dos delfines que saltan | 75 % |
+| 3. Controles de ingeniería | Una jaula baja y encierra a los tiburones | 50 % |
+| 4. Controles administrativos | Sale el aviso «Peligro» y la línea de boyas | 25 % |
+| 5. EPP | Gorro, gafas y snorkel; los tiburones siguen ahí | 5 % |
+
+- Hay que abrir los cinco para avanzar. «Ver sin controles» vuelve al comienzo
+  sin perder lo visto. Se gira arrastrando; en celular, el dedo hacia arriba o
+  abajo sigue moviendo la lámina.
+- En el modo automático la voz abre los niveles y el estanque la sigue (las dos
+  versiones), sin nada especial en el guion.
+- **Código:** clases `jc-*` (pirámide y definiciones) y `j3-*` (estanque) en el
+  `<style>`; bloque `INDUCCION: JERARQUIA DE CONTROLES` en el `<script>`. No
+  tiene que ver con la «Jerarquía de controles para trabajo en alturas» del
+  módulo 4, que es otro componente (`jer*`).
+- **Modelo:** `js-induccion/mar-3d.js`, hecho por completo con código (no hay
+  imágenes ni modelos descargados). Se pide al acercarse a la lámina, solo
+  dibuja mientras está a la vista y, si el equipo va corto, baja la resolución.
+- **Sin 3D** (equipo sin WebGL o archivo que no llega) salen en grande los cinco
+  dibujos de antes, que siguen dentro de la lámina. Con «reducir movimiento»
+  activado, el estanque queda quieto en cada nivel.
+
+### Modelos 3D: archivos y cómo se compilan
+
+`js-induccion/tres.js` es el motor (three.js 0.170, licencia MIT, solo con lo
+que se usa; unos 140 KB comprimido) y lo comparten todos los modelos nuevos;
+cada modelo pesa unos 17 KB. La función `guion3D('mar-3d.js')` del `index.html`
+los trae en orden y una sola vez. Las fuentes están en `js-induccion/fuente/`
+y se compilan con:
+
+```bash
+npm install three@0.170.0 esbuild@0.24 && node ruta/al/repositorio/js-induccion/fuente/construye.mjs
+```
+
+(en una carpeta aparte, para no dejar `node_modules` en el repositorio). Un
+modelo nuevo se agrega a la lista `MODELOS` de `construye.mjs`. Al cambiar
+cualquiera, subir `VER_3D` en el `index.html`. El andamio de la lámina 73 es
+anterior y trae su propia copia del motor.
 
 ## Indicadores de liderazgo visible B.o.G (lámina 14)
 

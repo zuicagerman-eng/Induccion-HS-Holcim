@@ -7294,6 +7294,39 @@
     .jc-def h3{font-size:16px; padding:8px 14px}
     .jc-vacio{padding:16px 14px; font-size:14.5px}
   }
+  /* ----- Jerarquía de controles: el estanque en 3D -----
+     La pirámide y la definición a la izquierda; a la derecha el estanque, que
+     cambia con cada nivel. Modelo en js-induccion/mar-3d.js. Clases j3-*. */
+  .jc.j3{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); grid-template-rows:auto minmax(0,1fr); gap:14px 26px; align-items:stretch}
+  .j3 .jc-pir{grid-column:1; grid-row:1} .j3 .jc-defs{grid-column:1; grid-row:2; align-items:stretch}
+  .j3 .jc-ico{display:none}
+  .j3 .jc-vacio{padding:18px 16px; font-size:15px}
+  .j3 .jc-def{align-self:stretch} .j3 .jc-def h3{padding:8px 16px; font-size:17px} .j3 .jc-cuerpo{padding:11px 16px 13px; font-size:15px; line-height:1.45} .j3 .jc-cuerpo p+p{margin-top:4px}
+  .j3-escena{position:relative; grid-column:2; grid-row:1 / span 2; min-height:clamp(260px, calc(100vh - 372px), 570px); overflow:hidden; border-radius:18px; box-shadow:var(--shadow);
+    background:linear-gradient(180deg,#bfe6fa 0%,#e9f7fe 46%,#f7fcff 62%,#cfe6f1 100%)}
+  .j3-med{position:absolute; left:12px; top:12px; display:grid; grid-template-columns:auto auto; align-items:center; gap:1px 12px; padding:8px 14px 10px; border-radius:14px; background:rgba(9,30,62,.9); color:#fff; pointer-events:none}
+  .j3-med span{font:700 12px/1.25 var(--font)} .j3-med b{font:800 25px/1 var(--font); font-variant-numeric:tabular-nums; text-align:right; min-width:76px}
+  .j3-med i{grid-column:1 / -1; display:block; height:8px; margin-top:6px; border-radius:6px; background:rgba(255,255,255,.22); overflow:hidden}
+  .j3-med i::before{content:""; display:block; width:100%; height:100%; border-radius:6px; background:var(--c,#1aa6e0); transform-origin:0 50%; transform:scaleX(var(--v,0)); transition:transform .9s cubic-bezier(.2,.8,.3,1), background .3s}
+  .j3-b,.j3-pista{border:0; border-radius:999px; background:rgba(9,30,62,.9); color:#fff; font:700 13px/1.2 var(--font)}
+  .j3-b{position:absolute; right:12px; top:12px; display:inline-flex; align-items:center; gap:7px; min-height:38px; padding:0 15px; cursor:pointer} .j3-b:hover{background:#1877c4} .j3-b:focus-visible{outline:3px solid #ff9f3d; outline-offset:2px} .j3-b[hidden]{display:none!important}
+  .j3-b svg{width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round}
+  .j3-pista{position:absolute; left:50%; bottom:12px; transform:translateX(-50%); margin:0; padding:9px 16px; white-space:nowrap; pointer-events:none; transition:opacity .5s} .j3-pista.fuera{opacity:0}
+  @media(min-height:900px) and (min-width:861px){ .j3 .jc-cuerpo{font-size:17px; line-height:1.5; padding:15px 18px} .j3 .jc-def h3{font-size:18.5px; padding:10px 18px} .j3 .jc-vacio{font-size:17px} }
+  @media(max-height:820px){ .jc.j3{gap:10px 24px} .j3 .jc-cuerpo{padding:9px 14px 10px; font-size:14.2px; line-height:1.42} .j3 .jc-def h3{padding:7px 14px; font-size:16px} .j3 .jc-vacio{padding:14px; font-size:14.5px} }
+  .slide.apretado .j3 .jc-cuerpo{font-size:13.6px; line-height:1.38; padding:7px 13px 8px} .slide.apretado .j3 .jc-def h3{padding:5px 13px; font-size:15px} .slide.apretado .j3-escena{min-height:clamp(230px, calc(100vh - 330px), 640px)}
+  @media(min-height:700px) and (min-width:861px){ .slide.apretado:not(.muy-apretado) .j3 .jc-cuerpo{font-size:15px; line-height:1.42; padding:9px 14px} .slide.apretado:not(.muy-apretado) .j3 .jc-def h3{padding:6px 14px; font-size:16px} }
+  .slide.muy-apretado .jc.j3,.slide.ultra .jc.j3{--jc-alto:35px; --jc-gap:5px; gap:8px 22px} .slide.muy-apretado .j3 .jc-cuerpo,.slide.ultra .j3 .jc-cuerpo{font-size:13.2px; line-height:1.34} .slide.muy-apretado .j3-escena,.slide.ultra .j3-escena{min-height:0}
+  @media(max-width:860px){
+    .jc.j3{--jc-alto:40px; --jc-gap:6px; grid-template-columns:minmax(0,1fr); grid-template-rows:none; gap:12px}
+    .j3 .jc-pir,.j3 .jc-defs,.j3-escena{grid-column:1; grid-row:auto} .j3-escena{order:-1; min-height:0!important; height:clamp(228px, 64vw, 440px)}
+    .j3 .jc-cuerpo{font-size:14.8px!important; line-height:1.45!important} .j3-med{padding:6px 11px 8px; gap:0 9px} .j3-med span{font-size:11.5px} .j3-med b{font-size:20px; min-width:60px} .j3-b{padding:0 12px; font-size:12.5px; min-height:36px; right:10px; top:10px}
+    .j3-med{top:auto; bottom:10px; left:10px} .j3-pista{bottom:auto; top:10px; left:10px; transform:none} .abierta .j3-pista{opacity:0}
+  }
+  /* Equipo sin 3D: los cinco dibujos de siempre, en grande. */
+  .j3-escena.sin3d .jc-ico{position:absolute; inset:76px 16px 62px; width:auto; padding:0; border:0; border-radius:12px; background:#fff; display:none; place-items:center} .j3-escena.sin3d .jc-ico.on{display:grid} .j3-escena.sin3d .jc-ico svg{width:100%; height:100%}
+  .j3-escena.sin3d canvas{display:none} .j3-escena.sin3d .j3-med{top:12px; bottom:auto} .j3-escena.sin3d .j3-pista{top:auto; bottom:12px; left:50%; transform:translateX(-50%); white-space:normal; width:min(88%,460px); text-align:center; opacity:1}
+  @media(prefers-reduced-motion:reduce){ .j3-med i::before,.j3-pista{transition:none} }
 
   /* ===== INDUCCION: JERARQUIA LEGAL (lamina 37, la piramide de Kelsen) =====
      Como en el curso anterior: el recuadro cian con el icono en un circulo
@@ -8399,7 +8432,7 @@
       <div class="eyebrow rv up">Generalidades / Conceptos básicos</div>
       <h2 class="rv up" style="--d:1">Jerarquía de controles</h2>
       <p class="lead rv up" style="--d:2">Toca cada nivel de la pirámide para conocer su definición. 👆</p>
-      <div class="jc" id="jcGeneral">
+      <div class="jc j3" id="jcGeneral">
         <div class="jc-pir rv up" style="--d:3">
           <div class="jc-flecha" aria-hidden="true"><span class="jc-mas">Más<br>eficaz</span><span class="jc-menos">Menos<br>eficaz</span></div>
           <div class="jc-niveles">
@@ -8432,6 +8465,11 @@
             <h3>5. EPP</h3>
             <div class="jc-cuerpo"><div class="jc-txt"><p>El uso de EPP protege contra posibles daños a la salud o integridad física por la exposición al peligro y <b>debe usarse de manera complementaria a las anteriores medidas</b>. Puede reducir el riesgo un 5%.</p></div><div class="jc-ico"><svg viewBox="0 0 120 64" role="img" aria-label="Una persona nada con gorro, gafas de natación y snorkel."><path d="M45 49 C46 39 74 39 75 49Z" fill="#1d4f91" stroke="#24344f" stroke-width="1.6"/><path d="M64 37.5 Q73.5 39 73.5 31 V11" fill="none" stroke="#24344f" stroke-width="5" stroke-linecap="round"/><path d="M64 37.5 Q73.5 39 73.5 31 V11" fill="none" stroke="#f5a300" stroke-width="2.6" stroke-linecap="round"/><circle cx="60" cy="29" r="10.5" fill="#f7c9a2" stroke="#24344f" stroke-width="1.6"/><path d="M49.5 28 A10.5 10.5 0 0 1 70.5 28 Q60 22.5 49.5 28Z" fill="#d7262e" stroke="#24344f" stroke-width="1.4" stroke-linejoin="round"/><path d="M53 28.7 C57 26.5 63 26.5 67 28.7" fill="none" stroke="#ff8a8a" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><path d="M49.7 30.6 H70.3" stroke="#24344f" stroke-width="2.4"/><rect x="52.5" y="27.2" width="15" height="7.6" rx="3.4" fill="#5fd0f5" stroke="#24344f" stroke-width="1.5"/><path d="M60 27.6 V34.4" stroke="#24344f" stroke-width="1.3"/><path d="M54.8 29 L56.8 31.5 M62.2 29 L64.2 31.5" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/><path d="M57.4 37 Q60 38.6 62.6 37" fill="none" stroke="#24344f" stroke-width="1.2" stroke-linecap="round"/><path d="M-4 44 q4 -3.4 8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 L124 66 L-4 66Z" fill="#dff3fb"/><path d="M-4 44 q4 -3.4 8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0" fill="none" stroke="#1bb4e4" stroke-width="3" stroke-linecap="round"/><path d="M0 54 q4 -3.4 8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0" fill="none" stroke="#1d4f91" stroke-width="3" stroke-linecap="round"/></svg></div></div>
           </article>
+        </div>
+        <div class="j3-escena rv up" style="--d:5" role="group" aria-label="Estanque en 3D">
+          <div class="j3-med" aria-hidden="true" data-no-leer><span>Reducción<br>del riesgo</span><b>0%</b><i></i></div>
+          <button type="button" class="j3-b" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></svg>Ver sin controles</button>
+          <p class="j3-pista" data-no-leer>Arrastra para girar</p>
         </div>
       </div>
     </div>
@@ -12273,7 +12311,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-22-c";
+var VERSION_CURSO = "ind-2026-12-22-d";
 var PIN_ADMIN = "2026";
 /* Dónde guarda el panel de administrador sus ajustes (láminas bloqueadas,
    PDF y actividades del modo automático): un archivo del mismo repositorio
@@ -14278,27 +14316,115 @@ function cierraAuto(s){
   caja.classList.add('rearmable');
   caja.__rearmar = function(){ alto = -1; pintar(0); };
 })();
+/* ====== INDUCCION: MODELOS 3D ======
+   guion3D('mar-3d.js') trae js-induccion/tres.js (three.js, comun a todos) y
+   despues el modelo; cada archivo se pide una sola vez. Al cambiar uno, subir
+   VER_3D para que no se use la copia guardada. */
+var VER_3D = 1, GUIONES_3D = {};
+function guion3D(modelo){
+  function trae(n){
+    return GUIONES_3D[n] || (GUIONES_3D[n] = new Promise(function(ok, mal){
+      var r = candidatos('js-induccion/' + n), i = 0;
+      (function pide(){
+        var e = document.createElement('script');
+        e.src = r[i] + '?v=' + VER_3D; e.async = true; e.onload = ok;
+        e.onerror = function(){ if(++i < r.length) pide(); else { delete GUIONES_3D[n]; mal(new Error('no llegó ' + n)); } };
+        document.head.appendChild(e);
+      })();
+    }));
+  }
+  return trae('tres.js').then(function(){ return trae(modelo); });
+}
 /* ====== INDUCCION: JERARQUIA DE CONTROLES (la general, modulo 1) ======
    Cinco niveles que se abren en cualquier orden. Cada uno es barrera: hay
-   que verlos todos para avanzar. La ficha del nivel abierto se ve a la
-   derecha y los demas niveles se atenuan. */
+   que verlos todos para avanzar. La definicion del nivel abierto sale debajo
+   de la piramide y el estanque 3D de la derecha muestra el ejemplo: sin
+   tiburones, con delfines, encerrados en la jaula, con el aviso de peligro y
+   con gorro, gafas y snorkel. js-induccion/mar-3d.js (y tres.js, el motor) se
+   piden al acercarse a la lamina y solo dibujan mientras esta a la vista. En el
+   modo automatico la voz abre los niveles y el estanque la sigue. Sin WebGL
+   quedan los cinco dibujos de siempre, en grande. */
 (function(){
   var caja=document.getElementById('jcGeneral'); if(!caja) return;
+  var s=caja.closest('.slide');
   var niveles=Array.prototype.slice.call(caja.querySelectorAll('.jc-nivel'));
   var fichas =Array.prototype.slice.call(caja.querySelectorAll('.jc-def'));
+  var icos   =Array.prototype.slice.call(caja.querySelectorAll('.jc-ico'));
+  var esc=caja.querySelector('.j3-escena'), med=esc.querySelector('.j3-med'), num=med.querySelector('b');
+  var sinCtl=esc.querySelector('.j3-b'), pista=esc.querySelector('.j3-pista');
+  var INVITA=pista.textContent, BAJA=[0,100,75,50,25,5], actual=-1, M=null, listo=false, fallo=false, cuenta=0, visto=0;
+  var QUE=['Una persona nada asustada entre dos tiburones.'].concat(icos.map(function(x){ var g=x.querySelector('svg'); return g ? g.getAttribute('aria-label') : ''; }));
+  var quieto=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function medidor(k){
+    var a=visto, b=BAJA[k], t0=0; cancelAnimationFrame(cuenta);
+    med.style.setProperty('--v', b/100);
+    if(k) med.style.setProperty('--c', niveles[k-1].style.getPropertyValue('--c'));
+    if(quieto || !s.classList.contains('active')){ visto=b; num.textContent=b+'%'; return; }
+    (function paso(t){
+      if(t && !t0) t0=t;
+      var f=t ? Math.min(1,(t-t0)/700) : 0; visto=Math.round(a+(b-a)*(1-Math.pow(1-f,3)));
+      num.textContent=visto+'%'; if(f<1) cuenta=requestAnimationFrame(paso);
+    })(0);
+  }
   function ver(i){
+    actual=i;
     niveles.forEach(function(n,k){ n.classList.toggle('on', k===i); n.setAttribute('aria-pressed', k===i ? 'true' : 'false'); });
     fichas.forEach(function(f,k){ f.classList.toggle('on', k===i); });
+    icos.forEach(function(f,k){ f.classList.toggle('on', k===i); });
     caja.classList.toggle('abierta', i>=0);
+    sinCtl.hidden = i<0;
+    esc.setAttribute('aria-label', 'Estanque en 3D. '+QUE[i+1]);
+    medidor(i+1);
+    if(M) M.nivel(i+1);
   }
   niveles.forEach(function(n,i){
     n.classList.add('req');
     n.setAttribute('aria-pressed','false');
-    n.addEventListener('click', function(){ ver(i); n.classList.add('visto'); markDone(n); });
+    n.addEventListener('click', function(){
+      ver(i); n.classList.add('visto'); markDone(n);
+      /* En celular la definicion queda debajo: se sube hasta que se lea. */
+      var f=fichas[i].getBoundingClientRect().bottom-s.getBoundingClientRect().bottom+14;
+      if(f>0) s.scrollBy({ top:f, behavior:quieto ? 'auto' : 'smooth' });
+    });
   });
+  sinCtl.onclick=function(){ var n=niveles[actual]; ver(-1); if(n) n.focus({ preventScroll:true }); };
   /* Lo llama rearmar() al volver a la lamina hacia atras. */
   caja.classList.add('rearmable');
   caja.__rearmar = function(){ niveles.forEach(function(n){ n.classList.remove('visto'); }); ver(-1); };
+
+  function sin3d(e){
+    if(fallo) return;
+    if(e && window.console) console.warn('Estanque 3D:', e);
+    fallo=true; esc.classList.add('sin3d');
+    icos.forEach(function(x){ esc.appendChild(x); });
+    pista.classList.remove('fuera');
+    pista.textContent='Este equipo no puede mostrar el estanque en 3D. Al tocar cada nivel sale su dibujo.';
+  }
+  function crea(){
+    if(M || fallo || !listo) return;
+    try{
+      M=Mar3D.crear(esc, { captura:!!window.__a3Captura, alTocar:function(){ pista.classList.add('fuera'); }, alCaer:sin3d });
+      pista.textContent=INVITA;
+      if(actual>=0) M.nivel(actual+1);
+      if(window.__a3Captura) window.__j3=M;
+    }catch(e){ sin3d(e); }
+  }
+  registrarMedio(caja, function(){
+    pista.textContent='Cargando el estanque en 3D…';
+    guion3D('mar-3d.js').then(function(){ listo=true; if(s.classList.contains('active')) crea(); }, sin3d);
+  });
+  /* Al entrar arranca; al salir se detiene. */
+  var dentro=false, quita=0;
+  function revisa(){
+    var on=s.classList.contains('active');
+    if(on===dentro) return;
+    dentro=on; clearTimeout(quita);
+    if(on){ crea(); quita=setTimeout(function(){ if(M) pista.classList.add('fuera'); }, 9000); }
+    if(M) M.activar(on);
+  }
+  new MutationObserver(revisa).observe(s, { attributes:true, attributeFilter:['class'] });
+  revisa();
 })();
 /* ====== INDUCCION: ACTIVIDAD "CONCEPTOS EN ESCENA" ======
    Arrastrar con el dedo o el raton (eventos de puntero: el arrastre nativo
