@@ -4,6 +4,7 @@
 import * as T from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { V, C, lerp, clamp, PI, TAU, az, suave, tr, sale, rojo, verde, navy, cian, lima, amar, acero, gris, negro, M, mate, materiales, lote, lienzo, placa, palabra, visto, redondo, franja, persona, arnes } from './gente.mjs';
+import { logoVuelta } from './logo.mjs';
 
 export function crear(cont, op = {}) {
   const quieto = op.quieto ?? matchMedia('(prefers-reduced-motion: reduce)').matches; materiales(); mate('d', .55, .12, { side: T.DoubleSide });
@@ -24,7 +25,8 @@ export function crear(cont, op = {}) {
     for (let i = 0; i < 16; i++) fijo.caja(az(.6, 2), .008, az(.5, 1.5), i % 2 ? '#bec4c7' : '#ced2d3', V(az(-8.5, 9), .017 + i * .0002, az(-4.6, 3)));
     for (const [x, z, e] of [[-10.6, -5.4, 1.25], [-9.2, -6.9, 1], [9.9, -6.4, 1.2], [11.2, -4.8, .95], [7.9, -7.2, .9], [-11.2, 1.6, .8]]) { fijo.tubo(V(x, 0, z), V(x, 1.15 * e, z), .1 * e, '#7a5636'); for (const [a, b, c, r] of [[0, 1.75, 0, .72], [-.42, 1.4, .15, .5], [.42, 1.45, -.1, .52], [.05, 2.25, .05, .5]]) fijo.esf(r * e, b > 2 ? '#5bb04a' : '#4a9d40', V(x + a * e, b * e, z + c * e), V(1, .9, 1), 'm', 14); } }
 
-  /* silo vecino completo, para que se entienda qué es lo que está cortado */
+  /* silo vecino completo, para que se entienda qué es lo que está cortado; el símbolo mira a la cámara */
+  const logoV = logoVuelta(() => 2.12, 5.6, 1.3, 'color', true); logoV.position.set(-7.1, 0, -4.4); logoV.rotation.y = .6; S.add(logoV);
   { const x = -7.1, z = -4.4; fijo.tubo(V(x, 2.6, z), V(x, 8.2, z), 2.1, '#e6eaec', 2.1, 40).tubo(V(x, .9, z), V(x, 2.6, z), .4, '#cfd6da', 2.1, 40).tubo(V(x, 7.2, z), V(x, 7.75, z), 2.13, cian, 2.13, 40).tubo(V(x, 6.95, z), V(x, 7.1, z), 2.13, lima, 2.13, 40).geo(new T.ConeGeometry(2.16, .55, 40), '#d5dbdf', V(x, 8.47, z)).tubo(V(x, 8.6, z), V(x, 9.3, z), .28, '#8b98a2');
     for (let y = 3.4; y < 7; y += .9) fijo.geo(new T.TorusGeometry(2.1, .02, 6, 40), '#b9c2c8', V(x, y, z), [PI / 2, 0, 0]); for (let i = 0; i < 6; i++) { const a = i / 6 * TAU + .3; fijo.tubo(V(x + Math.cos(a) * 1.95, 0, z + Math.sin(a) * 1.95), V(x + Math.cos(a) * 1.95, 3, z + Math.sin(a) * 1.95), .1, '#5f7386'); }
     fijo.tubo(V(x, 9.2, z), V(-2.9, 9.95, -1.8), .13, '#8b98a2', .13, 12).tubo(V(-2.9, 9.95, -1.8), V(-1.7, 9.95, -1.1), .13, '#8b98a2', .13, 12).esf(.17, '#8b98a2', V(-1.7, 9.95, -1.1)).esf(.13, '#8b98a2', V(-2.9, 9.95, -1.8)).esf(.2, '#8b98a2', V(x, 9.2, z)); }
@@ -173,7 +175,7 @@ export function crear(cont, op = {}) {
   const E = { n: 0, t: 0, r: 0, paso: null, ve: 0, v: 1 }, K = { o: V(0, 6, 0), a: 0, e: 0, d: 20 }, D0 = {}, drag = { a: 0, e: 0, va: 0, on: false }; let ancho = 1, activo = true, corre = false, lista = false, ult = 0, lento = 0, cuadros = 0, vuelo = 1, bf = 0, oculto = false;
   const vista = q => { const f = Math.tan(cam.fov / 2 * PI / 180), o = q[1].clone(), c = clamp((ancho - 1.4) * .3, 0, .12) * q[5]; o.y -= q[5] * .1; o.x += c; return { o, a: q[2], e: q[3], d: Math.max(q[4] / (f * ancho), q[5] / f) * 1.05 }; };
   const meta = () => { const l = VISTA[E.n], t = E.n === E.ve ? E.t : 0; let m = vista(l[0]); for (let i = 1; i < l.length; i++) { const k = tr(t, l[i][0], l[i][0] + 1.4); if (k <= 0) break; const q = vista(l[i]); m.o.lerp(q.o, k); m.a = lerp(m.a, q.a, k); m.e = lerp(m.e, q.e, k); m.d = lerp(m.d, q.d, k) * (1 + .12 * Math.sin(k * PI)); } return m; };
-  function encuadra() { const w = cont.clientWidth, h = cont.clientHeight; if (!w || !h) return; ancho = w / h; R.setPixelRatio(dpr); R.setSize(w, h, false); cam.aspect = ancho; cam.updateProjectionMatrix(); if (lista) { camara(0); dibuja(); } pide(); }
+  function encuadra() { const w = cont.clientWidth, h = cont.clientHeight; if (!w || !h) return; ancho = w / h; logoV.visible = ancho > 1.5; /* en el celular quedaría cortado por el borde */ R.setPixelRatio(dpr); R.setSize(w, h, false); cam.aspect = ancho; cam.updateProjectionMatrix(); if (lista) { camara(0); dibuja(); } pide(); }
   function camara(dt, ya) { const m = meta(); vuelo = ya ? 1 : Math.min(1, vuelo + dt / 1.1); const k = 1 - Math.pow(1 - vuelo, 3); if (vuelo >= 1) Object.assign(K, m); else { K.o.lerpVectors(D0.o, m.o, k); K.a = lerp(D0.a, m.a, k); K.e = lerp(D0.e, m.e, k); K.d = lerp(D0.d, m.d, k); }
     if (!drag.on) { drag.a += drag.va * dt; drag.va *= Math.exp(-dt * 3); } drag.a = clamp(drag.a, -.95, .95); const a = K.a + drag.a + (quieto ? 0 : .035 * Math.sin(E.r * .25)), e = clamp(K.e + drag.e, .03, .9), d = K.d; cam.position.set(K.o.x + Math.sin(a) * Math.cos(e) * d, Math.max(.4, K.o.y + Math.sin(e) * d), K.o.z + Math.cos(a) * Math.cos(e) * d); cam.lookAt(K.o); cam.updateMatrixWorld();
     const s = clamp(K.d * .36, 5, 11), c = sol.shadow.camera; sol.target.position.set(K.o.x * .5, K.o.y, -.5); sol.position.copy(sol.target.position).add(V(-7, 10, 15)); if (Math.abs(c.right - s) > .01) { c.left = c.bottom = -s; c.right = c.top = s; c.near = 1; c.far = 46; c.updateProjectionMatrix(); } }

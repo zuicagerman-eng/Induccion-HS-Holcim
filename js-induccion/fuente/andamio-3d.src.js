@@ -4,6 +4,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { logoPlano, logoVuelta, perfil as curvaDe } from './logo.mjs';
 
 const V = (x, y, z) => new T.Vector3(x, y, z);
 const N1 = 1.9, N2 = 3.8;                 // alturas de las dos plataformas
@@ -78,7 +79,7 @@ function persona(m, { brazos, arnes = false, extra }) {
   const cas = [[.0, .118], [.03, .117], [.065, .108], [.098, .082], [.116, .046], [.121, .008], [.123, 0]].map(q => new T.Vector2(q[0], q[1]));
   p.mete(new T.LatheGeometry(cas.reverse(), 36), m.blanco, V(0, 1.7, .002), [-.05, 0, 0], [1, 1.02, 1.16]);
   p.mete(new T.CylinderGeometry(.128, .132, .012, 36), m.blanco, V(0, 1.7, .004), [-.05, 0, 0], [1, 1, 1.15]); p.mete(new T.CylinderGeometry(.095, .1, .011, 28), m.blanco, V(0, 1.697, .1), [.12, 0, 0], [1, 1, .82]);
-  p.mete(new T.TorusGeometry(.112, .011, 8, 24, Math.PI), m.blanco, V(0, 1.708, .004), [-.05, Math.PI / 2, 0], [1.15, 1.03, 1.3]);
+  p.mete(new T.TorusGeometry(.112, .011, 8, 24, Math.PI * .7), m.blanco, V(0, 1.708, .004), [-.05, Math.PI / 2, 0], [1.15, 1.03, 1.3]);
   // brazos
   brazos.forEach((b, i) => { const s = i ? 1 : -1, h = V(s * .213, 1.385, 0); p.mete(new T.SphereGeometry(.071, 18, 14), m.manga, h); p.hueso(h, b[0], .064, .053, m.manga); p.hueso(b[0], b[1], .053, .041, m.manga);
     const mid = h.clone().lerp(b[0], .58), dir = b[0].clone().sub(h).normalize().multiplyScalar(.026); p.tubo(mid.clone().sub(dir), mid.clone().add(dir), .0615, m.reflectivo, .0605, 18);
@@ -92,7 +93,9 @@ function persona(m, { brazos, arnes = false, extra }) {
     p.mete(new T.TorusGeometry(.034, .008, 8, 22), m.acero, V(0, 1.335, -.165), [.5, 0, 0]);
     p.mete(new T.PlaneGeometry(.13, .195), m.precinto, V(.115, 1.03, -.165), [.05, Math.PI, .06]); p.curva([V(.075, 1.17, -.145), V(.1, 1.15, -.16), V(.113, 1.122, -.166)], .004, m.negro, 8);
   }
-  if (extra) extra(p); return p.arma();
+  if (extra) extra(p); const g = p.arma();
+  { const l = logoVuelta(curvaDe(cas.map(q => [q.x, q.y])), .042, .052, 'color', true, 1.16, .003); l.position.set(0, 1.7, .002); l.rotation.x = -.05; l.scale.y = 1.02; g.add(l); }
+  return g;
 }
 
 /* ---------- escena ---------- */
@@ -116,6 +119,8 @@ export function crear(cont, op = {}) {
   losa(BW - .06, BD - .06, .48, .05, new T.MeshStandardMaterial({ color: '#aab1b6', roughness: .9 }), -.06); fijo.mete(gp, m.piso, V(0, .032, BZ), [-Math.PI / 2, 0, 0]);
   const PH = 6.25, PW = 7.4; fijo.caja(PW, PH, .4, m.muro, V(0, PH / 2, PARED - .2)); fijo.caja(PW + .16, .16, .56, m.aceroOsc, V(0, PH + .07, PARED - .2), null, .03);
   for (const x of [-PW / 2 + .02, PW / 2 - .02]) fijo.caja(.26, PH, .5, m.muro, V(x, PH / 2, PARED - .18));
+  // logo de la empresa: en el muro y, al acercarse al punto 5, en el tablero que están pintando
+  const logoT = logoPlano(.66); logoT.position.set(-.67, 4.76, PARED + .02); logoT.visible = false; E.add(logoT); { const l = logoPlano(2.0); l.position.set(1.8, 5.35, PARED + .004); E.add(l); }
   // persiana de ventilación y tubería
   fijo.caja(1.36, 1.2, .08, m.viga, V(1.2, 2.95, PARED + .01), null, .02); for (let i = 0; i < 8; i++) fijo.caja(1.2, .1, .03, m.persiana, V(1.2, 2.5 + i * .13, PARED + .06), [.6, 0, 0]);
   fijo.curva([V(3.2, .05, PARED + .14), V(3.2, 2, PARED + .14), V(3.2, 5.2, PARED + .14), V(3.2, 5.7, PARED + .14)], .075, m.pinturaAzul, 40); for (const y of [.7, 2.4, 4.1, 5.5]) fijo.mete(new T.CylinderGeometry(.105, .105, .07, 20), m.aceroOsc, V(3.2, y, PARED + .14));
@@ -224,7 +229,7 @@ export function crear(cont, op = {}) {
   new ResizeObserver(mide).observe(cont); aplica(); mide(); vuela(0, 0);
   return {
     estado(v) { S.meta = v ? 1 : 0; if (foco === 1) vuela(clave(1)); pide(); }, get esSeguro() { return S.meta === 1; },
-    enfocar(n) { foco = n; libre = false; vueltaMeta = 0; vuela(clave(n)); }, girar() { vueltaMeta = vueltaMeta ? 0 : 1; pide(); return !!vueltaMeta; },
+    enfocar(n) { foco = n; logoT.visible = n === 5 && S.meta === 1; libre = false; vueltaMeta = 0; vuela(clave(n)); }, girar() { vueltaMeta = vueltaMeta ? 0 : 1; pide(); return !!vueltaMeta; },
     zoom(f) { libre = true; const d = cam.position.clone().sub(ctl.target).multiplyScalar(f); if (d.length() < 1.4 || d.length() > 32) return; cam.position.copy(ctl.target).add(d); ctl.update(); pide(); },
     activar(v) { activo = v; if (v) { ult = performance.now(); pide(); } }, salta(v) { S.meta = S.val = v; aplica(); if (foco) vuela(clave(foco), 0); pide(); }, info: () => R.info.render,
   };

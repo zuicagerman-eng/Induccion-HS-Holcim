@@ -229,6 +229,32 @@ modelo nuevo se agrega a la lista `MODELOS` de `construye.mjs`. Al cambiar
 cualquiera, subir `VER_3D` en el `index.html`. El andamio de la lámina 73 es
 anterior y trae su propia copia del motor.
 
+### El logo de Holcim en las escenas 3D
+
+`js-induccion/fuente/logo.mjs` tiene el logo oficial calcado en trazos (no es
+una imagen aparte) y lo pone como calcomanía:
+
+- `logoPlano` para superficies planas, `logoVuelta` para silos, cascos y otras
+  formas redondas, y `logoLargo` para la olla de la mixer y tanques acostados.
+- Tonos: `color` (fondos claros), `blanco` (sobre azul o rojo) y `sello` (solo
+  el símbolo en un círculo blanco, para cascos de color).
+
+La regla es un logo protagonista por toma y los demás pequeños, donde irían de
+verdad:
+
+| Lámina | Dónde está |
+|---|---|
+| 13 | Tablero del muelle y gorro del nadador |
+| 21 | Puerta y olla de la mixer, silo, puerta de la camioneta y cascos |
+| 30 | Techo y fachada, encabezado de los permisos, puerta del camión grúa y cascos |
+| 73 | Muro, tablero que pintan (punto 5) y cascos |
+| 129 | Costado del camión (dibujo, no 3D) |
+| 135 | Silo vecino (solo el símbolo) y cascos |
+| 150 | Fachada, puerta del camión de la brigada, tanque y cascos |
+
+En la regla 8 la olla queda cortada por el encuadre; ahí se oculta su logo y se
+ve el de la puerta.
+
 ## Reglas HSE en 3D (módulo 2, lámina 21)
 
 La lámina que ya existía (mismos ocho textos e íconos), ahora con una planta de
@@ -996,7 +1022,7 @@ es el punto 5. No cambia la numeración.
   npx esbuild js-induccion/fuente/andamio-3d.src.js --bundle --minify --format=iife --global-name=Andamio3D --outfile=js-induccion/andamio-3d.js
   ```
 
-  Al cambiarlo, subir también el `?v=1` de `guion()` en `index.html`, para que
+  Al cambiarlo, subir también `VER_3D` en `index.html`, para que
   los navegadores no se queden con el anterior.
 - **Sin 3D:** si el equipo no tiene WebGL o el archivo no llega, en lugar del
   andamio quedan las dos tarjetas en grande con un aviso, y todo el texto.
