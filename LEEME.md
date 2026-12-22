@@ -216,7 +216,7 @@ tiburones en un estanque 3D que cambia con cada nivel:
 
 `js-induccion/tres.js` es el motor (three.js 0.170, licencia MIT, solo con lo
 que se usa; unos 140 KB comprimido) y lo comparten todos los modelos nuevos;
-cada modelo pesa unos 17 KB. La función `guion3D('mar-3d.js')` del `index.html`
+cada modelo pesa entre 17 y 23 KB. La función `guion3D('mar-3d.js')` del `index.html`
 los trae en orden y una sola vez. Las fuentes están en `js-induccion/fuente/`
 y se compilan con:
 
@@ -228,6 +228,38 @@ npm install three@0.170.0 esbuild@0.24 && node ruta/al/repositorio/js-induccion/
 modelo nuevo se agrega a la lista `MODELOS` de `construye.mjs`. Al cambiar
 cualquiera, subir `VER_3D` en el `index.html`. El andamio de la lámina 73 es
 anterior y trae su propia copia del motor.
+
+## Reglas HSE en 3D (módulo 2, lámina 21)
+
+La lámina que ya existía (mismos ocho textos e íconos), ahora con una planta de
+cemento en 3D al lado. Al tocar una regla, en la lista o en su número sobre la
+planta, la cámara va hasta ese punto y un trabajador la muestra:
+
+| Regla | Lo que se ve |
+|---|---|
+| 1. Reportar | Una estiba caída; el trabajador avisa por teléfono antes de 24 horas |
+| 2. EPP | Se pone las piezas una por una frente al locker |
+| 3. Permisos de trabajo | Aísla, bloquea, etiqueta y prueba en el tablero eléctrico |
+| 4. Cumplimiento de permisos | El tablero de permisos ambientales y operacionales se completa |
+| 5. Controles críticos | Quita la guarda de la banda (mal) y la vuelve a poner (bien) |
+| 6. Línea de fuego | Pasa bajo la carga suspendida (mal) y sale de la zona de exclusión (bien) |
+| 7. Conducción segura | Sin cinturón, con celular y rápido (mal); con cinturón y sin celular (bien) |
+| 8. No alcohol ni drogas | Prueba positiva, no entra; prueba negativa, la talanquera sube |
+
+- **Hay que abrir las ocho para avanzar** (antes se desplegaban solas). «Repetir»
+  vuelve a pasar la escena y «Ver la planta» regresa a la vista general.
+- En las cuatro prohibiciones primero sale el error con la señal roja y después
+  la forma correcta con el visto bueno.
+- **Modo automático:** cada regla se abre con su frase en las dos versiones. Para
+  eso cada definición lleva `data-abre="reglaN"` (el botón que la muestra) y el
+  motor de la versión de 40 minutos (`abrirHasta` y `reservas40`) lo respeta.
+  Sirve para cualquier lámina con botones a un lado y textos al otro.
+- **Código:** clases `r3-*` en el `<style>`; bloque `INDUCCION: REGLAS HSE EN 3D`
+  en el `<script>`; los textos siguen en `REGLAS`. Modelo:
+  `js-induccion/reglas-3d.js` (fuente en `js-induccion/fuente/`), hecho por
+  completo con código.
+- **Sin 3D** sale el ícono de la regla en grande y todo lo demás funciona igual.
+  Con «reducir movimiento» activado queda quieta en la forma correcta.
 
 ## Indicadores de liderazgo visible B.o.G (lámina 14)
 

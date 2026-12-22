@@ -7243,7 +7243,7 @@
   .jc.abierta .jc-vacio{visibility:hidden}
   .jc-def{align-self:center; visibility:hidden; overflow:hidden; border-radius:12px; border-bottom:4px solid #1d4370;
     background:#fff; color:var(--ink); box-shadow:var(--shadow)}
-  .jc-def.on{visibility:visible; animation:sgEntra .35s ease-out}
+  .jc-def.on{visibility:visible; animation:r3Sube .35s ease-out}
   @media(prefers-reduced-motion:reduce){.jc-def.on{animation:none}}
   .jc-def h3{padding:10px 18px; background:var(--c); color:#fff; font-size:18px; font-weight:800; line-height:1.25}
   .jc-cuerpo{display:flex; align-items:center; gap:16px; padding:16px 18px; font-size:15.5px; line-height:1.55}
@@ -7294,6 +7294,46 @@
     .jc-def h3{font-size:16px; padding:8px 14px}
     .jc-vacio{padding:16px 14px; font-size:14.5px}
   }
+  /* ----- Reglas HSE: la planta en 3D -----
+     Las ocho reglas y su texto a la izquierda; a la derecha la planta, que
+     vuela al punto de cada una. Modelo en js-induccion/reglas-3d.js. Clases r3-*. */
+  .r3{display:grid; grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr); grid-template-rows:auto minmax(0,1fr); gap:14px 24px; margin-top:12px; align-items:stretch}
+  .r3-lista{grid-column:1; grid-row:1; display:grid; grid-template-columns:1fr 1fr; gap:12px} .r3-defs{grid-column:1; grid-row:2; display:grid; min-width:0}
+  .r3-g{min-width:0; --c:#2f8f3a} .r3-g.no{--c:#d2232c} .r3 .gtit{margin-bottom:8px; font-size:12px; letter-spacing:.7px; gap:7px} .r3 .gtit:before{width:14px}
+  .r3-bot{display:grid; gap:7px}
+  .r3-r{position:relative; display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:10px; width:100%; min-height:56px; padding:5px 10px 5px 6px; border:2px solid transparent; border-radius:14px; background:#fff; color:#0b2545; font:700 14.5px/1.2 var(--font); text-align:left; cursor:pointer; box-shadow:0 6px 16px -10px rgba(4,18,44,.7); transition:border-color .2s, transform .2s, box-shadow .2s}
+  .r3-r:hover{transform:translateY(-1px); border-color:color-mix(in srgb,var(--c) 55%,#fff)} .r3-r:focus-visible{outline:3px solid #ff9f3d; outline-offset:2px}
+  .r3-r.on{border-color:var(--c); box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 38%,transparent), 0 10px 20px -12px rgba(4,18,44,.8)}
+  .r3-ic{position:relative; display:block; width:44px; height:44px} .r3-ic .ico{display:grid; place-items:center; width:44px; height:44px; margin:0; border-radius:10px; overflow:hidden; background:#e8f4fb} .r3-ic .ico svg{width:26px; height:26px; fill:none; stroke:var(--c); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round} .r3-ic .ico.foto{background:none} .r3-ic .ico img{display:block; width:100%; height:100%; object-fit:contain}
+  .r3-n{position:absolute; left:-5px; top:-5px; display:grid; place-items:center; width:20px; height:20px; border-radius:50%; border:2px solid #fff; background:var(--c); color:#fff; font:800 11px/1 var(--font); font-variant-numeric:tabular-nums}
+  .r3-ok{width:20px; height:20px; border-radius:50%; background:#3fb559; opacity:0; transform:scale(.4); transition:opacity .25s, transform .3s cubic-bezier(.3,1.6,.5,1)} .r3-ok::before{content:""; display:block; width:5px; height:9px; margin:4px auto 0; border:solid #fff; border-width:0 2.4px 2.4px 0; transform:rotate(45deg)} .r3-r.visto .r3-ok{opacity:1; transform:none}
+  .r3-r.done::after,.r3-r.visto::after{content:none!important}
+  .r3-defs>*{grid-area:1 / 1; min-width:0} .r3-def{visibility:hidden; align-self:stretch; overflow:hidden; border-radius:16px; background:#fff; color:#0b2545; box-shadow:var(--shadow)} .r3-def.on{visibility:visible; animation:r3Sube .35s ease-out} @keyframes r3Sube{from{transform:translateY(10px)}}   /* sin transparencia: la voz da por escondido lo que está casi invisible */
+  .r3-def h3{margin:0; padding:8px 16px; background:var(--c); color:#fff; font:800 17px/1.25 var(--font)} .r3-def.no{--c:#c8202a} .r3-def{--c:#2b7a34} .r3-def p{margin:0; padding:12px 16px 14px; font-size:16px; line-height:1.48; color:#24344f}
+  .r3-vacio{display:grid; place-items:center; margin:0; padding:16px; border:2px dashed rgba(150,178,210,.6); border-radius:16px; text-align:center; font-size:15.5px; line-height:1.45; color:inherit; opacity:.86} .r3.abierta .r3-vacio{visibility:hidden}
+  .r3-escena{position:relative; grid-column:2; grid-row:1 / span 2; min-height:clamp(270px, calc(100vh - 372px), 600px); overflow:hidden; border-radius:18px; box-shadow:var(--shadow); background:linear-gradient(180deg,#a9dcf8 0%,#e2f4fd 48%,#f7fcff 64%,#d3e8f2 100%)}
+  .r3-pines{position:absolute; inset:0; overflow:hidden; pointer-events:none; opacity:0; transition:opacity .3s} .r3-pines.ver{opacity:1}
+  .r3-pin{position:absolute; left:0; top:0; display:grid; place-items:center; width:30px; height:30px; margin:-34px 0 0 -15px; padding:0; border:2.5px solid #fff; border-radius:50% 50% 50% 50%; background:var(--c,#2f8f3a); color:#fff; font:800 14px/1 var(--font); cursor:pointer; box-shadow:0 4px 10px rgba(6,24,52,.35)} .r3-pin.no{--c:#d2232c}
+  .r3-pin::after{content:""; position:absolute; left:50%; bottom:-8px; width:0; height:0; margin-left:-5px; border:5px solid transparent; border-top:7px solid var(--c,#2f8f3a); border-bottom:0} .r3-pines.ver .r3-pin{pointer-events:auto} .r3-pin:hover{filter:brightness(1.12)} .r3-pin.visto{opacity:.72}
+  .r3-ctl{position:absolute; right:12px; top:12px; display:flex; gap:8px} .r3-ctl[hidden]{display:none!important}
+  .r3-b{display:inline-flex; align-items:center; gap:7px; min-height:38px; padding:0 14px; border:0; border-radius:999px; background:rgba(9,30,62,.9); color:#fff; font:700 13px/1.2 var(--font); cursor:pointer} .r3-b:hover{background:#1877c4} .r3-b:focus-visible{outline:3px solid #ff9f3d; outline-offset:2px} .r3-b svg{width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round}
+  .r3-rot,.r3-pista{position:absolute; left:50%; bottom:13px; margin:0; transform:translateX(-50%); pointer-events:none}
+  .r3-rot{display:flex; align-items:center; gap:9px; width:max-content; max-width:calc(100% - 24px); padding:9px 18px 9px 11px; border-radius:999px; background:#0e2c56; color:#fff; font:700 15px/1.25 var(--font); box-shadow:0 8px 20px -8px rgba(6,24,52,.6)} .r3-rot:empty{display:none} .r3-rot.paso{padding-left:18px} .r3-rot.no{background:#c8202a} .r3-rot.si{background:#2b7a34} .r3-rot svg{flex:none; width:22px; height:22px; fill:none; stroke:#fff; stroke-width:3; stroke-linecap:round; stroke-linejoin:round} .r3-rot.nuevo{animation:r3Rot .32s cubic-bezier(.3,1.4,.5,1)} @keyframes r3Rot{from{opacity:0; transform:translateX(-50%) translateY(10px) scale(.94)}}
+  .r3-pista{padding:9px 16px; border-radius:999px; background:rgba(9,30,62,.9); color:#fff; font:700 13px/1.2 var(--font); white-space:nowrap; transition:opacity .5s} .r3-pista.fuera{opacity:0} .r3.abierta .r3-pista{opacity:0; transition:none}
+  @media(min-height:900px) and (min-width:861px){ .r3-r{min-height:64px; font-size:16px} .r3-ic,.r3-ic .ico{width:50px; height:50px} .r3-def p{font-size:20px; line-height:1.5; padding:17px 20px} .r3-def h3{font-size:20px; padding:11px 20px} }
+  @media(max-height:820px){ .r3{gap:11px 22px; margin-top:9px} .r3-r{min-height:49px; font-size:13.8px} .r3-ic,.r3-ic .ico{width:39px; height:39px} .r3-def p{font-size:14.6px; line-height:1.42; padding:9px 14px 10px} .r3-def h3{font-size:15.5px; padding:6px 14px} }
+  .slide.apretado .r3-escena{min-height:clamp(230px, calc(100vh - 330px), 640px)} .slide.apretado .r3-bot{gap:5px} .slide.apretado .r3-r{min-height:44px} .slide.apretado .r3-ic,.slide.apretado .r3-ic .ico{width:36px; height:36px}
+  .slide.muy-apretado .r3,.slide.ultra .r3{gap:7px 20px} .slide.muy-apretado .r3-escena,.slide.ultra .r3-escena{min-height:0} .slide.muy-apretado .r3-bot,.slide.ultra .r3-bot{gap:4px} .slide.muy-apretado .r3-r,.slide.ultra .r3-r{min-height:37px; padding:2px 8px 2px 4px; font-size:12.8px; border-radius:11px} .slide.muy-apretado .r3-ic,.slide.muy-apretado .r3-ic .ico,.slide.ultra .r3-ic,.slide.ultra .r3-ic .ico{width:30px; height:30px} .slide.muy-apretado .r3-n,.slide.ultra .r3-n{width:17px; height:17px; font-size:10px; border-width:1.5px} .slide.muy-apretado .r3 .gtit,.slide.ultra .r3 .gtit{margin-bottom:5px; font-size:11px} .slide.muy-apretado .r3-def p,.slide.ultra .r3-def p{font-size:13.2px; line-height:1.36; padding:6px 12px 7px} .slide.muy-apretado .r3-def h3,.slide.ultra .r3-def h3{font-size:14px; padding:4px 12px}
+  @media(min-width:861px) and (max-width:1120px){ .r3 .gtit{font-size:11.5px; letter-spacing:0; white-space:nowrap} .r3 .gtit:before{display:none} }
+  @media(max-width:860px){
+    .r3{grid-template-columns:minmax(0,1fr); grid-template-rows:none; gap:12px} .r3-lista,.r3-defs,.r3-escena{grid-column:1; grid-row:auto} .r3-escena{order:-1; min-height:0!important; height:clamp(248px, 68vw, 470px)}
+    .r3-lista{gap:9px} .r3 .gtit{font-size:11px; letter-spacing:.2px; min-height:28px; align-items:flex-end} .r3 .gtit:before{display:none} .r3-r{min-height:50px; gap:8px; padding:4px 7px 4px 5px; font-size:13px} .r3-ic,.r3-ic .ico{width:36px; height:36px} .r3-ok{width:17px; height:17px} .r3-ok::before{width:4px; height:8px; margin-top:3px} .r3-r .r3-ok{position:absolute; right:-4px; top:-5px; border:2px solid #fff; box-sizing:content-box}
+    .r3-def p{font-size:15.2px; line-height:1.46} .r3-pin{width:25px; height:25px; margin:-29px 0 0 -12.5px; font-size:12px; border-width:2px} .r3-ctl{right:9px; top:9px; gap:6px} .r3-b{min-height:36px; padding:0 11px; font-size:12.5px} .r3-rot{bottom:9px; font-size:13.2px; padding:7px 14px 7px 9px} .r3-rot svg{width:18px; height:18px} .r3-pista{bottom:9px; font-size:12.5px; padding:8px 13px}
+  }
+  /* Equipo sin 3D: el icono de la regla, en grande. */
+  .r3-escena.sin3d canvas,.r3-escena.sin3d .r3-pines,.r3-escena.sin3d .r3-rep{display:none} .r3-plano{display:none} .r3-escena.sin3d .r3-plano{position:absolute; inset:58px 16px 74px; display:grid; place-items:center} .r3-plano img{max-width:min(78%,300px); max-height:100%; object-fit:contain}
+  .r3-escena.sin3d .r3-pista{opacity:1; white-space:normal; width:min(88%,430px); text-align:center; border-radius:16px}
+  @media(prefers-reduced-motion:reduce){ .r3-def.on,.r3-rot.nuevo{animation:none} .r3-r,.r3-ok,.r3-pines,.r3-pista{transition:none} }
   /* ----- Jerarquía de controles: el estanque en 3D -----
      La pirámide y la definición a la izquierda; a la derecha el estanque, que
      cambia con cada nivel. Modelo en js-induccion/mar-3d.js. Clases j3-*. */
@@ -8669,14 +8709,26 @@
       <div class="eyebrow rv up">Modelo operativo de H&amp;S</div>
       <h2 class="rv up" style="--d:1">Reglas HSE</h2>
       <p class="lead rv up" style="--d:2">Da clic sobre cada regla para conocer su detalle. 👆</p>
-      <div class="dosgrupos">
-        <div class="grupo">
-          <h3 class="gtit hacer">Lo que debes hacer</h3>
-          <div class="accgrid auto-si" id="reglas"></div>
+      <div class="r3" id="reglas3d">
+        <div class="r3-lista">
+          <div class="r3-g">
+            <h3 class="gtit hacer">Lo que debes hacer</h3>
+            <div class="r3-bot" id="reglas"></div>
+          </div>
+          <div class="r3-g no">
+            <h3 class="gtit gno">Lo que está prohibido</h3>
+            <div class="r3-bot" id="reglas2"></div>
+          </div>
         </div>
-        <div class="grupo">
-          <h3 class="gtit gno">Lo que está prohibido</h3>
-          <div class="accgrid auto-si" id="reglas2"></div>
+        <div class="r3-defs" aria-live="polite"><p class="r3-vacio" data-no-leer>Toca una regla, en la lista o en la planta, y mira cómo se cumple.</p></div>
+        <div class="r3-escena rv up" style="--d:4" role="group" aria-label="Planta en 3D">
+          <div class="r3-pines" aria-hidden="true"></div>
+          <div class="r3-ctl" hidden>
+            <button type="button" class="r3-b r3-rep"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></svg>Repetir</button>
+            <button type="button" class="r3-b r3-todo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Ver la planta</button>
+          </div>
+          <p class="r3-rot" aria-hidden="true" data-no-leer></p>
+          <p class="r3-pista" data-no-leer>Arrastra para girar</p>
         </div>
       </div>
     </div>
@@ -12311,7 +12363,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-22-e";
+var VERSION_CURSO = "ind-2026-12-22-f";
 var PIN_ADMIN = "2026";
 /* Dónde guarda el panel de administrador sus ajustes (láminas bloqueadas,
    PDF y actividades del modo automático): un archivo del mismo repositorio
@@ -14188,10 +14240,12 @@ var reglasEl=document.getElementById('reglas'), reglasEl2=document.getElementByI
    prohibiciones. Por eso van en dos columnas separadas y rotuladas. */
 var CORTE_REGLAS = 4;
 REGLAS.forEach(function(r,k){
-  var el=document.createElement('div'); el.className='acc rv up'; el.style.setProperty('--d',k%2);
-  el.setAttribute('tabindex','0'); el.setAttribute('role','button');
-  el.innerHTML='<div class="acc-head"><span class="ico" data-foto="'+r.f+'"><svg viewBox="0 0 24 24">'+RICON[r.i]+'</svg></span><h4>'+r.t+'</h4><span class="chev">+</span></div><div class="acc-body"><p>'+r.d+'</p></div>';
-  (k < CORTE_REGLAS ? reglasEl : reglasEl2).appendChild(el);
+  var no=k>=CORTE_REGLAS, el=document.createElement('button'); el.type='button'; el.id='regla'+(k+1); el.className='r3-r rv up'; el.style.setProperty('--d',k%4);
+  el.innerHTML='<span class="r3-ic"><span class="ico" data-foto="'+r.f+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+RICON[r.i]+'</svg></span><i class="r3-n" aria-hidden="true">'+(k+1)+'</i></span><span>'+r.t+'</span><i class="r3-ok" aria-hidden="true"></i>';
+  (no ? reglasEl2 : reglasEl).appendChild(el);
+  var d=document.createElement('article'); d.className='r3-def'+(no?' no':''); d.setAttribute('data-abre',el.id);
+  d.innerHTML='<h3>'+r.t+'</h3><p>'+r.d+'</p>';
+  document.querySelector('.r3-defs').appendChild(d);
 });
 activarFotos();
 /* ====== OBJETIVO PRINCIPAL (acordeón) ====== */
@@ -14320,7 +14374,7 @@ function cierraAuto(s){
    guion3D('mar-3d.js') trae js-induccion/tres.js (three.js, comun a todos) y
    despues el modelo; cada archivo se pide una sola vez. Al cambiar uno, subir
    VER_3D para que no se use la copia guardada. */
-var VER_3D = 2, GUIONES_3D = {};
+var VER_3D = 3, GUIONES_3D = {};
 function guion3D(modelo){
   function trae(n){
     return GUIONES_3D[n] || (GUIONES_3D[n] = new Promise(function(ok, mal){
@@ -14335,6 +14389,96 @@ function guion3D(modelo){
   }
   return trae('tres.js').then(function(){ return trae(modelo); });
 }
+/* ====== INDUCCION: REGLAS HSE EN 3D ======
+   Ocho reglas que se abren en cualquier orden y son barrera: hay que verlas
+   todas para avanzar. La planta de la derecha vuela al punto de cada regla y
+   muestra que pasa; en las cuatro prohibiciones sale primero lo que no se hace
+   y despues lo correcto. Se elige en la lista o en los numeros de la planta.
+   js-induccion/reglas-3d.js (y tres.js, el motor) se piden al acercarse a la
+   lamina y solo dibujan mientras esta a la vista. En el modo automatico la voz
+   abre las reglas y la planta la sigue. Sin WebGL queda el icono en grande. */
+(function(){
+  var caja=document.getElementById('reglas3d'); if(!caja) return;
+  var s=caja.closest('.slide');
+  var bot=Array.prototype.slice.call(caja.querySelectorAll('.r3-r'));
+  var defs=Array.prototype.slice.call(caja.querySelectorAll('.r3-def'));
+  var esc=caja.querySelector('.r3-escena'), ctl=esc.querySelector('.r3-ctl'), rot=esc.querySelector('.r3-rot'), pista=esc.querySelector('.r3-pista'), pines=esc.querySelector('.r3-pines');
+  var INVITA=pista.textContent, actual=-1, M=null, listo=false, fallo=false, plano=null;
+  var quieto=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SVG={ no:'<svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg>', si:'<svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>', paso:'' };
+
+  function rotulo(tipo, texto){
+    rot.className='r3-rot'+(tipo ? ' '+tipo : ''); rot.innerHTML=texto ? (SVG[tipo]||'')+'<span></span>' : '';
+    if(texto){ rot.lastChild.textContent=texto; void rot.offsetWidth; rot.classList.add('nuevo'); }
+  }
+  function ver(i){
+    actual=i;
+    bot.forEach(function(b,k){ b.classList.toggle('on', k===i); b.setAttribute('aria-pressed', k===i ? 'true' : 'false'); });
+    defs.forEach(function(d,k){ d.classList.toggle('on', k===i); });
+    caja.classList.toggle('abierta', i>=0);
+    ctl.hidden = i<0;
+    esc.setAttribute('aria-label', 'Planta en 3D. '+(i<0 ? 'Vista general con ocho puntos, uno por regla.' : 'Punto '+(i+1)+': '+REGLAS[i].t+'.'));
+    if(M) M.ver(i+1);
+    if(fallo) dibujo();
+  }
+  function abre(i){
+    var b=bot[i];
+    if(actual===i && M && M.t>1.5) M.repite();
+    ver(i); b.classList.add('visto'); pin[i].classList.add('visto'); markDone(b);
+    /* En celular el texto queda debajo: se sube hasta que se lea. */
+    var f=defs[i].getBoundingClientRect().bottom-s.getBoundingClientRect().bottom+14;
+    if(f>0) s.scrollBy({ top:f, behavior:quieto ? 'auto' : 'smooth' });
+  }
+  var pin=bot.map(function(b,i){
+    b.classList.add('req'); b.setAttribute('aria-pressed','false');
+    b.addEventListener('click', function(){ abre(i); });
+    /* El numero de la planta hace lo mismo que el boton de la lista. */
+    var p=document.createElement('button'); p.type='button'; p.tabIndex=-1; p.className='r3-pin'+(i>=CORTE_REGLAS ? ' no' : ''); p.textContent=i+1; p.title=REGLAS[i].t;
+    p.addEventListener('click', function(){ b.click(); }); pines.appendChild(p); return p;
+  });
+  ctl.querySelector('.r3-rep').onclick=function(){ if(M) M.repite(); };
+  ctl.querySelector('.r3-todo').onclick=function(){ var b=bot[actual]; ver(-1); if(b) b.focus({ preventScroll:true }); };
+  /* Lo llama rearmar() al volver a la lamina hacia atras. */
+  caja.classList.add('rearmable');
+  caja.__rearmar = function(){ bot.concat(pin).forEach(function(b){ b.classList.remove('visto'); }); ver(-1); };
+
+  function dibujo(){
+    if(!plano){ plano=document.createElement('div'); plano.className='r3-plano'; esc.appendChild(plano); }
+    var im=actual>=0 && bot[actual].querySelector('.ico img'); plano.innerHTML='';
+    if(im){ var c=im.cloneNode(); c.alt=''; plano.appendChild(c); }
+  }
+  function sin3d(e){
+    if(fallo) return;
+    if(e && window.console) console.warn('Planta 3D:', e);
+    fallo=true; esc.classList.add('sin3d'); rotulo('',''); pista.classList.remove('fuera');
+    pista.textContent='Este equipo no puede mostrar la planta en 3D. Al tocar cada regla sale su texto.';
+    dibujo();
+  }
+  function crea(){
+    if(M || fallo || !listo) return;
+    try{
+      M=Reglas3D.crear(esc, { captura:!!window.__a3Captura, alTocar:function(){ pista.classList.add('fuera'); }, alCaer:sin3d, alPaso:rotulo,
+        alMover:function(p, general){ pines.classList.toggle('ver', general); if(general) p.forEach(function(q,k){ pin[k].style.transform='translate('+q[0].toFixed(1)+'px,'+q[1].toFixed(1)+'px)'; }); } });
+      pista.textContent=INVITA;
+      if(actual>=0) M.ver(actual+1);
+      if(window.__a3Captura) window.__r3=M;
+    }catch(e){ sin3d(e); }
+  }
+  registrarMedio(caja, function(){
+    pista.textContent='Cargando la planta en 3D…';
+    guion3D('reglas-3d.js').then(function(){ listo=true; if(s.classList.contains('active')) crea(); }, sin3d);
+  });
+  /* Al entrar arranca; al salir se detiene. */
+  var dentro=false;
+  function revisa(){
+    var on=s.classList.contains('active');
+    if(on===dentro) return;
+    dentro=on; if(on) crea();
+    if(M) M.activar(on);
+  }
+  new MutationObserver(revisa).observe(s, { attributes:true, attributeFilter:['class'] });
+  revisa();
+})();
 /* ====== INDUCCION: JERARQUIA DE CONTROLES (la general, modulo 1) ======
    Cinco niveles que se abren en cualquier orden. Cada uno es barrera: hay
    que verlos todos para avanzar. La definicion del nivel abierto sale debajo
@@ -20525,6 +20669,9 @@ async function abrirHasta(s, el, g){
   if(f && !f.classList.contains('flipped') && el.closest('.back')){
     acercar(s, f); try{ f.click(); }catch(e){} if(!await esperar(560, g, true)) return false;
   }
+  /* El texto que sale al tocar un boton suelto (las Reglas HSE): dice cual es. */
+  var d = el.closest('[data-abre]'), q = d && !visible(d, s) && document.getElementById(d.getAttribute('data-abre'));
+  if(q){ acercar(s, q); try{ q.click(); }catch(e){} if(!await esperar(420, g, true)) return false; }
   var a = el.closest('.acc');
   if(a && a !== el && !a.classList.contains('open') && !el.closest('.acc-head') &&
      !(a.parentElement && a.parentElement.classList.contains('acc-auto'))){
@@ -20560,7 +20707,11 @@ function plan40(s, i){
 function reservas40(plan, p, f){
   var obj = [];
   for(var a = p; a < plan.length; a++)
-    for(var b = (a === p ? f + 1 : 0); b < plan[a].length; b++) if(plan[a][b].el) obj.push(plan[a][b].el);
+    for(var b = (a === p ? f + 1 : 0); b < plan[a].length; b++) {
+      var e = plan[a][b].el, d = e && e.closest('[data-abre]');
+      if(e) obj.push(e);
+      if(d) obj.push(document.getElementById(d.getAttribute('data-abre')));
+    }
   return function(x){ return obj.some(function(t){ return t === x || x.contains(t) || t.contains(x); }); };
 }
 function deUnPaso(el){
