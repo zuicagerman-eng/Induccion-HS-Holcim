@@ -371,6 +371,39 @@ de la izquierda, b = la de la derecha). A `act-pe-2b` y `act-pe-4b` se les
 recortó la esquina de abajo a la derecha: traían pintado el chulo de
 «correcta» y delataban la respuesta.
 
+## Permiso de trabajo en 3D (módulo 3, lámina 30)
+
+«Actividades que requieren permiso de trabajo» lleva desde el 22-dic un frente de
+obra en 3D con ocho puestos. Los nombres y los dibujos `(D17)` de las ocho
+actividades son los de antes. No cambia la numeración.
+
+En cada puesto pasa lo mismo: se llena el permiso (ATS, controles, firmas), sale
+el sello «Autorizado», el permiso queda en su atril y empieza el trabajo.
+
+| Puesto | Etiqueta | Lo que se ve |
+|---|---|---|
+| 1. Alturas | Arnés sujeto a un punto de anclaje | Elevador de tijera, dos personas ancladas |
+| 2. Espacios confinados | Oxígeno medido y vigía afuera | Tanque cortado, soplador, línea de vida |
+| 3. Caliente | Con centinela y extintor de 20 lb | Pulidora con chispas, mampara |
+| 4. Excavaciones | Más de 2 metros: va apuntalada | Zanja cortada y excavadora |
+| 5. Alta y media tensión | Sin tensión: las 5 Reglas de Oro | Pértiga que abre el seccionador |
+| 6. LOTOTO | Bloqueo, etiquetado y prueba | Tablero apagado y caja de bloqueo |
+| 7. Harina caliente | Solo entra personal autorizado | Traje aluminizado, lanza y dique |
+| 8. Izaje | Área aislada: nadie bajo la carga | Camión grúa y zona cerrada |
+
+- **No es obligatoria** (`nogate`, como antes): se puede seguir sin abrirlas. Los
+  botones llevan `req` solo para que la voz los recorra.
+- **Modo automático:** dice el nombre de cada actividad y espera su escena. En la
+  de 40 minutos el guion es una frase corta, abre las ocho con su nombre y la
+  escena va más rápido (el permiso sale ya lleno y solo se ve el sello). El tiempo
+  que se espera al 3D va en `data-seg3d` (segundos) de la `<section>`; lo suman
+  el reloj y la barra.
+- **Código:** lista `PERMISOS` en el `<script>`, clases `pt-*` más el marco `r3-*`.
+  Modelo: `js-induccion/permisos-3d.js` (fuente `fuente/permisos-3d.src.js`;
+  etiquetas en `PASOS`, cámaras en `VISTA`). El arnés (`arnes`) está en
+  `fuente/gente.mjs`.
+- **Sin 3D** sale el dibujo de la actividad en grande.
+
 ## Lámina 33 · IPVR: documentos de la Matriz IPVR
 
 Debajo de las tres tarjetas (Técnica, Definición, Deber) hay dos cuadros grises

@@ -80,4 +80,6 @@ function persona({ piel = '#d99a70', pelo = '#2a1b13', camisa = '#2a5aa0', panta
   };
   G.children[0].position.y = .9; Y.parado(0); return Y;
 }
-export { T, RoomEnvironment, RoundedBoxGeometry, mergeGeometries, V, C, lerp, clamp, PI, TAU, az, suave, rebote, tr, sale, FU, rojo, verde, navy, cian, lima, amar, acero, gris, negro, M, mate, materiales, pinta, lote, lienzo, placa, palabra, visto, redondo, franja, persona };
+/* arnés verde con argolla en la espalda y correas en las piernas */
+const arnes = p => { const g = '#17a34a', PZ = V(1.05, 1, .8), l = lote(), G = new T.Group(); p.TR.add(G); for (const f of [-.5, .5, PI - .5, PI + .5]) l.geo(franja(.03, .02, .5, f - .1, .2, 5), g, null, null, PZ); l.geo(franja(.031, .24, .3), g, null, null, PZ).geo(franja(.031, .0, .06), g, null, null, PZ).geo(new T.TorusGeometry(.045, .012, 8, 18), '#dfe5e8', V(0, .4, -.2), null, null, 's').arma(G); for (const k of p.K) lote().geo(new T.TorusGeometry(.088, .02, 8, 22), g, V(0, -.1, 0), [PI / 2, 0, 0]).arma(k.h); };
+export { T, RoomEnvironment, RoundedBoxGeometry, mergeGeometries, V, C, lerp, clamp, PI, TAU, az, suave, rebote, tr, sale, FU, rojo, verde, navy, cian, lima, amar, acero, gris, negro, M, mate, materiales, pinta, lote, lienzo, placa, palabra, visto, redondo, franja, persona, arnes };

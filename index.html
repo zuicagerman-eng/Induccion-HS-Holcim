@@ -7348,6 +7348,25 @@
   .slide.apretado .p3 .r3-escena{min-height:clamp(230px, calc(100vh - 346px), 640px)} .slide.muy-apretado .p3 .r3-escena,.slide.ultra .p3 .r3-escena{min-height:0} .slide.apretado .wrap-ancho .puehead .puesimb{--ps:44px} .slide.muy-apretado .wrap-ancho .puehead .puesimb,.slide.ultra .wrap-ancho .puehead .puesimb{--ps:36px}
   @media(max-width:860px){ .p3 .puenum{min-height:46px; font-size:14px} .p3-cuerpo .p3-foto{width:112px} }
   @media(max-width:430px){ .r3-b.p3-sin{padding:0 11px} }
+  /* ----- Permiso de trabajo: el frente de obra en 3D -----
+     Usa el marco r3-* de las Reglas HSE. A la izquierda las ocho actividades con
+     su dibujo; a la derecha el frente. El nombre de la que se ve va sobre la
+     escena (lo lee la voz). Modelo en js-induccion/permisos-3d.js. Clases pt-*. */
+  .pt{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); grid-template-rows:minmax(0,1fr); margin-top:14px} .pt .r3-lista{grid-template-columns:1fr 1fr; grid-auto-rows:1fr; gap:9px} .pt .r3-escena{grid-row:1; min-height:clamp(280px, calc(100vh - 338px), 660px)} .slide .wrap-ancho .pt-lead{max-width:none}
+  .pt-r{grid-template-columns:auto minmax(0,1fr); gap:11px; min-height:66px; padding:5px 10px 5px 5px; font-size:14.8px; line-height:1.18} .pt-r .r3-ic,.pt-r .r3-ic .ico{width:82px; height:100%; min-height:56px} .pt-r .r3-ic .ico{border-radius:9px; background:#e8f4fb} .pt-r .r3-ic .ico svg{width:32px; height:32px} .pt-r .r3-ic .ico img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:9px} .pt-r .r3-n{left:-4px; top:-4px; width:22px; height:22px; font-size:12px}
+  .pt-r .r3-ok{position:absolute; right:-5px; top:-6px; box-sizing:content-box; border:2px solid #fff}
+  .pt-tits{position:absolute; left:12px; top:12px; right:210px; display:grid; justify-items:start; align-items:start; pointer-events:none} .pt-tit{grid-area:1 / 1; visibility:hidden; max-width:100%; margin:0; padding:9px 17px; border-radius:12px; background:var(--c); color:#fff; font:800 18px/1.2 var(--font); box-shadow:0 8px 20px -8px rgba(6,24,52,.6)} .pt-tit.on{visibility:visible; animation:r3Sube .35s ease-out}
+  .pt .r3-pin{background:var(--c)} .pt .r3-pin::after{border-top-color:var(--c)}
+  @media(min-height:900px) and (min-width:861px){ .pt-r{font-size:17px} .pt-r .r3-ic,.pt-r .r3-ic .ico{width:104px} .pt-tit{font-size:22px} }
+  @media(max-height:820px){ .pt{margin-top:10px} .pt-r{min-height:58px} .pt-r .r3-ic,.pt-r .r3-ic .ico{height:100%; min-height:48px} }
+  .slide.apretado .pt .r3-escena{min-height:clamp(240px, calc(100vh - 326px), 660px)} .slide.apretado .pt-r .r3-ic,.slide.apretado .pt-r .r3-ic .ico{width:70px; height:100%; min-height:42px} .slide.muy-apretado .pt .r3-escena{min-height:clamp(230px, calc(100vh - 350px), 640px)} .slide.ultra .pt .r3-escena{min-height:0} .slide.muy-apretado .pt-r .r3-ic,.slide.muy-apretado .pt-r .r3-ic .ico,.slide.ultra .pt-r .r3-ic,.slide.ultra .pt-r .r3-ic .ico{width:56px; height:100%; min-height:36px}
+  @media(min-width:861px) and (max-width:1120px){ .pt-r{font-size:13.4px; gap:8px} .pt-r .r3-ic,.pt-r .r3-ic .ico{width:58px} .pt-tits{right:110px} .pt .r3-b span{display:none} .pt .r3-b{width:40px; padding:0; justify-content:center} }
+  @media(max-width:860px){
+    .pt{grid-template-columns:minmax(0,1fr); grid-template-rows:none} .pt .r3-lista{grid-column:1; grid-row:auto; gap:9px} .pt .r3-escena{grid-column:1; grid-row:auto; min-height:0!important; height:clamp(290px, 76vw, 420px)} .pt-r{min-height:58px; gap:8px; padding:4px 7px 4px 4px; font-size:13.2px} .pt-r .r3-ic,.pt-r .r3-ic .ico{width:54px; min-height:50px}
+    .pt-tits{left:9px; top:9px; right:100px} .pt-tit{font-size:15px; padding:8px 13px} .pt .r3-b span{display:none} .pt .r3-b{width:38px; padding:0; justify-content:center}
+  }
+  .pt .r3-escena.sin3d .r3-plano{inset:64px 16px 78px} .pt .r3-plano img{max-width:min(86%,520px); border-radius:12px}
+  @media(prefers-reduced-motion:reduce){ .pt-tit.on{animation:none} }
   /* ----- Jerarquía de controles: el estanque en 3D -----
      La pirámide y la definición a la izquierda; a la derecha el estanque, que
      cambia con cada nivel. Modelo en js-induccion/mar-3d.js. Clases j3-*. */
@@ -8875,12 +8894,24 @@
             data-loop="no" style="--d:2"></figure>
   </div>
 </section>
-<section class="slide nogate dark" data-mod="3">
-  <div class="wrap">
+<section class="slide nogate dark" data-mod="3" data-seg3d="33">
+  <div class="wrap wrap-ancho">
     <div class="eyebrow rv up">Control operacional</div>
     <h2 class="rv up" style="--d:1">Actividades que requieren permiso de trabajo</h2>
-    <p class="lead rv up" style="--d:2">Toca cada actividad para reconocerlas todas. 👆</p>
-    <div class="acts"><div class="act gclick rv scale" style="background:#0e2c56" tabindex="0" role="button"><span class="actfoto" data-foto="alturas(D17)"></span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20V6l6 3M12 9v11M6 12h6"/></svg><span>Trabajo en Alturas</span><span class="tick">✓</span></div><div class="act gclick rv scale" style="background:#1bb4e4" tabindex="0" role="button"><span class="actfoto" data-foto="confinados(D17)"></span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="5" width="12" height="14" rx="2"/><circle cx="12" cy="11" r="2"/><path d="M9 19l3-4 3 4"/></svg><span>Trabajo en Espacios Confinados</span><span class="tick">✓</span></div><div class="act gclick rv scale" style="background:#97d13b" tabindex="0" role="button"><span class="actfoto" data-foto="caliente(D17)"></span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 3 4 7 2 10 3-1 4-4 3-7 3 3 4 9 0 13-4 3-11 1-11-5 0-4 3-7 6-11z"/></svg><span>Trabajo en Caliente</span><span class="tick">✓</span></div><div class="act gclick rv scale" style="background:#e6007e" tabindex="0" role="button"><span class="actfoto" data-foto="excavaciones(D17)"></span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20l4-9 3 2 2-5 3 3"/></svg><span>Excavaciones</span><span class="tick">✓</span></div><div class="act gclick rv scale" style="background:#e23b32" tabindex="0" role="button"><span class="actfoto" data-foto="tension(D17)"></span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3l-7 11h5l-2 7 8-11h-5z"/></svg><span>Alta y Media Tensión</span><span class="tick">✓</span></div><div class="act gclick rv scale" style="background:#97d13b" tabindex="0" role="button"><span class="actfoto" data-foto="lototo(D17)"></span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8a3 3 0 0 1 6 0v3"/></svg><span>Aislamiento de Energías (LOTOTO)</span><span class="tick">✓</span></div><div class="act gclick rv scale" style="background:#1bb4e4" tabindex="0" role="button"><span class="actfoto" data-foto="harina(D17)"></span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20h12M8 20V9a4 4 0 0 1 8 0v11M10 5c0 1 2 1 2 0M14 5c0 1-2 1-2 0"/></svg><span>Trabajos con Harina Caliente</span><span class="tick">✓</span></div><div class="act gclick rv scale" style="background:#0e2c56" tabindex="0" role="button"><span class="actfoto" data-foto="izaje(D17)"></span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h12l4 4M8 5v14M5 19h6M12 9v3M10 15h4v4h-4z"/></svg><span>Izaje de Cargas</span><span class="tick">✓</span></div></div>
+    <p class="lead pt-lead rv up" style="--d:2">Toca cada actividad y mira cómo empieza: primero el permiso, después el trabajo. 👆</p>
+    <div class="r3 pt" id="permisos3d">
+      <div class="r3-lista pt-lista"></div>
+      <div class="r3-escena rv up" style="--d:4" role="group" aria-label="Frente de obra en 3D">
+        <div class="r3-pines" aria-hidden="true"></div>
+        <div class="pt-tits" aria-live="polite"></div>
+        <div class="r3-ctl" hidden>
+          <button type="button" class="r3-b r3-rep" aria-label="Repetir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></svg><span>Repetir</span></button>
+          <button type="button" class="r3-b r3-todo" aria-label="Ver todo el frente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Ver todo</span></button>
+        </div>
+        <p class="r3-rot" aria-hidden="true" data-no-leer></p>
+        <p class="r3-pista" data-no-leer>Arrastra para girar</p>
+      </div>
+    </div>
   </div>
 </section>
 <section class="slide light mint" data-mod="3">
@@ -12377,7 +12408,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-22-g";
+var VERSION_CURSO = "ind-2026-12-22-h";
 var PIN_ADMIN = "2026";
 /* Dónde guarda el panel de administrador sus ajustes (láminas bloqueadas,
    PDF y actividades del modo automático): un archivo del mismo repositorio
@@ -14388,7 +14419,7 @@ function cierraAuto(s){
    guion3D('mar-3d.js') trae js-induccion/tres.js (three.js, comun a todos) y
    despues el modelo; cada archivo se pide una sola vez. Al cambiar uno, subir
    VER_3D para que no se use la copia guardada. */
-var VER_3D = 4, GUIONES_3D = {};
+var VER_3D = 5, GUIONES_3D = {};
 function guion3D(modelo){
   function trae(n){
     return GUIONES_3D[n] || (GUIONES_3D[n] = new Promise(function(ok, mal){
@@ -14489,6 +14520,105 @@ function guion3D(modelo){
     if(on===dentro) return;
     dentro=on; if(on) crea();
     if(M) M.activar(on);
+  }
+  new MutationObserver(revisa).observe(s, { attributes:true, attributeFilter:['class'] });
+  revisa();
+})();
+/* ====== INDUCCION: PERMISO DE TRABAJO EN 3D ======
+   Ocho actividades que se abren en cualquier orden. El frente de obra de la
+   derecha vuela al puesto de cada una: primero se autoriza el permiso y despues
+   empieza el trabajo. Se elige en la lista o en los numeros del frente. La
+   lamina es informativa (nogate): el participante puede seguir sin verlas todas,
+   pero la voz del modo automatico si las recorre, por eso cada boton lleva req.
+   js-induccion/permisos-3d.js se pide al acercarse a la lamina y solo dibuja
+   mientras esta a la vista. Sin WebGL queda el dibujo en grande. */
+var PERMISOS = [
+  { t:'Trabajo en Alturas',              f:'alturas(D17)',      c:'#0e2c56', i:'<path d="M6 20V6l6 3M12 9v11M6 12h6"/>' },
+  { t:'Trabajo en Espacios Confinados',  f:'confinados(D17)',   c:'#0c7dab', i:'<rect x="6" y="5" width="12" height="14" rx="2"/><circle cx="12" cy="11" r="2"/><path d="M9 19l3-4 3 4"/>' },
+  { t:'Trabajo en Caliente',             f:'caliente(D17)',     c:'#457d18', i:'<path d="M12 3c3 3 4 7 2 10 3-1 4-4 3-7 3 3 4 9 0 13-4 3-11 1-11-5 0-4 3-7 6-11z"/>' },
+  { t:'Excavaciones',                    f:'excavaciones(D17)', c:'#c4006b', i:'<path d="M4 20h16M6 20l4-9 3 2 2-5 3 3"/>' },
+  { t:'Alta y Media Tensión',            f:'tension(D17)',      c:'#cb2c24', i:'<path d="M13 3l-7 11h5l-2 7 8-11h-5z"/>' },
+  { t:'Aislamiento de Energías (LOTOTO)',f:'lototo(D17)',       c:'#457d18', i:'<rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8a3 3 0 0 1 6 0v3"/>' },
+  { t:'Trabajos con Harina Caliente',    f:'harina(D17)',       c:'#0c7dab', i:'<path d="M6 20h12M8 20V9a4 4 0 0 1 8 0v11M10 5c0 1 2 1 2 0M14 5c0 1-2 1-2 0"/>' },
+  { t:'Izaje de Cargas',                 f:'izaje(D17)',        c:'#0e2c56', i:'<path d="M4 5h12l4 4M8 5v14M5 19h6M12 9v3M10 15h4v4h-4z"/>' }
+];
+(function(){
+  var caja=document.getElementById('permisos3d'); if(!caja) return;
+  var s=caja.closest('.slide'), q=function(c){ return caja.querySelector(c); };
+  var esc=q('.r3-escena'), ctl=q('.r3-ctl'), rot=q('.r3-rot'), pista=q('.r3-pista'), pines=q('.r3-pines');
+  var INVITA=pista.textContent, actual=-1, M=null, listo=false, fallo=false, plano=null, dentro=false;
+  var quieto=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SVG={ si:'<svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>', paso:'' };
+  var bot=[], tit=[], pin=[];
+  PERMISOS.forEach(function(r,k){
+    var b=document.createElement('button'); b.type='button'; b.id='permiso'+(k+1); b.className='r3-r pt-r rv up req'; b.style.setProperty('--d',k%4); b.style.setProperty('--c',r.c); b.setAttribute('aria-pressed','false');
+    b.innerHTML='<span class="r3-ic"><span class="ico" data-foto="'+r.f+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+r.i+'</svg></span><i class="r3-n" aria-hidden="true">'+(k+1)+'</i></span><span>'+r.t+'</span><i class="r3-ok" aria-hidden="true"></i>';
+    b.addEventListener('click', function(){ abre(k); }); q('.r3-lista').appendChild(b); bot.push(b);
+    var h=document.createElement('h3'); h.className='pt-tit'; h.style.setProperty('--c',r.c); h.setAttribute('data-abre',b.id); h.textContent=r.t; q('.pt-tits').appendChild(h); tit.push(h);
+    /* El numero del frente hace lo mismo que el boton de la lista. */
+    var p=document.createElement('button'); p.type='button'; p.tabIndex=-1; p.className='r3-pin'; p.style.setProperty('--c',r.c); p.textContent=k+1; p.title=r.t;
+    p.addEventListener('click', function(){ b.click(); }); pines.appendChild(p); pin.push(p);
+  });
+  if(window.activarFotos) activarFotos();
+
+  function rotulo(tipo, texto){
+    rot.className='r3-rot'+(tipo ? ' '+tipo : ''); rot.innerHTML=texto ? (SVG[tipo]||'')+'<span></span>' : '';
+    if(texto){ rot.lastChild.textContent=texto; void rot.offsetWidth; rot.classList.add('nuevo'); }
+  }
+  function ver(i){
+    actual=i;
+    bot.forEach(function(b,k){ b.classList.toggle('on', k===i); b.setAttribute('aria-pressed', k===i ? 'true' : 'false'); });
+    tit.forEach(function(h,k){ h.classList.toggle('on', k===i); });
+    caja.classList.toggle('abierta', i>=0); ctl.hidden = i<0;
+    esc.setAttribute('aria-label', 'Frente de obra en 3D. '+(i<0 ? 'Vista general con ocho puestos, uno por actividad.' : 'Puesto '+(i+1)+': '+PERMISOS[i].t+'.'));
+    if(M) M.ver(i+1);
+    if(fallo) dibujo();
+  }
+  function abre(i){
+    if(actual===i && M && M.t>1.5) M.repite();
+    ver(i); bot[i].classList.add('visto'); pin[i].classList.add('visto'); markDone(bot[i]);
+    /* En celular la escena queda arriba: se sube hasta que se vea. */
+    var f=esc.getBoundingClientRect().top-s.getBoundingClientRect().top-10;
+    if(f<0) s.scrollBy({ top:f, behavior:quieto ? 'auto' : 'smooth' });
+  }
+  q('.r3-rep').onclick=function(){ if(M) M.repite(); };
+  q('.r3-todo').onclick=function(){ var b=bot[actual]; ver(-1); if(b) b.focus({ preventScroll:true }); };
+  /* Para la voz: cuanto le falta a la escena, y su ritmo en la version de 40 minutos. */
+  s.__falta3d=function(){ return M && M.n && dentro && !fallo ? Math.max(0, M.HASTA[M.n]-M.t) : 0; };
+  s.__ritmo3d=function(v){ if(M) M.ritmo(v>1 ? 1.6 : 1); };
+
+  function dibujo(){
+    if(!plano){ plano=document.createElement('div'); plano.className='r3-plano'; esc.appendChild(plano); }
+    var im=actual>=0 && bot[actual].querySelector('.ico img'); plano.innerHTML='';
+    if(im){ var c=im.cloneNode(); c.alt=''; plano.appendChild(c); }
+  }
+  function sin3d(e){
+    if(fallo) return;
+    if(e && window.console) console.warn('Frente de obra 3D:', e);
+    fallo=true; esc.classList.add('sin3d'); rotulo('',''); pista.classList.remove('fuera');
+    pista.textContent='Este equipo no puede mostrar el frente de obra en 3D. Al tocar cada actividad sale su dibujo.';
+    dibujo();
+  }
+  function crea(){
+    if(M || fallo || !listo) return;
+    try{
+      M=Permisos3D.crear(esc, { captura:!!window.__a3Captura, alTocar:function(){ pista.classList.add('fuera'); }, alCaer:sin3d, alPaso:rotulo,
+        alMover:function(p, general){ pines.classList.toggle('ver', general); if(general) p.forEach(function(v,k){ pin[k].style.transform='translate('+v[0].toFixed(1)+'px,'+v[1].toFixed(1)+'px)'; }); } });
+      pista.textContent=INVITA;
+      if(actual>=0) M.ver(actual+1);
+      if(window.__a3Captura) window.__t3=M;
+    }catch(e){ sin3d(e); }
+  }
+  registrarMedio(caja, function(){
+    pista.textContent='Cargando el frente de obra en 3D…';
+    guion3D('permisos-3d.js').then(function(){ listo=true; if(s.classList.contains('active')) crea(); }, sin3d);
+  });
+  /* Al entrar arranca; al salir se detiene. Al volver, todo el frente otra vez. */
+  function revisa(){
+    var on=s.classList.contains('active');
+    if(on===dentro) return;
+    dentro=on; if(on){ if(actual>=0) ver(-1); crea(); }
+    if(M){ M.activar(on); if(!on) M.ritmo(1); }
   }
   new MutationObserver(revisa).observe(s, { attributes:true, attributeFilter:['class'] });
   revisa();
@@ -20447,7 +20577,7 @@ var GUION_40 = {
 
 /* Módulo 2 · Planeación estratégica H&S */
 '2|Planeación estratégica H&S SG-SST Holcim Colombia': [
-  'Módulo 2: Planeación estratégica H&S. Verás el sistema de gestión SG-SST, las políticas que lo sostienen, las Reglas HSE que no se negocian y la hoja de ruta hacia la ambición Cero.'],
+  'Módulo 2: Planeación estratégica H&S. El sistema de gestión, las políticas, las Reglas HSE y la ambición Cero.'],
 '2|SG-SST Holcim Colombia': [
   'El SG-SST de Holcim Colombia tiene seis componentes: la Política HSE, los requisitos legales, las Reglas HSE, la gestión de riesgos críticos, el compromiso y la mejora continua.'],
 '2|Políticas y declaraciones': [
@@ -20471,11 +20601,11 @@ var GUION_40 = {
 
 /* Módulo 3 · Control operacional */
 '3|Control operacional Identificación de peligros y requisitos legales': [
-  'Módulo 3: Control operacional. Cómo se controla el trabajo en el terreno: el ATS, el ITS, la matriz IPVR, la gestión del cambio y las normas que aplican en Holcim.'],
+  'Módulo 3: Control operacional. Cómo se controla el trabajo en el terreno y qué normas aplican.'],
 '3|Principales controles operacionales': [
   'Estos son los principales controles operacionales.'],
 '3|Actividades que requieren permiso de trabajo': [
-  'Requieren permiso de trabajo: trabajo en alturas, en espacios confinados, en caliente, excavaciones, alta y media tensión, aislamiento de energías peligrosas o LOTOTO, trabajos con harina caliente e izaje de cargas.'],
+  'Requieren permiso de trabajo:'],
 '3|ATS · Análisis de Trabajo Seguro': [
   'El ATS, Análisis de Trabajo Seguro, se usa en tareas no estándar y vale solo por un turno. Divide la tarea en pasos, identifica los peligros y riesgos de cada paso, y formula y cumple los controles. Lo firman todo el equipo y el supervisor.'],
 '3|ITS · Instructivo de Trabajo Seguro': [
@@ -20504,7 +20634,7 @@ var GUION_40 = {
 
 /* Módulo 4 · Controles operacionales complementarios */
 '4|Controles operacionales complementarios Estándares HSE en detalle': [
-  'Módulo 4: Controles operacionales complementarios. Los estándares HSE en detalle: el sistema de gestión, el reporte de accidentes, los elementos de protección personal, la seguridad de procesos y los trabajos de alto riesgo.'],
+  'Módulo 4: Controles operacionales complementarios. Los estándares HSE en detalle.'],
 '4|Liderazgo, compromiso y planificación': [
   'Las normas HSE no se negocian: se aplican en todos los niveles, y cumplirlas es obligatorio para mantener la relación contractual. Ni la prisa ni la presión por producir justifican omitir un control. Se reconocen los comportamientos positivos y se corrigen los incumplimientos.'],
 '4|Personas y capacitación': [
@@ -20841,7 +20971,7 @@ function reservas40(plan, p, f){
   return function(x){ return obj.some(function(t){ return t === x || x.contains(t) || t.contains(x); }); };
 }
 function deUnPaso(el){
-  if(el.matches('input[type=range], .puenum') || el.querySelector('input[type=range], .puenum')) return false;
+  if(el.matches('input[type=range], .puenum, .pt-r') || el.querySelector('input[type=range], .puenum, .pt-r')) return false;
   return !el.closest('.qcarr') && !el.querySelector('.qcarr-flecha');
 }
 /* Mientras la voz habla de un grupo, lo va abriendo: cada parte cuando la
@@ -20979,7 +21109,7 @@ async function accion40(paso, g){
   var nuevos = bloques40(s, el).filter(function(b){
     return antes.get(b) !== normal(textoDe(b)) || (!pestana && el.contains(b));
   });
-  var tit = titular40(nuevos, !pestana && (el.matches('.puenum') || !!el.querySelector('.puenum')));
+  var tit = titular40(nuevos, !pestana && (el.matches('.puenum, .pt-r') || !!el.querySelector('.puenum')));
   if(tit){ await leerTitulo40(tit, g); return; }
   /* Sin título nuevo que decir: un vistazo a lo que se abrió. */
   var marco = pestana ? nuevos[0] : (visible(el, s) ? el : nuevos[0]);
@@ -21104,6 +21234,7 @@ function estimarLamina40(s, r){
   ms += dur ? dur * 1000 + EST40.titulo * r.f : d.pal * voz + d.frs * EST40.pausa * r.f;
   ms += d.acc * EST40.accion * r.f + d.tabs * EST40.pestana * r.f + d.rango * EST40.accion * r.f;
   if(d.pue) ms += d.puePal * voz + d.pue * (EST40.pausa * r.f + 560);
+  ms += (+s.getAttribute('data-seg3d') || 0) * 570;   // lo que se espera a la escena 3D, que va más rápido
   return Math.max(ms + EST40.salida * r.f, MS_LAMINA * r.f);
 }
 /* Constantes de la estimación, ajustadas midiendo el recorrido completo. */
@@ -21545,7 +21676,7 @@ function estimarLaminaCompleta(s, r){
   var a = s.querySelector('.narracion audio');
   var dur = a && isFinite(a.duration) && a.duration > 0 ? a.duration : d.aud;
   var ms = EST.base * r.f + (dur ? dur * 1000 : s.__palabras * voz * (1 + EST.pausa * r.f));
-  ms += (d.acc + d.tabs + d.pue) * EST.accion;
+  ms += (d.acc + d.tabs + d.pue) * EST.accion + (+s.getAttribute('data-seg3d') || 0) * 1000;
   return Math.max(ms, MS_LAMINA * r.f);
 }
 /* Lo que se queda, mas o menos, UNA lamina en modo automatico (con esto la

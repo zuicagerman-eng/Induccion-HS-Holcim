@@ -3,7 +3,7 @@
 // y atrapa a quien entró; cada control crítico cambia la escena.
 import * as T from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { V, C, lerp, clamp, PI, TAU, az, suave, tr, sale, rojo, verde, navy, cian, lima, amar, acero, gris, negro, M, mate, materiales, lote, lienzo, placa, palabra, visto, redondo, franja, persona } from './gente.mjs';
+import { V, C, lerp, clamp, PI, TAU, az, suave, tr, sale, rojo, verde, navy, cian, lima, amar, acero, gris, negro, M, mate, materiales, lote, lienzo, placa, palabra, visto, redondo, franja, persona, arnes } from './gente.mjs';
 
 export function crear(cont, op = {}) {
   const quieto = op.quieto ?? matchMedia('(prefers-reduced-motion: reduce)').matches; materiales(); mate('d', .55, .12, { side: T.DoubleSide });
@@ -96,7 +96,6 @@ export function crear(cont, op = {}) {
   const mCab = new T.MeshStandardMaterial({ color: '#18a34a', roughness: .5 }), gCab = new T.CylinderGeometry(1, 1, 1, 10), cable = () => { const m = new T.Mesh(gCab, mCab); m.castShadow = true; S.add(m); return m; }, estira = (m, a, b, r = .026) => { const d = b.clone().sub(a), n = d.length(); m.position.copy(a).add(b).multiplyScalar(.5); m.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); m.scale.set(r, n, r); }, c1 = cable(), c2 = cable();
 
   /* ---------- la gente ---------- */
-  const arnes = p => { const g = '#17a34a', PZ = V(1.05, 1, .8), l = lote(), G = new T.Group(); p.TR.add(G); for (const f of [-.5, .5, PI - .5, PI + .5]) l.geo(franja(.03, .02, .5, f - .1, .2, 5), g, null, null, PZ); l.geo(franja(.031, .24, .3), g, null, null, PZ).geo(franja(.031, .0, .06), g, null, null, PZ).geo(new T.TorusGeometry(.045, .012, 8, 18), '#dfe5e8', V(0, .4, -.2), null, null, 's').arma(G); for (const k of p.K) lote().geo(new T.TorusGeometry(.088, .02, 8, 22), g, V(0, -.1, 0), [PI / 2, 0, 0]).arma(k.h); };
   const mascara = p => { const l = lote(), G = new T.Group(); p.CB.add(G); l.esf(.068, '#4a5560', V(0, -.062, .125), V(1.05, .9, .8), 's').esf(.03, '#2b343c', V(0, -.062, .185), null, 's'); for (const s of [-1, 1]) l.geo(new T.CylinderGeometry(.04, .044, .034, 18), '#e6007e', V(s * .072, -.078, .15), [PI / 2 - .2, 0, -s * .5], null, 's').tubo(V(s * .06, -.05, .13), V(s * .15, -.01, 0), .009, '#2b343c', .009, 6); l.arma(G); };
   const qA = persona({ piel: '#c98a62' }), qB = persona({ piel: '#d99a70' }), qR = persona({ piel: '#a86d49', camisa: '#1c3d6e', pantalon: '#1c2c4c', casco: '#f4c81c' }), qS = persona({ piel: '#e2ab84' }), qC = persona({ piel: '#8a5638' }), qD = persona({ piel: '#c98a62' }); S.add(qA.G, qB.G, qR.G, qS.G, qC.G, qD.G); for (const q of [qC, qD]) { arnes(q); mascara(q); } arnes(qR);
   for (const q of [qA, qB, qR, qS, qC, qD]) q.K.forEach(k => k.z.visible = false);
