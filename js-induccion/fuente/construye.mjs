@@ -7,9 +7,9 @@
 import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module'; import { fileURLToPath } from 'node:url';
 const { build } = createRequire(path.join(process.cwd(), 'x.js'))('esbuild');
 const F = path.dirname(fileURLToPath(import.meta.url)), S = path.dirname(F);
-const MODELOS = { 'mar-3d': 'Mar3D', 'reglas-3d': 'Reglas3D' };
+const MODELOS = { 'mar-3d': 'Mar3D', 'reglas-3d': 'Reglas3D', 'silo-3d': 'Silo3D' };
 const T = new Set(), extra = new Map();
-for (const n in MODELOS) { const t = fs.readFileSync(`${F}/${n}.src.js`, 'utf8');
+for (const n of [...Object.keys(MODELOS).map(n => n + '.src.js'), 'gente.mjs']) { const t = fs.readFileSync(`${F}/${n}`, 'utf8');
   for (const m of t.matchAll(/\bT\.([A-Z]\w*)/g)) T.add(m[1]);
   for (const m of t.matchAll(/import \{([^}]+)\} from '(three\/[^']+)'/g)) { if (!extra.has(m[2])) extra.set(m[2], new Set()); m[1].split(',').forEach(x => extra.get(m[2]).add(x.trim())); } }
 const entrada = `export { ${[...T].sort().join(', ')} } from 'three';\n` + [...extra].map(([r, s]) => `export { ${[...s].join(', ')} } from '${r}';`).join('\n');

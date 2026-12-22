@@ -7334,6 +7334,20 @@
   .r3-escena.sin3d canvas,.r3-escena.sin3d .r3-pines,.r3-escena.sin3d .r3-rep{display:none} .r3-plano{display:none} .r3-escena.sin3d .r3-plano{position:absolute; inset:58px 16px 74px; display:grid; place-items:center} .r3-plano img{max-width:min(78%,300px); max-height:100%; object-fit:contain}
   .r3-escena.sin3d .r3-pista{opacity:1; white-space:normal; width:min(88%,430px); text-align:center; border-radius:16px}
   @media(prefers-reduced-motion:reduce){ .r3-def.on,.r3-rot.nuevo{animation:none} .r3-r,.r3-ok,.r3-pines,.r3-pista{transition:none} }
+  /* ----- PUE con maqueta 3D (sepultamiento: el silo) -----
+     Usa el marco de las Reglas HSE (r3-*): controles y texto a la izquierda, la
+     maqueta a la derecha. Lo propio del PUE, p3-*. */
+  .p3-sin[hidden]{display:none} .p3 .r3-lista{grid-template-columns:minmax(0,1fr); gap:7px; --c:#b85000} .p3{margin-top:10px} .p3 .r3-escena{min-height:clamp(260px, calc(100vh - 388px), 600px)} .wrap-ancho .puehead{gap:12px} .wrap-ancho .puehead .puesimb{--ps:50px} .wrap-ancho .puehead + .lead{max-width:none; margin-top:6px}
+  .p3 .puenum{height:auto; background:#fff; color:#0b2545; padding:6px 12px 6px 8px; gap:12px} .p3 .puenum:hover{transform:translateY(-1px)} .p3 .puenum.on{background:#fff; color:#0b2545; transform:none} .p3 .puenum.vis::after{content:none} .p3 .puenum.vis .r3-ok{opacity:1; transform:none}
+  .p3-n{display:grid; place-items:center; width:34px; height:34px; border-radius:50%; background:#fbe6d4; color:#8f3e00; font:800 16px/1 var(--font); font-variant-numeric:tabular-nums; transition:background .2s, color .2s} .p3 .puenum.on .p3-n,.p3 .puenum.vis .p3-n{background:var(--c); color:#fff}
+  .p3 .r3-def{--c:#b85000; display:flex; flex-direction:column} .p3-cuerpo{flex:1; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:4px 14px; padding-right:12px; min-height:0}
+  .p3-cuerpo .p3-foto{display:block; width:132px; margin:10px 0; border-radius:10px; overflow:hidden; line-height:0} .p3-foto svg{width:100%; height:90px; fill:none; stroke:#b7c4d4; stroke-width:3} .p3-foto img{display:block; width:100%; height:auto; max-height:128px; object-fit:contain}
+  @media(min-height:900px) and (min-width:861px){ .p3 .puenum{padding:8px 16px 8px 12px} .p3-n{width:40px; height:40px; font-size:18px} .p3-cuerpo .p3-foto{width:210px} .p3-foto img{max-height:200px} .p3 .r3-def p{font-size:18.5px} }
+  @media(max-height:820px){ .p3-n{width:31px; height:31px; font-size:15px} .p3-cuerpo .p3-foto{width:122px; margin:8px 0} .p3-foto img{max-height:112px} }
+  .slide.apretado .p3 .r3-lista,.slide.muy-apretado .p3 .r3-lista,.slide.ultra .p3 .r3-lista{gap:5px} .slide.apretado .p3-cuerpo .p3-foto{width:104px; margin:6px 0} .slide.apretado .p3-foto img{max-height:92px} .slide.muy-apretado .p3-n,.slide.ultra .p3-n{width:25px; height:25px; font-size:13px} .slide.muy-apretado .p3-cuerpo .p3-foto,.slide.ultra .p3-cuerpo .p3-foto{width:84px; margin:4px 0} .slide.muy-apretado .p3-foto img,.slide.ultra .p3-foto img{max-height:72px}
+  .slide.apretado .p3 .r3-escena{min-height:clamp(230px, calc(100vh - 346px), 640px)} .slide.muy-apretado .p3 .r3-escena,.slide.ultra .p3 .r3-escena{min-height:0} .slide.apretado .wrap-ancho .puehead .puesimb{--ps:44px} .slide.muy-apretado .wrap-ancho .puehead .puesimb,.slide.ultra .wrap-ancho .puehead .puesimb{--ps:36px}
+  @media(max-width:860px){ .p3 .puenum{min-height:46px; font-size:14px} .p3-cuerpo .p3-foto{width:112px} }
+  @media(max-width:430px){ .r3-b.p3-sin{padding:0 11px} }
   /* ----- Jerarquía de controles: el estanque en 3D -----
      La pirámide y la definición a la izquierda; a la derecha el estanque, que
      cambia con cada nivel. Modelo en js-induccion/mar-3d.js. Clases j3-*. */
@@ -11798,7 +11812,7 @@
 <div class="pueBox rv up" data-pue="energias"></div>
 </div></section>
 <section class="slide dark teal" data-mod="5">
-<div class="wrap"><div class="eyebrow rv up">Gestión de Controles Críticos</div>
+<div class="wrap wrap-ancho"><div class="eyebrow rv up">Gestión de Controles Críticos</div>
 <h2 class="rv up" style="--d:1">PUE · Sepultamiento por material</h2>
 <p class="lead rv up" style="--d:2">Cuatro controles críticos. Presiona los números para conocer cada control crítico. 👆</p>
 <div class="pueBox rv up" data-pue="sepultamiento"></div>
@@ -12363,7 +12377,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-22-f";
+var VERSION_CURSO = "ind-2026-12-22-g";
 var PIN_ADMIN = "2026";
 /* Dónde guarda el panel de administrador sus ajustes (láminas bloqueadas,
    PDF y actividades del modo automático): un archivo del mismo repositorio
@@ -14374,7 +14388,7 @@ function cierraAuto(s){
    guion3D('mar-3d.js') trae js-induccion/tres.js (three.js, comun a todos) y
    despues el modelo; cada archivo se pide una sola vez. Al cambiar uno, subir
    VER_3D para que no se use la copia guardada. */
-var VER_3D = 3, GUIONES_3D = {};
+var VER_3D = 4, GUIONES_3D = {};
 function guion3D(modelo){
   function trae(n){
     return GUIONES_3D[n] || (GUIONES_3D[n] = new Promise(function(ok, mal){
@@ -15695,6 +15709,107 @@ document.querySelectorAll('.qcarr').forEach(function(caja){
   pintar(0, 0);
 });
 
+/* ====== INDUCCION: PUE EN 3D ======
+   Los PUE de esta lista llevan una maqueta en vez del panel de siempre: los
+   controles en una lista (los mismos .puenum, asi el motor los recorre igual) y,
+   al lado, la escena que cambia con cada uno. Al llegar se ve lo que pasa sin
+   controles. Los textos y las fotos salen de PUES. Para otro PUE: una fila mas
+   aqui y su modelo en js-induccion/. Sin WebGL queda la foto en grande. */
+var PUE3D = {
+  sepultamiento: { js:'silo-3d.js', crea:function(e, o){ return Silo3D.crear(e, o); }, que:'el silo',
+    invita:'Así pasa cuando no hay controles. Toca cada control y mira cómo cambia.' }
+};
+function pue3d(box, datos, D){
+  var s=box.closest('.slide'), lista=datos.c, actual=-1, M=null, listo=false, fallo=false, plano=null, dentro=false;
+  var quieto=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SVG={ no:'<svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg>', si:'<svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>', paso:'' };
+  box.innerHTML='<div class="r3 p3">'
+    + '<div class="r3-lista"></div>'
+    + '<div class="r3-defs" aria-live="polite"><p class="r3-vacio" data-no-leer>'+D.invita+'</p></div>'
+    + '<div class="r3-escena" role="group">'
+    +   '<div class="r3-ctl"><button type="button" class="r3-b p3-sin" hidden>Ver sin controles</button>'
+    +   '<button type="button" class="r3-b r3-rep"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></svg>Repetir</button></div>'
+    +   '<p class="r3-rot" aria-hidden="true" data-no-leer></p><p class="r3-pista fuera" data-no-leer></p>'
+    + '</div></div>';
+  var caja=box.firstChild, cl=caja.querySelector('.r3-lista'), cd=caja.querySelector('.r3-defs'), esc=caja.querySelector('.r3-escena'), rot=esc.querySelector('.r3-rot'), pista=esc.querySelector('.r3-pista'), sin=esc.querySelector('.p3-sin');
+  var bot=lista.map(function(c, i){
+    var b=document.createElement('button'); b.type='button'; b.className='puenum r3-r req'; b.setAttribute('aria-pressed','false');
+    b.innerHTML='<i class="p3-n" aria-hidden="true">'+(i+1)+'</i><span>'+c[0]+'</span><i class="r3-ok" aria-hidden="true"></i>';
+    b.addEventListener('click', function(){ abre(i); }); cl.appendChild(b); return b;
+  });
+  var defs=lista.map(function(c){
+    var d=document.createElement('article'); d.className='r3-def';
+    d.innerHTML='<h3>'+c[0]+'</h3><div class="p3-cuerpo"><p>'+c[1]+'</p><span class="ph p3-foto" data-foto="'+c[2]+'"><svg viewBox="0 0 160 110" aria-hidden="true"><path d="M4 76l34-26 26 20 24-18 40 30"/><circle cx="118" cy="30" r="10"/></svg></span></div>';
+    cd.appendChild(d); return d;
+  });
+  if(window.activarFotos) activarFotos();
+  /* La barrera va en cada control, no en la caja: asi la voz lee los cuatro (lo
+     que esta dentro de algo pendiente no lo lee) y el contador dice 0/4. */
+  box.classList.add('rearmable');
+
+  function rotulo(tipo, texto){
+    rot.className='r3-rot'+(tipo ? ' '+tipo : ''); rot.innerHTML=texto ? (SVG[tipo]||'')+'<span></span>' : '';
+    if(texto){ rot.lastChild.textContent=texto; void rot.offsetWidth; rot.classList.add('nuevo'); }
+  }
+  function ver(i){
+    actual=i;
+    bot.forEach(function(b,k){ b.classList.toggle('on', k===i); b.setAttribute('aria-pressed', k===i ? 'true' : 'false'); });
+    defs.forEach(function(d,k){ d.classList.toggle('on', k===i); });
+    caja.classList.toggle('abierta', i>=0); sin.hidden = i<0;
+    esc.setAttribute('aria-label', 'Maqueta 3D de '+D.que+'. '+(i<0 ? 'Lo que pasa sin controles.' : 'Control '+(i+1)+': '+lista[i][0]+'.'));
+    if(M) M.ver(i+1);
+    if(fallo) dibujo();
+  }
+  function abre(i){
+    if(actual===i && M && M.t>1.5) M.repite();
+    ver(i); bot[i].classList.add('vis'); markDone(bot[i]);
+    /* En celular el texto queda debajo: se sube hasta que se lea. */
+    var f=defs[i].getBoundingClientRect().bottom-s.getBoundingClientRect().bottom+14;
+    if(f>0) s.scrollBy({ top:f, behavior:quieto ? 'auto' : 'smooth' });
+  }
+  esc.querySelector('.r3-rep').onclick=function(){ if(M) M.repite(); };
+  sin.onclick=function(){ var b=bot[actual]; ver(-1); if(b) b.focus({ preventScroll:true }); };
+  /* Lo llama rearmar() al volver a la lamina hacia atras. */
+  box.__rearmar=function(){ bot.forEach(function(b){ b.classList.remove('vis'); }); if(M && actual<0) M.repite(); ver(-1); };
+  /* Para la voz: cuanto le falta a la escena, y su ritmo en la version de 40 minutos. */
+  s.__falta3d=function(){ return M && dentro && !fallo ? Math.max(0, M.HASTA[M.n]-M.t) : 0; };
+  s.__ritmo3d=function(v){ if(M) M.ritmo(v); };
+
+  function dibujo(){
+    if(!plano){ plano=document.createElement('div'); plano.className='r3-plano'; esc.appendChild(plano); }
+    var im=actual>=0 ? defs[actual].querySelector('.p3-foto img') : s.querySelector('.puesimb img'); plano.innerHTML='';
+    if(im){ var c=im.cloneNode(); c.alt=''; plano.appendChild(c); }
+  }
+  function sin3d(e){
+    if(fallo) return;
+    if(e && window.console) console.warn('Maqueta 3D:', e);
+    fallo=true; esc.classList.add('sin3d'); rotulo('',''); pista.classList.remove('fuera');
+    pista.textContent='Este equipo no puede mostrar '+D.que+' en 3D. Al tocar cada control sale su dibujo.';
+    dibujo();
+  }
+  function crea(){
+    if(M || fallo || !listo) return;
+    try{
+      M=D.crea(esc, { captura:!!window.__a3Captura, alCaer:sin3d, alPaso:rotulo }); pista.classList.add('fuera');
+      if(actual>=0) M.ver(actual+1);
+      if(window.__a3Captura) window.__p3=M;
+    }catch(e){ sin3d(e); }
+  }
+  registrarMedio(box, function(){
+    pista.textContent='Cargando '+D.que+' en 3D…'; pista.classList.remove('fuera');
+    guion3D(D.js).then(function(){ listo=true; if(s.classList.contains('active')) crea(); }, sin3d);
+  });
+  /* Al entrar arranca; al salir se detiene. */
+  function revisa(){
+    var on=s.classList.contains('active');
+    if(on===dentro) return;
+    dentro=on; if(on) crea();
+    if(M){ M.activar(on); if(!on) M.ritmo(1); }
+  }
+  new MutationObserver(revisa).observe(s, { attributes:true, attributeFilter:['class'] });
+  ver(-1); revisa();
+}
+
 document.querySelectorAll('.pueBox').forEach(function(box){
   var datos = PUES[box.getAttribute('data-pue')]; if(!datos) return;
   var lista = datos.c, vistos = {};
@@ -15716,6 +15831,7 @@ document.querySelectorAll('.pueBox').forEach(function(box){
     tit.parentNode.insertBefore(cab, tit);
     cab.appendChild(simb); cab.appendChild(tit);
   } else { box.insertBefore(simb, box.firstChild); }
+  if(PUE3D[clave]){ pue3d(box, datos, PUE3D[clave]); return; }
   var nums = document.createElement('div'); nums.className = 'puenums';
   var panel = document.createElement('div'); panel.className = 'puepanel';
   var hint = document.createElement('div'); hint.className = 'puehint';
@@ -20085,7 +20201,16 @@ async function leerBloque(el, g){
   A.palabras += contar(txt);
   await esperar(Math.max(0, pausaTras(el, txt) - (A.voz ? A.latencia || 0 : 0)), g);
 }
+/* Una maqueta 3D que todavia esta mostrando su escena (los PUE en 3D): se le
+   deja terminar, sin pasar de unos segundos, antes de abrir lo que sigue. */
+async function dejarTerminar(g){
+  var s = slides[idx];
+  if(A.medir || !s.__falta3d) return true;
+  for(var k = 0; k < 26 && s.__falta3d() > 0; k++) if(!await esperar(200, g)) return false;
+  return true;
+}
 async function accion(paso, g){
+  if(!await dejarTerminar(g)) return;
   var s = slides[idx], el = paso.el;
   var n = (A.intentos.get(el) || 0) + 1; A.intentos.set(el, n);
   if(n > 10){ A.ignorar.add(el); return; }        // no responde: se deja, para no quedar dando vueltas
@@ -20224,6 +20349,7 @@ function transcurrido(){ return A.medir ? A.virtual - A.v0 : (Date.now() - A.ini
    mínimo para que se alcance a ver (MS_LAMINA). */
 var MS_LAMINA = 4500;
 async function reposo(g){
+  if(!await dejarTerminar(g)) return false;
   var t = Math.max(rnd(400, 650) * F(), MS_LAMINA * F() - transcurrido());
   if(t > 2500) estado('mirando');
   return await esperar(t, g);
@@ -20715,7 +20841,7 @@ function reservas40(plan, p, f){
   return function(x){ return obj.some(function(t){ return t === x || x.contains(t) || t.contains(x); }); };
 }
 function deUnPaso(el){
-  if(el.matches('input[type=range]') || el.querySelector('input[type=range], .puenum')) return false;
+  if(el.matches('input[type=range], .puenum') || el.querySelector('input[type=range], .puenum')) return false;
   return !el.closest('.qcarr') && !el.querySelector('.qcarr-flecha');
 }
 /* Mientras la voz habla de un grupo, lo va abriendo: cada parte cuando la
@@ -20840,6 +20966,8 @@ function bloques40(s, el){
   return l;
 }
 async function accion40(paso, g){
+  if(!await dejarTerminar(g)) return;
+  if(slides[idx].__ritmo3d) slides[idx].__ritmo3d(1.35);
   var s = slides[idx], el = paso.el, pestana = paso.tipo === 'pestana';
   var n = (A.intentos.get(el) || 0) + 1; A.intentos.set(el, n);
   if(n > 10){ A.ignorar.add(el); return; }
@@ -20851,7 +20979,7 @@ async function accion40(paso, g){
   var nuevos = bloques40(s, el).filter(function(b){
     return antes.get(b) !== normal(textoDe(b)) || (!pestana && el.contains(b));
   });
-  var tit = titular40(nuevos, !pestana && !!el.querySelector('.puenum'));
+  var tit = titular40(nuevos, !pestana && (el.matches('.puenum') || !!el.querySelector('.puenum')));
   if(tit){ await leerTitulo40(tit, g); return; }
   /* Sin título nuevo que decir: un vistazo a lo que se abrió. */
   var marco = pestana ? nuevos[0] : (visible(el, s) ? el : nuevos[0]);
@@ -20951,7 +21079,7 @@ function datos40(s){
   var d = { pal: 0, frs: 0, acc: 0, pue: 0, puePal: 0, tabs: 0, rango: 0, aud: 0, act: esActividad(s), palAct: 0 };
   guion40(i).forEach(function(p){ frases40(p).forEach(function(f){ d.frs++; d.pal += contar(f); }); });
   Array.prototype.forEach.call(s.querySelectorAll('.req'), function(x){
-    if(!x.classList.contains('tabbtn') && !x.querySelector('.puenum')) d.acc++;
+    if(!x.classList.contains('tabbtn') && !x.matches('.puenum') && !x.querySelector('.puenum')) d.acc++;
   });
   d.tabs = Math.max(0, s.querySelectorAll('.tabbtn').length - 1);
   Array.prototype.forEach.call(s.querySelectorAll('.pueBox[data-pue]'), function(b){

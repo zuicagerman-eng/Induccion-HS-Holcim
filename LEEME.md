@@ -878,6 +878,36 @@ original.
 - **Código:** las clases son `al-*`; el cambio de las pantallas bajas está en
   `@media (max-height:700px) and (min-width:901px)`.
 
+## PUE Sepultamiento en 3D (módulo 5, lámina 135)
+
+«PUE · Sepultamiento por material» lleva desde el 22-dic un silo en 3D cortado
+por la mitad. Los cuatro controles, sus textos y sus fotos son los mismos (salen
+de `PUES`); los otros once PUE no cambian. No cambia la numeración.
+
+| Escena | Lo que se ve |
+|---|---|
+| Al llegar, sin controles | Entra a destapar el silo, el material se mueve y queda atrapado |
+| 1. Detección y mantenimiento | El sensor mide el nivel y la limpieza se hace sin entrar |
+| 2. Aislamiento de energías | Se cierran, bloquean y etiquetan la entrada y la salida |
+| 3. Arriba del nivel del material | Al pie (mal) y por encima del material (bien) |
+| 4. Línea de vida | El material se hunde; la línea lo sostiene y el vigía está pendiente |
+
+- **Hay que ver los cuatro para avanzar** (el botón dice «Explora todo (0/4)»).
+  «Repetir» vuelve a pasar la escena y «Ver sin controles» regresa al comienzo.
+- **Modo automático:** la voz abre cada control y espera a que la escena termine
+  antes de pasar al siguiente (`dejarTerminar`, con un tope de unos segundos).
+  La barrera (`req`) va en cada botón y no en la caja: la versión completa no
+  lee lo que está dentro de una caja pendiente. **Pendiente en los otros once
+  PUE:** ahí la barrera sigue en la caja y la voz completa solo lee el último
+  control.
+- **Código:** lista `PUE3D` y función `pue3d` en el `<script>`; clases `p3-*` más
+  el marco `r3-*` de las Reglas HSE. Para pasar otro PUE a 3D: una fila en
+  `PUE3D` y su modelo. Modelo: `js-induccion/silo-3d.js` (fuente en
+  `js-induccion/fuente/silo-3d.src.js`). La gente, los colores y los letreros que
+  comparten los modelos están en `fuente/gente.mjs`.
+- **Sin 3D** sale la foto del control en grande y todo lo demás funciona igual.
+  Con «reducir movimiento» activado queda quieta en el final de cada escena.
+
 ## Andamios en 3D (módulo 4, lámina 73)
 
 «Trabajo en alturas (Andamios)» muestra desde el 22-dic un andamio en 3D que se
