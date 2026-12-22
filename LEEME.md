@@ -2689,10 +2689,9 @@ GitHub (**Delete**) y se crea otra.
 
 ## Pendientes antes de abrirla a la gente
 
-- [ ] **Conectar la hoja de Holcim.** El receptor está hecho y probado; falta
-  publicarlo desde la cuenta de Google y poner su dirección en `REPORTE_URL`
-  (ver «Registro en la hoja»). Mientras esté vacía no se guarda nada y
-  el examen avisa "Este resultado NO quedó registrado".
+- [ ] **Confirmar la conexión con la hoja.** La dirección ya está en `REPORTE_URL`
+  (22/12/2026). Falta un examen de prueba y ver que la fila llegue a las dos hojas
+  y el certificado a su carpeta (ver «Registro en la hoja»).
 - [ ] El contenido nuevo de la inducción y las preguntas del examen sobre él.
 - [x] La duración prevista: 2 horas en modo manual (`MINUTOS_MANUAL`); en
   automático el reloj marca lo que le falta al recorrido (ver «Reloj: cuenta
