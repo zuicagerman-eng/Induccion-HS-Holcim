@@ -253,7 +253,8 @@ verdad:
 | 150 | Fachada, puerta del camión de la brigada, tanque y cascos |
 
 En la regla 8 la olla queda cortada por el encuadre; ahí se oculta su logo y se
-ve el de la puerta.
+ve el de la puerta. Lo mismo en la clase II de la brigada con el del tanque, que
+quedaría tapado por la sirena del camión.
 
 ### Las escenas y la voz en modo automático
 
