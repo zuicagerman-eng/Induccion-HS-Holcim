@@ -110,6 +110,8 @@ Versión: nueva versión**. Así la dirección sigue siendo la misma.
 Temporal). La planta o centro de trabajo **no se pregunta** en el examen (22/12/2026): la columna
 `Centro_Trabajo` queda vacía, salvo que la hoja tenga la pestaña `Personal` y de ahí salga el dato.
 En las jornadas grupales la planta la elige quien abre la jornada y queda en `Planta_Jornada`.
+Abrir una jornada **no pide contraseña** desde el 24/12/2026: cualquiera puede hacerlo. El script
+acepta hasta 40 jornadas nuevas por hora (`TOPE_HORA`).
 El certificado solo lleva la fila «Centro de trabajo» cuando el dato existe.
 
 **La dirección para `REPORTE_URL`** se copia en Apps Script: Implementar → Administrar
@@ -2689,9 +2691,8 @@ GitHub (**Delete**) y se crea otra.
 
 ## Pendientes antes de abrirla a la gente
 
-- [ ] **Confirmar la conexión con la hoja.** La dirección ya está en `REPORTE_URL`
-  (22/12/2026). Falta un examen de prueba y ver que la fila llegue a las dos hojas
-  y el certificado a su carpeta (ver «Registro en la hoja»).
+- [x] La conexión con la hoja: probada el 22/12/2026 con un examen real. La fila llegó
+  a las dos hojas y el certificado a su carpeta (ver «Registro en la hoja»).
 - [ ] El contenido nuevo de la inducción y las preguntas del examen sobre él.
 - [x] La duración prevista: 2 horas en modo manual (`MINUTOS_MANUAL`); en
   automático el reloj marca lo que le falta al recorrido (ver «Reloj: cuenta
