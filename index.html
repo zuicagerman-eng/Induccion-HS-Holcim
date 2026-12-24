@@ -581,6 +581,10 @@
   .exley{margin-top:14px;padding:11px 14px;border-radius:11px;font-size:13px;line-height:1.5;color:#dcefe1;
     background:rgba(63,181,89,.1);border:1px solid rgba(63,181,89,.38)}
   .exley b{display:block;margin-bottom:3px;color:#8fe0a4}
+  .exley p{margin:0 0 6px;font-size:inherit;line-height:inherit;color:inherit}
+  .exley a{color:inherit;font-weight:700;text-decoration:underline;overflow-wrap:anywhere}
+  .exley summary{cursor:pointer;font-weight:700;text-decoration:underline;padding:4px 0}
+  .exley details[open] summary{margin-bottom:6px}
   .slide.light .exley{color:#24402c;background:rgba(31,140,64,.08);border-color:rgba(31,140,64,.34)}
   .slide.light .exley b{color:#1b6e36}
   /* La modalidad, siempre a la vista, con su boton para volver a elegir.
@@ -776,8 +780,10 @@
   .fircaja span{position:absolute;left:0;right:0;bottom:calc(24% + 10px);text-align:center;color:#6b7f95;font-size:15px;font-weight:600;pointer-events:none}
   .fircaja.con span{display:none}
   .firbots{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px}
-  .exfirma #firAyuda{margin-top:5px;font-weight:700}
-  @media(max-height:800px) and (min-width:561px){ .fircaja{height:170px} }
+  .exfirma #firAyuda{margin-top:8px;font-weight:700}
+  .exfirma .firno{margin-top:8px;padding:8px 12px;border-radius:9px;color:#dcefe1;background:rgba(46,160,67,.16);border:1px solid rgba(46,160,67,.45)}
+  .slide.light .exfirma .firno{color:#24402c;background:rgba(31,140,64,.08);border-color:rgba(31,140,64,.34)}
+  @media(max-height:800px) and (min-width:561px){ .fircaja{height:150px} .exfirma{margin-top:12px;padding:12px 18px} .exfirma .firno{padding:5px 12px} }
   @media(max-height:480px){ .fircaja{height:150px} }
   .exfirma.hecha{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
   .exfirma.hecha[hidden]{display:none}
@@ -12167,10 +12173,23 @@
               <input id="exLlaveCed" type="text" inputmode="numeric" autocomplete="off"
                      placeholder="Ej: 1020304050" maxlength="15">
             </div>
-            <div class="exley" id="exLey"><b>Tratamiento de datos personales (Ley 1581 de 2012)</b>
-              <span id="exLeyDatos">Tu cédula y tu nombre</span> se guardan para registrar tu asistencia y el resultado de tu examen, y para hacer tu certificado.
-              Ni Holcim ni el equipo de H&amp;S los usarán para otro fin que no sea el de las capacitaciones.
-              Al continuar, autorizas este tratamiento.</div>
+            <div class="exley" id="exLey"><b>Tus datos están protegidos (Ley 1581 de 2012)</b>
+              <p>Te pedimos la cédula y el nombre para registrar tu asistencia y el resultado de tu examen, y para hacer tu certificado.
+                Ni Holcim ni el equipo de H&amp;S los usarán para otro fin que no sea el de las capacitaciones.</p>
+              <p id="exLeyFirma"><strong>Tu firma no se guarda.</strong> Si apruebas, firmas en la pantalla y tu firma sale solo en el certificado que tú descargas.</p>
+              <p>Al continuar, autorizas este uso de tus datos.</p>
+              <details><summary>Ver qué guardamos, quién responde y tus derechos</summary>
+                <p><strong>Qué guardamos.</strong> Tu cédula, tu nombre, si eres propio o temporal, el resultado del examen con las preguntas que fallaste,
+                  la fecha, cuánto tardaste, si lo presentaste solo o en grupo, y datos técnicos del equipo que usaste (el navegador y un número interno).
+                  Si respondes la encuesta del final, también tu opinión.</p>
+                <p><strong>Por cuánto tiempo.</strong> El que la ley exige conservar los registros de capacitación.</p>
+                <p><strong>Quién responde por tus datos.</strong> Holcim (Colombia) S.A., NIT 860.009.808-5. Calle 113 No. 7-45, Torre B, Bogotá.
+                  Teléfono 601 657 5300. Correo <a href="mailto:col-protecciondatos@holcim.com">col-protecciondatos@holcim.com</a>.
+                  Lee la <a href="https://www.holcim.com.co/comunicaciones/politica-privacidad-de-datos" target="_blank" rel="noopener">política de privacidad de datos de Holcim</a>.</p>
+                <p><strong>Tus derechos.</strong> Escribiendo a ese correo puedes conocer tus datos sin costo, corregirlos o actualizarlos, saber cómo se han usado,
+                  pedir prueba de esta autorización, retirarla y pedir que se borren, salvo lo que la ley obligue a conservar.
+                  También puedes presentar una queja ante la Superintendencia de Industria y Comercio.</p>
+              </details></div>
             <p class="exerr" id="exLlaveErr"></p>
             <button class="exbtn" id="exLlaveBtn" type="button">Continuar</button>
             <p class="exerr exnotagris" id="exLlaveNota">
@@ -12241,7 +12260,8 @@
              La logica esta en FIRMA, junto a la encuesta. -->
         <div class="exfirma" id="exFirma" hidden>
           <h3>Firma tu certificado</h3>
-          <p>Al firmar confirmas que presentaste la Inducción H&amp;S y este examen. Tu firma solo se usa en el certificado.</p>
+          <p>Al firmar confirmas que presentaste la Inducción H&amp;S y este examen.</p>
+          <p class="firno"><strong>Tu firma no se guarda.</strong> Sale solo en el certificado que descargas.</p>
           <p id="firAyuda"></p>
           <div class="fircaja" id="firCaja"><canvas id="firLienzo" aria-label="Recuadro para firmar"></canvas><span>Firma aquí</span></div>
           <p class="exerr" id="firErr" role="alert"></p>
@@ -12464,7 +12484,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-24-c";
+var VERSION_CURSO = "ind-2026-12-24-d";
 var PIN_ADMIN = "2026";
 /* Dónde guarda el panel de administrador sus ajustes (láminas bloqueadas,
    PDF y actividades del modo automático): un archivo del mismo repositorio
@@ -12569,8 +12589,11 @@ var TIPO_POR_DEFECTO_LISTA = 'Propio';
 /* Firma del certificado. En true, quien aprueba tiene que firmar en la pantalla
    (dedo, lapiz o mouse) y con eso se genera el certificado; el resultado se
    guarda antes, aunque la persona no firme. En false el examen queda como estaba.
+   LA FIRMA NO SE GUARDA: solo va en el PDF que descarga la persona. El que se
+   archiva en Drive dice "Firmado en pantalla", sin el dibujo. El aviso de datos
+   personales (#exLey) se lo promete a la gente: si esto cambia, cambia el aviso.
    Para probarla sin guardar nada en las hojas: el enlace del curso con ?firma=prueba */
-var PEDIR_FIRMA = false;
+var PEDIR_FIRMA = true;
 var PRUEBA_FIRMA = (function(){ try{ return new URLSearchParams(location.search).get('firma') === 'prueba'; }catch(e){ return false; } })();
 
 var EXIGIR_OBLIGATORIAS = true;
@@ -15555,6 +15578,14 @@ var FIRMA = (function(){
       $('firAyuda').textContent = tactil ? 'Firma con el dedo dentro del recuadro.'
         : 'Mantén presionado el clic y dibuja tu firma. Si la pantalla es táctil, usa el dedo.';
       caja.hidden = false; medir();
+      /* En un celular pequeno el recuadro queda debajo del borde: tras un momento
+         para leer "Aprobado", la pantalla baja sola hasta que se vea completo. */
+      setTimeout(function(){
+        var l = caja.closest('.slide'); if(!l || caja.hidden || trazos.length) return;
+        var v = l.getBoundingClientRect(), falta = bListo.getBoundingClientRect().bottom + 12 - v.bottom,
+            tope = caja.getBoundingClientRect().top - v.top - 8;
+        if(falta > 0) l.scrollBy({ top: Math.min(falta, tope), behavior: 'smooth' });
+      }, 900);
     }
   };
 })();
@@ -17602,6 +17633,8 @@ function dibujarDiploma(datos){
       var filas = datos.empresa ? [{ et:['Centro de trabajo:'], val: datos.empresa, tam: 33 }] : [];
       filas.push({ et:['Fecha de', 'realización:'], val: datos.fecha, tam: 20 });
       if(datos.firma) filas.push({ et:['Firma:'], firma: datos.firma });
+      /* La copia que se archiva: deja constancia de que firmo, sin su firma. */
+      else if(datos.firmoEnPantalla) filas.push({ et:['Firma:'], val: 'Firmado en pantalla', tam: 20, nota: 'La imagen de la firma no se guarda' });
 
       /* Alturas fijas por numero de filas, no repartidas: las de tres son las
          que ya estaban ajustadas a mano contra la plantilla —y no van a paso
@@ -17628,6 +17661,7 @@ function dibujarDiploma(datos){
           cx.font = '900 20px ' + D.negra;
           cx.fillStyle = D.azul;
           cx.fillText(f.val, 1020, y);
+          if(f.nota){ cx.font = '700 15px ' + D.gorda; cx.fillText(f.nota, 1020, y + 25); }
         }
       });
 
@@ -19150,7 +19184,9 @@ document.addEventListener('DOMContentLoaded', function(){
 
     if(aprobo && conFirma) FIRMA.pedir(function(lienzo){
       datosDip.firma = lienzo; btnDip.hidden = false;
-      document.getElementById('exPasoFirma').innerHTML = '<b>No cierres esta ventana</b> hasta que el aviso diga que terminó de guardarse.';
+      soltarFirma = function(){ datosDip.firma = datosDip.__blob = null; btnDip.onclick = null; };
+      document.getElementById('exPasoFirma').innerHTML = '<b>Descarga tu certificado ahora</b>: como tu firma no se guarda, el tuyo es el único que la lleva. ' +
+        '<b>No cierres esta ventana</b> hasta que el aviso diga que terminó de guardarse.';
       entregarCertificado();
     });
     else if(aprobo) entregarCertificado();
@@ -19160,7 +19196,11 @@ document.addEventListener('DOMContentLoaded', function(){
       if(PRUEBA_FIRMA) dibujarDiploma(datosDip).then(function(l){
         document.getElementById('exRevision').innerHTML = '<img class="firvista" alt="Certificado firmado" src="' + l.toDataURL('image/jpeg', .85) + '">';
       });
-      diplomaEnBase64(datosDip)
+      /* Lo que sale de este equipo va SIN la firma: es una copia aparte de los
+         datos, con su propio PDF. El firmado solo se arma para la descarga. */
+      var archivo = datosDip;
+      if(conFirma){ archivo = Object.assign({}, datosDip, { firma: null, __blob: null, firmoEnPantalla: true }); }
+      diplomaEnBase64(archivo)
         .then(function(b64){
           if(b64) mandarCertificado(b64, datosDip.puntaje);
           else marcarCert('falló');
@@ -19178,6 +19218,7 @@ document.addEventListener('DOMContentLoaded', function(){
      lo archiva en Drive, manda la copia por correo y escribe el enlace en la
      fila que ya existe. */
   var certEstado = null, certCaja = document.getElementById('exCert');
+  var soltarFirma = function(){};       // borra de la memoria la firma de quien acaba de presentar
   /* true: el resultado salio · false: no se pudo registrar · null: en camino.
      El aviso del certificado no puede afirmar que el resultado quedo guardado
      cuando el cuadro de arriba dice que no. */
@@ -19195,7 +19236,8 @@ document.addEventListener('DOMContentLoaded', function(){
     } else if(estado === 'listo'){
       caja.className = 'exguardado ok';
       caja.innerHTML = PRUEBA_FIRMA ? '✓ Prueba lista: así queda el certificado. Puedes descargarlo.'
-                                    : '✓ Certificado guardado. Ya puedes cerrar esta ventana.';
+                                    : PEDIR_FIRMA ? '✓ Certificado guardado, <b>sin tu firma</b>. Antes de cerrar, descarga el tuyo firmado con el botón de abajo.'
+                      : '✓ Certificado guardado. Ya puedes cerrar esta ventana.';
     } else {
       caja.className = 'exguardado no';
       caja.innerHTML = '⚠ ' + (registro === false ? 'La copia del certificado tampoco se guardó.'
@@ -19324,8 +19366,8 @@ document.addEventListener('DOMContentLoaded', function(){
   }
 
   btnRep.addEventListener('click', function(){
+    soltarFirma(); FIRMA.quitar();
     if(PRUEBA_FIRMA){ probarFirma(); return; }
-    FIRMA.quitar();
     respuestas = []; sorteadas = []; elLista.innerHTML = '';
     /* Tambien el examen apartado: sin esto, el siguiente que use la tablet
        heredaria las casillas que el anterior ya tenia resueltas. */
@@ -19356,7 +19398,7 @@ document.addEventListener('DOMContentLoaded', function(){
     try{ elDatos.scrollIntoView({block:'start'}); }catch(e){}
   });
 
-  if(PEDIR_FIRMA) document.getElementById('exLeyDatos').textContent = 'Tu cédula, tu nombre y tu firma';
+  if(!PEDIR_FIRMA) document.getElementById('exLeyFirma').remove();
 
   /* ?firma=prueba: abre directo en un examen ya aprobado, con datos inventados,
      para ensayar la firma en cualquier equipo. No envia ni guarda nada. */

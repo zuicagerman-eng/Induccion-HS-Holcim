@@ -114,16 +114,24 @@ Abrir una jornada **no pide contraseña** desde el 24/12/2026: cualquiera puede 
 acepta hasta 40 jornadas nuevas por hora (`TOPE_HORA`).
 El certificado solo lleva la fila «Centro de trabajo» cuando el dato existe.
 
-**Firma del certificado (en prueba, 24/12/2026).** Al aprobar, la persona firma en la pantalla
-con el dedo, un lápiz o el mouse; con eso se genera el certificado, con la firma impresa junto a la
-fecha. El resultado se guarda en la hoja **antes** de firmar: quien aprueba y se va sin firmar
-queda registrado, pero sin certificado. El script de Google no cambia, porque la firma viaja dentro del PDF.
+**Firma del certificado (activa desde el 24/12/2026).** Al aprobar, la persona firma en la pantalla
+con el dedo, un lápiz o el mouse, y con eso se genera el certificado. El resultado se guarda en la
+hoja **antes** de firmar: quien aprueba y se va sin firmar queda registrado, pero sin certificado.
 
-- Apagada para la gente con `PEDIR_FIRMA = false`, en `index.html`. En `true` queda para todos y
-  el aviso de datos personales pasa a nombrar también la firma.
-- Para ensayarla: el enlace del curso con `?firma=prueba`. Abre en un examen ya aprobado, con datos
-  inventados, y no envía nada a las hojas.
+- **La firma no se guarda en ninguna parte.** Se arman dos PDF: el que descarga la persona lleva su
+  firma; el que se archiva en Drive dice "Firmado en pantalla · La imagen de la firma no se guarda".
+  La firma nunca sale del equipo ni queda en el navegador, y se borra de la memoria al pasar al
+  siguiente. El aviso de datos se lo promete a la gente: si un día cambia, hay que cambiar el aviso.
+- Se apaga con `PEDIR_FIRMA = false`, en `index.html`. El script de Google es el mismo.
+- Para ensayarla sin presentar el examen: el enlace del curso con `?firma=prueba`. Usa datos
+  inventados y no envía nada a las hojas.
 - Es la imagen de la firma, no una firma electrónica certificada.
+
+**Aviso de datos personales** (`#exLey`, sale donde se pide la cédula). Trae lo que piden el artículo
+12 de la Ley 1581 de 2012 y el 15 del Decreto 1377 de 2013: qué se guarda, para qué, quién responde y
+con qué datos de contacto, y los derechos de la persona. Nadie puede empezar el examen sin pasar por
+él. Los datos de contacto de Holcim (Colombia) S.A. salen de su política publicada en
+holcim.com.co; **falta que Holcim confirme que siguen vigentes** y dé el visto bueno al texto.
 
 **La dirección para `REPORTE_URL`** se copia en Apps Script: Implementar → Administrar
 implementaciones → Aplicación web (termina en `/exec`). No sirve la que queda en la barra del
