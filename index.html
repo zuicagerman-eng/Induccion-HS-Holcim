@@ -11,7 +11,7 @@
 (function(){
   try{
     var q = new URLSearchParams(location.search);
-    if(window.SIN_INTRO || q.get('intro') === '0' || q.get('ir') === 'examen') return;
+    if(window.SIN_INTRO || q.get('intro') === '0' || q.get('ir') === 'examen' || q.get('firma')) return;
     document.documentElement.classList.add('bv-on');
     /* Red de seguridad: si el script de la intro no llegara a arrancarla, a los
        25 s se quita sola y queda la guia. Con la pestaña oculta espera. */
@@ -760,6 +760,33 @@
   .exmarca{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;margin:0 auto 14px;
     font-size:27px;font-weight:800;color:#fff}
   .exmarca.ok{background:var(--ok)} .exmarca.no{background:var(--danger)}
+  /* Firma del certificado. El recuadro es blanco en los dos temas: asi se ve
+     igual que como va a quedar en el papel. touch-action:none es lo que evita
+     que la pagina se deslice mientras se firma con el dedo. */
+  .exfirma{max-width:640px;margin:18px auto 0;padding:16px 18px;border-radius:14px;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16)}
+  .exfirma[hidden]{display:none}
+  .exfirma h3{margin:0 0 3px;font-size:17px}
+  .exfirma p{margin:0;font-size:13.5px;line-height:1.45}
+  .exfirma .exerr:empty{display:none}
+  .fircaja{position:relative;margin-top:10px;height:200px;border-radius:12px;background:#fff;border:2px solid #1bb4e4;overflow:hidden}
+  .fircaja::after{content:"";position:absolute;left:8%;right:8%;bottom:24%;border-bottom:2px solid #c9d5e2;pointer-events:none}
+  .fircaja canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;cursor:crosshair;touch-action:none;
+    -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+  .fircaja span{position:absolute;left:0;right:0;bottom:calc(24% + 10px);text-align:center;color:#6b7f95;font-size:15px;font-weight:600;pointer-events:none}
+  .fircaja.con span{display:none}
+  .firbots{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px}
+  .exfirma #firAyuda{margin-top:5px;font-weight:700}
+  @media(max-height:800px) and (min-width:561px){ .fircaja{height:170px} }
+  @media(max-height:480px){ .fircaja{height:150px} }
+  .exfirma.hecha{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .exfirma.hecha[hidden]{display:none}
+  .exfirma.hecha > :not(h3):not(img){display:none}
+  .exfirma.hecha h3{margin:0;flex:1;min-width:170px;font-size:15px}
+  .exfirma img{height:64px;max-width:240px;padding:6px 12px;border-radius:9px;background:#fff;object-fit:contain}
+  .slide.light .exfirma{background:#fff;border-color:rgba(11,37,69,.14);box-shadow:0 12px 30px -20px rgba(11,37,69,.5)}
+  .firvista{display:block;width:100%;max-width:760px;height:auto;margin:16px auto 0;border-radius:10px;border:1px solid rgba(11,37,69,.18)}
+  @media(max-width:560px){ .exfirma{padding:14px} .firbots .exbtn{flex:1 1 100%} .firbots #firListo{order:-1} }
   .exguardado{font-size:13px;border-radius:11px;padding:11px 14px;margin-top:16px;line-height:1.5}
   .exatencion{display:inline-block;margin-top:6px;font-size:.9em;color:var(--muted)}
   .exguardado.ok{background:rgba(63,181,89,.16);border:1px solid rgba(63,181,89,.5);color:#d6f5de}
@@ -12141,7 +12168,7 @@
                      placeholder="Ej: 1020304050" maxlength="15">
             </div>
             <div class="exley" id="exLey"><b>Tratamiento de datos personales (Ley 1581 de 2012)</b>
-              Tu cédula y tu nombre se guardan para registrar tu asistencia y el resultado de tu examen, y para hacer tu certificado.
+              <span id="exLeyDatos">Tu cédula y tu nombre</span> se guardan para registrar tu asistencia y el resultado de tu examen, y para hacer tu certificado.
               Ni Holcim ni el equipo de H&amp;S los usarán para otro fin que no sea el de las capacitaciones.
               Al continuar, autorizas este tratamiento.</div>
             <p class="exerr" id="exLlaveErr"></p>
@@ -12210,6 +12237,19 @@
         <div class="exmarca" id="exMarca"></div>
         <h2 style="text-align:center" id="exVeredicto"></h2>
         <p class="lead" style="text-align:center;max-width:56ch;margin:12px auto 0" id="exDetalle"></p>
+        <!-- FIRMA: sale al aprobar y, hasta que no se firma, no hay certificado.
+             La logica esta en FIRMA, junto a la encuesta. -->
+        <div class="exfirma" id="exFirma" hidden>
+          <h3>Firma tu certificado</h3>
+          <p>Al firmar confirmas que presentaste la Inducción H&amp;S y este examen. Tu firma solo se usa en el certificado.</p>
+          <p id="firAyuda"></p>
+          <div class="fircaja" id="firCaja"><canvas id="firLienzo" aria-label="Recuadro para firmar"></canvas><span>Firma aquí</span></div>
+          <p class="exerr" id="firErr" role="alert"></p>
+          <div class="firbots">
+            <button class="exbtn sec" id="firBorrar" type="button" disabled>Borrar</button>
+            <button class="exbtn" id="firListo" type="button" disabled>Firmar y generar certificado</button>
+          </div>
+        </div>
         <div class="exguardado" id="exGuardado"></div>
         <!-- Aviso propio del certificado: va aparte del registro porque son dos
              envios distintos y el lento es este. -->
@@ -12424,7 +12464,7 @@
 /* Versión del curso. Sirve para saber de un vistazo si estás viendo la última
    o una copia vieja guardada en la caché del navegador. Se muestra abajo en la
    ventana de bienvenida y junto al contador de pasos al pasar el mouse. */
-var VERSION_CURSO = "ind-2026-12-24-b";
+var VERSION_CURSO = "ind-2026-12-24-c";
 var PIN_ADMIN = "2026";
 /* Dónde guarda el panel de administrador sus ajustes (láminas bloqueadas,
    PDF y actividades del modo automático): un archivo del mismo repositorio
@@ -12525,6 +12565,13 @@ var EXIGIR_LISTA        = false;
    pregunta nada mas. Si algun dia la lista incluye contratistas, aniade una
    columna "Tipo" y esto deja de aplicarse solo. */
 var TIPO_POR_DEFECTO_LISTA = 'Propio';
+
+/* Firma del certificado. En true, quien aprueba tiene que firmar en la pantalla
+   (dedo, lapiz o mouse) y con eso se genera el certificado; el resultado se
+   guarda antes, aunque la persona no firme. En false el examen queda como estaba.
+   Para probarla sin guardar nada en las hojas: el enlace del curso con ?firma=prueba */
+var PEDIR_FIRMA = false;
+var PRUEBA_FIRMA = (function(){ try{ return new URLSearchParams(location.search).get('firma') === 'prueba'; }catch(e){ return false; } })();
 
 var EXIGIR_OBLIGATORIAS = true;
 var EXIGIR_EXAMEN    = true;
@@ -15401,6 +15448,117 @@ function toast(msg){ toastEl.textContent = msg; toastEl.classList.add('show'); c
    'reporte'), así que llega al mismo correo sin tocar nada en Apps Script.
    Nunca bloquea el certificado: si se omite, si falla el envío o si no hay red,
    el PDF se genera igual. */
+/* ====== FIRMA DEL CERTIFICADO ======
+   Se guardan los trazos (puntos), no la imagen: asi se redibujan sin perder
+   nitidez al girar el celular y salen finos en el PDF. */
+var FIRMA = (function(){
+  var $ = function(i){ return document.getElementById(i); };
+  var caja = $('exFirma'), marco = $('firCaja'), lz = $('firLienzo'), err = $('firErr'),
+      bBorrar = $('firBorrar'), bListo = $('firListo');
+  if(!caja || !lz || !lz.getContext) return { pedir:function(seguir){ seguir(null); }, quitar:function(){} };
+  var cx = lz.getContext('2d'), TINTA = '#0b2a63';
+  var trazos = [], actual = null, dedo = null, ancho = 0, alto = 0, alFirmar = null;
+
+  /* Un tramo entre los puntos i-1 e i: curva por los puntos medios. */
+  function tramo(c, t, i, gordo){
+    var a = t[i-1], b = t[i], z = t[i-2] || a;
+    c.lineWidth = b.g * (gordo || 1); c.beginPath();
+    c.moveTo(i === 1 ? a.x : (z.x + a.x) / 2, i === 1 ? a.y : (z.y + a.y) / 2);
+    c.quadraticCurveTo(a.x, a.y, (a.x + b.x) / 2, (a.y + b.y) / 2); c.stroke();
+  }
+  function remate(c, t, gordo){
+    var n = t.length, b = t[n-1];
+    if(n === 1){ c.beginPath(); c.arc(b.x, b.y, 1.9 * (gordo || 1), 0, 7); c.fill(); return; }
+    var a = t[n-2]; c.lineWidth = b.g * (gordo || 1); c.beginPath(); c.moveTo((a.x + b.x) / 2, (a.y + b.y) / 2); c.lineTo(b.x, b.y); c.stroke();
+  }
+  function lapiz(c){ c.lineCap = c.lineJoin = 'round'; c.strokeStyle = c.fillStyle = TINTA; }
+  function dibujar(c, gordo){ lapiz(c); trazos.forEach(function(t){ for(var i = 1; i < t.length; i++) tramo(c, t, i, gordo); remate(c, t, gordo); }); }
+
+  /* Toma la medida real del recuadro. Si cambio (se giro el celular), los
+     trazos se llevan a la medida nueva sin deformarlos. */
+  function medir(){
+    var w = lz.clientWidth, h = lz.clientHeight; if(!w || !h) return;
+    if(ancho && (w !== ancho || h !== alto) && trazos.length){
+      var k = Math.min(w / ancho, h / alto), dx = (w - ancho * k) / 2, dy = (h - alto * k) / 2;
+      trazos.forEach(function(t){ t.forEach(function(q){ q.x = q.x * k + dx; q.y = q.y * k + dy; }); });
+    }
+    var d = Math.min(3, window.devicePixelRatio || 1);
+    ancho = w; alto = h; lz.width = Math.round(w * d); lz.height = Math.round(h * d);
+    cx.setTransform(d, 0, 0, d, 0, 0); dibujar(cx);
+  }
+  function estado(){ marco.classList.toggle('con', !!trazos.length); bBorrar.disabled = bListo.disabled = !trazos.length; }
+  function borrar(){ trazos = []; actual = dedo = null; err.textContent = ''; medir(); estado(); }
+
+  function punto(e){
+    var c = lz.getBoundingClientRect(), x = (e.clientX - c.left) * ancho / c.width, y = (e.clientY - c.top) * alto / c.height;
+    var u = actual[actual.length - 1], g = 2.6;
+    if(u){
+      var l = Math.hypot(x - u.x, y - u.y); if(l < .7) return;
+      /* Rapido, trazo fino; despacio, grueso: como un esfero. */
+      var v = l / Math.max(1, e.timeStamp - u.t);
+      g = u.g * .65 + Math.max(1.7, Math.min(3.6, 3.7 - v * 1.1)) * .35;
+    }
+    actual.push({ x:x, y:y, g:g, t:e.timeStamp });
+    if(actual.length > 1) tramo(cx, actual, actual.length - 1);
+  }
+  lz.addEventListener('pointerdown', function(e){
+    if(dedo !== null || (e.pointerType === 'mouse' && e.button !== 0)) return;   // un solo dedo; la palma no cuenta
+    e.preventDefault(); if(lz.clientWidth !== ancho || lz.clientHeight !== alto) medir();
+    dedo = e.pointerId; try{ lz.setPointerCapture(dedo); }catch(x){}
+    lapiz(cx); actual = []; trazos.push(actual); err.textContent = ''; punto(e); estado();
+  });
+  lz.addEventListener('pointermove', function(e){
+    if(e.pointerId !== dedo) return; e.preventDefault();
+    var v = e.getCoalescedEvents ? e.getCoalescedEvents() : []; (v.length ? v : [e]).forEach(punto);
+  });
+  function soltar(e){ if(e.pointerId !== dedo) return; if(actual) remate(cx, actual); actual = dedo = null; }
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function(n){ lz.addEventListener(n, soltar); });
+  /* Los iPhone que no atienden touch-action se quedan quietos con esto. */
+  ['touchstart', 'touchmove'].forEach(function(n){ lz.addEventListener(n, function(e){ e.preventDefault(); }, { passive:false }); });
+  if(window.ResizeObserver) new ResizeObserver(function(){ if(dedo === null) medir(); }).observe(marco);
+  else window.addEventListener('resize', medir);
+
+  /* La firma recortada, en un lienzo transparente. null si es muy poca cosa. */
+  function recortar(){
+    var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, largo = 0;
+    trazos.forEach(function(t){ t.forEach(function(q, i){
+      x0 = Math.min(x0, q.x); y0 = Math.min(y0, q.y); x1 = Math.max(x1, q.x); y1 = Math.max(y1, q.y);
+      if(i) largo += Math.hypot(q.x - t[i-1].x, q.y - t[i-1].y); }); });
+    if(largo < 70 || Math.max(x1 - x0, y1 - y0) < 30) return null;
+    var m = 5, w = x1 - x0 + 2 * m, h = y1 - y0 + 2 * m, k = Math.min(4, 1100 / w, 700 / h), l = document.createElement('canvas');
+    l.width = Math.ceil(w * k); l.height = Math.ceil(h * k); l.__w = w; l.__h = h;
+    var c = l.getContext('2d'); c.scale(k, k); c.translate(m - x0, m - y0);
+    /* Una firma ancha (la del PC) se achica mas en el certificado: sin engordar
+       el trazo quedaria como un hilo. */
+    dibujar(c, Math.max(1, Math.min(1.9, w / 330))); return l;
+  }
+  bBorrar.addEventListener('click', borrar);
+  bListo.addEventListener('click', function(){
+    var l = recortar();
+    if(!l){ borrar(); err.textContent = 'Esa firma quedó muy pequeña. Firma otra vez, más grande.'; return; }
+    var im = document.createElement('img'); im.alt = 'Tu firma'; im.src = l.toDataURL('image/png');
+    caja.classList.add('hecha'); caja.querySelector('h3').textContent = '✓ Certificado firmado'; caja.appendChild(im);
+    var f = alFirmar; alFirmar = null; if(f) f(l);
+  });
+
+  function quitar(){
+    caja.hidden = true; caja.classList.remove('hecha'); alFirmar = null;
+    var im = caja.querySelector('img'); if(im) im.remove();
+    borrar();
+  }
+  return {
+    quitar: quitar,
+    /* seguir(lienzo) se llama una sola vez, cuando la persona firma. */
+    pedir: function(seguir){
+      quitar(); alFirmar = seguir; caja.querySelector('h3').textContent = 'Firma tu certificado';
+      var tactil = false; try{ tactil = matchMedia('(pointer:coarse)').matches; }catch(e){}
+      $('firAyuda').textContent = tactil ? 'Firma con el dedo dentro del recuadro.'
+        : 'Mantén presionado el clic y dibuja tu firma. Si la pantalla es táctil, usa el dedo.';
+      caja.hidden = false; medir();
+    }
+  };
+})();
+
 var ENCUESTA = (function(){
   var modal = document.getElementById('encModal');
   if(!modal) return { pedir:function(seguir){ seguir(); } };
@@ -17443,6 +17601,7 @@ function dibujarDiploma(datos){
          A 20 px las etiquetas quedan por fin todas iguales. */
       var filas = datos.empresa ? [{ et:['Centro de trabajo:'], val: datos.empresa, tam: 33 }] : [];
       filas.push({ et:['Fecha de', 'realización:'], val: datos.fecha, tam: 20 });
+      if(datos.firma) filas.push({ et:['Firma:'], firma: datos.firma });
 
       /* Alturas fijas por numero de filas, no repartidas: las de tres son las
          que ya estaban ajustadas a mano contra la plantilla —y no van a paso
@@ -17450,11 +17609,20 @@ function dibujarDiploma(datos){
          encima del pie. Repartir a paso igual rompia una de las dos. */
       var ALTURAS = { 1: [570], 2: [542, 626], 3: [542, 626, 683], 4: [542, 600, 658, 716] };
       var alturas = ALTURAS[filas.length] || ALTURAS[3];
+      /* Con firma, las filas suben para dejarle sitio: su raya va a 738, encima
+         del pie y sin llegar al casco de la esquina. */
+      if(datos.firma) alturas = filas.length === 3 ? [512, 572, 718] : [548, 718];
       filas.forEach(function(f, k){
         var y = alturas[k];
         cx.font = '900 20px ' + D.negra;
         cx.fillStyle = D.azul;
         f.et.forEach(function(linea, j){ cx.fillText(linea, 799, y + j * 24); });
+        if(f.firma){
+          var k = Math.min(320 / f.firma.__w, 104 / f.firma.__h, 1.5), an = f.firma.__w * k, al = f.firma.__h * k;
+          cx.fillRect(1020, 738, 330, 1.5);
+          cx.drawImage(f.firma, 1185 - an / 2, 742 - al, an, al);
+          return;
+        }
         if(f.tam > 20) textoAjustado(cx, f.val, 1020, y, f.tam, D.negra, D.azul, 380);
         else {
           cx.font = '900 20px ' + D.negra;
@@ -18839,6 +19007,7 @@ document.addEventListener('DOMContentLoaded', function(){
       }
     });
     var seg = Math.round((Date.now() - inicio) / 1000);
+    var conFirma = PEDIR_FIRMA || PRUEBA_FIRMA;
     var atn = (window.AUTO && AUTO.atencion) ? AUTO.atencion() : { preguntas:0, correctas:0, sinRespuesta:0 };
 
     document.getElementById('exMarca').className = 'exmarca ' + (aprobo ? 'ok' : 'no');
@@ -18859,8 +19028,9 @@ document.addEventListener('DOMContentLoaded', function(){
           '(las marcadas con ★). Esas hay que acertarlas todas, ' +
           'sin importar el porcentaje.'
         : '') +
-      (aprobo ? '<br>Descarga tu <b>certificado</b> con el botón de abajo. ' +
-                '<b>No cierres esta ventana</b> hasta que el aviso diga que terminó de guardarse.'
+      (aprobo ? (conFirma ? '<br><span id="exPasoFirma">Falta un paso: <b>firma</b> aquí abajo para generar tu certificado.</span>'
+                          : '<br>Descarga tu <b>certificado</b> con el botón de abajo. ' +
+                '<b>No cierres esta ventana</b> hasta que el aviso diga que terminó de guardarse.')
               : '<br>Abajo están las que fallaste. Puedes <b>responder solo esas</b>: ' +
                 'lo que ya acertaste no hay que volverlo a hacer.') +
       /* Las preguntas relampago del modo automatico quedan a la vista de la
@@ -18895,11 +19065,11 @@ document.addEventListener('DOMContentLoaded', function(){
     }
 
     var btnDip = document.getElementById('exDiploma');
-    btnDip.hidden = !aprobo;
+    btnDip.hidden = !aprobo || conFirma;      // con firma sale despues de firmar
+    FIRMA.quitar(); certCaja.hidden = true;
     var datosDip = null;
     if(aprobo){
-      window.EXAMEN_APROBADO = true;
-      marcarCompletado();
+      if(!PRUEBA_FIRMA){ window.EXAMEN_APROBADO = true; marcarCompletado(); }
       datosDip = {
         nombre: persona.nombre, cedula: persona.cedula, empresa: persona.empresa,
         /* El cargo solo si lo trajo la lista de personal: no se le pregunta a
@@ -18916,7 +19086,7 @@ document.addEventListener('DOMContentLoaded', function(){
       btnDip.onclick = function(){
         /* Primero la encuesta; el certificado se genera al cerrarla, se haya
            respondido o no. */
-        ENCUESTA.pedir(function(){
+        (PRUEBA_FIRMA ? function(seguir){ seguir(); } : ENCUESTA.pedir)(function(){
           btnDip.disabled = true; btnDip.textContent = 'Preparando el certificado…';
           descargarDiploma(datosDip, function(err){
             toast('No se pudo generar el certificado: ' + (err && err.message ? err.message : err));
@@ -18978,7 +19148,18 @@ document.addEventListener('DOMContentLoaded', function(){
        pocos KB y sale enseguida; el certificado va detras por su cuenta. */
     guardar(envio);
 
-    if(aprobo){
+    if(aprobo && conFirma) FIRMA.pedir(function(lienzo){
+      datosDip.firma = lienzo; btnDip.hidden = false;
+      document.getElementById('exPasoFirma').innerHTML = '<b>No cierres esta ventana</b> hasta que el aviso diga que terminó de guardarse.';
+      entregarCertificado();
+    });
+    else if(aprobo) entregarCertificado();
+
+    function entregarCertificado(){
+      marcarCert('subiendo');
+      if(PRUEBA_FIRMA) dibujarDiploma(datosDip).then(function(l){
+        document.getElementById('exRevision').innerHTML = '<img class="firvista" alt="Certificado firmado" src="' + l.toDataURL('image/jpeg', .85) + '">';
+      });
       diplomaEnBase64(datosDip)
         .then(function(b64){
           if(b64) mandarCertificado(b64, datosDip.puntaje);
@@ -18996,7 +19177,7 @@ document.addEventListener('DOMContentLoaded', function(){
      Va en su propio envio, con lo justo para que Apps Script sepa de quien es:
      lo archiva en Drive, manda la copia por correo y escribe el enlace en la
      fila que ya existe. */
-  var certEstado = null;
+  var certEstado = null, certCaja = document.getElementById('exCert');
   /* true: el resultado salio · false: no se pudo registrar · null: en camino.
      El aviso del certificado no puede afirmar que el resultado quedo guardado
      cuando el cuadro de arriba dice que no. */
@@ -19013,7 +19194,8 @@ document.addEventListener('DOMContentLoaded', function(){
                        '<b>No cierres esta ventana</b> hasta que diga que terminó.';
     } else if(estado === 'listo'){
       caja.className = 'exguardado ok';
-      caja.innerHTML = '✓ Certificado guardado. Ya puedes cerrar esta ventana.';
+      caja.innerHTML = PRUEBA_FIRMA ? '✓ Prueba lista: así queda el certificado. Puedes descargarlo.'
+                                    : '✓ Certificado guardado. Ya puedes cerrar esta ventana.';
     } else {
       caja.className = 'exguardado no';
       caja.innerHTML = '⚠ ' + (registro === false ? 'La copia del certificado tampoco se guardó.'
@@ -19045,6 +19227,7 @@ document.addEventListener('DOMContentLoaded', function(){
       certificado: b64
     };
     marcarCert('subiendo');
+    if(PRUEBA_FIRMA){ marcarCert('listo'); return; }
     if(window.google && google.script && google.script.run){
       google.script.run
         .withSuccessHandler(function(){ marcarCert('listo'); })
@@ -19079,6 +19262,7 @@ document.addEventListener('DOMContentLoaded', function(){
     caja.className = 'exguardado no';
     caja.textContent = 'Guardando el resultado…';
     registro = null; certEstado = null;
+    if(PRUEBA_FIRMA){ caja.innerHTML = '<b>Prueba de la firma.</b> Los datos son inventados y nada de esto se guarda en las hojas.'; return; }
     if(window.google && google.script && google.script.run){
       google.script.run
         .withSuccessHandler(function(r){
@@ -19140,6 +19324,8 @@ document.addEventListener('DOMContentLoaded', function(){
   }
 
   btnRep.addEventListener('click', function(){
+    if(PRUEBA_FIRMA){ probarFirma(); return; }
+    FIRMA.quitar();
     respuestas = []; sorteadas = []; elLista.innerHTML = '';
     /* Tambien el examen apartado: sin esto, el siguiente que use la tablet
        heredaria las casillas que el anterior ya tenia resueltas. */
@@ -19169,6 +19355,26 @@ document.addEventListener('DOMContentLoaded', function(){
     fase('datos');
     try{ elDatos.scrollIntoView({block:'start'}); }catch(e){}
   });
+
+  if(PEDIR_FIRMA) document.getElementById('exLeyDatos').textContent = 'Tu cédula, tu nombre y tu firma';
+
+  /* ?firma=prueba: abre directo en un examen ya aprobado, con datos inventados,
+     para ensayar la firma en cualquier equipo. No envia ni guarda nada. */
+  function probarFirma(){
+    persona = { nombre:'PERSONA DE PRUEBA', cedula:'1234567890', tipo:'Propio', empresa:'', razonSocial:'' };
+    sorteadas = sortear(); base = sorteadas.slice(); acertadas = []; detBase = []; inicio = Date.now(); intento = 1; elLista.innerHTML = '';
+    respuestas = sorteadas.map(function(it){
+      return it.q.matriz ? it.filas.map(function(k){ return +it.q.matriz[k][1]; }) : it.varias ? it.correcta.slice() : it.correcta; });
+    calificar(); btnRep.textContent = 'Probar otra vez';
+  }
+  if(PRUEBA_FIRMA){
+    document.getElementById('welcome').classList.add('hide');
+    yaPreguntoModalidad = true; videoEnded = true; maxUnlocked = Math.max(maxUnlocked, iExamen()); goTo(iExamen(), 1);
+    probarFirma();
+    /* La lamina todavia viene entrando de lado y el scrollIntoView del resultado
+       corre el marco para alcanzarla: se devuelve a su sitio. */
+    var mz = document.getElementById('deck'); mz.scrollLeft = 0; setTimeout(function(){ mz.scrollLeft = 0; }, 500);
+  }
 });
 
 /* ====== MENÚ LATERAL DE VISTAS ======

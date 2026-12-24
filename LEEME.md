@@ -114,6 +114,17 @@ Abrir una jornada **no pide contraseña** desde el 24/12/2026: cualquiera puede 
 acepta hasta 40 jornadas nuevas por hora (`TOPE_HORA`).
 El certificado solo lleva la fila «Centro de trabajo» cuando el dato existe.
 
+**Firma del certificado (en prueba, 24/12/2026).** Al aprobar, la persona firma en la pantalla
+con el dedo, un lápiz o el mouse; con eso se genera el certificado, con la firma impresa junto a la
+fecha. El resultado se guarda en la hoja **antes** de firmar: quien aprueba y se va sin firmar
+queda registrado, pero sin certificado. El script de Google no cambia, porque la firma viaja dentro del PDF.
+
+- Apagada para la gente con `PEDIR_FIRMA = false`, en `index.html`. En `true` queda para todos y
+  el aviso de datos personales pasa a nombrar también la firma.
+- Para ensayarla: el enlace del curso con `?firma=prueba`. Abre en un examen ya aprobado, con datos
+  inventados, y no envía nada a las hojas.
+- Es la imagen de la firma, no una firma electrónica certificada.
+
 **La dirección para `REPORTE_URL`** se copia en Apps Script: Implementar → Administrar
 implementaciones → Aplicación web (termina en `/exec`). No sirve la que queda en la barra del
 navegador al abrirla: Google la cambia por otra de `googleusercontent.com`.
